@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UserSecretsId>9e50018e-29a8-4e18-ab33-c54d2d97c562</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.11.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Area\Master\Models\" />
+    <Folder Include="Area\Class\" />
+    <Folder Include="Area\Master\Interface\" />
+    <Folder Include="Area\Master\Service\" />
+  </ItemGroup>
+
+
+</Project>
