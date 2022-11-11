@@ -3,9 +3,27 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.31911.196
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MasterMS", "MasterMS\MasterMS.csproj", "{F21AAFBF-C8D0-4014-B248-69BAABCFFAEB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MasterMS", "MasterMS\MasterMS.csproj", "{F21AAFBF-C8D0-4014-B248-69BAABCFFAEB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IdentityManagementAPIs", "IdentityManagementAPIs\IdentityManagementAPIs.csproj", "{E9B5CA21-805F-48E7-8762-1DAD95437C1D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IdentityManagementAPIs", "IdentityManagementAPIs\IdentityManagementAPIs.csproj", "{E9B5CA21-805F-48E7-8762-1DAD95437C1D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Business", "Business", "{23A9B392-9FC4-47C8-9295-E1BD84F3A922}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{6F8583AF-7A42-472D-8129-9B662C02F073}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KibanaLog", "KibanaLog\KibanaLog.csproj", "{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartMaharashtra.Business", "SmartMaharashtra.Business\SmartMaharashtra.Business.csproj", "{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartMaharashtra.Business.Services", "SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj", "{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SmartMaharashtra.Database.Domain", "SmartMaharashtra.Database.Domain\SmartMaharashtra.Database.Domain.csproj", "{A160C27F-234E-4080-BE35-97FBA2C7854D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlertNotificationAPIs", "AlertNotificationAPIs\AlertNotificationAPIs.csproj", "{7885E12A-7A6D-4F18-AD48-399739C9640B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlertNotificationsSenderService", "AlertNotificationsSenderService\AlertNotificationsSenderService.csproj", "{79F50D2B-9242-4B89-BE24-4A69AFB189CB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LoggingAPIs", "LoggingAPIs\LoggingAPIs.csproj", "{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,9 +39,43 @@ Global
 		{E9B5CA21-805F-48E7-8762-1DAD95437C1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E9B5CA21-805F-48E7-8762-1DAD95437C1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E9B5CA21-805F-48E7-8762-1DAD95437C1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A160C27F-234E-4080-BE35-97FBA2C7854D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A160C27F-234E-4080-BE35-97FBA2C7854D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A160C27F-234E-4080-BE35-97FBA2C7854D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A160C27F-234E-4080-BE35-97FBA2C7854D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7885E12A-7A6D-4F18-AD48-399739C9640B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7885E12A-7A6D-4F18-AD48-399739C9640B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7885E12A-7A6D-4F18-AD48-399739C9640B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7885E12A-7A6D-4F18-AD48-399739C9640B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{79F50D2B-9242-4B89-BE24-4A69AFB189CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{79F50D2B-9242-4B89-BE24-4A69AFB189CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{79F50D2B-9242-4B89-BE24-4A69AFB189CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{79F50D2B-9242-4B89-BE24-4A69AFB189CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5C1CF875-CFC1-42F7-AB02-0CEEFDDC44E5} = {23A9B392-9FC4-47C8-9295-E1BD84F3A922}
+		{0A2BF2B4-C8E0-4447-A662-25D2EA2AF075} = {23A9B392-9FC4-47C8-9295-E1BD84F3A922}
+		{5C17D3BC-8FF8-47F7-9192-FD79A484EEA7} = {23A9B392-9FC4-47C8-9295-E1BD84F3A922}
+		{A160C27F-234E-4080-BE35-97FBA2C7854D} = {6F8583AF-7A42-472D-8129-9B662C02F073}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {BDA65E99-A027-4E7C-9E42-82F7E28E8202}
