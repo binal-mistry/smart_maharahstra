@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "g+wUYacg7lD9SWI+GZsi8DcHO51NDoh48KBFeupbyEKczY1PZdNVqVXmjjtv4OOcnkk9CXm8dliiXh6mxEIK1g==",
+  "success": true,
+  "projectFilePath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.11.1\\microsoft.visualstudio.azure.containers.tools.targets.1.11.1.nupkg.sha512"
+  ],
+  "logs": []
+}
