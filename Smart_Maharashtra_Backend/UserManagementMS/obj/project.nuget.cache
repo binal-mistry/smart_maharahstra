@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "80+x6oCvH7LZnsIfXXokdFvmb3bJXUwGCqnQp4s8j125fdI7hMFj9YOXBZwUgZ2xhSNOVeFk7wWuGuDsv8VNGw==",
+  "success": true,
+  "projectFilePath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.11.1\\microsoft.visualstudio.azure.containers.tools.targets.1.11.1.nupkg.sha512"
+  ],
+  "logs": []
+}

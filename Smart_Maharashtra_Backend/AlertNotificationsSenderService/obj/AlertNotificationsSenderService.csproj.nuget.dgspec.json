@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationsSenderService\\AlertNotificationsSenderService.csproj": {}
+  },
+  "projects": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationsSenderService\\AlertNotificationsSenderService.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationsSenderService\\AlertNotificationsSenderService.csproj",
+        "projectName": "AlertNotificationsSenderService",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationsSenderService\\AlertNotificationsSenderService.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationsSenderService\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "netcoreapp3.1"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://nuget.telerik.com/nuget": {}
+        },
+        "frameworks": {
+          "netcoreapp3.1": {
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "netcoreapp3.1": {
+          "dependencies": {
+            "EnterpriseLibrary.Data.NetCore": {
+              "target": "Package",
+              "version": "[6.3.2, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[3.1.22, )"
+            },
+            "Microsoft.Practices.EnterpriseLibrary.Common.dll": {
+              "target": "Package",
+              "version": "[3.1.0, )"
+            },
+            "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": {
+              "target": "Package",
+              "version": "[1.10.8, )"
+            },
+            "Nancy": {
+              "target": "Package",
+              "version": "[2.0.0, )"
+            },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[4.1.4, )"
+            },
+            "Twilio": {
+              "target": "Package",
+              "version": "[5.46.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
