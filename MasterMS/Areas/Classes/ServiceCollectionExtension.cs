@@ -5,7 +5,7 @@ using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Business.Services.Repository.TPMS;
 using MasterMS.Areas.Master.Interfaces;
-using MASTERS.Areas.Master.Services;
+using MasterMS.Areas.Master.Services;
 using MasterMS.Areas.Shared.Services;
 using MasterMS.Areas.Shared.Models;
 //using NMDC.Business.Services.Repository.TPMS;

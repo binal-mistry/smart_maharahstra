@@ -10,5 +10,11 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.11.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MasterMS\MasterMS.csproj" />
+    <ProjectReference Include="..\SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj" />
+    <ProjectReference Include="..\SmartMaharashtra.Database.Domain\SmartMaharashtra.Database.Domain.csproj" />
+  </ItemGroup>
+
 
 </Project>

@@ -90,7 +90,7 @@ namespace LoggingAPIs.Controllers
             LogData.AddedDatetime = System.DateTime.Now;
             try
             {
-               
+
                 //var httpWebRequest = (HttpWebRequest)WebRequest.Create("" + ElasticConnectionString + ELKTransactionAPI);
                 //httpWebRequest.ContentType = "application/json";
                 //httpWebRequest.Method = "POST";
@@ -148,8 +148,8 @@ namespace LoggingAPIs.Controllers
             }
             dt = new DataTable();
             dt.Columns.Add("Status");
-            
-                dt.Rows.Add("Success");
+
+            dt.Rows.Add("Success");
             //dt.Rows.Add(StatusMessage);
             response = JsonConvert.SerializeObject(dt);
             return response;
@@ -189,67 +189,67 @@ namespace LoggingAPIs.Controllers
         {
             var StatusMessage = "Fail";
             var response = string.Empty;
-            LogData.AddedDatetime = System.DateTime.Now;
-            try
-            {
-                var httpWebRequest = (HttpWebRequest)WebRequest.Create("" + ElasticConnectionString + ELKActivityAPI);
-                httpWebRequest.ContentType = "application/json";
-                httpWebRequest.Method = "POST";
+            //LogData.AddedDatetime = System.DateTime.Now;
+            //try
+            //{
+            //    var httpWebRequest = (HttpWebRequest)WebRequest.Create("" + ElasticConnectionString + ELKActivityAPI);
+            //    httpWebRequest.ContentType = "application/json";
+            //    httpWebRequest.Method = "POST";
 
-                using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
-                {
-                    string data = JsonConvert.SerializeObject(new
-                    {
-                        LogData.UserId,
-                        // LogData.UserName,
-                        LogData.DomainName,
-                        LogData.Module,
-                        LogData.Page,
-                        LogData.Operation,
-                        LogData.DateTime,
-                        LogData.ClientName,
-                        LogData.Parameter1,
-                        LogData.Parameter2,
-                        LogData.Parameter3,
-                        LogData.Parameter4,
-                        LogData.AddedDatetime
-                    });
+            //    using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+            //    {
+            //        string data = JsonConvert.SerializeObject(new
+            //        {
+            //            LogData.UserId,
+            //            // LogData.UserName,
+            //            LogData.DomainName,
+            //            LogData.Module,
+            //            LogData.Page,
+            //            LogData.Operation,
+            //            LogData.DateTime,
+            //            LogData.ClientName,
+            //            LogData.Parameter1,
+            //            LogData.Parameter2,
+            //            LogData.Parameter3,
+            //            LogData.Parameter4,
+            //            LogData.AddedDatetime
+            //        });
 
-                    object dataObj = JsonConvert.DeserializeObject(data);
-                    streamWriter.Write(dataObj);
-                    streamWriter.Flush();
-                    streamWriter.Close();
-                }
-                var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-                using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-                {
-                    var result = streamReader.ReadToEnd();
-                    dynamic Resultdd = JsonConvert.DeserializeObject<LogResult>(result);
+            //        object dataObj = JsonConvert.DeserializeObject(data);
+            //        streamWriter.Write(dataObj);
+            //        streamWriter.Flush();
+            //        streamWriter.Close();
+            //    }
+            //    var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+            //    using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+            //    {
+            //        var result = streamReader.ReadToEnd();
+            //        dynamic Resultdd = JsonConvert.DeserializeObject<LogResult>(result);
 
-                    var SuccessResult = Resultdd._shards.successful;
-                    var FailResult = Resultdd._shards.failed;
+            //        var SuccessResult = Resultdd._shards.successful;
+            //        var FailResult = Resultdd._shards.failed;
 
-                    if (Convert.ToInt32(SuccessResult) == 1)
-                    {
-                        StatusMessage = "Success";
-                    }
-                    else if (Convert.ToInt32(FailResult) == 1)
-                    {
-                        StatusMessage = "Fail";
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("In Transaction : " + ex.Message);
-                Utility.LogError("Log", ex, "Transaction(HttpPost)");
-                StatusMessage = "Fail";
+            //        if (Convert.ToInt32(SuccessResult) == 1)
+            //        {
+            //            StatusMessage = "Success";
+            //        }
+            //        else if (Convert.ToInt32(FailResult) == 1)
+            //        {
+            //            StatusMessage = "Fail";
+            //        }
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine("In Transaction : " + ex.Message);
+            //    Utility.LogError("Log", ex, "Transaction(HttpPost)");
+            //    StatusMessage = "Fail";
 
-            }
-            dt = new DataTable();
-            dt.Columns.Add("Status");
-            dt.Rows.Add(StatusMessage);
-            response = JsonConvert.SerializeObject(dt);
+            //}
+            //dt = new DataTable();
+            //dt.Columns.Add("Status");
+            //dt.Rows.Add(StatusMessage);
+            //response = JsonConvert.SerializeObject(dt);
             return response;
         }
 
@@ -390,71 +390,71 @@ namespace LoggingAPIs.Controllers
         {
             var StatusMessage = "Fail";
             var response = string.Empty;
-            LogData.AddedDatetime = System.DateTime.Now;
+            //LogData.AddedDatetime = System.DateTime.Now;
 
-            try
-            {
-                //var httpWebRequest = (HttpWebRequest)WebRequest.Create("" + ElasticConnectionString + ELKErrorAPI);
-                //httpWebRequest.ContentType = "application/json";
-                //httpWebRequest.Method = "POST";
+            //try
+            //{
+            //    var httpWebRequest = (HttpWebRequest)WebRequest.Create("" + ElasticConnectionString + ELKErrorAPI);
+            //    httpWebRequest.ContentType = "application/json";
+            //    httpWebRequest.Method = "POST";
 
-                //using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
-                //{
-                //    string data = JsonConvert.SerializeObject(new
-                //    {
-                //        LogData.UserId,
-                //        // LogData.UserName,
-                //        LogData.ErrorStacktrace,
-                //        LogData.ErrorMessage,
-                //        LogData.Module,
-                //        LogData.Page,
-                //        LogData.Operation,
-                //        LogData.DateTime,
-                //        LogData.ClientName,
-                //        LogData.Parameter1,
-                //        LogData.Parameter2,
-                //        LogData.Parameter3,
-                //        LogData.Parameter4,
-                //        LogData.AddedDatetime
-                //    });
-                //    object dataObj = JsonConvert.DeserializeObject(data);
+            //    using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+            //    {
+            //        string data = JsonConvert.SerializeObject(new
+            //        {
+            //            LogData.UserId,
+            //            // LogData.UserName,
+            //            LogData.ErrorStacktrace,
+            //            LogData.ErrorMessage,
+            //            LogData.Module,
+            //            LogData.Page,
+            //            LogData.Operation,
+            //            LogData.DateTime,
+            //            LogData.ClientName,
+            //            LogData.Parameter1,
+            //            LogData.Parameter2,
+            //            LogData.Parameter3,
+            //            LogData.Parameter4,
+            //            LogData.AddedDatetime
+            //        });
+            //        object dataObj = JsonConvert.DeserializeObject(data);
 
 
-                //    streamWriter.Write(dataObj);
-                //    streamWriter.Flush();
-                //    streamWriter.Close();
-                //}
-                //var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-                //using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-                //{
-                //    var result = streamReader.ReadToEnd();
-                //    dynamic Resultdd = JsonConvert.DeserializeObject<LogResult>(result);
+            //        streamWriter.Write(dataObj);
+            //        streamWriter.Flush();
+            //        streamWriter.Close();
+            //    }
+            //    var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+            //    using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+            //    {
+            //        var result = streamReader.ReadToEnd();
+            //        dynamic Resultdd = JsonConvert.DeserializeObject<LogResult>(result);
 
-                //    var SuccessResult = Resultdd._shards.successful;
-                //    var FailResult = Resultdd._shards.failed;
+            //        var SuccessResult = Resultdd._shards.successful;
+            //        var FailResult = Resultdd._shards.failed;
 
-                //    if (Convert.ToInt32(SuccessResult) == 1)
-                //    {
-                //        StatusMessage = "Success";
-                //    }
-                //    else if (Convert.ToInt32(FailResult) == 1)
-                //    {
-                //        StatusMessage = "Fail";
-                //    }
-                //}
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("In Transaction : " + ex.Message);
-                Utility.LogError("Log", ex, "Transaction(HttpPost)");
-                StatusMessage = "Fail";
+            //        if (Convert.ToInt32(SuccessResult) == 1)
+            //        {
+            //            StatusMessage = "Success";
+            //        }
+            //        else if (Convert.ToInt32(FailResult) == 1)
+            //        {
+            //            StatusMessage = "Fail";
+            //        }
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine("In Transaction : " + ex.Message);
+            //    Utility.LogError("Log", ex, "Transaction(HttpPost)");
+            //    StatusMessage = "Fail";
 
-            }
-            dt = new DataTable();
-            dt.Columns.Add("Status");
-            dt.Rows.Add("Success");
-            //dt.Rows.Add(StatusMessage);
-            response = JsonConvert.SerializeObject(dt);
+            //}
+            //dt = new DataTable();
+            //dt.Columns.Add("Status");
+            //dt.Rows.Add("Success");
+            ////dt.Rows.Add(StatusMessage);
+            //response = JsonConvert.SerializeObject(dt);
             return response;
         }
 
@@ -533,6 +533,6 @@ namespace LoggingAPIs.Controllers
         //    response = JsonConvert.SerializeObject(dt);
         //    return response;
         //}
-   
+
     }
 }

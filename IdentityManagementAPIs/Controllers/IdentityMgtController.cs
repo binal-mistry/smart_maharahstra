@@ -56,7 +56,7 @@ namespace IdentityManagementAPIs.Controllers
                 else
                 {
                     // Validate the token then insert rolemenu mappings in database
-                    string accessToken = authToken[0].Replace("Bearer ","");
+                    string accessToken = authToken[0].Replace("Bearer ", "");
 
                     if (!apiObject.ValidateToken(accessToken, ISDataAccess, false))
                     {
@@ -341,7 +341,7 @@ namespace IdentityManagementAPIs.Controllers
         /// <response code="200">If realm security param updated successfully</response>
         /// <response code="500">If any error occured</response>
         /// <response code="401">If token not found or is invalid</response>
-       
+
         [HttpPost]
         public RealmSecurityParam FetchRealmSecurityParam(RealmSecurityParam realm)
         {
@@ -367,9 +367,9 @@ namespace IdentityManagementAPIs.Controllers
                     {
                         // Call the API to update  realm security param
                         TokenParameters tokenData = apiObject.ParseToken(accessToken);
-                        realm =  apiObject.FetchRealmSecurityParam(realm, accessToken);
+                        realm = apiObject.FetchRealmSecurityParam(realm, accessToken);
                         Response.StatusCode = (int)HttpStatusCode.OK;
-                       
+
                         return realm;
                     }
                 }
@@ -416,7 +416,7 @@ namespace IdentityManagementAPIs.Controllers
                     {
                         // Call the API to create user
                         TokenParameters tokenData = apiObject.ParseToken(accessToken);
-                        Response.StatusCode = (int)apiObject.SetPasswordPolicy(pass.realmname,pass.passwordPolicy, accessToken);
+                        Response.StatusCode = (int)apiObject.SetPasswordPolicy(pass.realmname, pass.passwordPolicy, accessToken);
                         return null;
                     }
                 }
@@ -438,6 +438,7 @@ namespace IdentityManagementAPIs.Controllers
         /// <response code="200">If user fetched successfully</response>
         /// <response code="500">If any error occured</response>
         /// <response code="404">If user not found</response>
+        /// 
         [HttpGet]
         public UserRealm FetchRealmFromUsername(string username)
         {

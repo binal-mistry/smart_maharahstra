@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
-namespace MASTERS.Areas.Master.Services
+namespace MasterMS.Areas.Master.Services
 {
     public class DepartmentMasterService : IDepartmentMaster
     {
