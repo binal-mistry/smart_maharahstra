@@ -1,8 +1,14 @@
 {
   "runtimeOptions": {
     "additionalProbingPaths": [
+<<<<<<< HEAD
       "C:\\Users\\mihir.chauhan\\.dotnet\\store\\|arch|\\|tfm|",
       "C:\\Users\\mihir.chauhan\\.nuget\\packages",
+=======
+      "C:\\Users\\jaykumar.chandarana\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\jaykumar.chandarana\\.nuget\\packages",
+      "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet",
+>>>>>>> jay-Dev
       "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
     ]
   }

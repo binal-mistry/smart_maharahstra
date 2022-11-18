@@ -30,11 +30,11 @@ namespace IdentityManagementAPIs.DataAccess
         {
             using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
             {
-                string spName = "public.spInsertMenu_v1";
+                string spName = "public.spInsertMenu";
 
                 try
                 {
-                    string cmdText = "SELECT * from " + spName + "(@p_menuname, @p_url, @p_imgurl, @p_displayseqno, @p_realmid ,@p_isparent, @p_clientid, @p_parentid, @p_isclientmenu, @p_menumappingid)";
+                    string cmdText = "SELECT * from " + spName + "(@p_menuname, @p_url, @p_imgurl, @p_displayseqno, @p_realmid, @p_clientid, @p_parentid, @p_isclientmenu)";
 
                     dbconn.Open();
                     using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
@@ -44,11 +44,9 @@ namespace IdentityManagementAPIs.DataAccess
                         cmd.Parameters.AddWithValue("p_imgurl", NpgsqlDbType.Text, menuModel.ImgUrl);
                         cmd.Parameters.AddWithValue("p_displayseqno", NpgsqlDbType.Integer, menuModel.DisplaySeqNo);
                         cmd.Parameters.AddWithValue("p_realmid", NpgsqlDbType.Text, menuModel.RealmID);
-                        cmd.Parameters.AddWithValue("p_isparent", NpgsqlDbType.Boolean, menuModel.isParent);
                         cmd.Parameters.AddWithValue("p_clientid", NpgsqlDbType.Text, menuModel.ClientID);
                         cmd.Parameters.AddWithValue("p_parentid", NpgsqlDbType.Integer, menuModel.ParentMenuID);
                         cmd.Parameters.AddWithValue("p_isclientmenu", NpgsqlDbType.Boolean, menuModel.IsClientMenu);
-                        cmd.Parameters.AddWithValue("p_menumappingid", NpgsqlDbType.Integer, menuModel.menumappingid);
 
                         object response = cmd.ExecuteScalar();
                         if (response == null)
@@ -105,7 +103,7 @@ namespace IdentityManagementAPIs.DataAccess
                         cmd.Parameters.Add(outparamResponse);
 
                         int ret = cmd.ExecuteNonQuery();
-                        menuID = (int) outparamMenuID.Value;
+                        menuID = (int)outparamMenuID.Value;
                         return (Responses)((int)outparamResponse.Value);
                     }
                 }
@@ -123,11 +121,11 @@ namespace IdentityManagementAPIs.DataAccess
         {
             using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
             {
-                string spName = "public.spUpdateMenu_v1";
+                string spName = "public.spUpdateMenu";
 
                 try
                 {
-                    string cmdText = "SELECT * from " + spName + "(@p_menuid, @p_menuname, @p_url, @p_imgurl, @p_displayseqno, @p_realmid, @p_isparent, @p_clientid, @p_parentid, @p_isclientmenu, @p_menumappingid)";
+                    string cmdText = "SELECT * from " + spName + "(@p_menuid, @p_menuname, @p_url, @p_imgurl, @p_displayseqno, @p_realmid, @p_clientid, @p_parentid, @p_isclientmenu)";
 
                     dbconn.Open();
                     using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
@@ -138,11 +136,9 @@ namespace IdentityManagementAPIs.DataAccess
                         cmd.Parameters.AddWithValue("p_imgurl", NpgsqlDbType.Text, menuModel.ImgUrl);
                         cmd.Parameters.AddWithValue("p_displayseqno", NpgsqlDbType.Integer, menuModel.DisplaySeqNo);
                         cmd.Parameters.AddWithValue("p_realmid", NpgsqlDbType.Text, menuModel.RealmID);
-                        cmd.Parameters.AddWithValue("p_isparent", NpgsqlDbType.Boolean, menuModel.isParent);
                         cmd.Parameters.AddWithValue("p_clientid", NpgsqlDbType.Text, menuModel.ClientID);
                         cmd.Parameters.AddWithValue("p_parentid", NpgsqlDbType.Integer, menuModel.ParentMenuID);
                         cmd.Parameters.AddWithValue("p_isclientmenu", NpgsqlDbType.Boolean, menuModel.IsClientMenu);
-                        cmd.Parameters.AddWithValue("p_menumappingid", NpgsqlDbType.Integer, menuModel.menumappingid);
 
                         object response = cmd.ExecuteScalar();
                         if (response == null)
@@ -435,7 +431,7 @@ namespace IdentityManagementAPIs.DataAccess
                         else if (ds.Tables.Count > 1)
                         {
                             response = Responses.Success;
-                            return JsonConvert.SerializeObject(ds.Tables[1]);   
+                            return JsonConvert.SerializeObject(ds.Tables[1]);
                         }
                         else
                             response = Responses.FailOnError;
@@ -602,14 +598,14 @@ namespace IdentityManagementAPIs.DataAccess
                         if (!string.IsNullOrEmpty(realmname))
                             cmd.Parameters.AddWithValue("p_realmname", NpgsqlDbType.Text, realmname);
                         cmd.Parameters.AddWithValue("p_isemail", NpgsqlDbType.Boolean, isEmail);
-                        
+
                         DataSet ds = new DataSet();
                         object response = cmd.ExecuteScalar();
                         if (response == null)
                         {
                             return null;
                         }
-                        else 
+                        else
                         {
                             return response.ToString();
                         }
@@ -700,7 +696,7 @@ namespace IdentityManagementAPIs.DataAccess
         {
             using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
             {
-                string spName = "public.spfetchroledetails";
+                string spName = "public.spFetchRoleDetails";
 
                 try
                 {
@@ -794,8 +790,8 @@ namespace IdentityManagementAPIs.DataAccess
                                 return JsonConvert.SerializeObject(ds.Tables[1]);
                             }
                             else
-                                response = Responses.NotFound; 
-                           
+                                response = Responses.NotFound;
+
                         }
                         else
                             response = Responses.FailOnError;
@@ -918,7 +914,7 @@ namespace IdentityManagementAPIs.DataAccess
                                 response = HttpStatusCode.NotFound;
                             }
                             else
-                            { 
+                            {
                                 response = HttpStatusCode.OK;
                             }
                             return JsonConvert.SerializeObject(ds.Tables[1]);
@@ -933,54 +929,6 @@ namespace IdentityManagementAPIs.DataAccess
                     response = HttpStatusCode.InternalServerError;
                     return null;
                 }
-                return null;
-            }
-        }
-
-        internal string FetchRealmDetailsFromUsername(string username, out HttpStatusCode response)
-        {           
-            using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
-            {
-                string spName = "public.spfetchrealmclientfromuserusername";
-
-                try
-                {
-                    string cmdText = "SELECT * from " + spName + "('ref1', @p_username); fetch all in \"ref1\"";
-
-                    dbconn.Open();                    
-                    using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
-                    {
-                        cmd.Parameters.AddWithValue("p_username", NpgsqlDbType.Text, username);
-
-                        DataSet ds = new DataSet();
-                        NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
-                        adapter.Fill(ds);
-
-                        if (ds == null)
-                        {
-                            response = HttpStatusCode.InternalServerError;
-                        }
-                        else if (ds.Tables.Count > 1)
-                        {
-                            if (ds.Tables[1].Rows.Count == 0)
-                            {
-                                response = HttpStatusCode.NotFound;
-                            }
-                            else
-                            {
-                                response = HttpStatusCode.OK;
-                            }
-                            return JsonConvert.SerializeObject(ds.Tables[1]);
-                        }
-                        else
-                            response = HttpStatusCode.InternalServerError;
-                    }
-                }
-                catch (Exception ex)
-                {                                        
-                    response = HttpStatusCode.InternalServerError;                   
-                    return null;
-                }                
                 return null;
             }
         }
@@ -1042,9 +990,9 @@ namespace IdentityManagementAPIs.DataAccess
             catch (Exception ex)
             {
 
-                        ex.Message.ToString();
-                        response = Responses.FailOnError;
-                        return null;
+                ex.Message.ToString();
+                response = Responses.FailOnError;
+                return null;
             }
 
 
@@ -1111,19 +1059,19 @@ namespace IdentityManagementAPIs.DataAccess
                         NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
                         adapter.Fill(ds);
 
-                        
-                          if (ds.Tables.Count > 1)
+
+                        if (ds.Tables.Count > 1)
                         {
                             DtMenu = ds.Tables[1];
-                            
+
                         }
-                         
+
                     }
                 }
                 catch (Exception ex)
                 {
                     ex.Message.ToString();
-                     
+
                     return null;
                 }
             }
@@ -1174,5 +1122,52 @@ namespace IdentityManagementAPIs.DataAccess
         }
 
         #endregion
+        internal string FetchRealmDetailsFromUsername(string username, out HttpStatusCode response)
+        {
+            using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
+            {
+                string spName = "public.spfetchrealmclientfromuserusername";
+
+                try
+                {
+                    string cmdText = "SELECT * from " + spName + "('ref1', @p_username); fetch all in \"ref1\"";
+
+                    dbconn.Open();
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
+                    {
+                        cmd.Parameters.AddWithValue("p_username", NpgsqlDbType.Text, username);
+
+                        DataSet ds = new DataSet();
+                        NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
+                        adapter.Fill(ds);
+
+                        if (ds == null)
+                        {
+                            response = HttpStatusCode.InternalServerError;
+                        }
+                        else if (ds.Tables.Count > 1)
+                        {
+                            if (ds.Tables[1].Rows.Count == 0)
+                            {
+                                response = HttpStatusCode.NotFound;
+                            }
+                            else
+                            {
+                                response = HttpStatusCode.OK;
+                            }
+                            return JsonConvert.SerializeObject(ds.Tables[1]);
+                        }
+                        else
+                            response = HttpStatusCode.InternalServerError;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    response = HttpStatusCode.InternalServerError;
+                    return null;
+                }
+                return null;
+            }
+        }
     }
 }

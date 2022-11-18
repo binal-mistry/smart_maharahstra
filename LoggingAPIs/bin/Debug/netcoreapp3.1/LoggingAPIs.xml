@@ -1,0 +1,475 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LoggingAPIs</name>
+    </assembly>
+    <members>
+        <member name="M:LoggingAPIs.Utility.LogError(System.String,System.Exception,System.String)">
+            <summary>
+            Insert Error and it's details inside database.
+            </summary>
+            <param name="pageID">PageID based on value of object Enums.Pages type.</param>
+            <param name="ex">Exception Object</param>
+            <returns>True / False</returns>
+        </member>
+        <member name="M:LoggingAPIs.Utility.GetExceptionLineNumber(System.Exception)">
+            <summary>
+            Return line number from the exception object.
+            </summary>
+            <param name="ex">Exception Object</param>
+            <returns>Line Number as Integer</returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteDataSet(System.Data.Common.DbCommand,System.Data.CommandType)">
+            <summary>
+            Executes the command as part of the transaction and returns the results in a new System.Data.DataSet.
+            </summary>
+            <param name="command">the command to execute </param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteDataSet(System.Data.Common.DbCommand,System.Data.Common.DbTransaction,System.Data.CommandType)">
+            <summary>
+            Executes the command as part of the transaction and returns the results in a new System.Data.DataSet.
+            </summary>
+            <param name="command">the command to execute</param>
+            <param name="transaction">The System.Data.IDbTransaction to execute the command within.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns>DataSet</returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteNonQuery(System.Data.Common.DbCommand,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns the number of rows affected.
+            </summary>
+            <param name="command">the command to execute </param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns>int</returns>
+            
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteNonQuery(System.Data.Common.DbCommand,System.Data.Common.DbTransaction,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns the number of rows affected.
+            </summary>
+            <param name="command">the command to execute </param>
+            <param name="transaction">The System.Data.IDbTransaction to execute the command within.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns>int</returns>
+            
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteReader(System.Data.Common.DbCommand,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns an System.Data.IDataReader through which
+            the result can be read.  It is the responsibility of the caller to close
+            the reader when finished.
+            </summary>
+            <param name="command">The command that contains the query to execute.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns></returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteReader(System.Data.Common.DbCommand,System.Data.Common.DbTransaction,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns an System.Data.IDataReader through which
+            the result can be read.  It is the responsibility of the caller to close
+            the reader when finished.
+            </summary>
+            <param name="command">The command that contains the query to execute.</param>
+            <param name="transaction"> The System.Data.IDbTransaction to execute the command within.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns></returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteScalar(System.Data.Common.DbCommand,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns the first column of the first row in the
+                result set returned by the query. Extra columns or rows are ignored.
+            </summary>
+            <param name="command">The command that contains the query to execute.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns></returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ExecuteScalar(System.Data.Common.DbCommand,System.Data.Common.DbTransaction,System.Data.CommandType)">
+            <summary>
+            Executes the command and returns the first column of the first row in the
+                result set returned by the query. Extra columns or rows are ignored. 
+            </summary>
+            <param name="command">The command that contains the query to execute.</param>
+            <param name="transaction">The System.Data.IDbTransaction to execute the command within.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+            <returns></returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.LoadDataSet(System.Data.Common.DbCommand,System.Data.DataSet,System.String,System.Data.CommandType)">
+            <summary>
+            Executes the command and adds a new System.Data.DataTable to the existing
+            System.Data.DataSet.
+            </summary>
+            <param name="command">The System.Data.Common.DbCommand to execute.</param>
+            <param name="dataSet">The System.Data.DataSet to load.</param>
+            <param name="tableName">The name for the new System.Data.DataTable to add to the System.Data.DataSet.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.LoadDataSet(System.Data.Common.DbCommand,System.Data.DataSet,System.String[],System.Data.CommandType)">
+            <summary>
+            Executes the command and adds a new System.Data.DataTable to the existing
+            System.Data.DataSet.
+            </summary>
+            <param name="command">The System.Data.Common.DbCommand to execute.</param>
+            <param name="dataSet">The System.Data.DataSet to load.</param>
+            <param name="tableName">An array of table name mappings for the System.Data.DataSet.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.LoadDataSet(System.Data.Common.DbCommand,System.Data.DataSet,System.String,System.Data.Common.DbTransaction,System.Data.CommandType)">
+             <summary>
+            Executes the command within the given transaction and adds a new System.Data.DataTable
+                 to the existing System.Data.DataSet.
+             </summary>
+             <param name="command">The System.Data.Common.DbCommand to execute.</param>
+             <param name="dataSet">The System.Data.DataSet to load.</param>
+             <param name="tableName">The name for the new System.Data.DataTable to add to the System.Data.DataSet.</param>
+             <param name="transaction">The System.Data.IDbTransaction to execute the command within.</param>
+             <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.LoadDataSet(System.Data.Common.DbCommand,System.Data.DataSet,System.String[],System.Data.Common.DbTransaction,System.Data.CommandType)">
+            <summary>
+            Executes the command within the given transaction and adds a new System.Data.DataTable
+            to the existing System.Data.DataSet.
+            </summary>
+            <param name="command">The System.Data.Common.DbCommand to execute.</param>
+            <param name="dataSet">The System.Data.DataSet to load.</param>
+            <param name="tableName">The name for the new System.Data.DataTable to add to the System.Data.DataSet.</param>
+            <param name="transaction">An array of table name mappings for the System.Data.DataSet.</param>
+            <param name="commandType">CommandType Text/StoreProcedure/TableDirect</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddInParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType)">
+            <summary>
+            Adds a new In <see cref="T:System.Data.Common.DbParameter"/> object to the given
+            <paramref name="command"/>.
+            </summary>
+            <param name="command">The command to add the in parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <remarks>
+            This version of the method is used when you can have the same
+            parameter object multiple times with different values.
+            </remarks>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddInParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType,System.Object)">
+            <summary>
+            Adds a new In <see cref="T:System.Data.Common.DbParameter"/> object to the given
+            <paramref name="command"/>.
+            </summary>
+            <param name="command">The commmand to add the parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <param name="value">The value of the parameter.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddInParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType,System.String,System.Data.DataRowVersion)">
+            <summary>
+            Adds a new In <see cref="T:System.Data.Common.DbParameter"/> object to the given
+            <paramref name="command"/>.
+            </summary>
+            <param name="command">The command to add the parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <param name="sourceColumn">The name of the source column
+            mapped to the DataSet and used for loading or returning the value.</param>
+            <param name="sourceVersion">One of the
+            <see cref="T:System.Data.DataRowVersion"/> values.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddOutParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType,System.Int32)">
+            <summary>
+            Adds a new Out <see cref="T:System.Data.Common.DbParameter"/> object to the given
+            <paramref name="command"/>.
+            </summary>
+            <param name="command">The command to add the out parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <param name="size">The maximum size of the data within the
+            column.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType,System.Int32,System.Data.ParameterDirection,System.Boolean,System.Byte,System.Byte,System.String,System.Data.DataRowVersion,System.Object)">
+            <summary>
+            Adds a new instance of a <see cref="T:System.Data.Common.DbParameter"/> object to
+            the command.
+            </summary>
+            <param name="command">The command to add the parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:System.Data.DbType"/> values.</param>
+            <param name="size">The maximum size of the data within the
+            column.</param>
+            <param name="direction">One of the
+            <see cref="T:System.Data.ParameterDirection"/> values.</param>
+            <param name="nullable">A value indicating whether the
+            parameter accepts <see langword="null"/> (<b>Nothing</b> in Visual
+            Basic) values.</param>
+            <param name="precision">The maximum number of digits used to
+            represent the <paramref name="value"/>.</param>
+            <param name="scale">The number of decimal places to which
+            <paramref name="value"/> is resolved.</param>
+            <param name="sourceColumn">The name of the source column
+            mapped to the DataSet and used for loading or returning the
+            <paramref name="value"/>.</param>
+            <param name="sourceVersion">One of the
+            <see cref="T:System.Data.DataRowVersion"/> values.</param>
+            <param name="value">The value of the parameter.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.AddParameter(System.Data.Common.DbCommand,System.String,NpgsqlTypes.NpgsqlDbType,System.Data.ParameterDirection,System.String,System.Data.DataRowVersion,System.Object)">
+            <summary>
+            Adds a new instance of a <see cref="T:System.Data.Common.DbParameter"/> object to
+            the command.
+            </summary>
+            <param name="command">The command to add the parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <param name="direction">One of the
+            <see cref="T:System.Data.ParameterDirection"/> values.</param>
+            <param name="sourceColumn">The name of the source column
+            mapped to the DataSet and used for loading or returning the
+            <paramref name="value"/>.</param>
+            <param name="sourceVersion">One of the
+            <see cref="T:System.Data.DataRowVersion"/> values.</param>
+            <param name="value">The value of the parameter.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.BuildParameterName(System.String)">
+            <summary>
+            Builds a value parameter name for the current database.
+            </summary>
+            <param name="name">The name of the parameter.</param>
+            <returns>A correctly formatted parameter name.</returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.ConfigureParameter(Npgsql.NpgsqlParameter,System.String,NpgsqlTypes.NpgsqlDbType,System.Int32,System.Data.ParameterDirection,System.Boolean,System.Byte,System.Byte,System.String,System.Data.DataRowVersion,System.Object)">
+            <summary>
+            Configures a given <see cref="T:System.Data.Common.DbParameter"/>.
+            </summary>
+            <param name="parameter">The parameter.</param>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:NpgsqlTypes.NpgsqlDbType"/>
+            values.</param>
+            <param name="size">The maximum size of the data within the
+            column.</param>
+            <param name="direction">One of the
+            <see cref="T:System.Data.ParameterDirection"/> values.</param>
+            <param name="nullable">A value indicating whether the
+            parameter accepts <see langword="null"/> (<b>Nothing</b> in Visual
+            Basic) values.</param>
+            <param name="precision">The maximum number of digits used to
+            represent the <paramref name="value"/>.</param>
+            <param name="scale">The number of decimal places to which
+            <paramref name="value"/> is resolved.</param>
+            <param name="sourceColumn">The name of the source column
+            mapped to the DataSet and used for loading or returning the
+            <paramref name="value"/>.</param>
+            <param name="sourceVersion">One of the
+            <see cref="T:System.Data.DataRowVersion"/> values.</param>
+            <param name="value">The value of the parameter.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.CreateParameter(System.String,NpgsqlTypes.NpgsqlDbType,System.Int32,System.Data.ParameterDirection,System.Boolean,System.Byte,System.Byte,System.String,System.Data.DataRowVersion,System.Object)">
+            <summary>
+            Adds a new instance of a <see cref="T:System.Data.Common.DbParameter"/> object.
+            </summary>
+            <param name="name">The name of the parameter.</param>
+            <param name="dbType">One of the <see cref="T:System.Data.DbType"/> values.</param>
+            <param name="size">The maximum size of the data within the
+            column.</param>
+            <param name="direction">One of the
+            <see cref="T:System.Data.ParameterDirection"/> values.</param>
+            <param name="nullable">A value indicating whether the
+            parameter accepts <see langword="null"/> (<b>Nothing</b> in Visual
+            Basic) values.</param>
+            <param name="precision">The maximum number of digits used to
+            represent the <paramref name="value"/>.</param>
+            <param name="scale">The number of decimal places to which
+            <paramref name="value"/> is resolved.</param>
+            <param name="sourceColumn">The name of the source column
+            mapped to the DataSet and used for loading or returning the
+            <paramref name="value"/>.</param>
+            <param name="sourceVersion">One of the
+            <see cref="T:System.Data.DataRowVersion"/> values.</param>
+            <param name="value">The value of the parameter.</param>
+            <returns></returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.DeriveParameters(System.Data.Common.DbCommand)">
+            <summary>
+            Retrieves parameter information from the stored procedure specified
+            in the <see cref="T:System.Data.Common.DbCommand"/> and populates the Parameters
+            collection of the specified <see cref="T:System.Data.Common.DbCommand"/> object.
+            </summary>
+            <param name="discoveryCommand">The <see cref="T:System.Data.Common.DbCommand"/> to do
+            the discovery.</param>
+            <remarks>The <see cref="T:System.Data.Common.DbCommand"/> must be a
+            <see cref="T:Npgsql.NpgsqlCommand"/> instance.</remarks>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.SameNumberOfParametersAndValues(System.Data.Common.DbCommand,System.Object[])">
+            <summary>
+            Determines if the number of parameters in the command matches the
+            array of parameter values.
+            </summary>
+            <param name="command">The <see cref="T:System.Data.Common.DbCommand"/> containing the
+            parameters.</param>
+            <param name="values">The array of parameter values.</param>
+            <returns>
+            	<see langword="true"/> if the number of parameters and
+            values match; otherwise, <see langword="false"/>.
+            </returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.SetUpRowUpdatedEvent(System.Data.Common.DbDataAdapter)">
+            <summary>
+            Sets the RowUpdated event for the data adapter.
+            </summary>
+            <param name="adapter">The <see cref="T:System.Data.Common.DbDataAdapter"/> to set the
+            event.</param>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.CheckIfNpgsqlCommand(System.Data.Common.DbCommand)">
+            <summary>
+            Checks if a database command is a Npgsql command and converts.
+            </summary>
+            <param name="command">The command.</param>
+            <returns>converted NpgsqlCommand</returns>
+        </member>
+        <member name="M:LoggingAPIs.DataAccessLayer.Base.BaseDataAccess.OnNpgSqlRowUpdated(System.Object,Npgsql.NpgsqlRowUpdatedEventArgs)">
+            <summary>
+            Called when [my SQL row updated].
+            </summary>
+            <param name="sender">The sender.</param>
+            <param name="rowThatCouldNotBeWritten">The <see cref="T:Npgsql.NpgsqlRowUpdatedEventArgs"/> instance containing the event data.</param>
+            <devdoc>
+            Listens for the RowUpdate event on a data adapter to support
+            UpdateBehavior.Continue
+            </devdoc>
+        </member>
+        <member name="M:LoggingAPIs.Controllers.LogController.transaction(LoggingAPIs.Models.Log)">
+             <summary>
+             Add Transaction Trail Log
+             </summary>
+             <remarks>
+                Method : POST
+             
+                URL : */api/log/transaction
+                
+                Sample Request Body : 
+                {
+                   "UserId":1,
+                   "DomainName" : "AFCS/AVLS",
+                   "Module" : "Master/Led",
+                   "Page":"Led",
+                   "Operation" : "Update",
+                   "DateTime" : "18-08-2020",
+                   "RecordChange": "[{'poleid':4,'Ledid':3,'Gatewayid':1,'polename':'abc'}]",
+                   "ClientName" : "xyz",
+                   "Parameter1" :  "[{'poleid':1,'Ledid':3,'Gatewayid':1,'polename':'abc'}]",
+                   "Parameter2" : "",
+                   "Parameter3" : "",
+                   "Parameter4" : ""
+              }
+            
+             </remarks>
+             <returns>A newly created TodoItem</returns>
+             <response code="200">OK</response>
+             <response code="400">Bad Request</response>
+        </member>
+        <member name="M:LoggingAPIs.Controllers.LogController.activity(LoggingAPIs.Models.Log)">
+             <summary>
+             Add Activity Trail Log
+             </summary>
+             <remarks>
+                Method : POST
+             
+                URL : */api/log/activity
+                
+                Sample Request Body : 
+                  {
+                     "UserId":1,
+                     "DomainName" : "test3",
+                     "Module" : "Report",
+                     "Page":"Report",
+                     "Operation" : "View",
+                     "DateTime" : "19-08-2020",
+                     "ClientName" : "xyz",
+                     "Parameter1" :  "[{'poleid':1,'Ledid':3,'Gatewayid':1,'polename':'abc'}]",
+                     "Parameter2" : "",
+                     "Parameter3" : "",
+                     "Parameter4" : ""
+                 }
+            
+             </remarks>
+             <returns>A newly created TodoItem</returns>
+             <response code="200">OK</response>
+             <response code="400">Bad Request</response>
+        </member>
+        <member name="M:LoggingAPIs.Controllers.LogController.session(LoggingAPIs.Models.Log)">
+             <summary>
+             Add Session Trail Log
+             </summary>
+             <remarks>
+                Method : POST
+             
+                URL : */api/log/session
+                
+                Sample Request Body : 
+                 {
+                "UserId":1,
+                "LoginSessionBoolean": "True",
+                "DomainName" : "ITMS",
+                "Module" : "Dashboard/Report",
+                "Page":"Ledreport",
+                "Operation" : "View",
+                "DateTime" : "18-08-2020",
+                "ClientName" : "Arvind",
+                "Parameter1" :  "[{'poleid':1,'Ledid':3,'Gatewayid':1,'polename':'abc'}]",
+                "Parameter2" : "",
+                "Parameter3" : "",
+                "Parameter4" : ""
+                  }
+            
+             </remarks>
+             <returns>A newly created TodoItem</returns>
+             <response code="200">OK</response>
+             <response code="400">Bad Request</response>
+        </member>
+        <member name="M:LoggingAPIs.Controllers.LogController.error(LoggingAPIs.Models.Log)">
+             <summary>
+             Add Error Log
+             </summary>
+             <remarks>
+                Method : POST
+             
+                URL : */api/log/error
+                
+                Sample Request Body : 
+                   {
+                "UserId":1,
+                "ErrorStacktrace": "Error in PoleMaster",
+                "Module" : "PoleMaster",
+                "Page":"Pole",
+                "Operation" : "View",
+                "DateTime" : "19-08-2020",
+                "ClientName" : "xyz",
+                "Parameter1" :  "[{'poleid':1,'Ledid':3,'Gatewayid':1,'polename':'abc'}]",
+                "Parameter2" : "",
+                "Parameter3" : "",
+                "Parameter4" : ""
+                }
+            
+             </remarks>
+             <returns>A newly created TodoItem</returns>
+             <response code="200">OK</response>
+             <response code="400">Bad Request</response>
+        </member>
+        <member name="M:LoggingAPIs.DataAcessLayer.clsErrorLogs.LogError(System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.String,System.String)">
+            <summary>
+            Sps the log error.
+            </summary>
+            <param name="objectID">The object identifier.</param>
+            <param name="databaseID">The database identifier.</param>
+            <param name="additionalInfo">The additional information.</param>
+            <param name="procedureName">Name of the procedure.</param>
+            <param name="errorMessage">The error message.</param>
+            <returns>System.Int32.</returns>
+        </member>
+        <member name="P:LoggingAPIs.Models.Log.DomainName">
+            public string UserName { get; set; }
+        </member>
+    </members>
+</doc>

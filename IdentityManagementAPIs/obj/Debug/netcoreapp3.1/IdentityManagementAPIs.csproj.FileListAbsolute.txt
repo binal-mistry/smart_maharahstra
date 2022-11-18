@@ -148,6 +148,7 @@ D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\bi
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\unix\lib\netcoreapp2.0\System.Runtime.Caching.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.0\System.Runtime.Caching.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
+D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.csproj.AssemblyReference.cache
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.GeneratedMSBuildEditorConfig.editorconfig
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.AssemblyInfoInputs.cache
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.AssemblyInfo.cs
@@ -159,6 +160,7 @@ D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\ob
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.pdb
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.genruntimeconfig.cache
+<<<<<<< HEAD
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.csproj.AssemblyReference.cache
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\appsettings.Development.json
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\appsettings.json
@@ -301,3 +303,5 @@ E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagem
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.dll
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.pdb
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.genruntimeconfig.cache
+=======
+>>>>>>> jay-Dev
