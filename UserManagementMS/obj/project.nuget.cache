@@ -1,10 +1,18 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "0mjmmb8IatzxathP6N6gdsYis71YlZ8qZam8zDtS+eC/M0fo7i9tJr2M9PZYE8h1egeBsw1kURps1QsQJPIGlg==",
   "success": true,
   "projectFilePath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mihir.chauhan\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.11.1\\microsoft.visualstudio.azure.containers.tools.targets.1.11.1.nupkg.sha512"
+=======
+  "dgSpecHash": "80+x6oCvH7LZnsIfXXokdFvmb3bJXUwGCqnQp4s8j125fdI7hMFj9YOXBZwUgZ2xhSNOVeFk7wWuGuDsv8VNGw==",
+  "success": true,
+  "projectFilePath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.11.1\\microsoft.visualstudio.azure.containers.tools.targets.1.11.1.nupkg.sha512"
+>>>>>>> 303a6ad9a870ec0ba377b1abd904467e83c0a39c
   ],
   "logs": []
 }
