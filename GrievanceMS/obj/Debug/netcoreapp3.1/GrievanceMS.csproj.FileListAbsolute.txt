@@ -1,26 +1,3 @@
-<<<<<<< HEAD
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\appsettings.Development.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\appsettings.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.exe
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.deps.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.runtimeconfig.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.runtimeconfig.dev.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.pdb
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.csproj.AssemblyReference.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.GeneratedMSBuildEditorConfig.editorconfig
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.AssemblyInfoInputs.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.AssemblyInfo.cs
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.csproj.CoreCompileInputs.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.MvcApplicationPartsAssemblyInfo.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\staticwebassets\GrievanceMS.StaticWebAssets.Manifest.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\staticwebassets\GrievanceMS.StaticWebAssets.xml
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\scopedcss\bundle\GrievanceMS.styles.css
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.RazorTargetAssemblyInfo.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.pdb
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.genruntimeconfig.cache
-=======
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\appsettings.Development.json
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\appsettings.json
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\bin\Debug\netcoreapp3.1\GrievanceMS.exe
@@ -42,4 +19,3 @@ D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\net
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.pdb
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\GrievanceMS\obj\Debug\netcoreapp3.1\GrievanceMS.genruntimeconfig.cache
->>>>>>> jay-Dev

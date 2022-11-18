@@ -8,13 +8,3 @@ D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netco
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.csproj.CoreCompileInputs.cache
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.pdb
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\bin\Debug\netcoreapp3.1\KibanaLog.deps.json
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\bin\Debug\netcoreapp3.1\KibanaLog.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\bin\Debug\netcoreapp3.1\KibanaLog.pdb
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.csproj.AssemblyReference.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.GeneratedMSBuildEditorConfig.editorconfig
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.AssemblyInfoInputs.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.AssemblyInfo.cs
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.csproj.CoreCompileInputs.cache
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.pdb
