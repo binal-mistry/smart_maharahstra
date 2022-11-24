@@ -14,6 +14,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public string GrievanceDescription { get; set; }
             public string RaisedUserName { get; set; }
             public string Address { get; set; }
+            public string CorrespondenceAddress { get; set; }
             public string MobileNo { get; set; }
             public string EmailId { get; set; }
             public int StateId { get; set; }
