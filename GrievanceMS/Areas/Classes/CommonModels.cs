@@ -28,7 +28,7 @@ namespace GrievanceMS.Areas.Classes
         {
             public int check { get; set; }
             public int userid { get; set; }
-            public int mobileno { get; set; }
+            public string mobileno { get; set; }
             public string emailid { get; set; }
             public int otpcode { get; set; }
         }
