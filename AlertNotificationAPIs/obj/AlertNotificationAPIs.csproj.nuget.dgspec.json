@@ -1,35 +1,37 @@
 {
   "format": 1,
   "restore": {
-    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj": {}
+    "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj": {}
   },
   "projects": {
-    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj": {
+    "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj",
+        "projectUniqueName": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj",
         "projectName": "AlertNotificationAPIs",
-        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj",
-        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
-        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\obj\\",
+        "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\AlertNotificationAPIs.csproj",
+        "packagesPath": "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\",
+        "outputPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AlertNotificationAPIs\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\",
           "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "C:\\Users\\jaykumar.chandarana\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
         ],
         "originalTargetFrameworks": [
           "netcoreapp3.1"
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/nuget": {}
+          "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
+            "targetAlias": "netcoreapp3.1",
             "projectReferences": {}
           }
         },
@@ -41,6 +43,7 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
+          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "EnterpriseLibrary.Data.NetCore": {
               "target": "Package",
@@ -117,7 +120,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.403\\RuntimeIdentifierGraph.json"
         }
       }
     }
