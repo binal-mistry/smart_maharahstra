@@ -1,0 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace GrievanceMS.Areas.GrievanceLodge.Models
+{
+    public class GrievanceModel
+    {
+        public class LodgeGrievanceModel
+        {
+            public int id { get; set; }
+            public string GrievanceSubject { get; set; }
+            public string GrievanceDescription { get; set; }
+            public string RaisedUserName { get; set; }
+            public string Address { get; set; }
+            public string CorrespondenceAddress { get; set; }
+            public string MobileNo { get; set; }
+            public string EmailId { get; set; }
+            public int StateId { get; set; }
+            public int DistrictId { get; set; }
+            public int TalukaId { get; set; }
+            public int VillageId { get; set; }
+            public string PinCode { get; set; }
+            public bool isResidenceMH { get; set; }
+            public int? GrievanceNature { get; set; }
+            public string Attachement { get; set; }
+        }
+    }
+}
