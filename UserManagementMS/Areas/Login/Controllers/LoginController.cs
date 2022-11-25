@@ -90,7 +90,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //Get Licence Menu
 
 
-                                var landingpageInfo = GetLandingpageData(tokenParams.sub);
+                                //var landingpageInfo = GetLandingpageData(tokenParams.sub);
 
                                 var ModuleInfo = GetModuleData();
 
@@ -98,7 +98,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 {
                                     //var licencemenu = GetMenuListByLicence(userInfo.staffid.ToString());
 
-                                    var latlongdetails = GetLatLongDetails(userInfo.userId);
+                                    //var latlongdetails = GetLatLongDetails(userInfo.userId);
 
                                     var responsesystemid = GetClientsystemmappingListByClient(userInfo.clientId);
                                     var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
@@ -152,7 +152,9 @@ namespace UserManagementMS.Areas.Login.Controllers
                                         //userName = userRealmData.username,
                                         userName = user.UserName,
                                         //licencemenu = JsonConvert.SerializeObject(licencemenu),
-                                        latlongdetails = JsonConvert.SerializeObject(latlongdetails),
+
+                                        //latlongdetails = JsonConvert.SerializeObject(latlongdetails),
+                                        latlongdetails = JsonConvert.SerializeObject(null),
                                         userMenu = masterMenuResultstring?.Data ?? "[]",
                                         avlsMenu = avlsMenuResultstring?.Data ?? "[]",
                                         pnsMenu = pnsMenuResultstring?.Data ?? "[]",
@@ -164,7 +166,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                         rsdx,
                                         logid = login_srno.Result.ToString(),
                                         masterrole = masterRole,
-                                        landingpageInfo,
+                                        //landingpageInfo,
                                         //ModuleInfo = ModuleInfo
                                         ModuleInfo = masterMenuResultstring,
                                         //ModuleInfo = ModuleInfo,

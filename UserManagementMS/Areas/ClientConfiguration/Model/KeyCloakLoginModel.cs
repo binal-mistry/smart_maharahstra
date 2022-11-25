@@ -33,7 +33,7 @@ namespace UserManagementMS.Areas.Login.Models
                 param.Add(baseRepository.PrepareCommand("@p_idam_realmid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, realmid));
                 param.Add(baseRepository.PrepareCommand("@p_idam_clientid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, clientid));
 
-                var result = baseRepository.ExecuteDataTableResult("master.fngetclientdetailsforlogin", param);
+                var result = baseRepository.ExecuteDataTableResult("public.fngetclientdetailsforlogin", param);
                 if (result.Data != null && result.Data.Rows.Count > 0)
                 {
                     res = Convert.ToString(result.Data.Rows[0]["idamclientsecret"]);
