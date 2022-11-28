@@ -211,7 +211,6 @@ E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\bin
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.1\System.Data.SqlClient.dll
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.0\System.Diagnostics.PerformanceCounter.dll
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\obj\Debug\netcoreapp3.1\LoggingAPIs.csproj.AssemblyReference.cache
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\obj\Debug\netcoreapp3.1\LoggingAPIs.GeneratedMSBuildEditorConfig.editorconfig
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\obj\Debug\netcoreapp3.1\LoggingAPIs.AssemblyInfoInputs.cache
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\LoggingAPIs\obj\Debug\netcoreapp3.1\LoggingAPIs.AssemblyInfo.cs

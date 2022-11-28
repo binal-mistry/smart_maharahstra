@@ -430,7 +430,6 @@ E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagem
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\unix\lib\netcoreapp2.0\System.Runtime.Caching.dll
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netcoreapp2.0\System.Runtime.Caching.dll
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\bin\Debug\netcoreapp3.1\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
-E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.csproj.AssemblyReference.cache
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.GeneratedMSBuildEditorConfig.editorconfig
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.AssemblyInfoInputs.cache
 E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\IdentityManagementAPIs\obj\Debug\netcoreapp3.1\IdentityManagementAPIs.AssemblyInfo.cs
