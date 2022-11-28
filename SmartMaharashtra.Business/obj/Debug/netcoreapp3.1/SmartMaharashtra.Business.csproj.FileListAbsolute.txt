@@ -23,3 +23,16 @@ D:\TFS\Smart Maharashtra\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj
 D:\TFS\Smart Maharashtra\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.csproj.CopyComplete
 D:\TFS\Smart Maharashtra\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.dll
 D:\TFS\Smart Maharashtra\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.pdb
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\bin\Debug\netcoreapp3.1\SmartMaharashtra.Business.deps.json
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\bin\Debug\netcoreapp3.1\SmartMaharashtra.Business.dll
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\bin\Debug\netcoreapp3.1\SmartMaharashtra.Business.pdb
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\bin\Debug\netcoreapp3.1\KibanaLog.dll
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\bin\Debug\netcoreapp3.1\KibanaLog.pdb
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.csproj.AssemblyReference.cache
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.GeneratedMSBuildEditorConfig.editorconfig
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.AssemblyInfoInputs.cache
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.AssemblyInfo.cs
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.csproj.CoreCompileInputs.cache
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.csproj.CopyComplete
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.dll
+E:\MIHIR_CHAUHAN\Smart MIS\Application\Smart_Maharashtra_Backend\SmartMaharashtra.Business\obj\Debug\netcoreapp3.1\SmartMaharashtra.Business.pdb
