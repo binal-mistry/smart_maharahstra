@@ -28,3 +28,4 @@
 /UserManagementMS/bin/Debug/netcoreapp3.1
 /GrievanceMS/wwwroot/Attachments
 *.dll
+*.cache
