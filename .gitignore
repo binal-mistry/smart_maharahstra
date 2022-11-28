@@ -9,7 +9,7 @@
 /AlertNotificationsSenderService/obj
 /GrievanceMS/bin/Debug/netcoreapp3.1
 /GrievanceMS/obj
-/IdentityManagementAPIs/bin/Debug/netcoreapp3.1
+
 /IdentityManagementAPIs/Dependencies
 /IdentityManagementAPIs/obj
 /KibanaLog/bin/Debug/netcoreapp3.1
@@ -31,3 +31,10 @@
 *.cache
 *.txt
 *.config
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/IdentityManagementAPIs.runtimeconfig.json
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/IdentityManagementAPIs.runtimeconfig.dev.json
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/IdentityManagementAPIs.pdb
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/IdentityManagementAPIs.exe
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/IdentityManagementAPIs.deps.json
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/appsettings.json
+/IdentityManagementAPIs/bin/Debug/netcoreapp3.1/appsettings.Development.json
