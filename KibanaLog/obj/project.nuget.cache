@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "fOfVER3eaoIuvbReaQrah9klksNrKuY9Bk8gtop4N2OlLFaEoyrO8hPlLTm+pI0/NC3BCCjgHGx5gpT2sTX8yQ==",
+  "dgSpecHash": "vx6TLaMdWNO1jXhwbNVXECpEFq9DPZIaXVy3dw7ayz8mpNFGfKw7tDEp8xMlYNJLeha0MBJxTvd31M7B1w2O3g==",
   "success": true,
-  "projectFilePath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
+  "projectFilePath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\newtonsoft.json\\13.0.1\\newtonsoft.json.13.0.1.nupkg.sha512"
+    "C:\\Users\\mihir.chauhan\\.nuget\\packages\\newtonsoft.json\\13.0.1\\newtonsoft.json.13.0.1.nupkg.sha512"
   ],
   "logs": []
 }
