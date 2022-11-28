@@ -1,0 +1,10 @@
+﻿{
+  "profiles": {
+    "AlertNotificationsSenderService": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
