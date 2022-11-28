@@ -1,4 +1,5 @@
-﻿using SmartMaharashtra.Database.Domain.Common;
+﻿using Microsoft.AspNetCore.Mvc;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -60,6 +61,17 @@ namespace UserManagementMS.Areas.ClientConfiguration.Interface
         public Task<Result<string>> SaveRoleClientMenu(List<createmodulemaster> clientrolelist, string authToken);
         public Task<Result<string>> SaveRoleClientChildMenu(List<createmodulemaster> clientrolelist, string authToken);
         public Task<Result<string>> UpdateRoleClientMenu(List<savemodulemaster> clientrolelist, string authToken);
+
+        public Task<HttpResponseMessage> CreateRole(RoleModel roleModel, string authToken);
+
+        public Task<HttpResponseMessage> RollBackRoleAndMenus(RoleModel roleModel, string authToken);
+
+        public Task<HttpResponseMessage> UpdateRole(RoleModel roleModel, string currentRoleName, string authToken);
+
+        public Task<HttpResponseMessage> GetAllMenuMaster(string ClientID, string RealmID, string authToken);
+
+        public Task<HttpResponseMessage> FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken);
+
 
     }
 }
