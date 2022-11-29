@@ -31,3 +31,4 @@
 *.cache
 *.txt
 *.config
+/UserManagementMS/obj/Debug/netcoreapp3.1
