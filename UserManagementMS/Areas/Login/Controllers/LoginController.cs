@@ -90,7 +90,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //Get Licence Menu
 
 
-                                var landingpageInfo = GetLandingpageData(tokenParams.sub);
+                                //var landingpageInfo = GetLandingpageData(tokenParams.sub);
 
                                 var ModuleInfo = GetModuleData();
 
@@ -98,7 +98,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 {
                                     //var licencemenu = GetMenuListByLicence(userInfo.staffid.ToString());
 
-                                    var latlongdetails = GetLatLongDetails(userInfo.userId);
+                                    //var latlongdetails = GetLatLongDetails(userInfo.userId);
 
                                     var responsesystemid = GetClientsystemmappingListByClient(userInfo.clientId);
                                     var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
@@ -152,7 +152,9 @@ namespace UserManagementMS.Areas.Login.Controllers
                                         //userName = userRealmData.username,
                                         userName = user.UserName,
                                         //licencemenu = JsonConvert.SerializeObject(licencemenu),
-                                        latlongdetails = JsonConvert.SerializeObject(latlongdetails),
+
+                                        //latlongdetails = JsonConvert.SerializeObject(latlongdetails),
+                                        latlongdetails = JsonConvert.SerializeObject(null),
                                         userMenu = masterMenuResultstring?.Data ?? "[]",
                                         avlsMenu = avlsMenuResultstring?.Data ?? "[]",
                                         pnsMenu = pnsMenuResultstring?.Data ?? "[]",
@@ -164,7 +166,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                         rsdx,
                                         logid = login_srno.Result.ToString(),
                                         masterrole = masterRole,
-                                        landingpageInfo,
+                                        //landingpageInfo,
                                         //ModuleInfo = ModuleInfo
                                         ModuleInfo = masterMenuResultstring,
                                         //ModuleInfo = ModuleInfo,
@@ -176,30 +178,30 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 }
                                 else
                                 {
-                                    response = Unauthorized(new { message = "Invalid Credentials" });
+                                    response = Ok(new { message = "Invalid Credentials" });
                                 }
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Unauthorized))
                             {
-                                response = Unauthorized(new { message = "Invalid Credentials" });
+                                response = Ok(new { message = "Invalid Credentials" });
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Locked))
                             {
-                                response = Unauthorized(new { message = "User Locked" });
+                                response = Ok(new { message = "User Locked" });
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.InternalServerError))
                             {
-                                response = BadRequest(new { message = "Server Error" });
+                                response = Ok(new { message = "Server Error" });
                             }
                         }
                         else
                         {
-                            response = BadRequest(new { message = "Error" });
+                            response = Ok(new { message = "Error" });
                         }
                     }
                     else if (userRealmDataJson.Message == HttpStatusCode.NotFound.ToString())
                     {
-                        response = Unauthorized(new { message = "Invalid Credentials" });
+                        response = Ok(new { message = "Invalid Credentials" });
                     }
                     else
                     {
@@ -225,10 +227,11 @@ namespace UserManagementMS.Areas.Login.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                string authToken = Request.Headers["authToken"];
+                //string authToken = Request.Headers["authToken"];
+                string authToken = logoutModel.access_token;
                 var tokenParams = ParseToken(authToken);
 
-                var logout_response = InsertLoginTransAction(logoutModel.userid, 0, logoutModel.clientid, logoutModel.login_srno, null, GetIP(), null, null);
+                //var logout_response = InsertLoginTransAction(logoutModel.userid, 0, logoutModel.clientid, logoutModel.login_srno, null, GetIP(), null, null);
 
                 KeyCloakLoginModel keyCloakLogin = new KeyCloakLoginModel();
                 var clientSecret = keyCloakLogin.GetClientSecret(tokenParams.realm_name, tokenParams.client_id);

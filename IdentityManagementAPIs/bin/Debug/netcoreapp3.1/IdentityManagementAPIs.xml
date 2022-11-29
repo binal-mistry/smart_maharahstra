@@ -1,0 +1,375 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IdentityManagementAPIs</name>
+    </assembly>
+    <members>
+        <member name="M:IdentityManagementAPIs.Controllers.ClientController.Post(IdentityManagementAPIs.Model.KeyCloak.Client)">
+            <summary>
+            Creates client with given details in the token realm
+            </summary>
+            <param name="clientDetails">Client details structure</param>
+            <response code="201">If client created successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.ClientController.Delete(System.String,System.String)">
+            <summary>
+            Deletes client in given realm
+            </summary>
+            <param name="clientID">UID of client</param>
+            <param name="realmName">Realm name</param>
+            <response code="204">If client deleted successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.ClientController.Put(IdentityManagementAPIs.Model.KeyCloak.Client)">
+            <summary>
+            Updates client with given details in the token realm
+            </summary>
+            <param name="clientDetails">Client details structure</param>
+            <response code="204">If client updated successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+            <response code="404">If client not found</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.CreateRealm(IdentityManagementAPIs.Model.KeyCloak.Realm)">
+            <summary>
+            Creates Realm with given details
+            </summary>
+            <param name="realm">Realm details structure</param>
+            <response code="201">If realm created successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.DeleteRealm(System.String)">
+            <summary>
+            Deletes realm of given name
+            </summary>
+            <param name="realmName">Realm name</param>
+            <response code="204">If realm deleted successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.FetchUsers(System.String)">
+            <summary>
+            Fetch users in given realm, as that of token passed
+            </summary>
+            <param name="realmname">Realm name whose users are to be fetched, if null users of token realm are fetched</param>
+            <response code="200">If users fetched successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.ResetPassword(System.String)">
+            <summary>
+            Sends an email of password-reset to registered email address from keycloak server
+            </summary>
+            <param name="email"></param>
+            <returns>Status of success/failure</returns>
+            <response code="204">If reset mail sent successfully</response>
+            <response code="404">If user email not found</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.FetchRealm(System.String)">
+            <summary>
+            Fetches realm and username of the email id passed
+            </summary>
+            <param name="email">Email ID of user</param>
+            <returns>Details if found</returns>
+            <response code="200">If user fetched successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="404">If user not found</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.UpdateRealmSecurityParam(IdentityManagementAPIs.Model.KeyCloak.RealmSecurityParam)">
+            <summary>
+            Update Realm Security Param with given details
+            </summary>
+            <param name="realm">Realm details structure</param>
+            <response code="204">If realm security param updated successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.FetchRealmSecurityParam(IdentityManagementAPIs.Model.KeyCloak.RealmSecurityParam)">
+            <summary>
+            Get Realm Security Param with given details
+            </summary>
+            <param name="realm">Realm details structure</param>
+            <response code="200">If realm security param updated successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.SetPasswordPolicy(IdentityManagementAPIs.Model.KeyCloak.PasswordPolicy)">
+            <summary>
+            Set Password Policy Value with given details
+            </summary>
+            <param name="pass">Realm name</param>
+            <response code="204">If Policy Set successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleMenuMappingsofClientUser(System.String,System.String)">
+            <summary>
+            Fetches role menu mapping of user and client of the token
+            </summary>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleMenuMappingsofClient(System.String,System.String,System.String)">
+            <summary>
+            Fetches role menu mapping of client and specific Role if given
+            </summary>
+            <param name="ClientID">ClientID</param>
+            <param name="RoleID">RoleID</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.CreateMenu(IdentityManagementAPIs.Model.KeyCloak.Menu)">
+            <summary>
+            Creates menu in the given client 
+            </summary>
+            <param name="menuModel">Menu details</param>
+            <response code="201">If menu is created successfull</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.CreateMenuReturnMenuID(IdentityManagementAPIs.Model.KeyCloak.Menu)">
+            <summary>
+            Creates menu in the given client return menuid
+            </summary>
+            <param name="menuModel">Menu details</param>
+            <response code="201">If menu is created successfull</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.UpdateMenu(IdentityManagementAPIs.Model.KeyCloak.Menu)">
+            <summary>
+            Updates menu details of given MenuID
+            </summary>
+            <param name="menuModel">Details to update</param>
+            <returns></returns>
+            <response code="200">If menu is updated successfully</response>
+            <response code="409">If given menu name is conflicting with another menu of same client</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.DeleteMenu(System.Int32)">
+            <summary>
+            Deletes menu 
+            </summary>
+            <param name="MenuID">MenuID</param>
+            <returns></returns>
+            <response code="200">If menu is deleted successfully</response>
+            <response code="409">If given menu name is conflicting with another menu of same client</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchClientMenus(System.String,System.String)">
+            <summary>
+            Fetches menus assigned to specific client
+            </summary>
+            <param name="ClientID">ID of client, if not passed then CientID from the token is accessed</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.CreateRoleMappings(System.Collections.Generic.List{IdentityManagementAPIs.Model.KeyCloak.RoleMenuMapping})">
+            <summary>
+            Creates role menu mapping of user and client of the token
+            </summary>
+            <response code="201">If mapping created successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.CreateCustomUserMenuMappings(System.Collections.Generic.List{IdentityManagementAPIs.Model.KeyCloak.UserMenuMapping})">
+            <summary>
+            Creates custom user menu mapping of user and client of the token
+            </summary>
+            <response code="201">If mapping created successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.UpdateRoleMappings(System.Collections.Generic.List{IdentityManagementAPIs.Model.KeyCloak.RoleMenuMapping})">
+            <summary>
+            Updates role menu mapping of given id
+            </summary>
+            <param name="lstRoleMenuModel"></param>
+            <response code="200">If mapping updated successfully</response>
+            <response code="404">If role mapping not found</response>
+            <response code="409">If conflicts with existing entries</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.UpdateUserMenuMappings(System.Collections.Generic.List{IdentityManagementAPIs.Model.KeyCloak.UserMenuMapping})">
+            <summary>
+            Updates role menu mapping of given id
+            </summary>
+            <param name="lstUserMenuModel"></param>
+            <response code="200">If mapping updated successfully</response>
+            <response code="404">If role mapping not found</response>
+            <response code="409">If conflicts with existing entries</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.DeleteRoleMapping(System.Int32)">
+            <summary>
+            Deletes role menu mapping
+            </summary>
+            <response code="200">If mapping deleted successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleDetails(System.String,System.String)">
+            <summary>
+            Fetches role details of given client, if RoleID passed, then of specific role has been fetched
+            </summary>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.CreateRole(IdentityManagementAPIs.Model.KeyCloak.RoleModel,System.String)">
+            <summary>
+            Creates role in the given client 
+            </summary>
+            <param name="roleModel">Role details</param>
+            <response code="201">If client role is created successfull</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.UpdateRole(System.String,IdentityManagementAPIs.Model.KeyCloak.RoleModel)">
+            <summary>
+            Updates role of rolename passed in given client 
+            </summary>
+            <param name="roleModel">Role details</param>
+            <response code="204">If client role is updated successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="404">If role not found</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.DeleteRole(System.String,System.String,System.String)">
+            <summary>
+            Updates role of rolename passed in given client 
+            </summary>
+            <param name="roleName">Role name to delete</param>
+            <param name="roleID">Role ID to delete, will be used to delete rolemenu mappings of the role</param>
+            <response code="204">If client role is deleted successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="404">If role not found</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchClientAdminMenus(IdentityManagementAPIs.Model.ClientAdminRequestParam)">
+            <summary>
+            Fetches menus assigned to specific clientadmin
+            </summary>
+            <param name="clientmenus">ID of client, if not passed then CientID from the token is accessed,realmID of client OR MenuName </param> 
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchUsersinRole(System.String,System.String)">
+            <summary>
+            Fetches users of the realm of given role
+            </summary>
+            <param name="Rolename">Rolename</param> 
+            <param name="RealmID">Realm name</param> 
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.GenerateAccess(IdentityManagementAPIs.DataStructures.UserLoginDetails)">
+            <summary>
+            Generates access token from the user and client credentials passed
+            </summary>
+            <param name="loginDetails">Details of user and client</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.ValidateUserfromEmail(IdentityManagementAPIs.DataStructures.LoginDetails)">
+            <summary>
+            Generates access token from user email address
+            </summary>
+            <param name="userDetails">Details of user</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.RefreshAccess(IdentityManagementAPIs.DataStructures.TokenModel)">
+            <summary>
+            Generates access token from the refresh token
+            </summary>
+            <param name="tokenModel">Token data</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.Revoke(IdentityManagementAPIs.DataStructures.TokenModel)">
+            <summary>
+            Takes back access and refresh token, logs user out
+            </summary>
+            <response code="204">Token Revoked Successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.LogoutAllUserLogins(IdentityManagementAPIs.DataStructures.LoginDetails)">
+            <summary>
+            Logout user of the token from all active sessions
+            </summary>
+            <response code="204">Successful logout and all tokens are revoked</response>
+            <response code="500">If any error occured</response>
+            <response code="404">If user not found</response>
+            <response code="401">Token invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.TokenController.Validate(IdentityManagementAPIs.DataStructures.TokenModel)">
+            <summary>
+            Validates the token
+            </summary>
+            <param name="tokenModel">Token details including realm id and client details</param>
+            <returns>Http status code of authorized or not </returns>
+            <response code = "200">Token Valid</response>
+            <response code = "401">Token Invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.UserController.Post(System.String,IdentityManagementAPIs.Model.KeyCloak.CreateUser)">
+            <summary>
+            Creates user with given details
+            </summary>
+            <param name="user">User details structure</param>
+            <param name="realmname">Realmname in the URL</param>
+            <response code="201">If user created successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.UserController.Get(System.String,System.String)">
+            <summary>
+            Fetches details of UserID 
+            </summary>
+            <param name="UserID">ID of user whose details are to be fetched, if not passed, then token details are fetched from User</param>
+            <param name="realmname">Realmname in the URL</param>
+             /// <param name="Username">UserName in the URL</param>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+            <response code="404">If user not found</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.UserController.Put(System.String,IdentityManagementAPIs.Model.KeyCloak.User)">
+            <summary>
+            Updates user details as per given ID
+            </summary>
+            <param name="userData">User details to update</param>
+            <param name="realmname">Realmname in the URL</param>
+            <response code="204">On Successful update</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+        <member name="M:IdentityManagementAPIs.Controllers.UserController.Delete(System.String,System.String)">
+            <summary>
+            Deletes a user of given UserID
+            </summary>
+            <response code="200">OK</response>
+            <response code="500">If any error occured</response>
+            <response code="401">If token not found or is invalid</response>
+        </member>
+    </members>
+</doc>

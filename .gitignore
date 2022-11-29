@@ -27,3 +27,8 @@
 /SmartMaharashtra.Database.Domain/obj
 /UserManagementMS/bin/Debug/netcoreapp3.1
 /GrievanceMS/wwwroot/Attachments
+*.dll
+*.cache
+*.txt
+*.config
+/UserManagementMS/obj/Debug/netcoreapp3.1

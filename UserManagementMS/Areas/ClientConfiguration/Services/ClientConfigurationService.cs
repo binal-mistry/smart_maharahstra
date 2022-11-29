@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Newtonsoft.Json;
 using SmartMaharashtra.Business.Common;
@@ -6,12 +7,15 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Http.Results;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.ClientConfiguration.Model;
@@ -22,6 +26,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
 {
     public class ClientConfigurationService : IClientConfigurationService
     {
+        private DataSet ds;
         public readonly IHttpClientFactory _httpClientFactory;
         public HttpClient _httpClient;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
@@ -1178,5 +1183,379 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             var response = await CallQueryPostAsyncAPI<object>(authToken, "api/RoleMenu/DeleteRole", queryString, jsonObj);
             return response;
         }
+
+        public async Task<HttpResponseMessage> CreateRole(RoleModel roleModel, string authToken)
+        {
+            HttpResponseMessage httpResponse = new HttpResponseMessage();
+            DataTable dt = new DataTable();
+
+            //ds = new DataSet();
+            //status = true;
+            string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            //dbConnection = new BaseDataAccess();
+            var requestRoleModel = new RequestRoleModel();
+            requestRoleModel.clientId = roleModel.clientId;
+            requestRoleModel.name = String.IsNullOrEmpty(roleModel.name) ? null : roleModel.name.Trim();
+            requestRoleModel.description = String.IsNullOrEmpty(roleModel.description) ? null : roleModel.description.Trim();
+            bool isRoleCreated = false;
+            //var roleIdResponse = string.Empty;
+            var jstring = JsonConvert.SerializeObject(requestRoleModel);
+            try
+            {
+                string RoleAPIUrl = string.Empty;
+                //var jsonObj = JsonConvert.SerializeObject(roleModel);
+                if (!String.IsNullOrEmpty(roleModel.realmName))
+                {
+                    RoleAPIUrl = _baseUrl + "RoleMenu/CreateRole?realmName=" + roleModel.realmName;
+                }
+                else
+                {
+                    RoleAPIUrl = _baseUrl + "RoleMenu/CreateRole";
+                }
+
+                using (HttpClient createRole = new HttpClient())
+                {
+                    createRole.DefaultRequestHeaders.Accept.Clear();
+                    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    HttpContent httpRoleContent = new StringContent(jstring, Encoding.UTF8, "application/json");
+                    //Pass access token as authentication parameter .
+                    createRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                    // Validate user using email and password.Call Identity Management API .
+                    //roleModel.menuModel = roleModel.menuModel.OrderBy(x => x.parentid).ToList();
+                    HttpResponseMessage roleResponse = createRole.PostAsync(RoleAPIUrl, httpRoleContent).Result;
+                    if (roleResponse.IsSuccessStatusCode)
+                    {
+                        isRoleCreated = true;
+                        string roleIdResponse = roleResponse.Content.ReadAsStringAsync().Result.Replace("\"", "");
+                        roleModel.roleID = roleIdResponse;
+                        List<RoleMenuMapping> lstRequestMenuModel = new List<RoleMenuMapping>();
+                        var RoleMenumappingUrl = _baseUrl + "RoleMenu/CreateRoleMappings";
+                        //count of menus
+                        for (int i = 0; i < roleModel.menuUIModel.Count; i++)
+                        {
+                            RoleMenuMapping requestMenuModel = new RoleMenuMapping();
+                            requestMenuModel.RoleID = roleModel.roleID;
+                            requestMenuModel.RoleName = String.IsNullOrEmpty(roleModel.name) ? null : roleModel.name.Trim();
+                            requestMenuModel.IsParentMenu = roleModel.menuUIModel[i].isParentMenu;
+                            requestMenuModel.MenuID = roleModel.menuUIModel[i].menuID;
+                            requestMenuModel.MenuName = String.IsNullOrEmpty(roleModel.menuUIModel[i].menuName) ? null : roleModel.menuUIModel[i].menuName.Trim();
+                            requestMenuModel.ParentMenuID = roleModel.menuUIModel[i].parentMenuID;
+                            requestMenuModel.Permissions = roleModel.menuUIModel[i].Permissions;
+                            requestMenuModel.MenuUrl = String.IsNullOrEmpty(roleModel.menuUIModel[i].menuUrl) ? null : roleModel.menuUIModel[i].menuUrl.Trim();
+                            requestMenuModel.ImgUrl = String.IsNullOrEmpty(roleModel.menuUIModel[i].imgUrl) ? null : roleModel.menuUIModel[i].imgUrl.Trim();
+                            requestMenuModel.DisplaySeqNo = roleModel.menuUIModel[i].displaySeqNo;
+                            //var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(requestMenuModel));
+                            //var jsonObj = JsonConvert.SerializeObject(clientrolelist);
+
+                            lstRequestMenuModel.Add(requestMenuModel);
+                        }
+
+                        var jsonMenuItem = JsonConvert.SerializeObject(lstRequestMenuModel);
+                        using (HttpClient createRoleMenu = new HttpClient())
+                        {
+                            createRoleMenu.DefaultRequestHeaders.Accept.Clear();
+                            createRoleMenu.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                            HttpContent httpRoleMenuContent = new StringContent(jsonMenuItem, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .
+                            createRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                            // Validate user using email and password.Call Identity Management API .
+                            HttpResponseMessage roleMenuResponse = createRole.PostAsync(RoleMenumappingUrl, httpRoleMenuContent).Result;
+                            if (roleMenuResponse.IsSuccessStatusCode)
+                            {
+                                string roleMappingResponse = roleMenuResponse.Content.ReadAsStringAsync().Result;
+                                httpResponse.Content = new StringContent(roleIdResponse);
+                                return httpResponse;
+                            }
+                        }
+
+
+                    }
+
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+                RollBackRoleAndMenus(roleModel, authToken);
+
+            }
+            //return "Failure";
+            return httpResponse;
+
+            //var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(new { roleName = roleName, roleId = roleId, clientname = clientname }));
+            //var queryString = new Dictionary<string, string>()
+            //{
+            //    { "roleName", roleName },
+            //     { "roleId", roleId },
+            //    { "clientId", clientname }
+            //};
+            //var response = await CallQueryPostAsyncAPI<object>(authToken, "api/RoleMenu/DeleteRole", queryString, jsonObj);
+            //return response;
+        }
+        public async Task<HttpResponseMessage> RollBackRoleAndMenus(RoleModel roleModel, string authToken)
+        {
+            HttpResponseMessage httpResponse = new HttpResponseMessage();
+            string RoleRollBackAPIUrl = _baseUrl + "RoleMenu/DeleteRole?roleName=" + roleModel.name + "&roleID=" + roleModel.roleID;
+            using (HttpClient rollbackRole = new HttpClient())
+            {
+                rollbackRole.DefaultRequestHeaders.Accept.Clear();
+                rollbackRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                rollbackRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                HttpContent httpContent = new StringContent(JsonConvert.SerializeObject(roleModel), Encoding.UTF8, "application/json");
+                HttpResponseMessage roleDeleteResponse = rollbackRole.PostAsync(RoleRollBackAPIUrl, httpContent).Result;
+                if (roleDeleteResponse.IsSuccessStatusCode)
+                {
+                    httpResponse.Content = new StringContent(Convert.ToString(true));
+                    return httpResponse;
+                }
+            }
+            httpResponse.Content = new StringContent(Convert.ToString(false));
+            return httpResponse;
+        }
+
+        public async Task<HttpResponseMessage> UpdateRole(RoleModel roleModel, string currentRoleName, string authToken)
+        {
+            HttpResponseMessage httpResponse = new HttpResponseMessage();
+            DataTable dt = new DataTable();
+
+            ds = new DataSet();
+            //status = true;
+            string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var requestRoleModel = new RequestRoleModel();
+            requestRoleModel.roleID = roleModel.roleID;
+            requestRoleModel.clientId = roleModel.clientId;
+            requestRoleModel.name = String.IsNullOrEmpty(roleModel.name) ? null : roleModel.name.Trim();
+            requestRoleModel.description = String.IsNullOrEmpty(roleModel.description) ? null : roleModel.description.Trim();
+            //var roleIdResponse = string.Empty;
+            var jstring = JsonConvert.SerializeObject(requestRoleModel);
+            try
+            {
+                //var jsonObj = JsonConvert.SerializeObject(roleModel);
+                string RoleAPIUrl = _baseUrl + "RoleMenu/UpdateRole?currentRoleName=" + currentRoleName;
+                using (HttpClient createRole = new HttpClient())
+                {
+                    createRole.DefaultRequestHeaders.Accept.Clear();
+                    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    HttpContent httpRoleContent = new StringContent(jstring, Encoding.UTF8, "application/json");
+                    //Pass access token as authentication parameter .
+                    createRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                    // Validate user using email and password.Call Identity Management API .
+                    //roleModel.menuModel = roleModel.menuModel.OrderBy(x => x.parentid).ToList();
+                    HttpResponseMessage roleResponse = createRole.PostAsync(RoleAPIUrl, httpRoleContent).Result;
+                    if (roleResponse.IsSuccessStatusCode)
+                    {
+                        //string roleIdResponse = roleResponse.Content.ReadAsStringAsync().Result.Replace("\"", "");
+                        List<RoleMenuMapping> lstUpdateRequestMenuModel = new List<RoleMenuMapping>();
+                        List<MenuModel> updateRoleList = roleModel.menuUIModel.Where(item => item.RoleMenuID > 0).ToList();
+                        List<MenuModel> createRoleList = roleModel.menuUIModel.Where(item => item.RoleMenuID == 0).ToList();
+                        //createapi to create new menus
+                        List<RoleMenuMapping> lstRequestMenuModel = new List<RoleMenuMapping>();
+                        var RoleMenumappingCreateUrl = _baseUrl + "RoleMenu/CreateRoleMappings";
+                        for (int i = 0; i < createRoleList.Count; i++)
+                        {
+                            RoleMenuMapping requestMenuModel = new RoleMenuMapping();
+                            requestMenuModel.RoleID = roleModel.roleID;
+                            requestMenuModel.RoleMenuID = createRoleList[i].RoleMenuID;
+                            requestMenuModel.RoleName = String.IsNullOrEmpty(roleModel.name) ? null : roleModel.name.Trim();
+                            requestMenuModel.IsParentMenu = createRoleList[i].isParentMenu;
+                            requestMenuModel.MenuID = createRoleList[i].menuID;
+                            requestMenuModel.MenuName = String.IsNullOrEmpty(createRoleList[i].menuName) ? null : createRoleList[i].menuName.Trim();
+                            requestMenuModel.ParentMenuID = createRoleList[i].parentMenuID;
+                            requestMenuModel.Permissions = createRoleList[i].Permissions;
+                            requestMenuModel.MenuUrl = String.IsNullOrEmpty(createRoleList[i].menuUrl) ? null : createRoleList[i].menuUrl.Trim();
+                            requestMenuModel.ImgUrl = String.IsNullOrEmpty(createRoleList[i].imgUrl) ? null : createRoleList[i].imgUrl.Trim();
+                            requestMenuModel.DisplaySeqNo = createRoleList[i].displaySeqNo;
+                            //var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(requestMenuModel));
+                            //var jsonObj = JsonConvert.SerializeObject(clientrolelist);
+
+                            lstRequestMenuModel.Add(requestMenuModel);
+                        }
+
+                        var jsonCreateMenuItem = JsonConvert.SerializeObject(lstRequestMenuModel);
+                        using (HttpClient createRoleMenu = new HttpClient())
+                        {
+                            createRoleMenu.DefaultRequestHeaders.Accept.Clear();
+                            createRoleMenu.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                            HttpContent httpRoleMenuContent = new StringContent(jsonCreateMenuItem, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .
+                            createRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                            // Validate user using email and password.Call Identity Management API .
+                            HttpResponseMessage roleMenuResponse = createRole.PostAsync(RoleMenumappingCreateUrl, httpRoleMenuContent).Result;
+                            if (roleMenuResponse.IsSuccessStatusCode)
+                            {
+                                //return roleMenuResponse.Content.ReadAsStringAsync().Result;
+                            }
+                        }
+
+                        //update api to update existing menus
+                        var RoleMenumappingUrl = _baseUrl + "RoleMenu/UpdateRoleMappings";
+                        for (int i = 0; i < updateRoleList.Count; i++)
+                        {
+                            RoleMenuMapping requestMenuModel = new RoleMenuMapping();
+                            requestMenuModel.RoleID = roleModel.roleID;
+                            requestMenuModel.RoleMenuID = updateRoleList[i].RoleMenuID;
+                            requestMenuModel.RoleName = roleModel.name;
+                            requestMenuModel.IsParentMenu = updateRoleList[i].isParentMenu;
+                            requestMenuModel.MenuID = updateRoleList[i].menuID;
+                            requestMenuModel.MenuName = updateRoleList[i].menuName;
+                            requestMenuModel.ParentMenuID = updateRoleList[i].parentMenuID;
+                            requestMenuModel.Permissions = updateRoleList[i].Permissions;
+                            requestMenuModel.MenuUrl = updateRoleList[i].menuUrl;
+                            requestMenuModel.ImgUrl = updateRoleList[i].imgUrl;
+                            requestMenuModel.DisplaySeqNo = updateRoleList[i].displaySeqNo;
+                            //var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(requestMenuModel));
+                            //var jsonObj = JsonConvert.SerializeObject(clientrolelist);
+
+                            lstUpdateRequestMenuModel.Add(requestMenuModel);
+                        }
+
+
+                        var jsonMenuItem = JsonConvert.SerializeObject(lstUpdateRequestMenuModel);
+                        using (HttpClient createRoleMenu = new HttpClient())
+                        {
+                            createRoleMenu.DefaultRequestHeaders.Accept.Clear();
+                            createRoleMenu.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                            HttpContent httpRoleMenuContent = new StringContent(jsonMenuItem, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .
+                            createRole.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                            // Validate user using email and password.Call Identity Management API .
+                            HttpResponseMessage roleMenuResponse = createRole.PutAsync(RoleMenumappingUrl, httpRoleMenuContent).Result;
+                            if (roleMenuResponse.IsSuccessStatusCode)
+                            {
+                                httpResponse.Content = new StringContent(Convert.ToString(roleMenuResponse.Content.ReadAsStringAsync().Result));
+                                return httpResponse;
+                            }
+                        }
+
+
+
+                    }
+
+
+                }
+
+            }
+            catch (Exception ex)
+            {
+                //CDA.Errorlog(page, Convert.ToString(ex.StackTrace), Convert.ToString(ex.Message), Operation, Convert.ToString(jstring));
+                //status = false;
+            }
+            httpResponse.Content = new StringContent(Convert.ToString("Failure"));
+            return httpResponse;
+
+        }
+
+        public async Task<HttpResponseMessage> GetAllMenuMaster(string ClientID, string RealmID, string authToken)
+        {
+            HttpResponseMessage httpResponse = new HttpResponseMessage();
+
+            bool status;
+            string menuTree = null;
+            // TO do API call to fetch Menu deta
+            var clientFetchMenuUrl = _baseUrl + "api/RoleMenu/FetchRoleMenuMappingsofClientUser";
+            //var clientFetchMenuUrl = "https://localhost:44332/api/RoleMenu/FetchClientMenus?ClientID=New_client2&RealmID=New_client2";
+            using (HttpClient fetchClientMenus = new HttpClient())
+            {
+
+                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                //Pass access token as authentication parameter .
+                fetchClientMenus.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                // Validate user using email and password.Call Identity Management API .
+                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(clientFetchMenuUrl).Result;
+                if (roleMenuResponse.IsSuccessStatusCode)
+                {
+
+                    //var menus = Conversion.ConvertJSonToObject<List<OrgStructureModel>>(dt).ToList();
+                    //var serObj = JsonConvert.SerializeObject(roleMenuResponse.Content.ReadAsStringAsync().Result);
+                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
+                    var menus = JsonConvert.DeserializeObject<List<UserManagementModel>>(responseString);
+                    //var parentMenus = menus.Where(x => x.isparent && x.parentseqno == 0);
+                    var parentMenus = menus.Where(x => x.isParentMenu && x.parentMenuID == 0);
+                    foreach (var root in parentMenus)
+                        BuildTree(root, menus);
+                    menuTree = JsonConvert.SerializeObject(parentMenus, Formatting.Indented);
+                    //dynamic json = JsonConvert.DeserializeObject(menuTree);
+                    status = true;
+                }
+                else
+                {
+                    status = false;
+                }
+
+            }
+
+            if (status == false)
+            {
+                httpResponse.Content = new StringContent(Convert.ToString(HttpStatusCode.InternalServerError));
+            }
+            httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
+            return httpResponse;
+        }
+
+        public async Task<HttpResponseMessage> FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken)
+        {
+            HttpResponseMessage httpResponse = new HttpResponseMessage();
+
+            bool status;
+            //string authToken = Request.Headers["authToken"].ToString();
+            string menuTree = null;
+            // TO do API call to fetch Menu deta
+            var clientFetchMenuUrl = _baseUrl + "RoleMenu/FetchRoleMenuMappingsofClient?ClientID=" + ClientID + "&RoleID=" + RoleID;
+            using (HttpClient fetchClientMenus = new HttpClient())
+            {
+
+                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                //Pass access token as authentication parameter .
+                fetchClientMenus.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                // Validate user using email and password.Call Identity Management API .
+                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(clientFetchMenuUrl).Result;
+                if (roleMenuResponse.IsSuccessStatusCode)
+                {
+
+                    //var menus = Conversion.ConvertJSonToObject<List<OrgStructureModel>>(dt).ToList();
+                    //var serObj = JsonConvert.SerializeObject(roleMenuResponse.Content.ReadAsStringAsync().Result);
+                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
+                    var menus = JsonConvert.DeserializeObject<List<UserManagementModel>>(responseString);
+                    //var parentMenus = menus.Where(x => x.isparent && x.parentseqno == 0);
+                    var parentMenus = menus.Where(x => x.isParentMenu && x.parentMenuID == 0);
+                    foreach (var root in parentMenus)
+                        BuildTree(root, menus);
+                    menuTree = JsonConvert.SerializeObject(parentMenus, Formatting.Indented);
+                    //dynamic json = JsonConvert.DeserializeObject(menuTree);
+                    status = true;
+                }
+                else
+                {
+                    status = false;
+                }
+
+            }
+
+            if (status == false)
+            {
+                //Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                httpResponse.Content = new StringContent(Convert.ToString(HttpStatusCode.InternalServerError));
+            }
+            httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
+            return httpResponse;
+        }
+
+        public IEnumerable<UserManagementModel> BuildTree(UserManagementModel current, List<UserManagementModel> allItems)
+        {
+            var childs = allItems.Where(c => c.parentMenuID == current.menuID).ToArray();
+            foreach (var child in childs)
+            {
+                child.items = BuildTree(child, allItems);
+            }
+            current.items = childs;
+            return childs;
+            // return "";
+        }
+
+
+
     }
 }
