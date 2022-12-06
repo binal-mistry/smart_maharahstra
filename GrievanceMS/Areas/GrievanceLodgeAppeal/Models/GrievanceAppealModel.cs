@@ -8,7 +8,7 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Models
     public class GrievanceAppealModel
     {
         public int check { get; set; }
-        public int userid { get; set; }
+        public string userid { get; set; }
         public int grievanceid { get; set; }
         public int statusid { get; set; }
         public string userremarks { get; set; }
