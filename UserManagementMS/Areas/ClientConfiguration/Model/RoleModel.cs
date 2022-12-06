@@ -10,16 +10,15 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public long? id { get; set; }
         public string roleID { get; set; }
         public string realmName { get; set; }
-
-
         public string name { get; set; }
-
         public string description { get; set; }
-
         public string clientId { get; set; } //system name of master
                                              //public List<MenuModelFromUI> menuModel { get; set; }
         public List<MenuModel> menuUIModel { get; set; }
-        //public string oldname { get; set; }
+        //public string oldname { get; set; }       
+        public int keycloak_role_master_id { get; set; }
+        public bool isparent { get; set; }
+        public int? parent_role_id { get; set; }
     }
 
     public class RequestRoleModel
@@ -44,8 +43,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public string menuName { get; set; }
         public bool isParentMenu { get; set; }
         public bool isParent { get; set; }
-
-        public string clientID { get; set; }
+        //Changes clientId string to int as comming in int
+        public int clientID { get; set; }
         public string url { get; set; } = "";
         public string menuUrl { get; set; } = "";
         public string realmID { get; set; }
@@ -57,7 +56,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public bool isClientMenu { get; set; } = true;
         public int Permissions { get; set; }
         public string userID { get; set; }
-        public IEnumerable<MenuModel> items { get; set; }
+        public List<MenuModel> items { get; set; }
     }
 
 
@@ -79,5 +78,19 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public bool isClientMenu { get; set; } = true;
 
         public int Permissions { get; set; }
+    }
+    public class KeycloakRoleModel
+    {
+        public int keycloak_role_master_id { get; set; }
+        public string keycloak_role_id { get; set; }
+        public string client_realm_constraint { get; set; }
+        public bool client_role { get; set; }
+        public string description { get; set; }
+        public string name { get; set; }
+        public string realm_id { get; set; }
+        public string client { get; set; }
+        public string realm { get; set; }
+        public bool isparent { get; set; }
+        public int? parent_role_id { get; set; }
     }
 }

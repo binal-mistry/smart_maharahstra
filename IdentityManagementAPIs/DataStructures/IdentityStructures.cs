@@ -19,6 +19,7 @@ namespace IdentityManagementAPIs.DataStructures
         public string ClientSecret { get; set; }
         public string KeyCloakURL { get; set; }
         public string LoggingAPIURL { get; set; }
+        public string LoginURL { get; set; }
     }
 
     public class KeyCloakClientInfo
@@ -79,7 +80,8 @@ namespace IdentityManagementAPIs.DataStructures
     {
         public HttpStatusCode StatusCode { get; set; }
         public string Message { get; set; }
-        public APIResponse() {
+        public APIResponse()
+        {
             StatusCode = HttpStatusCode.OK;
         }
     }
@@ -149,4 +151,4 @@ namespace IdentityManagementAPIs.DataStructures
         public string ClientID { get; set; }
         public string ClientSecret { get; set; }
     }
-}   
+}

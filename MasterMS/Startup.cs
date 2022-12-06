@@ -111,7 +111,8 @@ namespace MasterMS
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
-
+            Constant.siteConfiguration.ConnectionMasterMs = Configuration["SiteConfiguration:ConnectionMasterMs"];
+            Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["SiteConfiguration:UsermanagementAPIUrl"];
 
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
@@ -127,7 +128,7 @@ namespace MasterMS
             Constant.siteConfiguration.DomainName = Configuration["CustomLoggingConfig:DomainName"];
             #endregion
 
-        
+
             services.AddIServiceCollection(Configuration);
 
             #region Set IDMConfiguration

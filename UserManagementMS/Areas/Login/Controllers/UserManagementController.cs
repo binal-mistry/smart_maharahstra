@@ -1,14 +1,19 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
+using UserManagementMS.Areas.ClientConfiguration.Model;
+using UserManagementMS.Areas.Master.Models;
 
 namespace UserManagementMS.Areas.Login.Controllers
 {
@@ -81,5 +86,86 @@ namespace UserManagementMS.Areas.Login.Controllers
             var menuTree = _ClientConfigurationService.GetAllMenuMaster(ClientID, RealmID, authToken);
             return new JsonResult(menuTree);
         }
+
+        /// <summary>
+        /// Create Role
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : POST
+        /// 
+        ///    URL : */api/UserManagement/CreateRole
+        ///        
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpPost, Route("CreateRole")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult CreateRole([FromBody] RoleModel roleModel)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
+            var dt = _ClientConfigurationService.CreateRole(roleModel, authToken, refreshTokens);
+            return new JsonResult(dt);
+        }
+
+        /// <summary>
+        /// Update Role
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : POST
+        /// 
+        ///    URL : */api/UserManagement/UpdateRole
+        ///        
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpPost, Route("UpdateRole")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult UpdateRole(string currentRoleName, [FromBody] RoleModel roleModel)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
+            var dt = _ClientConfigurationService.UpdateRole(roleModel, currentRoleName, authToken, refreshTokens);
+            return new JsonResult(dt);
+        }
+
+        #region Create User
+        /// <summary>
+        /// Create User
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : POST
+        /// 
+        ///    URL : */api/UserManagement/CreateUser
+        ///        
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpPost, Route("CreateUser")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult CreateUser([FromBody] UserModel userModel)
+        {
+            //bool status;
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
+            string dt = _ClientConfigurationService.CreateUser(userModel, authToken, refreshTokens);
+            if (dt != null)
+            {
+                return new JsonResult(HttpStatusCode.InternalServerError);
+            }
+            return new JsonResult(dt);
+        }
+        #endregion
+
     }
 }
+

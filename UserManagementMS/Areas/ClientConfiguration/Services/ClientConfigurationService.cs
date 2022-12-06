@@ -2,8 +2,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Newtonsoft.Json;
+using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
+using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
@@ -19,8 +21,10 @@ using System.Web.Http.Results;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.ClientConfiguration.Model;
+using UserManagementMS.Areas.Login.Model;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
+using UserManagementMS.Areas.Shared;
 
 namespace UserManagementMS.Areas.ClientConfiguration.Services
 {
@@ -30,11 +34,13 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
         public readonly IHttpClientFactory _httpClientFactory;
         public HttpClient _httpClient;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+        private readonly string _baseMasterUrl = Constant.siteConfiguration.MasterAPIUrl;
         ICustomLogger _customLogger;
         public ClientConfigurationService(ICustomLogger customLogger, IHttpClientFactory factory)
         {
             _httpClientFactory = factory;
             _customLogger = customLogger;
+
         }
 
         public Result<string> FetchUsernameAndRealmFromEmail(string userName)
@@ -333,82 +339,82 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             resultList.Message = "Successfully added";
             return resultList;
         }
-        public async Task<Result<string>> SaveUserData(UserModel userModel, string authToken, string tokenParameters)
-        {
-            List<string> clientRole = new List<string>();
-            clientRole.Add("clientadmin");
+        //public async Task<Result<string>> SaveUserData(UserModel userModel, string authToken, string tokenParameters)
+        //{
+        //    List<string> clientRole = new List<string>();
+        //    clientRole.Add("clientadmin");
 
-            var apireqparameters = "{" +
-                "\"username\":" + "\"" + userModel.username + "\"" +
-                     ",\"enabled\":true" +
-                     ",\"firstName\":" + "\"" + userModel.firstname + "\"" +
-                     ",\"lastName\":" + "\"" + userModel.lastname + "\"";
+        //    var apireqparameters = "{" +
+        //        "\"username\":" + "\"" + userModel.username + "\"" +
+        //             ",\"enabled\":true" +
+        //             ",\"firstName\":" + "\"" + userModel.firstname + "\"" +
+        //             ",\"lastName\":" + "\"" + userModel.lastname + "\"";
 
-            if (userModel.emailid != null)
-                apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
+        //    if (userModel.emailid != null)
+        //        apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
 
-            if (userModel.mobileNo != null)
-                apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
+        //    if (userModel.mobileNo != null)
+        //        apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
 
-            apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
-            ",\"password\":" + "\"" + userModel.password + "\"" +
-            ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
+        //    apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
+        //    ",\"password\":" + "\"" + userModel.password + "\"" +
+        //    ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
 
-            if (userModel.reqfrom == 0)
-                apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
+        //    if (userModel.reqfrom == 0)
+        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
 
-            //if (userModel.MASTER != null && userModel.MASTER.Count > 0)
-            //    apireqparameters += ",\"NMDC_Rohan\":" + JsonConvert.SerializeObject(userModel.MASTER);
+        //    //if (userModel.MASTER != null && userModel.MASTER.Count > 0)
+        //    //    apireqparameters += ",\"NMDC_Rohan\":" + JsonConvert.SerializeObject(userModel.MASTER);
 
-            if (userModel.NMDC != null && userModel.NMDC.Count > 0)
-                apireqparameters += ",\"" + userModel.idam_realmid + "\":" + JsonConvert.SerializeObject(userModel.NMDC);
+        //    if (userModel.NMDC != null && userModel.NMDC.Count > 0)
+        //        apireqparameters += ",\"" + userModel.idam_realmid + "\":" + JsonConvert.SerializeObject(userModel.NMDC);
 
-            /*if (userModel.AVLS != null && userModel.AVLS.Count > 0)
-                apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
+        //    /*if (userModel.AVLS != null && userModel.AVLS.Count > 0)
+        //        apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
 
-            if (userModel.AFCS != null && userModel.AFCS.Count > 0)
-                apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
+        //    if (userModel.AFCS != null && userModel.AFCS.Count > 0)
+        //        apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
 
-            if (userModel.PNS != null && userModel.PNS.Count > 0)
-                apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);*/
+        //    if (userModel.PNS != null && userModel.PNS.Count > 0)
+        //        apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);*/
 
-            //if (userModel.MASTER != null || userModel.AVLS != null)
-            //    apireqparameters += "}";
-            //else
-            //    apireqparameters += "}";
+        //    //if (userModel.MASTER != null || userModel.AVLS != null)
+        //    //    apireqparameters += "}";
+        //    //else
+        //    //    apireqparameters += "}";
 
-            apireqparameters += "}}";
+        //    apireqparameters += "}}";
 
-            var resultList = new Result<string>();
-            var response = await CallPostAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
-            //var response = await CallPostAsyncAPI<Object>(authToken, "/api/User/", JsonConvert.DeserializeObject(apireqparameters));
-            if (!response.IsSuccessStatusCode)
-            {
-                //var newRes = JsonConvert.DeserializeObject(response);
-                resultList.Data = response.StatusCode.ToString();
-                resultList.IsSuccess = false;
-                resultList.RowCount = 1;
+        //    var resultList = new Result<string>();
+        //    var response = await CallPostAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
+        //    //var response = await CallPostAsyncAPI<Object>(authToken, "/api/User/", JsonConvert.DeserializeObject(apireqparameters));
+        //    if (!response.IsSuccessStatusCode)
+        //    {
+        //        //var newRes = JsonConvert.DeserializeObject(response);
+        //        resultList.Data = response.StatusCode.ToString();
+        //        resultList.IsSuccess = false;
+        //        resultList.RowCount = 1;
 
-                if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
-                    resultList.Message = "Data Not exists";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
-                    resultList.Message = "Error while updating data";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
-                    resultList.Message = "Data already exists";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-                    resultList.Message = "Session Expired";
-                else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
-                    resultList.Message = "An Internal Server Error Occured";
+        //        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        //            resultList.Message = "Data Not exists";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+        //            resultList.Message = "Error while updating data";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+        //            resultList.Message = "Data already exists";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        //            resultList.Message = "Session Expired";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
+        //            resultList.Message = "An Internal Server Error Occured";
 
-                return resultList;
-            }
-            var model = response.Content.ReadAsAsync<object>();
-            resultList.Data = model.Result.ToString();
-            resultList.IsSuccess = true;
-            resultList.RowCount = 1;
-            resultList.Message = "Successfully added";
-            return resultList;
-        }
+        //        return resultList;
+        //    }
+        //    var model = response.Content.ReadAsAsync<object>();
+        //    resultList.Data = model.Result.ToString();
+        //    resultList.IsSuccess = true;
+        //    resultList.RowCount = 1;
+        //    resultList.Message = "Successfully added";
+        //    return resultList;
+        //}
         public async Task<Result<string>> UpdateClientSecurityMappingData(ClientSecurityMapping clientSecurityMappingModel, string authToken)
         {
             var apireqparameters = "{" +
@@ -438,77 +444,77 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             resultList.Message = "Successfully updated";
             return resultList;
         }
-        public async Task<Result<string>> UpdateUserData(UserModel userModel, string authToken, string tokenParameters)
-        {
-            List<string> clientRole = new List<string>();
-            clientRole.Add("clientadmin");
+        //public async Task<Result<string>> UpdateUserData(UserModel userModel, string authToken, string tokenParameters)
+        //{
+        //    List<string> clientRole = new List<string>();
+        //    clientRole.Add("clientadmin");
 
-            var apireqparameters = "{ \"ID\":" + "\"" + userModel.id + "\"" +
-                ",\"username\":" + "\"" + userModel.username + "\"" +
-                     ",\"enabled\":true" +
-                     ",\"firstName\":" + "\"" + userModel.firstname + "\"";
+        //    var apireqparameters = "{ \"ID\":" + "\"" + userModel.id + "\"" +
+        //        ",\"username\":" + "\"" + userModel.username + "\"" +
+        //             ",\"enabled\":true" +
+        //             ",\"firstName\":" + "\"" + userModel.firstname + "\"";
 
-            if (userModel.lastname != null && userModel.lastname != "")
-                apireqparameters += ",\"lastName\":" + "\"" + userModel.lastname + "\"";
-            else
-                apireqparameters += ",\"lastName\":" + "\"\"";
+        //    if (userModel.lastname != null && userModel.lastname != "")
+        //        apireqparameters += ",\"lastName\":" + "\"" + userModel.lastname + "\"";
+        //    else
+        //        apireqparameters += ",\"lastName\":" + "\"\"";
 
-            if (userModel.emailid != null)
-                apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
+        //    if (userModel.emailid != null)
+        //        apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
 
-            if (userModel.mobileNo != null && userModel.mobileNo != "")
-                apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
+        //    if (userModel.mobileNo != null && userModel.mobileNo != "")
+        //        apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
 
-            apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
-                 ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
+        //    apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
+        //         ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
 
-            if (userModel.reqfrom == 0)
-                apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
+        //    if (userModel.reqfrom == 0)
+        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
 
-            if (userModel.NMDC != null && userModel.NMDC.Count > 0)
-                apireqparameters += ",\"NMDC\":" + JsonConvert.SerializeObject(userModel.NMDC);
+        //    if (userModel.NMDC != null && userModel.NMDC.Count > 0)
+        //        apireqparameters += ",\"NMDC\":" + JsonConvert.SerializeObject(userModel.NMDC);
 
-            if (userModel.MASTER != null && userModel.MASTER.Count > 0)
-                apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(userModel.MASTER);
+        //    if (userModel.MASTER != null && userModel.MASTER.Count > 0)
+        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(userModel.MASTER);
 
-            if (userModel.AVLS != null && userModel.AVLS.Count > 0)
-                apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
+        //    if (userModel.AVLS != null && userModel.AVLS.Count > 0)
+        //        apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
 
-            if (userModel.AFCS != null && userModel.AFCS.Count > 0)
-                apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
+        //    if (userModel.AFCS != null && userModel.AFCS.Count > 0)
+        //        apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
 
-            if (userModel.PNS != null && userModel.PNS.Count > 0)
-                apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);
+        //    if (userModel.PNS != null && userModel.PNS.Count > 0)
+        //        apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);
 
-            apireqparameters += "}}";
+        //    apireqparameters += "}}";
 
-            var resultList = new Result<string>();
-            var response = await CallPutAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
-            if (!response.IsSuccessStatusCode)
-            {
-                //var newRes = JsonConvert.DeserializeObject(response);
-                resultList.Data = response.StatusCode.ToString();
-                resultList.IsSuccess = false;
-                resultList.RowCount = 1;
-                if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
-                    resultList.Message = "Data Not exists";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
-                    resultList.Message = "Error while updating data";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
-                    resultList.Message = "Data already exists";
-                else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-                    resultList.Message = "Session Expired";
-                else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
-                    resultList.Message = "An Internal Server Error Occured";
+        //    var resultList = new Result<string>();
+        //    var response = await CallPutAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
+        //    if (!response.IsSuccessStatusCode)
+        //    {
+        //        //var newRes = JsonConvert.DeserializeObject(response);
+        //        resultList.Data = response.StatusCode.ToString();
+        //        resultList.IsSuccess = false;
+        //        resultList.RowCount = 1;
+        //        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+        //            resultList.Message = "Data Not exists";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+        //            resultList.Message = "Error while updating data";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+        //            resultList.Message = "Data already exists";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+        //            resultList.Message = "Session Expired";
+        //        else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
+        //            resultList.Message = "An Internal Server Error Occured";
 
-                return resultList;
-            }
-            resultList.Data = JsonConvert.SerializeObject(response);
-            resultList.IsSuccess = true;
-            resultList.RowCount = 1;
-            resultList.Message = "Successfully added";
-            return resultList;
-        }
+        //        return resultList;
+        //    }
+        //    resultList.Data = JsonConvert.SerializeObject(response);
+        //    resultList.IsSuccess = true;
+        //    resultList.RowCount = 1;
+        //    resultList.Message = "Successfully added";
+        //    return resultList;
+        //}
 
         public async Task<Result<string>> UpdateUserPassword(UserModel userModel, string authToken, string tokenParameters)
         {
@@ -1184,9 +1190,9 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             return response;
         }
 
-        public async Task<HttpResponseMessage> CreateRole(RoleModel roleModel, string authToken)
+        public string CreateRole(RoleModel roleModel, string authToken, string refreshTokens)
         {
-            HttpResponseMessage httpResponse = new HttpResponseMessage();
+            //HttpResponseMessage httpResponse = new HttpResponseMessage();
             DataTable dt = new DataTable();
 
             //ds = new DataSet();
@@ -1206,11 +1212,11 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                 //var jsonObj = JsonConvert.SerializeObject(roleModel);
                 if (!String.IsNullOrEmpty(roleModel.realmName))
                 {
-                    RoleAPIUrl = _baseUrl + "RoleMenu/CreateRole?realmName=" + roleModel.realmName;
+                    RoleAPIUrl = _baseUrl + "api/RoleMenu/CreateRole?realmName=" + roleModel.realmName;
                 }
                 else
                 {
-                    RoleAPIUrl = _baseUrl + "RoleMenu/CreateRole";
+                    RoleAPIUrl = _baseUrl + "api/RoleMenu/CreateRole";
                 }
 
                 using (HttpClient createRole = new HttpClient())
@@ -1229,7 +1235,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         string roleIdResponse = roleResponse.Content.ReadAsStringAsync().Result.Replace("\"", "");
                         roleModel.roleID = roleIdResponse;
                         List<RoleMenuMapping> lstRequestMenuModel = new List<RoleMenuMapping>();
-                        var RoleMenumappingUrl = _baseUrl + "RoleMenu/CreateRoleMappings";
+                        var RoleMenumappingUrl = _baseUrl + "api/RoleMenu/CreateRoleMappings";
                         //count of menus
                         for (int i = 0; i < roleModel.menuUIModel.Count; i++)
                         {
@@ -1263,11 +1269,42 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             if (roleMenuResponse.IsSuccessStatusCode)
                             {
                                 string roleMappingResponse = roleMenuResponse.Content.ReadAsStringAsync().Result;
-                                httpResponse.Content = new StringContent(roleIdResponse);
-                                return httpResponse;
                             }
                         }
 
+                        var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/AddKeycloakRole";
+
+                        KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
+                        {
+                            client = "",
+                            client_realm_constraint = "",
+                            client_role = true,
+                            description = roleModel.description,
+                            isparent = roleModel.isparent,
+                            keycloak_role_id = roleModel.roleID,
+                            keycloak_role_master_id = 0,
+                            name = roleModel.name,
+                            parent_role_id = roleModel.parent_role_id,
+                            realm = "",
+                            realm_id = roleModel.clientId,
+                        };
+                        var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                        using (HttpClient createRoleMaster = new HttpClient())
+                        {
+                            createRole.DefaultRequestHeaders.Accept.Clear();
+                            createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                            createRole.DefaultRequestHeaders.Add("authToken", authToken);
+                            createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                            HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .                                                       
+                            HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
+                            if (roleMasterResponse.IsSuccessStatusCode)
+                            {
+                                string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                                return roleIdResponse;
+                            }
+                        }
 
                     }
 
@@ -1280,8 +1317,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                 RollBackRoleAndMenus(roleModel, authToken);
 
             }
-            //return "Failure";
-            return httpResponse;
+            return "Failure";
 
             //var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(new { roleName = roleName, roleId = roleId, clientname = clientname }));
             //var queryString = new Dictionary<string, string>()
@@ -1293,10 +1329,9 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             //var response = await CallQueryPostAsyncAPI<object>(authToken, "api/RoleMenu/DeleteRole", queryString, jsonObj);
             //return response;
         }
-        public async Task<HttpResponseMessage> RollBackRoleAndMenus(RoleModel roleModel, string authToken)
+        public bool RollBackRoleAndMenus(RoleModel roleModel, string authToken)
         {
-            HttpResponseMessage httpResponse = new HttpResponseMessage();
-            string RoleRollBackAPIUrl = _baseUrl + "RoleMenu/DeleteRole?roleName=" + roleModel.name + "&roleID=" + roleModel.roleID;
+            string RoleRollBackAPIUrl = _baseUrl + "api/RoleMenu/DeleteRole?roleName=" + roleModel.name + "&roleID=" + roleModel.roleID;
             using (HttpClient rollbackRole = new HttpClient())
             {
                 rollbackRole.DefaultRequestHeaders.Accept.Clear();
@@ -1306,21 +1341,21 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                 HttpResponseMessage roleDeleteResponse = rollbackRole.PostAsync(RoleRollBackAPIUrl, httpContent).Result;
                 if (roleDeleteResponse.IsSuccessStatusCode)
                 {
-                    httpResponse.Content = new StringContent(Convert.ToString(true));
-                    return httpResponse;
+                    return true;
                 }
             }
-            httpResponse.Content = new StringContent(Convert.ToString(false));
-            return httpResponse;
+
+
+            return false;
+
         }
 
-        public async Task<HttpResponseMessage> UpdateRole(RoleModel roleModel, string currentRoleName, string authToken)
+        public string UpdateRole(RoleModel roleModel, string currentRoleName, string authToken, string refreshTokens)
         {
-            HttpResponseMessage httpResponse = new HttpResponseMessage();
+
             DataTable dt = new DataTable();
 
             ds = new DataSet();
-            //status = true;
             string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var requestRoleModel = new RequestRoleModel();
             requestRoleModel.roleID = roleModel.roleID;
@@ -1332,7 +1367,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             try
             {
                 //var jsonObj = JsonConvert.SerializeObject(roleModel);
-                string RoleAPIUrl = _baseUrl + "RoleMenu/UpdateRole?currentRoleName=" + currentRoleName;
+                string RoleAPIUrl = _baseUrl + "api/RoleMenu/UpdateRole?currentRoleName=" + currentRoleName;
                 using (HttpClient createRole = new HttpClient())
                 {
                     createRole.DefaultRequestHeaders.Accept.Clear();
@@ -1351,7 +1386,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         List<MenuModel> createRoleList = roleModel.menuUIModel.Where(item => item.RoleMenuID == 0).ToList();
                         //createapi to create new menus
                         List<RoleMenuMapping> lstRequestMenuModel = new List<RoleMenuMapping>();
-                        var RoleMenumappingCreateUrl = _baseUrl + "RoleMenu/CreateRoleMappings";
+                        var RoleMenumappingCreateUrl = _baseUrl + "api/RoleMenu/CreateRoleMappings";
                         for (int i = 0; i < createRoleList.Count; i++)
                         {
                             RoleMenuMapping requestMenuModel = new RoleMenuMapping();
@@ -1389,7 +1424,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         }
 
                         //update api to update existing menus
-                        var RoleMenumappingUrl = _baseUrl + "RoleMenu/UpdateRoleMappings";
+                        var RoleMenumappingUrl = _baseUrl + "api/RoleMenu/UpdateRoleMappings";
                         for (int i = 0; i < updateRoleList.Count; i++)
                         {
                             RoleMenuMapping requestMenuModel = new RoleMenuMapping();
@@ -1423,8 +1458,41 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             HttpResponseMessage roleMenuResponse = createRole.PutAsync(RoleMenumappingUrl, httpRoleMenuContent).Result;
                             if (roleMenuResponse.IsSuccessStatusCode)
                             {
-                                httpResponse.Content = new StringContent(Convert.ToString(roleMenuResponse.Content.ReadAsStringAsync().Result));
-                                return httpResponse;
+
+                                var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/UpdateKeycloakRole";
+                                KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
+                                {
+                                    client = "",
+                                    client_realm_constraint = "",
+                                    client_role = true,
+                                    description = roleModel.description,
+                                    isparent = roleModel.isparent,
+                                    keycloak_role_id = roleModel.roleID,
+                                    keycloak_role_master_id = roleModel.keycloak_role_master_id,
+                                    name = roleModel.name,
+                                    parent_role_id = roleModel.parent_role_id,
+                                    realm = "",
+                                    realm_id = roleModel.clientId,
+                                };
+                                var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                                using (HttpClient createRoleMaster = new HttpClient())
+                                {
+                                    createRole.DefaultRequestHeaders.Accept.Clear();
+                                    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                                    createRole.DefaultRequestHeaders.Add("authToken", authToken);
+                                    createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                                    HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                                    //Pass access token as authentication parameter .                                                       
+                                    HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
+                                    if (roleMasterResponse.IsSuccessStatusCode)
+                                    {
+                                        string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+
+                                    }
+                                }
+
+                                return roleMenuResponse.Content.ReadAsStringAsync().Result;
                             }
                         }
 
@@ -1441,15 +1509,11 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                 //CDA.Errorlog(page, Convert.ToString(ex.StackTrace), Convert.ToString(ex.Message), Operation, Convert.ToString(jstring));
                 //status = false;
             }
-            httpResponse.Content = new StringContent(Convert.ToString("Failure"));
-            return httpResponse;
-
+            return "Failure";
         }
 
-        public async Task<HttpResponseMessage> GetAllMenuMaster(string ClientID, string RealmID, string authToken)
+        public string GetAllMenuMaster(string ClientID, string RealmID, string authToken)
         {
-            HttpResponseMessage httpResponse = new HttpResponseMessage();
-
             bool status;
             string menuTree = null;
             // TO do API call to fetch Menu deta
@@ -1488,21 +1552,19 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
 
             if (status == false)
             {
-                httpResponse.Content = new StringContent(Convert.ToString(HttpStatusCode.InternalServerError));
+                menuTree = Convert.ToString(HttpStatusCode.InternalServerError);
             }
-            httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
-            return httpResponse;
+            //httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
+            return menuTree;
         }
 
-        public async Task<HttpResponseMessage> FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken)
+        public string FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken)
         {
-            HttpResponseMessage httpResponse = new HttpResponseMessage();
-
             bool status;
             //string authToken = Request.Headers["authToken"].ToString();
             string menuTree = null;
             // TO do API call to fetch Menu deta
-            var clientFetchMenuUrl = _baseUrl + "RoleMenu/FetchRoleMenuMappingsofClient?ClientID=" + ClientID + "&RoleID=" + RoleID;
+            var clientFetchMenuUrl = _baseUrl + "api/RoleMenu/FetchRoleMenuMappingsofClient?ClientID=" + ClientID + "&RoleID=" + RoleID;
             using (HttpClient fetchClientMenus = new HttpClient())
             {
 
@@ -1536,11 +1598,9 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
 
             if (status == false)
             {
-                //Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-                httpResponse.Content = new StringContent(Convert.ToString(HttpStatusCode.InternalServerError));
+                menuTree = Convert.ToString((int)HttpStatusCode.InternalServerError);
             }
-            httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
-            return httpResponse;
+            return menuTree;
         }
 
         public IEnumerable<UserManagementModel> BuildTree(UserManagementModel current, List<UserManagementModel> allItems)
@@ -1555,7 +1615,96 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             // return "";
         }
 
+        #region Create User
+        public string CreateUser(UserModel userModel, string authToken, string refreshTokens)
+        {
+
+            DataTable dt = new DataTable();
+
+            ds = new DataSet();
+            string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jstring = JsonConvert.SerializeObject(userModel);
+            try
+            {
+                //foreach (var item in userModel.id)
+                //{ 
+                //var jsonObj = JsonConvert.SerializeObject(userModel);
+                string UserAPIUrl = _baseUrl + "api/User/" + userModel.realmName;
+                using (HttpClient createUser = new HttpClient())
+                {
+                    createUser.DefaultRequestHeaders.Accept.Clear();
+                    createUser.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    HttpContent httpUserContent = new StringContent(jstring, Encoding.UTF8, "application/json");
+                    //Pass access token as authentication parameter .
+                    createUser.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                    // Validate user using email and password.Call Identity Management API .
+                    HttpResponseMessage UserResponse = createUser.PostAsync(UserAPIUrl, httpUserContent).Result;
+
+                    UserEntityModel keycloakRoleModel = new UserEntityModel()
+                    {
+                        user_entity_Master_id = 0,
+                        user_entity_id = UserResponse.Content.ReadAsStringAsync().Result.Replace("\"", ""),
+                        role_id = userModel.rolesId,
+                        email = userModel.Email,
+                        email_constraint = userModel.Email,
+                        email_verified = false,
+                        enabled = true,
+                        federation_link = null,
+                        first_name = userModel.firstName,
+                        last_name = userModel.lastName,
+                        realm_id = userModel.idam_realmid,
+                        username = userModel.username,
+                    };
+                    var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                    var CreateUserMasterUrl = _baseMasterUrl + "UserEntityMaster/AddUserMasterData";
+                    if (UserResponse.IsSuccessStatusCode)
+                    {
+
+                        userModel.menuUIModel.ForEach(x => x.userID = UserResponse.Content.ReadAsStringAsync().Result.Replace("\"", ""));
+                        using (HttpClient createUserMenuMapping = new HttpClient())
+                        {
+                            var jMenuString = JsonConvert.SerializeObject(userModel.menuUIModel);
+                            string UserMenuMappingAPIUrl = _baseUrl + "api/RoleMenu/CreateCustomUserMenuMappings";
+                            createUserMenuMapping.DefaultRequestHeaders.Accept.Clear();
+                            createUserMenuMapping.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                            HttpContent httpUserMenuContent = new StringContent(jMenuString, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .
+                            createUserMenuMapping.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                            // Validate user using email and password.Call Identity Management API .
+                            HttpResponseMessage UserMenuResponse = createUserMenuMapping.PostAsync(UserMenuMappingAPIUrl, httpUserMenuContent).Result;
+
+                        }
+                        using (HttpClient createRoleMaster = new HttpClient())
+                        {
+                            createUser.DefaultRequestHeaders.Accept.Clear();
+                            createUser.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                            createUser.DefaultRequestHeaders.Add("authToken", authToken);
+                            createUser.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                            HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                            //Pass access token as authentication parameter .                                                       
+                            HttpResponseMessage roleMasterResponse = createUser.PostAsync(CreateUserMasterUrl, httpRoleMasterContent).Result;
+                            if (roleMasterResponse.IsSuccessStatusCode)
+                            {
+                                string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                            }
+                        }
+                        return UserResponse.Content.ReadAsStringAsync().Result;
+
+                    }
 
 
+                }
+
+                //}
+            }
+            catch (Exception ex)
+            {
+                //CDA.Errorlog(page, Convert.ToString(ex.StackTrace), Convert.ToString(ex.Message), Operation, Convert.ToString(jstring));
+                return "Failure";
+            }
+            return "Failure";
+        }
+        #endregion
     }
 }
