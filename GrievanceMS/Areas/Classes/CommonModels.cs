@@ -10,7 +10,7 @@ namespace GrievanceMS.Areas.Classes
         public class DropdownModel
         {
             public int check { get; set; }
-            public int userid { get; set; }
+            public string userid { get; set; }
             public int? stateid { get; set; }
             public int? districtid { get; set; }
             public int? talukaid { get; set; }
@@ -20,7 +20,7 @@ namespace GrievanceMS.Areas.Classes
         public class CommonGetListModel
         {
             public int check { get; set; }
-            public int userid { get; set; }
+            public string userid { get; set; }
             public int grievanceid { get; set; }
         }
 

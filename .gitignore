@@ -33,4 +33,8 @@
 *.config
 /UserManagementMS/obj/Debug/netcoreapp3.1
 /CBOModule/bin/Debug/netcoreapp3.1
+/CBOModule/obj/Debug/netcoreapp3.1
+/CBOModule/obj
+/CBOModule/Properties
+/CBOModule/bin/Debug/netcoreapp3.1
 /CBOModule
