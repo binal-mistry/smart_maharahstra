@@ -846,5 +846,33 @@ namespace UserManagementMS.Areas.Login.Controllers
 
             return ResultList.SelectResult("master.fngetmoduleinformation", param);
         }
+
+        [HttpPost, Route("GetClientSecret")]
+        public IActionResult GetClientSecret(string realmid, string clientid)
+        {
+            var jString = JsonConvert.SerializeObject(realmid);
+
+            string operation = null;
+            IActionResult response;
+            operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            response = Unauthorized();
+            try
+            {
+                KeyCloakLoginModel keyCloakLogin = new KeyCloakLoginModel();
+                var clientSecret = keyCloakLogin.GetClientSecret(realmid, clientid);
+
+                response = Ok(new { clientSecret });
+
+
+                return response;
+            }
+            catch (Exception ex)
+            {
+                //ErrorLog.InsertErrorLog(1233, "", ex);                
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest();
+            }
+        }
+
     }
 }

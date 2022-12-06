@@ -36,7 +36,7 @@ namespace IdentityManagementAPIs.Model
         //private static HttpClient httpClient = new HttpClient();
 
         private readonly IConfiguration Configuration;
-       
+
 
         public KeyCloakAPIs(IConfiguration configuration)
         {
@@ -90,7 +90,7 @@ namespace IdentityManagementAPIs.Model
         //    }
         //    return lstusers;
         //}
-       
+
         [Authorize]
         internal string CreateUserAsync(CreateUser us, string realm_name, string access_token, out HttpStatusCode status_code)
         {
@@ -102,9 +102,9 @@ namespace IdentityManagementAPIs.Model
             us.Enabled = true;
             us.MobileNo = null; us.PhoneNo = null; us.Designation = null; us.EmployeeID = null;
 
-            if(us.Attributes == null)
+            if (us.Attributes == null)
                 us.Attributes = new Dictionary<string, IEnumerable<string>>();
-            
+
             us.Attributes.Add("MobileNo", lstMobileNo);
             us.Attributes.Add("PhoneNo", lstPhoneNo);
             us.Attributes.Add("Designation", lstDesignation);
@@ -150,11 +150,11 @@ namespace IdentityManagementAPIs.Model
             string result = "";
 
             if (!string.IsNullOrEmpty(us.MobileNo))
-            { 
+            {
                 List<string> lstMobileNo = new List<string>() { us.MobileNo };
                 us.MobileNo = null;
 
-                if(us.Attributes == null)
+                if (us.Attributes == null)
                     us.Attributes = new Dictionary<string, IEnumerable<string>>();
                 us.Attributes.Add("MobileNo", lstMobileNo);
             }
@@ -164,7 +164,7 @@ namespace IdentityManagementAPIs.Model
                 List<string> lstPhoneNo = new List<string>() { us.PhoneNo };
                 us.PhoneNo = null;
 
-                if(us.Attributes == null)
+                if (us.Attributes == null)
                     us.Attributes = new Dictionary<string, IEnumerable<string>>();
                 us.Attributes.Add("PhoneNo", lstPhoneNo);
             }
@@ -189,7 +189,7 @@ namespace IdentityManagementAPIs.Model
                 us.Attributes.Add("EmployeeID", lstEmployeeID);
             }
 
-            if(!string.IsNullOrEmpty(us.password))
+            if (!string.IsNullOrEmpty(us.password))
                 us.cs = new Credentials[] { new Credentials { Type = "password", Value = us.password, Temporary = "false" } };
 
             var obj = Newtonsoft.Json.JsonConvert.SerializeObject(us, Newtonsoft.Json.Formatting.None,
@@ -222,7 +222,7 @@ namespace IdentityManagementAPIs.Model
                     }
                 }
             }
-            
+
             return result;
         }
 
@@ -294,12 +294,13 @@ namespace IdentityManagementAPIs.Model
             return lstroles;
         }
 
-        internal Responses CreateRole(RoleModel role, string realmid, string access_token, out HttpStatusCode status_code)
+        internal Responses CreateRole(RoleModel role, string realmname, string access_token, out HttpStatusCode status_code)
         {
             string result = "";
             role.clientRole = true;
             //role.clientId = getClientID();
-            string url = KeycloakUrl + "/admin/realms/" + realmid + "/clients/" + role.clientId + "/roles";
+            //string url = KeycloakUrl + "/admin/realms/" + realmname + "/clients/" + role.clientId + "/roles";
+            string url = KeycloakUrl + "/admin/realms/" + realmname + "/clients/" + role.clientId + "/roles";
 
             role.clientId = null;
             var obj = Newtonsoft.Json.JsonConvert.SerializeObject(role, Newtonsoft.Json.Formatting.None,
@@ -316,6 +317,7 @@ namespace IdentityManagementAPIs.Model
                 status_code = response.StatusCode;
                 if (response.IsSuccessStatusCode)
                 {
+
                     return Responses.Success;
                 }
                 else
@@ -438,7 +440,7 @@ namespace IdentityManagementAPIs.Model
             request.Headers.Add("Authorization", "Bearer " + access_token);
             request.Headers.Add("Content-Type", "application/json");
             request.Headers.Add("Accept", "application/json");
-            HttpWebResponse response = (HttpWebResponse)request.GetResponse(); 
+            HttpWebResponse response = (HttpWebResponse)request.GetResponse();
 
             return response.StatusCode;
 
@@ -933,7 +935,7 @@ namespace IdentityManagementAPIs.Model
                 {
                     httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                    HttpResponseMessage response = await httpClient.PostAsync(url1, new FormUrlEncodedContent(paramssd));                    
+                    HttpResponseMessage response = await httpClient.PostAsync(url1, new FormUrlEncodedContent(paramssd));
                     string result1 = response.Content.ReadAsStringAsync().Result;
 
                     if (response.IsSuccessStatusCode)
@@ -963,8 +965,8 @@ namespace IdentityManagementAPIs.Model
                 }
                 return tokenResponse;
             }
-            catch(Exception ex)
-            {                
+            catch (Exception ex)
+            {
                 LogError(ex, MethodBase.GetCurrentMethod().Name);
                 tokenResponse.Message = "GetAccessToken Exception";
                 tokenResponse.StatusCode = HttpStatusCode.BadRequest;
@@ -1084,7 +1086,7 @@ namespace IdentityManagementAPIs.Model
             {
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access_token);
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                
+
                 HttpResponseMessage response = client.PostAsync(url, null).Result;
 
                 return response.StatusCode;
@@ -1097,7 +1099,7 @@ namespace IdentityManagementAPIs.Model
         internal HttpStatusCode CreateRealm(Realm realm, string access_token)
         {
             // Set default value of max time to block user if its zero ;
-            if (realm.maxDeltaTimeSeconds == 0) 
+            if (realm.maxDeltaTimeSeconds == 0)
             {
                 realm.maxDeltaTimeSeconds = 1800;
             }
@@ -1105,7 +1107,7 @@ namespace IdentityManagementAPIs.Model
             if (realm.ActionLifespanInSeconds == 0)
             {
                 realm.ActionLifespanInSeconds = 1800;
-            } 
+            }
             realm.editUsernameAllowed = true;
 
             string url = KeycloakUrl + "/admin/realms/";
@@ -1309,7 +1311,7 @@ namespace IdentityManagementAPIs.Model
                         command.Connection = conn;
                         var param = new List<NpgsqlParameter>();
                         //command.Parameters.AddWithValue("@ref1", "ref1");
-                        command.Parameters.AddWithValue("@errormessage", JsonConvert.SerializeObject(new { ex =JsonConvert.SerializeObject(ex), apiname = APIName }));
+                        command.Parameters.AddWithValue("@errormessage", JsonConvert.SerializeObject(new { ex = JsonConvert.SerializeObject(ex), apiname = APIName }));
                         command.CommandType = CommandType.StoredProcedure;
                         command.Transaction = tran;
 
@@ -1354,13 +1356,13 @@ namespace IdentityManagementAPIs.Model
                 return HttpStatusCode.InternalServerError;
             }
         }
-        
-        public LoginAttempt IsUserLocked(UserLoginDetails userData,string userid)
+
+        public LoginAttempt IsUserLocked(UserLoginDetails userData, string userid)
         {
             LoginAttempt userattemptdetect = new LoginAttempt();
 
             // call Keyclock brute-force Api to check user is locked or not 
-            string url1 = KeycloakUrl + "/admin/realms/" + userData.Realm_ID + "/attack-detection/brute-force/users/"+ userid;
+            string url1 = KeycloakUrl + "/admin/realms/" + userData.Realm_ID + "/attack-detection/brute-force/users/" + userid;
 
             using (HttpClient httpClient = new HttpClient())
             {
@@ -1380,12 +1382,13 @@ namespace IdentityManagementAPIs.Model
         internal HttpStatusCode UpdateRealmSecurityParam(RealmSecurityParam realm, string access_token)
         {
             // Set default value of max time to block user if its zero ;
-            if (realm.maxDeltaTimeSeconds == 0) 
-            { 
-                realm.maxDeltaTimeSeconds = 1800; 
+            if (realm.maxDeltaTimeSeconds == 0)
+            {
+                realm.maxDeltaTimeSeconds = 1800;
             }
             // Set default value of  to Actionlifespan created by admin for user ;
-            if (realm.ActionLifespanInSeconds == 0) {
+            if (realm.ActionLifespanInSeconds == 0)
+            {
                 realm.ActionLifespanInSeconds = 1800;
             }
 
@@ -1426,7 +1429,7 @@ namespace IdentityManagementAPIs.Model
         internal RealmSecurityParam FetchRealmSecurityParam(RealmSecurityParam realm, string access_token)
         {
             // Set default value of max time to block user if its zero ;
-         
+
             string url = KeycloakUrl + "/admin/realms/" + realm.RealmName;
 
             var obj = Newtonsoft.Json.JsonConvert.SerializeObject(realm, Newtonsoft.Json.Formatting.None,
@@ -1471,7 +1474,7 @@ namespace IdentityManagementAPIs.Model
 
         internal HttpStatusCode SetPasswordPolicy(string realmname, string passwordpolicy, string access_token)
         {
-            string url = KeycloakUrl + "/admin/realms/"+ realmname;
+            string url = KeycloakUrl + "/admin/realms/" + realmname;
 
             //string passwordpolicys = "{ passwordPolicy :"  + passwordpolicy + "}";
             PasswordPolicyRequest requestParam = new PasswordPolicyRequest();

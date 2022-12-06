@@ -5,6 +5,8 @@
         public string ITMSWebAPIUrl { get; set; }
         public string ITMSMobileAPIUrl { get; set; }
         public string ConnectionMaster { get; set; }
+
+        public string ConnectionMasterMs { get; set; }
         public string ConnectionTPMS { get; set; }
         public string ConnectionCU { get; set; }
 
@@ -21,6 +23,8 @@
 
         public string MasterAPIUrl { get; set; }
         public string TPMSAPIUrl { get; set; }
+
+        public string UsermanagementAPIUrl { get; set; }
         public string FMSAPIUrl { get; set; }
         public string CUAPIUrl { get; set; }
         public string ProxyAPIUrl { get; set; }

@@ -2,6 +2,7 @@
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -27,8 +28,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Interface
 
         public Task<Result<string>> SaveRoleMenu(List<Userroleassignment> rolelist, string authToken);
 
-        public Task<Result<string>> SaveUserData(UserModel lstClientModel, string authToken, string tokenParameters);
-        public Task<Result<string>> UpdateUserData(UserModel lstClientModel, string authToken, string tokenParameters);
+        //public Task<Result<string>> SaveUserData(UserModel lstClientModel, string authToken, string tokenParameters);
+        //public Task<Result<string>> UpdateUserData(UserModel lstClientModel, string authToken, string tokenParameters);
         public Task<Result<string>> UpdateUserPassword(UserModel lstClientModel, string authToken, string tokenParameters);
         public Task<Result<string>> DeleteUserData(string authToken, string userid, string tokenParameters);
         public Task<Result<string>> GetUserData(string authToken, string tokenParameters, string userName);
@@ -62,16 +63,15 @@ namespace UserManagementMS.Areas.ClientConfiguration.Interface
         public Task<Result<string>> SaveRoleClientChildMenu(List<createmodulemaster> clientrolelist, string authToken);
         public Task<Result<string>> UpdateRoleClientMenu(List<savemodulemaster> clientrolelist, string authToken);
 
-        public Task<HttpResponseMessage> CreateRole(RoleModel roleModel, string authToken);
+        public string CreateRole(RoleModel roleModel, string authToken, string refreshTokens);
 
-        public Task<HttpResponseMessage> RollBackRoleAndMenus(RoleModel roleModel, string authToken);
+        public string UpdateRole(RoleModel roleModel, string currentRoleName, string authToken, string refreshTokens);
 
-        public Task<HttpResponseMessage> UpdateRole(RoleModel roleModel, string currentRoleName, string authToken);
+        public string GetAllMenuMaster(string ClientID, string RealmID, string authToken);
 
-        public Task<HttpResponseMessage> GetAllMenuMaster(string ClientID, string RealmID, string authToken);
+        public string FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken);
 
-        public Task<HttpResponseMessage> FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken);
-
+        public string CreateUser(UserModel userModel, string authToken, string refreshTokens);
 
     }
 }

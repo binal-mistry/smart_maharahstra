@@ -4,10 +4,10 @@ using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Business.Services.Repository.TPMS;
-using MasterMS.Areas.Master.Interfaces;
-using MasterMS.Areas.Master.Services;
 using MasterMS.Areas.Shared.Services;
 using MasterMS.Areas.Shared.Models;
+using MasterMS.Areas.Master.Interface;
+using MasterMS.Areas.Master.Service;
 //using NMDC.Business.Services.Repository.TPMS;
 
 namespace Microsoft.Extensions.DependencyInjection
@@ -26,7 +26,12 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
             services.AddTransient<IBaseRepository, BaseRepository>();
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
-            services.AddTransient<IDepartmentMaster, DepartmentMasterService>();
+
+            services.AddTransient<IKeycloakRoleMaster, KeycloakRoleMasterService>();
+            services.AddTransient<IOrgStructureMaster, OrgStructureMasterService>();
+            services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
+            services.AddTransient<IDesignationMaster, DesignationMasterService>();
+
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
 
