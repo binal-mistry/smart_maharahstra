@@ -137,7 +137,14 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_client", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.client));
             param.Add(_baseRepository.PrepareCommand("@p_realm", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm));
             param.Add(_baseRepository.PrepareCommand("@p_isparent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isparent));
-            param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parent_role_id));
+            if (obj.parent_role_id != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parent_role_id));
+            }
+            else
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, DBNull.Value));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("usermanagement.keycloakrolemastercrud", param);
             return resultList;

@@ -11,7 +11,7 @@ namespace MasterMS.Areas.Master.Interface
     public interface IOrgStructureMaster
     {
         public Result<DataTable> FetchKeycloakParentRoleMasterData(List<OrgStructureModel> OrgStructData);
-
-        //public Result<DataTable> CreateUserDomainOrgStructure(List<OrgStructureModel> OrgStructData);
+        public Result<DataTable> CreateUserOrgStructure(List<OrgStructureModel> OrgStructData);
+        public Result<DataTable> UpdateUserOrgStructure(List<OrgStructureModel> OrgStructData);
     }
 }
