@@ -158,7 +158,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             string authToken = Request.Headers["authToken"].ToString();
             string refreshTokens = Request.Headers["refreshToken"].ToString();
             string dt = _ClientConfigurationService.CreateUser(userModel, authToken, refreshTokens);
-            if (dt != null)
+            if (dt == null)
             {
                 return new JsonResult(HttpStatusCode.InternalServerError);
             }

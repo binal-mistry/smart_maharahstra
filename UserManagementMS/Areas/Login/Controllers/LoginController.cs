@@ -52,6 +52,7 @@ namespace UserManagementMS.Areas.Login.Controllers
         [HttpPost, Route("Login")]
         public IActionResult LoginWithIDAM([FromBody] LoginModel user)
         {
+            user.email = user.UserName;
             var jString = JsonConvert.SerializeObject(user);
 
             string operation = null;
@@ -92,7 +93,7 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                 //var landingpageInfo = GetLandingpageData(tokenParams.sub);
 
-                                var ModuleInfo = GetModuleData();
+                                //var ModuleInfo = GetModuleData();
 
                                 if (userInfo.userId != 0)
                                 {
@@ -100,26 +101,26 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                     //var latlongdetails = GetLatLongDetails(userInfo.userId);
 
-                                    var responsesystemid = GetClientsystemmappingListByClient(userInfo.clientId);
-                                    var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
-                                    List<Clientsystemmapping> lstAddedsystem = JsonConvert.DeserializeObject<List<Clientsystemmapping>>(responsesystemid.Data);
+                                    //var responsesystemid = GetClientsystemmappingListByClient(userInfo.clientId);
+                                    //var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
+                                    //List<Clientsystemmapping> lstAddedsystem = JsonConvert.DeserializeObject<List<Clientsystemmapping>>(responsesystemid.Data);
 
-                                    var masterMenuResultstring = new Result<string>();
-                                    var avlsMenuResultstring = new Result<string>();
-                                    var pnsMenuResultstring = new Result<string>();
+                                    //var masterMenuResultstring = new Result<string>();
+                                    //var avlsMenuResultstring = new Result<string>();
+                                    //var pnsMenuResultstring = new Result<string>();
 
-                                    //Get Menu List assigned to user from IDAM
-                                    for (int i = 0; i < lstAddedsystem.Count; i++)
-                                    {
-                                        if (lstAddedsystem[i].clientname == tokenParams.client_id && user.UserName != "bmtcsuperadmin")
-                                            masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                        else if (lstAddedsystem[i].clientname == "Smart_Maharashtra" && user.UserName == "Smartmaharashtra_admin")
-                                            masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                        else if (lstAddedsystem[i].clientname == "AVLS")
-                                            avlsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                        else if (lstAddedsystem[i].clientname == "PNS")
-                                            pnsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                    }
+                                    ////Get Menu List assigned to user from IDAM
+                                    //for (int i = 0; i < lstAddedsystem.Count; i++)
+                                    //{
+                                    //    if (lstAddedsystem[i].clientname == tokenParams.client_id && user.UserName != "bmtcsuperadmin")
+                                    //        masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
+                                    //    else if (lstAddedsystem[i].clientname == "Smart_Maharashtra" && user.UserName == "Smartmaharashtra_admin")
+                                    //        masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
+                                    //    else if (lstAddedsystem[i].clientname == "AVLS")
+                                    //        avlsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
+                                    //    else if (lstAddedsystem[i].clientname == "PNS")
+                                    //        pnsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
+                                    //}
 
                                     //Get Role for ELK role wise logs : START
                                     string masterRole = "";
@@ -155,20 +156,20 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                         //latlongdetails = JsonConvert.SerializeObject(latlongdetails),
                                         latlongdetails = JsonConvert.SerializeObject(null),
-                                        userMenu = masterMenuResultstring?.Data ?? "[]",
-                                        avlsMenu = avlsMenuResultstring?.Data ?? "[]",
-                                        pnsMenu = pnsMenuResultstring?.Data ?? "[]",
+                                        //userMenu = masterMenuResultstring?.Data ?? "[]",
+                                        //avlsMenu = avlsMenuResultstring?.Data ?? "[]",
+                                        //pnsMenu = pnsMenuResultstring?.Data ?? "[]",
                                         systemId = tokenParams.client_id,
                                         userInfo.clientId,
                                         standardDateFormat = "dd/MM/yyyy HH:mm:ss",
-                                        login_srno = login_srno.Result,
+                                        //login_srno = login_srno.Result,
                                         loginusername = userInfo.loginusername,
                                         rsdx,
-                                        logid = login_srno.Result.ToString(),
+                                        //logid = login_srno.Result.ToString(),
                                         masterrole = masterRole,
                                         //landingpageInfo,
                                         //ModuleInfo = ModuleInfo
-                                        ModuleInfo = masterMenuResultstring,
+                                        //ModuleInfo = masterMenuResultstring,
                                         //ModuleInfo = ModuleInfo,
                                         userInfo.employeecode,
                                         logindatetime = userInfo.logindatetime,
@@ -408,16 +409,16 @@ namespace UserManagementMS.Areas.Login.Controllers
             param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(baseRepository.PrepareCommand("@p_idamuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, idamUserId));
 
-            var resultList = baseRepository.ExecuteDataTableResult("master.fngetuserinfofromidamuserid_nmdc", param);
+            var resultList = baseRepository.ExecuteDataTableResult("usermanagement.fngetuserinfofromidamuser", param);
 
             if (resultList.IsSuccess && resultList.Data != null)
             {
                 loggedInUser.isClientAdmin = Convert.ToBoolean(resultList.Data.Rows[0]["isclientadmin"]);
-                loggedInUser.userId = Convert.ToInt32(resultList.Data.Rows[0]["userid"]);
+                loggedInUser.userId = Convert.ToInt32(resultList.Data.Rows[0]["user_entity_master_id"]);
                 loggedInUser.clientId = Convert.ToInt32(resultList.Data.Rows[0]["clientid"]);
                 loggedInUser.loginusername = Convert.ToString(resultList.Data.Rows[0]["loginusername"]);
-                loggedInUser.firstName = Convert.ToString(resultList.Data.Rows[0]["firstname"]);
-                loggedInUser.lastName = Convert.ToString(resultList.Data.Rows[0]["lastname"]);
+                loggedInUser.firstName = Convert.ToString(resultList.Data.Rows[0]["first_name"]);
+                loggedInUser.lastName = Convert.ToString(resultList.Data.Rows[0]["last_name"]);
                 //loggedInUser.employeecode = Convert.ToString(resultList.Data.Rows[0]["employeecode"]);
                 //loggedInUser.orgid = Convert.ToInt32(resultList.Data.Rows[0]["orgid"]);
                 //loggedInUser.orgids = Convert.ToString(resultList.Data.Rows[0]["orgids"]);

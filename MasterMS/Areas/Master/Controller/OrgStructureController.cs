@@ -16,6 +16,7 @@ namespace MasterMS.Areas.Master.Controller
 {
     [Route("api/[controller]")]
     [ApiController]
+    //[CustomeAuthorization]
     public class OrgStructureController : ControllerBase
     {
         private readonly IBaseRepository baseRepository = new BaseRepository();
@@ -125,6 +126,48 @@ namespace MasterMS.Areas.Master.Controller
         }
         #endregion
 
+        #region Create User Domain OrgStructure Mapping
+        /// <summary>
+        /// Create User Domain OrgStructure Mapping
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : POST
+        /// 
+        ///    URL : */api/UserManagement/CreateUserDomainOrgStructure
+        ///    
+        ///    Sample Request Body : 
+        ///   {"userid" : "test4",  "domainlist": [{ "domainid": 1, "orgidlist" : [1,2,3] },{ "domainid": 2,   "orgidlist" : [5,6,7]}]}
+        ///        
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpPost, Route("CreateUserOrgStructure")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult CreateUserOrgStructure([FromBody] List<OrgStructureModel> userDomainOrgModel)
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = "CreateUserOrgStructure";
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IOrgStructureMaster.CreateUserOrgStructure(userDomainOrgModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return new JsonResult(resultList);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
         #endregion
     }
 }

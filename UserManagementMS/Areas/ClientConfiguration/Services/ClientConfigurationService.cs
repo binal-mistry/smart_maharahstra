@@ -1649,10 +1649,10 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         email_constraint = userModel.Email,
                         email_verified = false,
                         enabled = true,
-                        federation_link = null,
+                        federation_link = "",
                         first_name = userModel.firstName,
                         last_name = userModel.lastName,
-                        realm_id = userModel.idam_realmid,
+                        realm_id = userModel.realmName,
                         username = userModel.username,
                     };
                     var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
