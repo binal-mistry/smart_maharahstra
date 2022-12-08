@@ -8,7 +8,7 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOAPIModel
     {
         public int check { get; set; }
-        public int UserId { get; set; }
+        public string UserId { get; set; }
 
         public string CBOUniqueCode { get; set; }
         public int CBOMasterTypeId { get; set; }
