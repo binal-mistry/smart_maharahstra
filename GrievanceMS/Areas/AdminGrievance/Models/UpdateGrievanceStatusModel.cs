@@ -14,6 +14,6 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public int DistrictId { get; set; }
         public string Remarks { get; set; }
         public string Attachment { get; set; }
-        public int? ExpertUserId { get; set; }
+        public string ExpertUserId { get; set; }
     }
 }

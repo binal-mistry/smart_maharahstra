@@ -100,8 +100,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 if(obj.DistrictId != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
 
-                if (obj.ExpertUserId != 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_expertuserid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ExpertUserId));
+                if (!string.IsNullOrEmpty(obj.ExpertUserId))
+                    param.Add(_baseRepository.PrepareCommand("@p_expertuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExpertUserId));
 
                 if (!string.IsNullOrEmpty(obj.Attachment))
                     param.Add(_baseRepository.PrepareCommand("@p_attachments", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachment));

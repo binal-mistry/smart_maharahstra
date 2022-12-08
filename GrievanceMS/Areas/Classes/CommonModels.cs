@@ -15,6 +15,7 @@ namespace GrievanceMS.Areas.Classes
             public int? districtid { get; set; }
             public int? talukaid { get; set; }
             public int? villageid { get; set; }
+            public int? grievanceid { get; set; }
         }
         
         public class CommonGetListModel
@@ -27,7 +28,7 @@ namespace GrievanceMS.Areas.Classes
         public class OTPVerificationModel
         {
             public int check { get; set; }
-            public int userid { get; set; }
+            public string userid { get; set; }
             public string mobileno { get; set; }
             public string emailid { get; set; }
             public int otpcode { get; set; }
