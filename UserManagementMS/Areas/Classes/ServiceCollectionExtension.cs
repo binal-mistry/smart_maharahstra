@@ -3,11 +3,10 @@ using Microsoft.Extensions.Configuration;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Business.Services.Repository;
-using MasterMS.Areas.Shared.Models;
-using MasterMS.Areas.Shared.Services;
-
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.ClientConfiguration.Services;
+using UserManagementMS.Areas.Shared;
+using UserManagementMS.Areas.Shared.Models;
 //using NMDC.Business.Services.Repository.TPMS;
 
 namespace Microsoft.Extensions.DependencyInjection
@@ -22,14 +21,15 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddSingleton<ICustomLogger, ELKLogger>();
 
             //For accessing Keycloak IDM APIs
-            services.AddScoped<IClientConfigurationService, ClientConfigurationService>();           
-
-            services.AddTransient<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
+            services.AddScoped<IClientConfigurationService, ClientConfigurationService>();            
+            services.AddSingleton<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
 
             services.AddSingleton<IResultListDI, ResultListDI>();
-            services.AddTransient<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
+            //services.AddSingleton<IResultListDI, ResultListDI>();
+            services.AddSingleton<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
             services.AddTransient<IBaseRepository, BaseRepository>();
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
+            services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
             return services;
         }
     }

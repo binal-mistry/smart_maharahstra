@@ -172,7 +172,7 @@ namespace IdentityManagementAPIs.Controllers
                         }
                         else
                         {
-                            userID = ISDataAccess.FetchUserID(Username, realmname, true);
+                            userID = ISDataAccess.FetchUserID(Username, realmname, false);
                         }
 
                         // Fetch details from database
@@ -181,7 +181,7 @@ namespace IdentityManagementAPIs.Controllers
 
                         if (eSuccessResponse == Responses.Success)
                         {
-                            List<UserFetch> lstDetails = JsonConvert.DeserializeObject<List<UserFetch>>(userDetails, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore});
+                            List<UserFetch> lstDetails = JsonConvert.DeserializeObject<List<UserFetch>>(userDetails, new JsonSerializerSettings() { NullValueHandling = NullValueHandling.Ignore });
 
                             if (lstDetails == null || lstDetails.Count == 0)
                                 Response.StatusCode = (int)HttpStatusCode.NotFound;
@@ -247,7 +247,7 @@ namespace IdentityManagementAPIs.Controllers
                         else
                         {
                             realmname = realmname.Replace("realmname=", "");
-                            tokenData.realm_name = realmname; 
+                            tokenData.realm_name = realmname;
                         }
 
                         HttpStatusCode responseCode;
@@ -268,9 +268,9 @@ namespace IdentityManagementAPIs.Controllers
                             (userData.ClientRoles != null && userData.ClientRoles.Count > 0))
                         {
                             // Assign user roles 
-                                
+
                             //apiObject.CreateUserRoleMapping(userData.Id, id, tokenData.realm_name, lstMappings, accessToken);
-                                
+
                             responseCode = AssignRole(userData.ClientRoles, userData.Id, realmname, accessToken);
                         }
 
@@ -317,7 +317,7 @@ namespace IdentityManagementAPIs.Controllers
                     else
                     {
                         // Call the API to update user
-                        if(string.IsNullOrEmpty(realmname))
+                        if (string.IsNullOrEmpty(realmname))
                         {
                             TokenParameters tokenData = apiObject.ParseToken(accessToken);
                             realmname = tokenData.realm_name;
@@ -338,7 +338,7 @@ namespace IdentityManagementAPIs.Controllers
             return null;
         }
 
-        private HttpStatusCode AssignRole(Dictionary<string, List<string>> ClientRoles, string userDataid, string realmname, string accessToken) 
+        private HttpStatusCode AssignRole(Dictionary<string, List<string>> ClientRoles, string userDataid, string realmname, string accessToken)
         {
             HttpStatusCode responseCode = new HttpStatusCode();
 
@@ -363,13 +363,13 @@ namespace IdentityManagementAPIs.Controllers
             return responseCode;
         }
 
-        private HttpStatusCode DeleteRole(TokenParameters tokenData, UserDetails userData,  string accessToken)
+        private HttpStatusCode DeleteRole(TokenParameters tokenData, UserDetails userData, string accessToken)
         {
             HttpStatusCode responseCode = new HttpStatusCode();
 
             Responses eSuccessResponse;
             List<UserFetch> lstDetails = null;
-            
+
             // Fatch UserPrevious ClientRole from DataBase
             string userDetails = ISDataAccess.FetchUsers(tokenData.realm_name, out eSuccessResponse);
 
@@ -404,10 +404,10 @@ namespace IdentityManagementAPIs.Controllers
                     }
 
                 }
-             
+
             }
             return responseCode;
-       
+
         }
-}
+    }
 }

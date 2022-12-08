@@ -27,14 +27,17 @@ namespace UserManagementMS.Areas.Login.Controllers
         string page = "UserManagement";
         private readonly IBaseRepository baseRepository = new BaseRepository();
         public readonly IHttpClientFactory _httpClientFactory;
+        private readonly IUserEntityMaster _IUserEntityMaster;
         public HttpClient _httpClient;
         string IPAddress = string.Empty;
 
-        public UserManagementController(ICustomLogger customLogger, IClientConfigurationService ClientConfigurationService, IHttpClientFactory factory)
+        public UserManagementController(ICustomLogger customLogger, IClientConfigurationService ClientConfigurationService, IUserEntityMaster iuserEntityMaster, IHttpClientFactory factory)
         {
             _customLogger = customLogger;
             _ClientConfigurationService = ClientConfigurationService;
+            _IUserEntityMaster = iuserEntityMaster;
             _httpClientFactory = factory;
+
         }
 
 

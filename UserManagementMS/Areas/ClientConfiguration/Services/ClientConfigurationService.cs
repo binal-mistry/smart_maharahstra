@@ -21,7 +21,6 @@ using System.Web.Http.Results;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.ClientConfiguration.Model;
-using UserManagementMS.Areas.Login.Model;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
 using UserManagementMS.Areas.Shared;
@@ -35,11 +34,17 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
         public HttpClient _httpClient;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         private readonly string _baseMasterUrl = Constant.siteConfiguration.MasterAPIUrl;
+        private readonly INpgRepository _baseRepository;
+        private readonly IResultListDI _resultListDI;
+        //private readonly IUserEntityMaster _IUserEntityMaster;
         ICustomLogger _customLogger;
-        public ClientConfigurationService(ICustomLogger customLogger, IHttpClientFactory factory)
+        public ClientConfigurationService(ICustomLogger customLogger, IHttpClientFactory factory, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
             _httpClientFactory = factory;
             _customLogger = customLogger;
+            //_IUserEntityMaster = IUserEntityMaster;
+            _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
+            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
 
         }
 
@@ -1655,8 +1660,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         realm_id = userModel.realmName,
                         username = userModel.username,
                     };
-                    var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
-                    var CreateUserMasterUrl = _baseMasterUrl + "UserEntityMaster/AddUserMasterData";
+                    //var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                    //var CreateUserMasterUrl = _baseMasterUrl + "UserEntityMaster/AddUserMasterData";
                     if (UserResponse.IsSuccessStatusCode)
                     {
 
@@ -1674,21 +1679,40 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             HttpResponseMessage UserMenuResponse = createUserMenuMapping.PostAsync(UserMenuMappingAPIUrl, httpUserMenuContent).Result;
 
                         }
-                        using (HttpClient createRoleMaster = new HttpClient())
-                        {
-                            createUser.DefaultRequestHeaders.Accept.Clear();
-                            createUser.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                            createUser.DefaultRequestHeaders.Add("authToken", authToken);
-                            createUser.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
-                            HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
-                            //Pass access token as authentication parameter .                                                       
-                            HttpResponseMessage roleMasterResponse = createUser.PostAsync(CreateUserMasterUrl, httpRoleMasterContent).Result;
-                            if (roleMasterResponse.IsSuccessStatusCode)
-                            {
-                                string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
-                            }
-                        }
+                        var param = new List<NpgsqlParameter>();
+
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param.Add(_baseRepository.PrepareCommand("@p_user_entity_master_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                        param.Add(_baseRepository.PrepareCommand("@p_user_entity_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.user_entity_id));
+                        param.Add(_baseRepository.PrepareCommand("@p_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.role_id));
+                        param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.email));
+                        param.Add(_baseRepository.PrepareCommand("@p_email_constraint", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.email_constraint));
+                        param.Add(_baseRepository.PrepareCommand("@p_email_verified", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.email_verified));
+                        param.Add(_baseRepository.PrepareCommand("@p_enabled", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.enabled));
+                        param.Add(_baseRepository.PrepareCommand("@p_federation_link", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.federation_link));
+                        param.Add(_baseRepository.PrepareCommand("@p_first_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.first_name));
+                        param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.last_name));
+                        param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.realm_id));
+                        param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.username));
+
+                        var resultList = _resultListDI.InsertUpdateResult("usermanagement.usermastercrud_v1", param);
+                        //using (HttpClient createUserMaster = new HttpClient())
+                        //{
+                        //    createUserMaster.DefaultRequestHeaders.Accept.Clear();
+                        //    createUserMaster.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        //    createUserMaster.DefaultRequestHeaders.Add("authToken", authToken);
+                        //    createUserMaster.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                        //    HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                        //    //Pass access token as authentication parameter .                                                       
+                        //    HttpResponseMessage roleMasterResponse = createUserMaster.PostAsync(CreateUserMasterUrl, httpRoleMasterContent).Result;
+                        //    if (roleMasterResponse.IsSuccessStatusCode)
+                        //    {
+                        //        string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                        //    }
+                        //}
                         return UserResponse.Content.ReadAsStringAsync().Result;
 
                     }
