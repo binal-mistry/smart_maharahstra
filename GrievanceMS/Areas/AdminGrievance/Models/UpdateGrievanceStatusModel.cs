@@ -8,10 +8,12 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
     public class UpdateGrievanceStatusModel
     {
         public int check { get; set; }
-        public int userid { get; set; }
-        public int grievanceid { get; set; }
-        public int statusid { get; set; }
-        public string remarks { get; set; }
-        public string attachments { get; set; }
+        public string UserId { get; set; }
+        public int GrievanceID { get; set; }
+        public int StatusId { get; set; }
+        public int DistrictId { get; set; }
+        public string Remarks { get; set; }
+        public string Attachment { get; set; }
+        public string ExpertUserId { get; set; }
     }
 }

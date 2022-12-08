@@ -25,9 +25,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlertNotificationsSenderSer
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LoggingAPIs", "LoggingAPIs\LoggingAPIs.csproj", "{7B2EBFA8-A9A0-40CC-B911-686B39F8A62B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UserManagementMS", "UserManagementMS\UserManagementMS.csproj", "{E9086C0E-0724-44CA-B5B3-76288FB30F71}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UserManagementMS", "UserManagementMS\UserManagementMS.csproj", "{E9086C0E-0724-44CA-B5B3-76288FB30F71}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrievanceMS", "GrievanceMS\GrievanceMS.csproj", "{410933C6-FAB2-47DD-84FC-7B0790CE2336}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GrievanceMS", "GrievanceMS\GrievanceMS.csproj", "{410933C6-FAB2-47DD-84FC-7B0790CE2336}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CBOModule", "CBOModule\CBOModule.csproj", "{211709C3-5B62-485F-A26B-021D2FF8A20F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -79,6 +81,10 @@ Global
 		{410933C6-FAB2-47DD-84FC-7B0790CE2336}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{410933C6-FAB2-47DD-84FC-7B0790CE2336}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{410933C6-FAB2-47DD-84FC-7B0790CE2336}.Release|Any CPU.Build.0 = Release|Any CPU
+		{211709C3-5B62-485F-A26B-021D2FF8A20F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{211709C3-5B62-485F-A26B-021D2FF8A20F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{211709C3-5B62-485F-A26B-021D2FF8A20F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{211709C3-5B62-485F-A26B-021D2FF8A20F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
