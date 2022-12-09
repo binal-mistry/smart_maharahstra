@@ -15,3 +15,4 @@ D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netco
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.csproj.CoreCompileInputs.cache
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.dll
 D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.pdb
+D:\Jay\TFS\Smart_Maharashtra\Smart_Maharashtra_Backend\KibanaLog\obj\Debug\netcoreapp3.1\KibanaLog.csproj.AssemblyReference.cache
