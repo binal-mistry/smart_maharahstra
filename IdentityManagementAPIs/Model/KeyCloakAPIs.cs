@@ -967,6 +967,8 @@ namespace IdentityManagementAPIs.Model
             }
             catch (Exception ex)
             {
+                Console.WriteLine("---Inside GetAccessToken Exception Message---:::", ex.Message);
+                Console.WriteLine("---Inside GetAccessToken StackTrace Message---:::", ex.StackTrace);
                 LogError(ex, MethodBase.GetCurrentMethod().Name);
                 tokenResponse.Message = "GetAccessToken Exception";
                 tokenResponse.StatusCode = HttpStatusCode.BadRequest;

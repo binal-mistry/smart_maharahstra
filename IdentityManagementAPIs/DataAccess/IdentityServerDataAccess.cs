@@ -613,6 +613,8 @@ namespace IdentityManagementAPIs.DataAccess
                 }
                 catch (Exception ex)
                 {
+                    Console.WriteLine("---Inside FetchUserID Exception Message---:::", ex.Message);
+                    Console.WriteLine("---Inside FetchUserID Exception StackTrace---:::", ex.StackTrace);
                     ex.Message.ToString();
                 }
             }
@@ -925,6 +927,8 @@ namespace IdentityManagementAPIs.DataAccess
                 }
                 catch (Exception ex)
                 {
+                    Console.WriteLine("---Inside FetchRealmClientDetails Exception Message---:::", ex.Message);
+                    Console.WriteLine("---Inside FetchRealmClientDetails Exception StackTrace---:::", ex.StackTrace);
                     ex.Message.ToString();
                     response = HttpStatusCode.InternalServerError;
                     return null;

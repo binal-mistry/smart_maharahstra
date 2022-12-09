@@ -95,7 +95,7 @@ namespace IdentityManagementAPIs.Controllers
         [HttpPost]
         public TokenResponse ValidateUserfromEmail(LoginDetails userDetails)
         {
-            //try
+            try
             {
                 // Fetch client details from database of given user's email address
                 HttpStatusCode getResponse;
@@ -173,11 +173,13 @@ namespace IdentityManagementAPIs.Controllers
                     Response.StatusCode = (int)getResponse;
                 }
             }
-            //catch (Exception ex)
-            //{
-            //    apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
-            //    Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-            //}
+            catch (Exception ex)
+            {
+                Console.WriteLine("---Inside ValidateUserfromEmail Exception Message---:::", ex.Message);
+                Console.WriteLine("---Inside ValidateUserfromEmail Exception StackTrace---:::", ex.StackTrace);
+                //apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
+                //Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            }
             return null;
         }
 
