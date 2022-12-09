@@ -170,6 +170,7 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
+
         #endregion
 
         #region Create User Domain OrgStructure Mapping
