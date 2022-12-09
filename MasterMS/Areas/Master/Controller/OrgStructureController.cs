@@ -51,11 +51,11 @@ namespace MasterMS.Areas.Master.Controller
         /// <response code="200">OK</response>
         /// <response code="400">Bad Request</response>
         /// <response code="500">Internal Server Error</response>
-        [HttpGet, Route("GetUserDomainOrgStructure")]
+        [HttpGet, Route("GetOrgStructure")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult GetUserDomainOrgStructure(int clientid, string domainid)
+        public IActionResult GetOrgStructure(int clientid)
         {
             //bool status;
 
@@ -65,29 +65,29 @@ namespace MasterMS.Areas.Master.Controller
             //  Response.StatusCode = (int)HttpStatusCode.InternalServerError;
             //}
 
-            bool status;
+            //bool status;
             string orgStructureJson = null;
-            var domainList = domainid.Split(",");
+            //var domainList = domainid.Split(",");
             DataTable DomainsDataTableList = new DataTable();
 
-            foreach (var item in domainList)
+            //foreach (var item in domainList)
+            //{
+
+
+            //}
+
+            List<OrgStructureModel> OrgStructData = new List<OrgStructureModel>();
+            OrgStructData.Add(new OrgStructureModel() { clientid = clientid, domainid = 0 });
+
+            var dt = _IOrgStructureMaster.GetOrgStructure(OrgStructData);
+            if (dt.Data.Rows.Count != 0)
             {
-                List<OrgStructureModel> OrgStructData = new List<OrgStructureModel>();
-                OrgStructData.Add(new OrgStructureModel() { clientid = clientid, domainid = Convert.ToInt32(item) });
-
-                var dt = _IOrgStructureMaster.FetchKeycloakParentRoleMasterData(OrgStructData);
-                if (dt.Data.Rows.Count != 0)
+                DataRow[] dr = dt.Data.Select(string.Format("recordexist ='{0}' ", 0));
+                if (dr.Length > 0)
                 {
-                    DataRow[] dr = dt.Data.Select(string.Format("recordexist ='{0}' ", 0));
-                    if (dr.Length > 0)
-                    {
-                        DomainsDataTableList.Merge(dt.Data);
-                    }
+                    DomainsDataTableList.Merge(dt.Data);
                 }
-
-
             }
-
 
 
             //DataTable dt = OSMDA.GetorganizationStructureMaster(OrgStructData, out status);
@@ -126,6 +126,52 @@ namespace MasterMS.Areas.Master.Controller
         }
         #endregion
 
+        #region Get User OrgStructure Mapping by userid
+        /// <summary>
+        /// Gets User OrgStructure Mapping.
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : GET
+        /// 
+        ///    URL : */api/UserManagement/GetUserOrgStructure
+        ///    
+        ///    Sample Request Header : 
+        ///    
+        ///    
+        ///         api/UserManagement/GetUserOrgStructure?userid=test1
+        ///    
+        ///
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpGet, Route("GetUserOrgStructure")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult GetUserOrgStructure(string userid)
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = "GetUserOrgStructure";
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IOrgStructureMaster.GetUserOrgStructure(userid);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return new JsonResult(resultList);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
+
         #region Create User Domain OrgStructure Mapping
         /// <summary>
         /// Create User Domain OrgStructure Mapping
@@ -146,7 +192,7 @@ namespace MasterMS.Areas.Master.Controller
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public IActionResult CreateUserOrgStructure([FromBody] List<OrgStructureModel> userDomainOrgModel)
+        public IActionResult CreateUserOrgStructure([FromBody] UserDomainOrgModel userDomainOrgModel)
         {
             //var jString = JsonConvert.SerializeObject();
             string operation = "CreateUserOrgStructure";
@@ -159,6 +205,49 @@ namespace MasterMS.Areas.Master.Controller
                     return new JsonResult(resultList);
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
+
+        #region Update User Domain OrgStructure Mapping
+        /// <summary>
+        /// Update User Domain OrgStructure Mapping
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : POST
+        /// 
+        ///    URL : */api/UserManagement/UpdateUserDomainOrgStructure
+        ///    
+        ///    Sample Request Body : 
+        ///   {"userid" : "test4",  "domainlist": [{ "domainid": 1, "orgidlist" : [1,2,3] },{ "domainid": 2,   "orgidlist" : [5,6,7]}]}
+        ///        
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpPost, Route("UpdateUserOrgStructure")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult UpdateUserOrgStructure([FromBody] UserDomainOrgModel userDomainOrgModel)
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = "UpdateUserOrgStructure";
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IOrgStructureMaster.UpdateUserOrgStructure(userDomainOrgModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return new JsonResult(resultList);
+                }
+                return Ok(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
