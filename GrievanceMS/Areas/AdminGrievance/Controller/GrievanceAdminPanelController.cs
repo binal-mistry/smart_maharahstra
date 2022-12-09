@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using GrievanceMS.Areas.AdminGrievance.Interface;
 using GrievanceMS.Areas.AdminGrievance.Models;
+using GrievanceMS.Areas.GrievanceLodgeStatus.Interface;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
@@ -21,13 +22,15 @@ namespace GrievanceMS.Areas.AdminGrievance.Controller
         //Created by Maharshi on 17-11-2022
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly IGrievanceAdminPanel _IGrievanceAdminPanel;
+        private readonly ILodgeGrievanceStatus _ILodgeGrievanceStatus;
         ICustomLogger _customLogger;
         string page = "Grievance Admin Panel";
 
-        public GrievanceAdminPanelController(ICustomLogger customLogger, IGrievanceAdminPanel grievanceAdminPanel)
+        public GrievanceAdminPanelController(ICustomLogger customLogger, IGrievanceAdminPanel grievanceAdminPanel, ILodgeGrievanceStatus ilodgeGrievanceStatus)
         {
             _customLogger = customLogger;
             _IGrievanceAdminPanel = grievanceAdminPanel;
+            _ILodgeGrievanceStatus = ilodgeGrievanceStatus;
         }
 
         [HttpPost, Route("GetAssignedGrievanceList")]
