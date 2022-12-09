@@ -95,11 +95,13 @@ namespace IdentityManagementAPIs.Controllers
         [HttpPost]
         public TokenResponse ValidateUserfromEmail(LoginDetails userDetails)
         {
-            try
+            //try
             {
                 // Fetch client details from database of given user's email address
                 HttpStatusCode getResponse;
                 string clientDetails = ISDataAccess.FetchRealmClientDetails(userDetails.Email, out getResponse);
+
+                Console.WriteLine("Inside ValidateUserfromEmail");
 
                 if (!string.IsNullOrEmpty(clientDetails) && getResponse == HttpStatusCode.OK)
                 {
@@ -171,11 +173,11 @@ namespace IdentityManagementAPIs.Controllers
                     Response.StatusCode = (int)getResponse;
                 }
             }
-            catch (Exception ex)
-            {
-                apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
-                Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-            }
+            //catch (Exception ex)
+            //{
+            //    apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
+            //    Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            //}
             return null;
         }
 
