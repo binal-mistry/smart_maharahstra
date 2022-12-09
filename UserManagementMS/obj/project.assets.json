@@ -11792,27 +11792,44 @@
     ]
   },
   "packageFolders": {
+<<<<<<< HEAD
     "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\": {},
+=======
+    "C:\\Users\\mihir.chauhan\\.nuget\\packages\\": {},
+>>>>>>> master
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
+<<<<<<< HEAD
       "projectUniqueName": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
       "projectName": "UserManagementMS",
       "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
       "packagesPath": "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\",
       "outputPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\obj\\",
+=======
+      "projectUniqueName": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
+      "projectName": "UserManagementMS",
+      "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
+      "packagesPath": "C:\\Users\\mihir.chauhan\\.nuget\\packages\\",
+      "outputPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\obj\\",
+>>>>>>> master
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\",
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
+<<<<<<< HEAD
         "C:\\Users\\jaykumar.chandarana\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+=======
+        "C:\\Users\\mihir.chauhan\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+>>>>>>> master
       ],
       "originalTargetFrameworks": [
         "netcoreapp3.1"
@@ -11825,6 +11842,7 @@
         "netcoreapp3.1": {
           "targetAlias": "netcoreapp3.1",
           "projectReferences": {
+<<<<<<< HEAD
             "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj": {
               "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj"
             },
@@ -11833,6 +11851,16 @@
             },
             "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
               "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
+=======
+            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj": {
+              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj"
+            },
+            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
+            },
+            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
+              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
+>>>>>>> master
             }
           }
         }
@@ -11870,7 +11898,11 @@
             "privateAssets": "all"
           }
         },
+<<<<<<< HEAD
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.403\\RuntimeIdentifierGraph.json"
+=======
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.414\\RuntimeIdentifierGraph.json"
+>>>>>>> master
       }
     }
   },

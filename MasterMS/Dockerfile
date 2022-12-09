@@ -2,10 +2,10 @@
 
 FROM mcr.microsoft.com/dotnet/aspnet:3.1 AS base
 WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+EXPOSE 5005
+ENV ASPNETCORE_URLS=http://*:5005
 
-FROM mcr.microsoft.com/dotnet/sdk:3.1 AS build
+FROM mcr.microsoft.com/dotnet/core/sdk:3.1-buster AS build
 WORKDIR /src
 COPY ["MasterMS/MasterMS.csproj", "MasterMS/"]
 RUN dotnet restore "MasterMS/MasterMS.csproj"
