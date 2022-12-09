@@ -69,6 +69,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             var resultList = new Result<string>();
             try
             {
+                Console.WriteLine("---inside FetchRealmFromUsername");
                 var response = CallGetAsyncAPI0<object>("api/Identity/FetchRealmFromUsername?username=" + userName.ToLower());
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
@@ -82,6 +83,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             }
             catch (Exception ex)
             {
+                Console.WriteLine("---Inside LoginWithIDAM" + ex.Message);
+                Console.WriteLine("---Inside LoginWithIDAM" + ex.StackTrace);
                 _customLogger.Errorlog("FetchRealmFromUsername", ex.StackTrace.ToString(), ex.Message.ToString(), "CallGetAsyncAPI0", JsonConvert.SerializeObject(ex.ToString()));
 
             }
@@ -949,19 +952,30 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
 
         private HttpResponseMessage CallGetAsyncAPI0<T>(string APIUrl)
         {
-            HttpClient h = _httpClientFactory.CreateClient();
-            h.BaseAddress = new Uri(_baseUrl);
-            h.DefaultRequestHeaders.Accept.Clear();
-            //_httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accesstoken);
-            h.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            var response = h.GetAsync(APIUrl).Result;
-            //using (var sread = new StreamReader(response))
-            //using (var jsonText = new JsonTextReader(sread))
-            //{
-            //    var serialiser = new JsonSerializer();
-            //    return serialiser.Deserialize<T>(jsonText);
-            //}
-            return response;
+            try
+            {
+                Console.WriteLine("---inside HttpResponseMessage");
+
+                HttpClient h = _httpClientFactory.CreateClient();
+                h.BaseAddress = new Uri(_baseUrl);
+                h.DefaultRequestHeaders.Accept.Clear();
+                //_httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accesstoken);
+                h.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                var response = h.GetAsync(APIUrl).Result;
+                //using (var sread = new StreamReader(response))
+                //using (var jsonText = new JsonTextReader(sread))
+                //{
+                //    var serialiser = new JsonSerializer();
+                //    return serialiser.Deserialize<T>(jsonText);
+                //}
+                return response;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("---inside HttpResponseMessage" + ex.Message);
+                Console.WriteLine("---inside HttpResponseMessage StackTrace:" + ex.StackTrace);
+            }
+            return null;
         }
 
         //public Task<Result<string>> SaveRoleMenu(List<Userroleassignment> rolelist, string authToken)

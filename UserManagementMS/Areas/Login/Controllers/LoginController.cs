@@ -63,6 +63,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             {
                 if (user != null)
                 {
+                    Console.WriteLine("---Inside LoginWithIDAM");
                     var userRealmDataJson = _ClientConfigurationService.FetchRealmFromUsername(user.UserName);
                     if (userRealmDataJson.IsSuccess)
                     {
@@ -403,29 +404,37 @@ namespace UserManagementMS.Areas.Login.Controllers
         private LoggedInUserModel GetUserId(string idamUserId)
         {
             LoggedInUserModel loggedInUser = new LoggedInUserModel();
-            var param = new List<NpgsqlParameter>();
-
-            param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(baseRepository.PrepareCommand("@p_idamuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, idamUserId));
-
-            var resultList = baseRepository.ExecuteDataTableResult("usermanagement.fngetuserinfofromidamuser", param);
-
-            if (resultList.IsSuccess && resultList.Data != null)
+            try
             {
-                loggedInUser.isClientAdmin = Convert.ToBoolean(resultList.Data.Rows[0]["isclientadmin"]);
-                loggedInUser.userId = Convert.ToInt32(resultList.Data.Rows[0]["user_entity_master_id"]);
-                loggedInUser.clientId = Convert.ToInt32(resultList.Data.Rows[0]["clientid"]);
-                loggedInUser.loginusername = Convert.ToString(resultList.Data.Rows[0]["loginusername"]);
-                loggedInUser.firstName = Convert.ToString(resultList.Data.Rows[0]["first_name"]);
-                loggedInUser.lastName = Convert.ToString(resultList.Data.Rows[0]["last_name"]);
-                //loggedInUser.employeecode = Convert.ToString(resultList.Data.Rows[0]["employeecode"]);
-                //loggedInUser.orgid = Convert.ToInt32(resultList.Data.Rows[0]["orgid"]);
-                //loggedInUser.orgids = Convert.ToString(resultList.Data.Rows[0]["orgids"]);
-                //loggedInUser.logindatetime = Convert.ToString(resultList.Data.Rows[0]["logindatetime"]);
-                //loggedInUser.staffid = Convert.ToInt32(resultList.Data.Rows[0]["staffid"]);
-            }
 
+                var param = new List<NpgsqlParameter>();
+
+                param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(baseRepository.PrepareCommand("@p_idamuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, idamUserId));
+
+                var resultList = baseRepository.ExecuteDataTableResult("usermanagement.fngetuserinfofromidamuser", param);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    loggedInUser.isClientAdmin = Convert.ToBoolean(resultList.Data.Rows[0]["isclientadmin"]);
+                    loggedInUser.userId = Convert.ToInt32(resultList.Data.Rows[0]["user_entity_master_id"]);
+                    loggedInUser.clientId = Convert.ToInt32(resultList.Data.Rows[0]["clientid"]);
+                    loggedInUser.loginusername = Convert.ToString(resultList.Data.Rows[0]["loginusername"]);
+                    loggedInUser.firstName = Convert.ToString(resultList.Data.Rows[0]["first_name"]);
+                    loggedInUser.lastName = Convert.ToString(resultList.Data.Rows[0]["last_name"]);
+                    //loggedInUser.employeecode = Convert.ToString(resultList.Data.Rows[0]["employeecode"]);
+                    //loggedInUser.orgid = Convert.ToInt32(resultList.Data.Rows[0]["orgid"]);
+                    //loggedInUser.orgids = Convert.ToString(resultList.Data.Rows[0]["orgids"]);
+                    //loggedInUser.logindatetime = Convert.ToString(resultList.Data.Rows[0]["logindatetime"]);
+                    //loggedInUser.staffid = Convert.ToInt32(resultList.Data.Rows[0]["staffid"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("---Inside GetUserId exception" + ex.Message);
+                Console.WriteLine("---Inside GetUserId exception StackTrace" + ex.StackTrace);
+            }
             return loggedInUser;
         }
 
