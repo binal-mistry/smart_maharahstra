@@ -6485,6 +6485,7 @@
       "path": "runtime.native.system.io.compression/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/netstandard1.0/_._",
@@ -6498,6 +6499,7 @@
       "path": "runtime.native.system.net.http/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/netstandard1.0/_._",
@@ -7398,6 +7400,7 @@
       "path": "system.composition/1.0.31",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "system.composition.1.0.31.nupkg.sha512",
@@ -7425,6 +7428,7 @@
       "path": "system.composition.convention/1.0.31",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/netstandard1.0/System.Composition.Convention.dll",
@@ -7453,6 +7457,7 @@
       "path": "system.composition.runtime/1.0.31",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/netstandard1.0/System.Composition.Runtime.dll",
@@ -7467,6 +7472,7 @@
       "path": "system.composition.typedparts/1.0.31",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/netstandard1.0/System.Composition.TypedParts.dll",
@@ -8709,6 +8715,7 @@
       "path": "system.net.nameresolution/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/MonoAndroid10/_._",
@@ -11655,6 +11662,7 @@
       "path": "system.xml.xmldocument/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/MonoAndroid10/_._",
@@ -11792,44 +11800,27 @@
     ]
   },
   "packageFolders": {
-<<<<<<< HEAD
     "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\": {},
-=======
-    "C:\\Users\\mihir.chauhan\\.nuget\\packages\\": {},
->>>>>>> master
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-<<<<<<< HEAD
       "projectUniqueName": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
       "projectName": "UserManagementMS",
       "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
       "packagesPath": "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\",
       "outputPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\UserManagementMS\\obj\\",
-=======
-      "projectUniqueName": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
-      "projectName": "UserManagementMS",
-      "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\UserManagementMS.csproj",
-      "packagesPath": "C:\\Users\\mihir.chauhan\\.nuget\\packages\\",
-      "outputPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\UserManagementMS\\obj\\",
->>>>>>> master
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\",
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
-<<<<<<< HEAD
         "C:\\Users\\jaykumar.chandarana\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
-=======
-        "C:\\Users\\mihir.chauhan\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
->>>>>>> master
       ],
       "originalTargetFrameworks": [
         "netcoreapp3.1"
@@ -11842,7 +11833,6 @@
         "netcoreapp3.1": {
           "targetAlias": "netcoreapp3.1",
           "projectReferences": {
-<<<<<<< HEAD
             "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj": {
               "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj"
             },
@@ -11851,16 +11841,6 @@
             },
             "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
               "projectPath": "D:\\Jay\\TFS\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
-=======
-            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj": {
-              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\MasterMS\\MasterMS.csproj"
-            },
-            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
-              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
-            },
-            "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
-              "projectPath": "E:\\MIHIR_CHAUHAN\\Smart MIS\\Application\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
->>>>>>> master
             }
           }
         }
@@ -11898,11 +11878,7 @@
             "privateAssets": "all"
           }
         },
-<<<<<<< HEAD
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.403\\RuntimeIdentifierGraph.json"
-=======
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.414\\RuntimeIdentifierGraph.json"
->>>>>>> master
       }
     }
   },
