@@ -68,10 +68,10 @@ namespace UserManagementMS.Areas.Login.Controllers
                     if (userRealmDataJson.IsSuccess)
                     {
 
-                        if (user.isLocalStorageData)
-                        {
-                            user.Password = AesCryptographyHelper.Decrypt(user.Password).Split('_')[0];
-                        }
+                        //if (user.isLocalStorageData)
+                        //{
+                        //    user.Password = AesCryptographyHelper.Decrypt(user.Password).Split('_')[0];
+                        //}
 
                         var userRealmData = JsonConvert.DeserializeObject<KeyCloakLoginModel>(userRealmDataJson.Data);
                         var loginResponse = _ClientConfigurationService.GenerateKeyCloakWebToken(user.UserName, user.Password, userRealmData.realm_name);

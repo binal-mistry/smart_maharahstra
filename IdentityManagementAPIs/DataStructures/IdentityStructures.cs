@@ -18,6 +18,7 @@ namespace IdentityManagementAPIs.DataStructures
         public string ClientID { get; set; }
         public string ClientSecret { get; set; }
         public string KeyCloakURL { get; set; }
+        public string MasterMSUrl { get; set; }
         public string LoggingAPIURL { get; set; }
         public string LoginURL { get; set; }
     }

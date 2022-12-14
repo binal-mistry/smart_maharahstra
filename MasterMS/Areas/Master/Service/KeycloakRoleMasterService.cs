@@ -89,6 +89,72 @@ namespace MasterMS.Areas.Master.Service
 
         }
 
+        public Result<string> FetchKeycloakChildRoleData(KeycloakRoleModel obj)
+        {
+
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_keycloak_role_master_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.keycloak_role_master_id));
+            param.Add(_baseRepository.PrepareCommand("@p_keycloak_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keycloak_role_id));
+            param.Add(_baseRepository.PrepareCommand("@p_client_realm_constraint", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.client_realm_constraint));
+            param.Add(_baseRepository.PrepareCommand("@p_client_role", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.client_role));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
+            param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
+            param.Add(_baseRepository.PrepareCommand("@p_client", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.client));
+            param.Add(_baseRepository.PrepareCommand("@p_realm", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm));
+            param.Add(_baseRepository.PrepareCommand("@p_isparent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isparent));
+            if (obj.parent_role_id != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parent_role_id));
+            }
+            else
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, DBNull.Value));
+            }
+
+
+
+            var resultList = _resultListDI.SelectResult("usermanagement.keycloakrolemastercrud", param);
+            return resultList;
+
+        }
+
+        public Result<string> FetchKeycloakParentRoleData(KeycloakRoleModel obj)
+        {
+
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+            param.Add(_baseRepository.PrepareCommand("@p_keycloak_role_master_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.keycloak_role_master_id));
+            param.Add(_baseRepository.PrepareCommand("@p_keycloak_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keycloak_role_id));
+            param.Add(_baseRepository.PrepareCommand("@p_client_realm_constraint", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.client_realm_constraint));
+            param.Add(_baseRepository.PrepareCommand("@p_client_role", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.client_role));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
+            param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
+            param.Add(_baseRepository.PrepareCommand("@p_client", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.client));
+            param.Add(_baseRepository.PrepareCommand("@p_realm", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm));
+            param.Add(_baseRepository.PrepareCommand("@p_isparent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isparent));
+            if (obj.parent_role_id != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parent_role_id));
+            }
+            else
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, DBNull.Value));
+            }
+
+
+
+            var resultList = _resultListDI.SelectResult("usermanagement.keycloakrolemastercrud", param);
+            return resultList;
+
+        }
+
         public Result<DataTable> AddKeycloakRoleMasterData(KeycloakRoleModel obj)
         {
 

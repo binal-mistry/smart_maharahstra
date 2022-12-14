@@ -31,6 +31,7 @@ namespace IdentityManagementAPIs.Model
         private string ClientId = string.Empty; // ConfigurationManager.AppSettings["ClientId"].ToString();
         private string ClientSecret = string.Empty; // ConfigurationManager.AppSettings["ClientSecret"].ToString();
         private string KeycloakUrl = string.Empty; // ConfigurationManager.AppSettings["KeycloakUrl"].ToString();
+        //private string MasterMSUrl = string.Empty; // ConfigurationManager.AppSettings["KeycloakUrl"].ToString();
         private static string LoggingURL = null;
 
         //private static HttpClient httpClient = new HttpClient();
@@ -50,6 +51,7 @@ namespace IdentityManagementAPIs.Model
             ClientId = AppConfig.ClientID;
             ClientSecret = AppConfig.ClientSecret;
             KeycloakUrl = AppConfig.KeyCloakURL;
+            //KeycloakUrl = AppConfig.MasterMSUrl;
             LoggingURL = AppConfig.LoggingAPIURL;
         }
 
@@ -388,7 +390,39 @@ namespace IdentityManagementAPIs.Model
                 HttpResponseMessage response = httpClient.DeleteAsync(url).Result;
                 //if (response.IsSuccessStatusCode)
                 //{
-                //    return Responses.Success;
+                //    var CreateRoleMasterUrl = MasterMSUrl + "KeycloakRoleMaster/AddKeycloakRole";
+
+                //    KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
+                //    {
+                //        client = "",
+                //        client_realm_constraint = "",
+                //        client_role = true,
+                //        description = roleModel.description,
+                //        isparent = roleModel.isparent,
+                //        keycloak_role_id = roleModel.roleID,
+                //        keycloak_role_master_id = 0,
+                //        name = roleModel.name,
+                //        parent_role_id = roleModel.parent_role_id,
+                //        realm = "",
+                //        realm_id = roleModel.clientId,
+                //    };
+                //    var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                //    using (HttpClient createRoleMaster = new HttpClient())
+                //    {
+                //        createRole.DefaultRequestHeaders.Accept.Clear();
+                //        createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                //        createRole.DefaultRequestHeaders.Add("authToken", authToken);
+                //        createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                //        HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                //        //Pass access token as authentication parameter .                                                       
+                //        HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
+                //        if (roleMasterResponse.IsSuccessStatusCode)
+                //        {
+                //            string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                //            return roleIdResponse;
+                //        }
+                //    }
                 //}
                 //else
                 //{

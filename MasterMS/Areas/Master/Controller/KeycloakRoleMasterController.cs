@@ -77,6 +77,54 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
+        [HttpGet, Route("GetKeycloakChildRole/{parentroleid}")]
+        public IActionResult GetKeycloakChildRole(int parentroleid)
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = "GetKeycloakChildRoleMasterData";
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IKeycloakRoleMaster.FetchKeycloakChildRoleData(new KeycloakRoleModel { name = "", keycloak_role_master_id = 0, client_realm_constraint = "", keycloak_role_id = "", client = "", description = "", realm = "", realm_id = "", client_role = true, isparent = true, parent_role_id = parentroleid });
+                //_customLogger.AcitivityLog(page, operation, jString, Constant.siteConfiguration.ITMSWebAPIUrl, obj.userId.ToString(), obj.clientId.ToString());
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return new JsonResult(resultList);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpGet, Route("GetKeycloakChildParentRole/{Name}")]
+        public IActionResult FetchKeycloakChildParentRole(string Name)
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = "GetKeycloakParentRoleData based on child id";
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IKeycloakRoleMaster.FetchKeycloakParentRoleData(new KeycloakRoleModel { name = Name, keycloak_role_master_id = 0, client_realm_constraint = "", keycloak_role_id = "", client = "", description = "", realm = "", realm_id = "", client_role = false, isparent = false });
+                //_customLogger.AcitivityLog(page, operation, jString, Constant.siteConfiguration.ITMSWebAPIUrl, obj.userId.ToString(), obj.clientId.ToString());
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return new JsonResult(resultList);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("AddKeycloakRole")]
         public IActionResult AddKeycloakRole(KeycloakRoleModel rolemodle)
         {

@@ -12,6 +12,8 @@ namespace MasterMS.Areas.Master.Interface
     {
         Result<string> FetchKeycloakRoleMasterData(KeycloakRoleModel obj);
         Result<string> FetchKeycloakParentRoleMasterData(KeycloakRoleModel obj);
+        Result<string> FetchKeycloakChildRoleData(KeycloakRoleModel obj);
+        Result<string> FetchKeycloakParentRoleData(KeycloakRoleModel obj);
         Result<DataTable> AddKeycloakRoleMasterData(KeycloakRoleModel obj);
         Result<DataTable> UpdateKeycloakRoleMasterData(KeycloakRoleModel obj);
         Result<DataTable> DeleteKeycloakRoleMasterData(KeycloakRoleModel obj);
