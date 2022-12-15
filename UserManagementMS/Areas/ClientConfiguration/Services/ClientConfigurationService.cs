@@ -1673,6 +1673,9 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         last_name = userModel.lastName,
                         realm_id = userModel.realmName,
                         username = userModel.username,
+                        clientid = userModel.clientid,
+                        isclientadmin = false
+
                     };
                     //var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
                     //var CreateUserMasterUrl = _baseMasterUrl + "UserEntityMaster/AddUserMasterData";

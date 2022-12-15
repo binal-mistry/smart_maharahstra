@@ -43,6 +43,8 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.last_name));
                 param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
                 param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.username));
+                param.Add(_baseRepository.PrepareCommand("@p_isclientadmin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isclientadmin));
+                param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.clientid));
 
                 var resultList = _resultListDI.SelectResult("usermanagement.usermastercrud_v1", param);
                 return resultList;
@@ -74,6 +76,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.last_name));
             param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
             param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.username));
+            param.Add(_baseRepository.PrepareCommand("@p_isclientadmin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isclientadmin));
+            param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.clientid));
 
             var resultList = _resultListDI.InsertUpdateResult("usermanagement.usermastercrud_v1", param);
             return resultList;
@@ -99,6 +103,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.last_name));
             param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
             param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.username));
+            param.Add(_baseRepository.PrepareCommand("@p_isclientadmin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isclientadmin));
+            param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.clientid));
 
             var resultList = _resultListDI.InsertUpdateResult("usermanagement.usermastercrud_v1", param);
             return resultList;
@@ -123,6 +129,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.last_name));
             param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.realm_id));
             param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.username));
+            param.Add(_baseRepository.PrepareCommand("@p_isclientadmin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isclientadmin));
+            param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.clientid));
 
             var resultList = _resultListDI.InsertUpdateResult("usermanagement.usermastercrud_v1", param);
             return resultList;

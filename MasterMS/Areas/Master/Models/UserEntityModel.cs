@@ -19,5 +19,7 @@ namespace MasterMS.Areas.Master.Models
         public string last_name { get; set; }
         public string realm_id { get; set; }
         public string username { get; set; }
+        public bool isclientadmin { get; set; }
+        public long? clientid { get; set; }
     }
 }
