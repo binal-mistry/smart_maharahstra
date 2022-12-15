@@ -1713,7 +1713,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                         param.Add(_baseRepository.PrepareCommand("@p_last_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.last_name));
                         param.Add(_baseRepository.PrepareCommand("@p_realm_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.realm_id));
                         param.Add(_baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.username));
-
+                        param.Add(_baseRepository.PrepareCommand("@p_isclientadmin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.isclientadmin));
+                        param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, keycloakRoleModel.clientid));
                         var resultList = _resultListDI.InsertUpdateResult("usermanagement.usermastercrud_v1", param);
                         //using (HttpClient createUserMaster = new HttpClient())
                         //{
