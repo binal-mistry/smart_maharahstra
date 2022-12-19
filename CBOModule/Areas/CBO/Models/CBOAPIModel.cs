@@ -12,6 +12,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public string CBOUniqueCode { get; set; }
         public int CBOMasterTypeId { get; set; }
+        public int? CBOBasicDetailId { get; set; }
 
         public string CBOName { get; set; }
         public int CBOType { get; set; }
@@ -56,6 +57,10 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationCertificate { get; set; }
         public int ShareCapital { get; set; }
 
+        public string Commodity1 { get; set; }
+        public string Commodity2 { get; set; }
+        public string Commodity3 { get; set; }
+
         public string ProductionChallengeProblem { get; set; }
         public string PostProductionChallengeProblem { get; set; }
         public string MarketChallengeProblem { get; set; }
@@ -68,26 +73,27 @@ namespace CBOModule.Areas.CBO.Models
         public List<SharholderDetailModel> ShareholderDetailsForm { get; set; }
         public List<SharholderDetailModel> NonShareholderDetailsForm { get; set; }
 
-        public string CBOBODForm { get; set; }
+        public List<CBOBoardofDirModel> CBOBODForm { get; set; }
         public List<CBOFinancialDetailModel> CBOFinancialDetailsForm { get; set; }
-        public string AnnualGeneralMeetingForm { get; set; }
+        public List<AnnualGeneralMeetingModel> AnnualGeneralMeetingForm { get; set; }
 
-        public string CropProductionShareholderForm { get; set; }
-        public string CropProductionNonShareholderForm { get; set; }
+        public List<CBOCropProductionShareholdersDetailModel> CropProductionShareholderForm { get; set; }
+        public List<CBOCropProductionShareholdersDetailModel> CropProductionNonShareholderForm { get; set; }
 
-        public string MarketableAggregationShareholdersForm { get; set; }
-        public string MarketableAggregationNonShareholdersForm { get; set; }
+        public List<ShareholdersMarketableSurplusAggregationModel> MarketableAggregationShareholdersForm { get; set; }
+        public List<ShareholdersMarketableSurplusAggregationModel> MarketableAggregationNonShareholdersForm { get; set; }
 
-        public string MovableImmovableAssetsForm { get; set; }
+        public List<CBOAssetsDetailsModel> MovableImmovableAssetsForm { get; set; }
 
-        public string MajorCommoditiesForm1 { get; set; }
-        public string MajorCommoditiesForm2 { get; set; }
-        public string MajorCommoditiesForm3 { get; set; }
+        public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm1 { get; set; }
+        public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm2 { get; set; }
+        public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm3 { get; set; }
         // All Format 1 Forms
     }
 
     public class SharholderModel
     {
+        public int? Id { get; set; }
         public int? Srno {get; set;}
         public string Year {get; set;}
         public double? TotalShareholders {get; set;}
@@ -96,6 +102,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class SharholderDetailModel
     {
+        public int? Id { get; set; }
         public int ShareholderType { get; set; }
         public double? BeneficiariesOfCBO { get; set; }
         public double? LandHoldingMarginal { get; set; }
@@ -118,8 +125,94 @@ namespace CBOModule.Areas.CBO.Models
         public int Srno { get; set; }
         public int? MasterId { get; set; }
         public string CBONumber { get; set; }
-        public string Year { get; set; }
-        public string TurnoverInLakh { get; set; }
+        public string FinancialYear { get; set; }
+        public int? TurnoverInLakh { get; set; }
         public string AuditReportBalanceSheet { get; set; }
+    }
+
+    public class CBOBoardofDirModel
+    {
+        public int? Id { get; set; }
+        public int Srno { get; set; }
+        public int? MasterId { get; set; }
+        public string CBONumber { get; set; }
+        public string DirectorName { get; set; }
+        public string Gender { get; set; }
+        public string Designation { get; set; }
+        public int? SocialCategoryId { get; set; }
+        public string SocialCategoryName { get; set; }
+        public string Address { get; set; }
+        public string Education { get; set; }
+        public string MobileNo { get; set; }
+    }
+
+    public class AnnualGeneralMeetingModel
+    {
+        public int? Id { get; set; }
+        public int? MasterId { get; set; }
+        public string FinancialYear { get; set; }
+        public string isYesNo { get; set; }
+    }
+
+    public class CBOCropProductionShareholdersDetailModel
+    {
+        public int? Id { get; set; }
+        public int? MasterId { get; set; }
+        public int ShareholderType { get; set; }
+        public string CropName { get; set; }
+        public string Year1 { get; set; }
+        public string Area1 { get; set; }
+        public string Productivity1 { get; set; }
+        public string Production1 { get; set; }
+
+        public string Year2 { get; set; }
+        public string Area2 { get; set; }
+        public string Productivity2 { get; set; }
+        public string Production2 { get; set; }
+
+        public string Year3 { get; set; }
+        public string Area3 { get; set; }
+        public string Productivity3 { get; set; }
+        public string Production3 { get; set; }
+    }
+
+    public class ShareholdersMarketableSurplusAggregationModel
+    {
+        public int? Id { get; set; }
+        public int? MasterId { get; set; }
+        public int ShareholderType { get; set; }
+        public string CropName { get; set; }
+        public string Year1 { get; set; }
+        public string MarketableSurplusMT1 { get; set; }
+        public string AggregatedQuantityMT1 { get; set; }
+
+        public string Year2 { get; set; }
+        public string MarketableSurplusMT2 { get; set; }
+        public string AggregatedQuantityMT2 { get; set; }
+
+        public string Year3 { get; set; }
+        public string MarketableSurplusMT3 { get; set; }
+        public string AggregatedQuantityMT3 { get; set; }
+    }
+
+    public class CBOAssetsDetailsModel
+    {
+        public int? Id { get; set; }
+        public int? MasterId { get; set; }
+        public string AssetType { get; set; }
+        public string Capacity { get; set; }
+        public string YearPurchaseLeaseConstruction { get; set; }
+        public string CurrentValue { get; set; }
+    }
+
+    public class MajorCommoditiesDetail_CommodityModel
+    {
+        public int? Id { get; set; }
+        public string MasterId { get; set; }
+        public string CommodityTypeName { get; set; }
+        public string MarketingChannel { get; set; }
+        public string OrganizationName { get; set; }
+        public string ProduceSoldMT { get; set; }
+        public string SoldProduceValue { get; set; }
     }
 }
