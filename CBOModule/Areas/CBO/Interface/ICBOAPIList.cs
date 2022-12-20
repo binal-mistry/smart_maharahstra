@@ -12,5 +12,7 @@ namespace CBOModule.Areas.CBO.Interface
     {
         Result<string> GenerateUniqueCBOCOde(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
+        Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
+        Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
     }
 }

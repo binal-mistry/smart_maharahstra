@@ -107,7 +107,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
 
         #region Upload Attchments
         [HttpPost, Route("UploadAttchments")]
-        public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid)
+        public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
         {
             //var obj = new CommonFunctions();
             string path = "";
@@ -129,7 +129,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
                             var FullFileName = fileName + fileExtension;
 
-                            path = SaveFileInFolder(fileBytes, FullFileName, "", "", _hostingEnvironment.WebRootPath);
+                            path = SaveFileInFolder(fileBytes, FullFileName, "", "", _hostingEnvironment.WebRootPath, pageType);
                             filename = FullFileName;
 
                         }
@@ -144,12 +144,25 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
         }
         #endregion
 
-        private string SaveFileInFolder(byte[] file, string fileName, string Filetype, string clientName, string WebRootPath)
+        private string SaveFileInFolder(byte[] file, string fileName, string Filetype, string clientName, string WebRootPath, int pageType)
         {
             string filePath = "";
             if (!string.IsNullOrEmpty(fileName))
             {
-                string checkPath = Path.Combine(WebRootPath, "Attachments");
+                string checkPath = "";
+                if(pageType == 1)
+                {
+                    checkPath = Path.Combine(WebRootPath, "Attachments");
+                } 
+                else if(pageType == 2)
+                {
+                    checkPath = Path.Combine(WebRootPath, "CBOFormatOneAttachment");
+                }
+                else
+                {
+                    checkPath = Path.Combine(WebRootPath, "Attachments");
+                }
+                
                 // var checkPath = Path.Combine(contentRootPath, Constant.folderList.VehicleDocs);
                 if (!Directory.Exists(checkPath))
                 {
