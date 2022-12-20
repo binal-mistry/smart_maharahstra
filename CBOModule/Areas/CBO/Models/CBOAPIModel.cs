@@ -215,4 +215,67 @@ namespace CBOModule.Areas.CBO.Models
         public string ProduceSoldMT { get; set; }
         public string SoldProduceValue { get; set; }
     }
+
+    public class CBOFormat2Model
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+
+        public string CBOUniqueCode { get; set; }
+        public int CBOMasterTypeId { get; set; }
+        public int? F2DetailId { get; set; }
+        public string BuyerName { get; set; }
+        public string RegUnderAct { get; set; }
+        public string RegistrationNo { get; set; }
+        public string Address { get; set; }
+        public string ResponsiblePerson { get; set; }
+        public string MobileNo { get; set; }
+        public string Website { get; set; }
+        public string EmailId { get; set; }
+        public string AboutBuyer { get; set; }
+        public bool F2ProvidedInfoStatus { get; set; }
+        public List<BuyerInfrastructureDetails> InfraDetails { get; set; }
+    }
+
+    public class BuyerInfrastructureDetails
+    {
+        public int? Id { get; set; }
+        public string MasterId { get; set; }
+        public string InfraType { get; set; }
+        public string Capacity { get; set; }
+    }
+
+    public class CBOFormat4Model
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+
+        public string CBOUniqueCode { get; set; }
+        public int CBOMasterTypeId { get; set; }
+        public int? F4DetailId { get; set; }
+        public string F4SubProjectObjectives { get; set; }
+        public string F4SubProjectExpectedbenefits { get; set; }
+        public string F4ExpectedIncreaseIncome { get; set; }
+        public bool F4ProvidedInfoStatus { get; set; }
+        public List<MAPInterventionsSubProjectModel> InterventionsSubProjectForm { get; set; }
+        public List<ProposedMeansFinanceModel> ProposedMeansFinanceForm { get; set; }
+    }
+
+    public class MAPInterventionsSubProjectModel
+    {
+        public int? Id { get; set; }
+        public string ProposedInterventions { get; set; }
+        public double? Unit { get; set; }
+        public double? UnitCost { get; set; }
+        public double? TotalEstimatedCost { get; set; }
+    }
+
+    public class ProposedMeansFinanceModel
+    {
+        public int? Id { get; set; }
+        public double? OwnContribution { get; set; }
+        public double? BankLoan { get; set; }
+        public double? SmartVGFGrant { get; set; }
+        public double? Total { get; set; }
+    }
 }

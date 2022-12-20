@@ -191,5 +191,87 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
+                param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
+                param.Add(_baseRepository.PrepareCommand("@p_f2detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F2DetailId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_buyername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyerName));
+                param.Add(_baseRepository.PrepareCommand("@p_regunderact", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RegUnderAct));
+                param.Add(_baseRepository.PrepareCommand("@p_registrationno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RegistrationNo));
+                param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Address));
+                param.Add(_baseRepository.PrepareCommand("@p_responsibleperson", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResponsiblePerson));
+                param.Add(_baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MobileNo));
+                param.Add(_baseRepository.PrepareCommand("@p_website", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Website));
+                param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EmailId));
+                param.Add(_baseRepository.PrepareCommand("@p_aboutbuyer", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AboutBuyer));
+                param.Add(_baseRepository.PrepareCommand("@p_providedinfostatus", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.F2ProvidedInfoStatus));
+
+                if (obj.InfraDetails != null)
+                {
+                    var ExistingInfrastructureData = JsonConvert.SerializeObject(obj.InfraDetails);
+                    param.Add(_baseRepository.PrepareCommand("@p_infrastructuredetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ExistingInfrastructureData));
+                }
+
+                resultList = _resultListDI.InsertUpdateResult("CBO.FnInsertCBOFormatTwoData", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
+                param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
+                param.Add(_baseRepository.PrepareCommand("@p_f4detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F4DetailId == null ? 0 : obj.F4DetailId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_f4subprojectobjectives", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.F4SubProjectObjectives));
+                param.Add(_baseRepository.PrepareCommand("@p_f4subprojectexpectedbenefits", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.F4SubProjectExpectedbenefits));
+                param.Add(_baseRepository.PrepareCommand("@p_f4expectedincreaseincome", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.F4ExpectedIncreaseIncome));
+                param.Add(_baseRepository.PrepareCommand("@p_f4providedinfostatus", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.F4ProvidedInfoStatus));
+
+                if (obj.InterventionsSubProjectForm != null)
+                {
+                    var MAPInterventionsSubProjectData = JsonConvert.SerializeObject(obj.InterventionsSubProjectForm);
+                    param.Add(_baseRepository.PrepareCommand("@p_mapinterventionssubprojectdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MAPInterventionsSubProjectData));
+                }
+
+                if (obj.ProposedMeansFinanceForm != null)
+                {
+                    var MAPProposedMeansFinanceFormData = JsonConvert.SerializeObject(obj.ProposedMeansFinanceForm);
+                    param.Add(_baseRepository.PrepareCommand("@p_mapproposedmeansfinanceformdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MAPProposedMeansFinanceFormData));
+                }
+
+                resultList = _resultListDI.InsertUpdateResult("CBO.FnInsertCBOFormat4Data", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
     }
 }
