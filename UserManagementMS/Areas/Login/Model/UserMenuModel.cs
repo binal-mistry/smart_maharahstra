@@ -41,7 +41,7 @@ namespace UserManagementMS.Areas.Login.Models
     {
         public int? menuID { get; set; }
         public string title { get; set; }
-        public string link { get; set; } = "Geofencetype";
+        public string routerlink { get; set; } = "Geofencetype";
         public bool isParentMenu { get; set; }
         public int? parentMenuID { get; set; }
         public int? permissions { get; set; }
@@ -49,14 +49,14 @@ namespace UserManagementMS.Areas.Login.Models
         public IEnumerable<UserMenuModelUI> children { get; set; }
         public string icon { get; set; }
         public int? menumappingid { get; set; }
-        public bool licence {get;set;}
+        public bool licence { get; set; }
 
     }
 
     public class MenuListModel
     {
-        
-        public string menuname { get; set; }       
+
+        public string menuname { get; set; }
         public int? menumappingid { get; set; }
         public bool licence { get; set; }
 

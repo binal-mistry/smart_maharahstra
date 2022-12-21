@@ -114,6 +114,15 @@ namespace GrievanceMS
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
+            ///IDAMConfiguration
+
+            Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
+            Constant.IDAMConfigurationConfig.MasterRealmId = Configuration["IDAMConfiguration:MasterRealmId"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+            Constant.IDAMConfigurationConfig.idmproductclientid = Configuration["IDAMConfiguration:idmproductclientid"];
+            Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
+            Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
+            Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
 
             #region Set KibanaLog project's constants
             Constants.KibanaApiURL = Configuration["ELKAPIConfiguration:ElasticConnectionString"];

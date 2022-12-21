@@ -1,4 +1,5 @@
 ﻿using GrievanceMS.Areas.GrievanceLodge.Interface;
+using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -13,9 +14,13 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using static GrievanceMS.Areas.Classes.CommonModels;
 using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
+using System.Net.Http;
+using Newtonsoft.Json;
+using SmartMaharashtra.Business.Common;
 
 namespace GrievanceMS.Areas.GrievanceLodge.Service
 {
@@ -26,6 +31,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
         public readonly IHttpClientFactory _httpClientFactory;
         public HttpClient _httpClient;
 
+        string token = string.Empty;
+        string refresh_token = string.Empty;
+        private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         public GrievanceServices(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
@@ -116,8 +124,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.mobileno));
-                
-                if(!string.IsNullOrEmpty(obj.emailid))
+
+                if (!string.IsNullOrEmpty(obj.emailid))
                     param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.emailid));
 
                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnGetVerifyOTP", param);
@@ -131,6 +139,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 
         public Result<DataTable> GetVerifyOTPCode(OTPVerificationModel obj)
         {
+            GenerateProductAdminToken();
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -147,6 +156,47 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                 throw;
             }
             return resultList;
+        }
+        //GenerateProductAdminToken for Generate token externally and use it when it is require for idam API.
+        string GenerateProductAdminToken()
+        {
+
+            //DataTable PRoductAdminDetails = GetProductMasterDetails();
+            //if (PRoductAdminDetails.Rows.Count > 0)
+            //{
+            using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
+            {
+                try
+                {
+                    byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
+                    string password = Encoding.UTF8.GetString(passwordbytes);
+                    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
+                    keyCloakLoginModel.realm_id = Convert.ToString(Constant.IDAMConfigurationConfig.MasterRealmId);
+                    keyCloakLoginModel.client_id = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientid);
+                    keyCloakLoginModel.client_secret = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientsecret);
+                    keyCloakLoginModel.username = Convert.ToString(Constant.IDAMConfigurationConfig.idmusername);
+                    keyCloakLoginModel.password = password;
+                    keyCloakLoginModel.grant_type = "password";
+                    var httpContentGenerateAccess = new StringContent(JsonConvert.SerializeObject(keyCloakLoginModel), Encoding.UTF8, "application/json");
+                    var loginresponse = client.PostAsync(_baseUrl + "api/Token/GenerateAccess", httpContentGenerateAccess).Result;
+                    if (loginresponse.IsSuccessStatusCode)
+                    {
+                        var contents = loginresponse.Content.ReadAsStringAsync().Result;
+                        KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<KeyCloakLoginResponseModel>(contents);
+                        token = responseToken.accessToken;
+                        refresh_token = responseToken.refreshToken;
+                        return responseToken.accessToken;
+                    }
+                }
+                catch (Exception ex)
+                {
+
+                    //AddAPIErrorLog(1, "Call GenerateProductAdminToken", "Method calling GenerateProductAdminToken", ex.Message);
+                }
+
+            }
+            //}
+            return null;
         }
     }
 }

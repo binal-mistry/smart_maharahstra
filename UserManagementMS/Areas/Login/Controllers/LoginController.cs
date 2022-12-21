@@ -106,7 +106,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     //var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
                                     //List<Clientsystemmapping> lstAddedsystem = JsonConvert.DeserializeObject<List<Clientsystemmapping>>(responsesystemid.Data);
 
-                                    //var masterMenuResultstring = new Result<string>();
+                                    var masterMenuResultstring = new Result<string>();
                                     //var avlsMenuResultstring = new Result<string>();
                                     //var pnsMenuResultstring = new Result<string>();
 
@@ -122,6 +122,8 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     //    else if (lstAddedsystem[i].clientname == "PNS")
                                     //        pnsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
                                     //}
+
+                                    masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, "Smart_Maharashtra", loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
 
                                     //Get Role for ELK role wise logs : START
                                     string masterRole = "";
@@ -157,7 +159,7 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                         //latlongdetails = JsonConvert.SerializeObject(latlongdetails),
                                         latlongdetails = JsonConvert.SerializeObject(null),
-                                        //userMenu = masterMenuResultstring?.Data ?? "[]",
+                                        userMenu = masterMenuResultstring?.Data ?? "[]",
                                         //avlsMenu = avlsMenuResultstring?.Data ?? "[]",
                                         //pnsMenu = pnsMenuResultstring?.Data ?? "[]",
                                         systemId = tokenParams.client_id,
@@ -336,7 +338,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             .Select(x => new UserMenuModelUI
                             {
                                 title = x.menuName,
-                                link = x.menuUrl,
+                                routerlink = x.menuUrl,
                                 menuID = x.menuID,
                                 parentMenuID = x.parentMenuID,
                                 permissions = isClientAdmin ? 15 : x.permissions, // 15 for all permissions i.e. Add, Edit, Delete
