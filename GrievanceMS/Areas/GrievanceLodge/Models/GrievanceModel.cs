@@ -26,5 +26,14 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public int? GrievanceNature { get; set; }
             public string Attachement { get; set; }
         }
+
+        public class UserMenuModelIDAM
+        {
+            public string id { get; set; }
+            public string userName { get; set; }
+            public string emailID { get; set; }
+            public string mobileNo { get; set; }
+            public string firstName { get; set; }
+        }
     }
 }

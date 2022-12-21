@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 //using SmartMaharashtra.Business.Logger.ELK;
@@ -43,7 +44,13 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IGrievanceLodge.AddRaisedGrievance(obj);
+                string authToken = Request.Headers["authToken"].ToString();
+                string refreshTokens = Request.Headers["refreshToken"].ToString();
+
+                authToken = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJrOEhBMDdsOVk2QmF0cjdjR0xGdzhlV25rcEJ4SmV5LUF2SXlQWkFfX2ljIn0.eyJleHAiOjE2NzE1OTg0MDYsImlhdCI6MTY3MTU5NjYwNiwianRpIjoiYzVlZjExMDItNjEyNi00OTE2LWE2MGMtN2M1NjU5MDc0NzE4IiwiaXNzIjoiaHR0cDovLzEwLjAuMi45NDo4MDgwL2F1dGgvcmVhbG1zL1NtYXJ0X01haGFyYXNodHJhIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImExN2JmMGM2LWY1ZTYtNDRjYi04ZGUwLTcxZmE4NmU0NzY3NCIsInR5cCI6IkJlYXJlciIsImF6cCI6IlNtYXJ0X01haGFyYXNodHJhIiwic2Vzc2lvbl9zdGF0ZSI6ImE1MjFkMzRkLWQyMzgtNGUxNC05MTczLTc5MWRlNmFhNGE4NyIsImFjciI6IjEiLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtc21hcnRfbWFoYXJhc2h0cmEiXX0sInJlc291cmNlX2FjY2VzcyI6eyJTbWFydF9NYWhhcmFzaHRyYSI6eyJyb2xlcyI6WyJESVUgUmVkcmVzc2FsIl19LCJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiJhNTIxZDM0ZC1kMjM4LTRlMTQtOTE3My03OTFkZTZhYTRhODciLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsIm5hbWUiOiJNYWhhcnNoaSBQcmFqYXBhdGkiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJtYWhhcnNoaSIsImdpdmVuX25hbWUiOiJNYWhhcnNoaSIsImZhbWlseV9uYW1lIjoiUHJhamFwYXRpIiwiZW1haWwiOiJtYWhhcnNoaTJAYW1uZXguY29tIn0.ObjeLIulTWqzFlDiaFQOgdMi181oUDJfC-WgEiF6ekJajpB6roMM-QUKrfnLBTGv3KcJQWEM4kvsGXd8KoQmM1aSntTY7eh2_YjzuS-EdH9XLiVqHIkHu3vKMtu1-MJMPba-I4Irb0yMbN5fmbnkehJmsp3vOY3kJdI5t0ClYs1hjjXI2C15DIBcDEfo0Ivjs7AMGOSfz9lTZWvvrLaXdVGxEfKh0jTSaR0RdSg3_zQv3u7iuFZ9w1DmRKsflGqk6WJku6AJfZtpgdJ-4QmsJifKzfa6pYs6p9LBuwazmRq8S-8jE6l0aP-V8HDnlK_9vCUgKrzuFfskTCXaGaHeVw";
+                refreshTokens = "eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIyZWU4NTBlZS1hZmU2LTQ2YTEtYTkwNS1hM2RkZjQ2NTZkYzUifQ.eyJleHAiOjE2NzE1OTg0MDYsImlhdCI6MTY3MTU5NjYwNiwianRpIjoiZTZkY2U3YmItNzE1MS00NTcxLWIwNDUtM2VlMWQ0NTkzMzgzIiwiaXNzIjoiaHR0cDovLzEwLjAuMi45NDo4MDgwL2F1dGgvcmVhbG1zL1NtYXJ0X01haGFyYXNodHJhIiwiYXVkIjoiaHR0cDovLzEwLjAuMi45NDo4MDgwL2F1dGgvcmVhbG1zL1NtYXJ0X01haGFyYXNodHJhIiwic3ViIjoiYTE3YmYwYzYtZjVlNi00NGNiLThkZTAtNzFmYTg2ZTQ3Njc0IiwidHlwIjoiUmVmcmVzaCIsImF6cCI6IlNtYXJ0X01haGFyYXNodHJhIiwic2Vzc2lvbl9zdGF0ZSI6ImE1MjFkMzRkLWQyMzgtNGUxNC05MTczLTc5MWRlNmFhNGE4NyIsInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6ImE1MjFkMzRkLWQyMzgtNGUxNC05MTczLTc5MWRlNmFhNGE4NyJ9.o5Cr8-OO5yBX841-lHGkjmhpj04BFnjN2GoW1leZZ8c";
+
+                var resultList = _IGrievanceLodge.AddRaisedGrievance(obj, authToken, refreshTokens);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

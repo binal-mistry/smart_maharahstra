@@ -122,6 +122,13 @@ namespace GrievanceMS
             Constant.siteConfiguration.DomainName = Configuration["CustomLoggingConfig:DomainName"];
             #endregion
 
+            #region Set IDMConfiguration
+            Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
+            Constant.IDAMConfigurationConfig.RelamName = Configuration["IDAMConfiguration:RealmName"];
+            Constant.IDAMConfigurationConfig.MasterRealmName = Configuration["IDAMConfiguration:MasterRealmName"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+            #endregion
+
             services.AddGrievanceIServiceCollection(Configuration);
 
             services.AddControllersWithViews();

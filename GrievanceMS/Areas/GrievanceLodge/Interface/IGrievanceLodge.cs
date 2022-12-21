@@ -11,7 +11,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Interface
 {
     public interface IGrievanceLodge
     {
-        Result<DataTable> AddRaisedGrievance(LodgeGrievanceModel obj);
+        Result<DataTable> AddRaisedGrievance(LodgeGrievanceModel obj, string authToken, string refreshTokens);
         Result<DataTable> GetOTPCode(OTPVerificationModel obj);
         Result<DataTable> GetVerifyOTPCode(OTPVerificationModel obj);
     }
