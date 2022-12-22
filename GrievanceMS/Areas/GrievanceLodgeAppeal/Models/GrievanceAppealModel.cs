@@ -13,5 +13,6 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Models
         public int statusid { get; set; }
         public string userremarks { get; set; }
         public string attachment { get; set; }
+        public int? levelid { get; set; }
     }
 }

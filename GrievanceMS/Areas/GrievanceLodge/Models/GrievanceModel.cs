@@ -23,7 +23,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public int VillageId { get; set; }
             public string PinCode { get; set; }
             public bool isResidenceMH { get; set; }
-            public int? GrievanceNature { get; set; }
+            public string GrievanceNature { get; set; }
             public string Attachement { get; set; }
         }
 

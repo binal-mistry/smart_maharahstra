@@ -1,7 +1,7 @@
 ﻿using GrievanceMS.Areas.GrievanceLodge.Interface;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
-using Microsoft.Extensions.Options;
+using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Services.Repository;
@@ -15,12 +15,8 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text;
-using System.Threading.Tasks;
 using static GrievanceMS.Areas.Classes.CommonModels;
 using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
-using System.Net.Http;
-using Newtonsoft.Json;
-using SmartMaharashtra.Business.Common;
 
 namespace GrievanceMS.Areas.GrievanceLodge.Service
 {
@@ -46,9 +42,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             var RoleName = "";
 
             if (obj.isResidenceMH)
-                RoleName = "DIU Appellate";
+                RoleName = Constant.RoleNames.DIURedressal;     //"DIU Appellate";
             else
-                RoleName = "PCMU Redressal";
+                RoleName = Constant.RoleNames.PCMURedressal;    //"PCMU Appellate";
 
             var RealmID = "Smart_Maharashtra";
 
@@ -56,6 +52,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             var resultList = new Result<DataTable>();
             try
             {
+                authToken = GenerateProductAdminToken();
                 requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
 
                 var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
@@ -91,7 +88,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                             param.Add(_baseRepository.PrepareCommand("@p_correspondenceaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CorrespondenceAddress));
                             param.Add(_baseRepository.PrepareCommand("@p_phoneno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MobileNo));
                             param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EmailId));
-                            param.Add(_baseRepository.PrepareCommand("@p_natureid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.GrievanceNature));
+                            param.Add(_baseRepository.PrepareCommand("@p_natureid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.GrievanceNature));
                             param.Add(_baseRepository.PrepareCommand("@p_stateid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StateId));
                             param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
                             param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TalukaId));
@@ -139,7 +136,6 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 
         public Result<DataTable> GetVerifyOTPCode(OTPVerificationModel obj)
         {
-            GenerateProductAdminToken();
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try

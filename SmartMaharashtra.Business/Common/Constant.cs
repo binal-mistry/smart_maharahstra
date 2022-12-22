@@ -52,5 +52,9 @@ namespace SmartMaharashtra.Business.Common
         #region IDM Configuration
         public static IDAMConfigurationConfig IDAMConfigurationConfig = new IDAMConfigurationConfig();
         #endregion
+
+        #region Role Names For Grievances
+        public static RoleNames RoleNames = new RoleNames();
+        #endregion
     }
 }

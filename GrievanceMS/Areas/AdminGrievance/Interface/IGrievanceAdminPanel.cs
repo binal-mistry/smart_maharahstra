@@ -14,6 +14,6 @@ namespace GrievanceMS.Areas.AdminGrievance.Interface
         Result<string> GetUserwiseGrievanceList(CommonGetListModel obj);
         Result<string> GetAssignedGrievanceCount(CommonGetListModel obj);
         Result<string> GetGrievanceHistoryLog(CommonGetListModel obj);
-        Result<DataTable> UpdateGrievanceStatus(UpdateGrievanceStatusModel obj);
+        Result<DataTable> UpdateGrievanceStatus(UpdateGrievanceStatusModel obj, string authToken, string refreshTokens);
     }
 }

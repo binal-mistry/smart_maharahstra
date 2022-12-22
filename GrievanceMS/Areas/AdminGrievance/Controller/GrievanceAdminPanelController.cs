@@ -106,7 +106,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Controller
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IGrievanceAdminPanel.UpdateGrievanceStatus(obj);
+                string authToken = Request.Headers["authToken"].ToString();
+                string refreshTokens = Request.Headers["refreshToken"].ToString();
+
+                var resultList = _IGrievanceAdminPanel.UpdateGrievanceStatus(obj, authToken, refreshTokens);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

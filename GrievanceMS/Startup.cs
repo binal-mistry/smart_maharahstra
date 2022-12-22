@@ -138,6 +138,20 @@ namespace GrievanceMS
             Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
             #endregion
 
+            #region Set RoleNames
+            Constant.RoleNames.DIURedressal = Configuration["GrievanceRoleNames:DIURedressal"];
+            Constant.RoleNames.DIUAppellate = Configuration["GrievanceRoleNames:DIUAppellate"];
+
+            Constant.RoleNames.RIURedressal = Configuration["GrievanceRoleNames:RIURedressal"];
+            Constant.RoleNames.RIUAppellate = Configuration["GrievanceRoleNames:RIUAppellate"];
+
+            Constant.RoleNames.PIURedressal = Configuration["GrievanceRoleNames:PIURedressal"];
+            Constant.RoleNames.PIUAppellate = Configuration["GrievanceRoleNames:PIUAppellate"];
+
+            Constant.RoleNames.PCMURedressal = Configuration["GrievanceRoleNames:PCMURedressal"];
+            Constant.RoleNames.PCMUAppellate = Configuration["GrievanceRoleNames:PCMUAppellate"];
+            #endregion
+
             services.AddGrievanceIServiceCollection(Configuration);
 
             services.AddControllersWithViews();

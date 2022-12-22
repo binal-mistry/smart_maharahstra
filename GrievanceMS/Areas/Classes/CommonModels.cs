@@ -16,6 +16,7 @@ namespace GrievanceMS.Areas.Classes
             public int? talukaid { get; set; }
             public int? villageid { get; set; }
             public int? grievanceid { get; set; }
+            public string naturename { get; set; }
         }
         
         public class CommonGetListModel
@@ -32,6 +33,12 @@ namespace GrievanceMS.Areas.Classes
             public string mobileno { get; set; }
             public string emailid { get; set; }
             public int otpcode { get; set; }
+        }
+
+        public class ExpertListModel
+        {
+            public string expertid { get; set; }
+            public string expertname { get; set; }
         }
     }
 }
