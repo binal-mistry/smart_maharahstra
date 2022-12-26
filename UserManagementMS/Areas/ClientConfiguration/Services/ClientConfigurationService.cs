@@ -1291,38 +1291,62 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             }
                         }
 
-                        var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/AddKeycloakRole";
+                        //var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/AddKeycloakRole";
 
                         KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
                         {
-                            client = "",
-                            client_realm_constraint = "",
-                            client_role = true,
-                            description = roleModel.description,
-                            isparent = roleModel.isparent,
-                            keycloak_role_id = roleModel.roleID,
-                            keycloak_role_master_id = 0,
+                            roleId = roleModel.roleID,
+                            isParent = roleModel.isparent,
                             name = roleModel.name,
-                            parent_role_id = roleModel.parent_role_id,
-                            realm = "",
-                            realm_id = roleModel.clientId,
+                            status = false,
+                            parentroleId = roleModel.parent_role_id,
+                            createdBy = roleModel.clientId,
+                            createdon = DateTime.Now,
+                            modifiedby = roleModel.clientId,
+                            modifiedon = DateTime.Now
                         };
-                        var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
-                        using (HttpClient createRoleMaster = new HttpClient())
-                        {
-                            createRole.DefaultRequestHeaders.Accept.Clear();
-                            createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        //var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                        //using (HttpClient createRoleMaster = new HttpClient())
+                        //{
+                        //    createRole.DefaultRequestHeaders.Accept.Clear();
+                        //    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                            createRole.DefaultRequestHeaders.Add("authToken", authToken);
-                            createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
-                            HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
-                            //Pass access token as authentication parameter .                                                       
-                            HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
-                            if (roleMasterResponse.IsSuccessStatusCode)
-                            {
-                                string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
-                                return roleIdResponse;
-                            }
+                        //    createRole.DefaultRequestHeaders.Add("authToken", authToken);
+                        //    createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                        //    HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                        //    //Pass access token as authentication parameter .                                                       
+                        //    HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
+                        //    if (roleMasterResponse.IsSuccessStatusCode)
+                        //    {
+                        //        string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                        //        return roleIdResponse;
+                        //    }
+                        //}
+                        var param = new List<NpgsqlParameter>();
+
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param.Add(_baseRepository.PrepareCommand("@p_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.roleId));
+                        param.Add(_baseRepository.PrepareCommand("@p_is_parent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.isParent));
+                        param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.name));
+                        param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.status));
+                        param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.createdon));
+                        param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.createdBy));
+                        param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.modifiedon));
+                        param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.modifiedby));
+                        if (keycloakRoleModel.parentroleId != null)
+                        {
+                            param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.parentroleId));
+                        }
+                        else
+                        {
+                            param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, DBNull.Value));
+                        }
+                        var resultList = _resultListDI.InsertUpdateResult("usermanagement.parentRolemappingcrud_v1", param);
+                        //string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+                        if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 1)
+                        {
+                            return roleIdResponse;
                         }
 
                     }
@@ -1478,40 +1502,55 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             if (roleMenuResponse.IsSuccessStatusCode)
                             {
 
-                                var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/UpdateKeycloakRole";
+                                //var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/UpdateKeycloakRole";
                                 KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
                                 {
-                                    client = "",
-                                    client_realm_constraint = "",
-                                    client_role = true,
-                                    description = roleModel.description,
-                                    isparent = roleModel.isparent,
-                                    keycloak_role_id = roleModel.roleID,
-                                    keycloak_role_master_id = roleModel.keycloak_role_master_id,
+                                    roleId = roleModel.roleID,
+                                    isParent = roleModel.isparent,
                                     name = roleModel.name,
-                                    parent_role_id = roleModel.parent_role_id,
-                                    realm = "",
-                                    realm_id = roleModel.clientId,
+                                    status = false,
+                                    parentroleId = roleModel.parent_role_id,
+                                    createdBy = roleModel.clientId,
+                                    createdon = DateTime.Now,
+                                    modifiedby = roleModel.clientId,
+                                    modifiedon = DateTime.Now
                                 };
-                                var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
-                                using (HttpClient createRoleMaster = new HttpClient())
+                                //var createrolemastermodel = JsonConvert.SerializeObject(keycloakRoleModel);
+                                //using (HttpClient createRoleMaster = new HttpClient())
+                                //{
+                                //    createRole.DefaultRequestHeaders.Accept.Clear();
+                                //    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                                //    createRole.DefaultRequestHeaders.Add("authToken", authToken);
+                                //    createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
+                                //    HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
+                                //    //Pass access token as authentication parameter .                                                       
+                                //    HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
+                                //    if (roleMasterResponse.IsSuccessStatusCode)
+                                //    {
+                                //        string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
+
+                                //    }
+                                //}
+                                var param = new List<NpgsqlParameter>();
+
+                                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                                param.Add(_baseRepository.PrepareCommand("@p_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.roleId));
+                                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.parentroleId));
+                                param.Add(_baseRepository.PrepareCommand("@p_is_parent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.isParent));
+                                param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.name));
+                                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.status));
+                                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.createdon));
+                                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.createdBy));
+                                param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.modifiedon));
+                                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.modifiedby));
+
+                                var resultList = _resultListDI.InsertUpdateResult("usermanagement.parentRolemappingcrud", param);
+                                if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 1)
                                 {
-                                    createRole.DefaultRequestHeaders.Accept.Clear();
-                                    createRole.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-                                    createRole.DefaultRequestHeaders.Add("authToken", authToken);
-                                    createRole.DefaultRequestHeaders.Add("refreshToken", refreshTokens);
-                                    HttpContent httpRoleMasterContent = new StringContent(createrolemastermodel, Encoding.UTF8, "application/json");
-                                    //Pass access token as authentication parameter .                                                       
-                                    HttpResponseMessage roleMasterResponse = createRole.PostAsync(CreateRoleMasterUrl, httpRoleMasterContent).Result;
-                                    if (roleMasterResponse.IsSuccessStatusCode)
-                                    {
-                                        string roleMappingResponse = roleMasterResponse.Content.ReadAsStringAsync().Result;
-
-                                    }
+                                    return roleMenuResponse.Content.ReadAsStringAsync().Result;
                                 }
-
-                                return roleMenuResponse.Content.ReadAsStringAsync().Result;
                             }
                         }
 

@@ -7,7 +7,8 @@ namespace MasterMS.Areas.Master.Models
 {
     public class UserDomainOrgModel
     {
-        public List<DomainList> domainlist { get; set; }
+        //public List<DomainList> domainlist { get; set; }
+        public List<int> orgidlist { get; set; }
         public string userid { get; set; }
         public string createdby { get; set; }
         //public int orgid { get; set; }
