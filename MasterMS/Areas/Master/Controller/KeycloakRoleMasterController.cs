@@ -71,21 +71,21 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString(), obj.userId.ToString(), obj.clientId.ToString());
                 return BadRequest(new { message = ex.Message });
             }
         }
 
         [HttpGet, Route("GetKeycloakChildRole/{parentroleid}")]
-        public IActionResult GetKeycloakChildRole(int parentroleid)
+        public IActionResult GetKeycloakChildRole(string parentroleid)
         {
             //var jString = JsonConvert.SerializeObject();
             string operation = "GetKeycloakChildRoleMasterData";
             //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IKeycloakRoleMaster.FetchKeycloakChildRoleData(new KeycloakRoleModel { name = "", keycloak_role_master_id = 0, client_realm_constraint = "", keycloak_role_id = "", client = "", description = "", realm = "", realm_id = "", client_role = true, isparent = true, parent_role_id = parentroleid });
+                var resultList = _IKeycloakRoleMaster.FetchKeycloakChildRoleData(new KeycloakRoleModel { name = "", roleId = "", createdon = "", modifiedon = "", modifiedby = "", createdBy = "", status = false, isParent = true, parentroleId = parentroleid });
                 //_customLogger.AcitivityLog(page, operation, jString, Constant.siteConfiguration.ITMSWebAPIUrl, obj.userId.ToString(), obj.clientId.ToString());
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -109,7 +109,7 @@ namespace MasterMS.Areas.Master.Controller
             //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IKeycloakRoleMaster.FetchKeycloakParentRoleData(new KeycloakRoleModel { name = Name, keycloak_role_master_id = 0, client_realm_constraint = "", keycloak_role_id = "", client = "", description = "", realm = "", realm_id = "", client_role = false, isparent = false });
+                var resultList = _IKeycloakRoleMaster.FetchKeycloakParentRoleData(new KeycloakRoleModel { name = Name, roleId = "", createdon = "", modifiedon = "", modifiedby = "", createdBy = "", status = false, isParent = true, parentroleId = "" });
                 //_customLogger.AcitivityLog(page, operation, jString, Constant.siteConfiguration.ITMSWebAPIUrl, obj.userId.ToString(), obj.clientId.ToString());
                 if (resultList.IsSuccess && resultList.Data != null)
                 {

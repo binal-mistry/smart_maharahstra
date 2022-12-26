@@ -52,7 +52,7 @@ namespace MasterMS.Areas.Master.Service
         {
 
             var param = new List<NpgsqlParameter>();
-            var orgidlist = string.Join(",", OrgStructData.domainlist[0].orgidlist);
+            var orgidlist = string.Join(",", OrgStructData.orgidlist);
             param.Add(_baseRepository.PrepareCommand("@p_action", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, OrgStructData.userid));
             param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, orgidlist));
@@ -64,7 +64,7 @@ namespace MasterMS.Areas.Master.Service
         public Result<DataTable> UpdateUserOrgStructure(UserDomainOrgModel OrgStructData)
         {
             var param = new List<NpgsqlParameter>();
-            var orgidlist = string.Join(",", OrgStructData.domainlist[0].orgidlist);
+            var orgidlist = string.Join(",", OrgStructData.orgidlist);
             param.Add(_baseRepository.PrepareCommand("@p_action", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, 3));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, OrgStructData.userid));
             param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, orgidlist));
