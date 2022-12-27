@@ -48,11 +48,11 @@ namespace LoggingAPIs
                     Version = "v1",
                     Title = "Logging API",
                     Description = "Logging ASP.NET Core Web API",
-                    Contact = new OpenApiContact
-                    {
-                        Name = "Reshma khan",
-                        Email = "reshma@amnex.com",
-                    },
+                    //Contact = new OpenApiContact
+                    //{
+                    //    Name = "Amnex Team",
+                    //    Email = "reshma@amnex.com",
+                    //},
                     License = new OpenApiLicense
                     {
                         Name = "Use under LICX",

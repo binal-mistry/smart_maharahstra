@@ -30,7 +30,7 @@ namespace MasterMS
             //Swagger with KeyCloak IDAM Wrapper API
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc(name: "v1", new OpenApiInfo { Title = "ITMS Masters API", Version = "v1" });
+                c.SwaggerDoc(name: "v1", new OpenApiInfo { Title = "Masters API", Version = "v1" });
                 c.AddSecurityDefinition("KeyCloakAccess",
                         new OpenApiSecurityScheme
                         {
