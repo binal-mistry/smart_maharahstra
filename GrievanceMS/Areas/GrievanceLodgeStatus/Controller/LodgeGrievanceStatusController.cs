@@ -45,7 +45,6 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }

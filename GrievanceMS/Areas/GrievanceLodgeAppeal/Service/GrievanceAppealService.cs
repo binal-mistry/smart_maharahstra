@@ -3,8 +3,10 @@ using GrievanceMS.Areas.GrievanceLodgeAppeal.Models;
 using GrievanceMS.Areas.GrievanceLodgeStatus.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
@@ -22,17 +24,23 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
 {
     public class GrievanceAppealService : IGrievanceAppeal
     {
+        string page = "GrievanceAppealService";
+        ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        public GrievanceAppealService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
+            _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         public Result<DataTable> GetUserwiseGrievanceList(GrievanceStatusModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -47,6 +55,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
                 return resultList;
             }
             return resultList;
@@ -54,6 +64,9 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
 
         public Result<DataTable> LodgeAppealGrievance(GrievanceAppealModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var funobj = new CommonFunctions();
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
@@ -116,6 +129,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
                 return resultList;
             }
             return resultList;

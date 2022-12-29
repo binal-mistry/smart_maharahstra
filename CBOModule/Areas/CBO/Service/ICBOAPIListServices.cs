@@ -3,6 +3,7 @@ using CBOModule.Areas.CBO.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
+using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
@@ -15,17 +16,24 @@ namespace CBOModule.Areas.CBO.Service
 {
     public class ICBOAPIListServices : ICBOAPIList
     {
+        ICustomLogger _customLogger;
+        string page = "ICBOAPIListServices";
+
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        public ICBOAPIListServices(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
+            _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         public Result<string> GenerateUniqueCBOCOde(CBOAPIModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -38,6 +46,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -46,6 +55,9 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -186,6 +198,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -194,6 +207,9 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -227,6 +243,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -235,6 +252,9 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -268,6 +288,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }

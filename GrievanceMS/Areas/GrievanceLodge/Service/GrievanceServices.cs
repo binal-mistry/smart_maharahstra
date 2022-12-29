@@ -4,6 +4,7 @@ using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
@@ -22,6 +23,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 {
     public class GrievanceServices : IGrievanceLodge
     {
+        string page = "Grievance Services";
+        ICustomLogger _customLogger;
+
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
         public readonly IHttpClientFactory _httpClientFactory;
@@ -30,14 +34,18 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
-        public GrievanceServices(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
+            _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         public Result<DataTable> AddRaisedGrievance(LodgeGrievanceModel obj, string authToken, string refreshTokens)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var requestUrl = "";
             var RoleName = "";
 
@@ -107,13 +115,17 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             }
             catch (Exception ex)
             {
-                throw;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
             }
             return resultList;
         }
 
         public Result<DataTable> GetOTPCode(OTPVerificationModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -129,13 +141,17 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             }
             catch (Exception ex)
             {
-                throw;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
             }
             return resultList;
         }
 
         public Result<DataTable> GetVerifyOTPCode(OTPVerificationModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -149,13 +165,17 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             }
             catch (Exception ex)
             {
-                throw;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
             }
             return resultList;
         }
+
         //GenerateProductAdminToken for Generate token externally and use it when it is require for idam API.
         string GenerateProductAdminToken()
         {
+            var jString = "";
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             //DataTable PRoductAdminDetails = GetProductMasterDetails();
             //if (PRoductAdminDetails.Rows.Count > 0)
@@ -186,8 +206,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                 }
                 catch (Exception ex)
                 {
-
-                    //AddAPIErrorLog(1, "Call GenerateProductAdminToken", "Method calling GenerateProductAdminToken", ex.Message);
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 }
 
             }

@@ -49,7 +49,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -71,7 +70,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -93,7 +91,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -115,7 +112,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -125,7 +121,9 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("UploadAttchments")]
         public IActionResult UploadAttchments(IFormCollection data)
         {
-            //var obj = new CommonFunctions();
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             string path = "";
             string filename = "";
             try
@@ -155,7 +153,8 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                return BadRequest();
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
         #endregion
