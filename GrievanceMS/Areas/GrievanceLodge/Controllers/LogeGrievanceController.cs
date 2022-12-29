@@ -59,7 +59,6 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -82,7 +81,6 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -105,7 +103,6 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
             }
             catch (Exception ex)
             {
-                // ErrorLog.InsertErrorLog(Convert.ToInt64(User.Identity.Name), "", ex);
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
@@ -116,7 +113,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
         [HttpPost, Route("UploadAttchments")]
         public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
         {
-            //var obj = new CommonFunctions();
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             string path = "";
             string filename = "";
             try
@@ -146,6 +145,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Controllers
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest();
             }
         }

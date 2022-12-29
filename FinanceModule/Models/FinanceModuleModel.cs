@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace FinanceModule.Models
+{
+    public class FinanceModuleModel
+    {
+        public int? check { get; set; }
+        public string UserId { get; set; }
+        public int? componentid { get; set; }
+        public string componentname { get; set; }
+        public int? subcomponentid { get; set; }
+        public string subcomponentname { get; set; }
+        public int? activityid { get; set; }
+        public string activityname { get; set; }
+        public int? subactivityid { get; set; }
+        public string subactivityname { get; set; }
+        public string costtableactivity { get; set; }
+        public int? objectcode { get; set; }
+        public int? categoryid { get; set; }
+        public int? physicaltarget { get; set; }
+        public int? financialtarget { get; set; }
+        public int? physicalachievements { get; set; }
+        public int? financialachievements { get; set; }
+        public bool isHeader { get; set; }
+        public string financeyear { get; set; }
+        public int? month { get; set; }
+    }
+
+    public class FinanceModuleModelUpdate
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public List<TestModel> financeModuleModels { get; set; }
+        public List<FinanceModuleModel> financeModuleModelsNew { get; set; }
+        public string SelectedFinancialYear { get; set; }
+        public int SelectedMonth { get; set; }
+    }
+
+    public class TestModel
+    {
+        public int? componentid { get; set; }
+        public int? subactivityid { get; set; }
+        public string costtableactivity { get; set; }
+        public int? physicalachievements { get; set; }
+        public int? financialachievements { get; set; }
+    }
+
+    public class ViewPFAchievementModel
+    {
+        public int Check { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public int OrgId { get; set; }
+        public string FinancialYear { get; set; }
+        public int? Month { get; set; }
+}
+}

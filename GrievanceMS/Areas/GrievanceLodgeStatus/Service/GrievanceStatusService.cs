@@ -1,7 +1,9 @@
 ﻿using GrievanceMS.Areas.GrievanceLodgeStatus.Interface;
 using GrievanceMS.Areas.GrievanceLodgeStatus.Models;
 using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
 using Npgsql;
+using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
@@ -14,17 +16,24 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus.Service
 {
     public class GrievanceStatusService : ILodgeGrievanceStatus
     {
+        string page = "GrievanceStatusService";
+        ICustomLogger _customLogger;
+
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        public GrievanceStatusService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceStatusService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
+            _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         public Result<DataTable> GetUserWiseGrievances(GrievanceStatusModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             try
@@ -39,6 +48,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
                 return resultList;
             }
             return resultList;

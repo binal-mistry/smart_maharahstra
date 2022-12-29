@@ -2,8 +2,10 @@
 using GrievanceMS.Areas.AdminGrievance.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
@@ -21,17 +23,23 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 {
     public class GrievanceAdminPanelService : IGrievanceAdminPanel
     {
+        string page = "GrievanceAdminPanelService";
+        ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        public GrievanceAdminPanelService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
+            _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -44,6 +52,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -52,6 +61,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         
         public Result<string> GetAssignedGrievanceCount(CommonGetListModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -64,6 +76,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -72,6 +85,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
         public Result<string> GetGrievanceHistoryLog(CommonGetListModel obj)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -85,6 +101,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
@@ -93,6 +110,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
         public Result<DataTable> UpdateGrievanceStatus(UpdateGrievanceStatusModel obj, string authToken, string refreshTokens)
         {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             var funobj = new CommonFunctions();
@@ -208,6 +228,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             catch (Exception ex)
             {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
             }
