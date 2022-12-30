@@ -27,25 +27,27 @@ namespace FinanceModule.Models
         public bool isHeader { get; set; }
         public string financeyear { get; set; }
         public int? month { get; set; }
+        public int? CostDataId { get; set; }
     }
 
     public class FinanceModuleModelUpdate
     {
         public int check { get; set; }
         public string UserId { get; set; }
-        public List<TestModel> financeModuleModels { get; set; }
+        public List<CostDataUpdateModel> financeModuleModels { get; set; }
         public List<FinanceModuleModel> financeModuleModelsNew { get; set; }
         public string SelectedFinancialYear { get; set; }
         public int SelectedMonth { get; set; }
     }
 
-    public class TestModel
+    public class CostDataUpdateModel
     {
         public int? componentid { get; set; }
         public int? subactivityid { get; set; }
         public string costtableactivity { get; set; }
         public int? physicalachievements { get; set; }
         public int? financialachievements { get; set; }
+        public int? CostDataId { get; set; }
     }
 
     public class ViewPFAchievementModel
