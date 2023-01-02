@@ -124,6 +124,8 @@ namespace IdentityManagementAPIs.Model.KeyCloak
         public string EmployeeID { get; set; }
         public string ClientRoles { get; set; }
         public string userroles { get; set; }
+
+        public string Roleid { get; set; }
     }
 
 }
