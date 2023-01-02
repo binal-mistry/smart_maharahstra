@@ -33,7 +33,7 @@ namespace FinanceModule
             //Swagger with KeyCloak IDAM Wrapper API
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc(name: "v1", new OpenApiInfo { Title = "Grievance API", Version = "v1" });
+                c.SwaggerDoc(name: "v1", new OpenApiInfo { Title = "Finance API", Version = "v1" });
                 c.AddSecurityDefinition("KeyCloakAccess",
                         new OpenApiSecurityScheme
                         {
