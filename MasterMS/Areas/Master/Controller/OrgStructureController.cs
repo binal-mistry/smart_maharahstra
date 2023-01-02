@@ -183,7 +183,7 @@ namespace MasterMS.Areas.Master.Controller
         ///    URL : */api/UserManagement/CreateUserDomainOrgStructure
         ///    
         ///    Sample Request Body : 
-        ///   {"userid" : "test4",  "domainlist": [{ "domainid": 1, "orgidlist" : [1,2,3] },{ "domainid": 2,   "orgidlist" : [5,6,7]}]}
+        ///   {"userid" : "test4",  "orgidlist":[1,2,3]}
         ///        
         /// </remarks>
         /// <response code="200">OK</response>
@@ -203,7 +203,7 @@ namespace MasterMS.Areas.Master.Controller
                 var resultList = _IOrgStructureMaster.CreateUserOrgStructure(userDomainOrgModel);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return new JsonResult(resultList);
+                    return new JsonResult(JsonConvert.SerializeObject(resultList));
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
@@ -226,7 +226,7 @@ namespace MasterMS.Areas.Master.Controller
         ///    URL : */api/UserManagement/UpdateUserDomainOrgStructure
         ///    
         ///    Sample Request Body : 
-        ///   {"userid" : "test4",  "domainlist": [{ "domainid": 1, "orgidlist" : [1,2,3] },{ "domainid": 2,   "orgidlist" : [5,6,7]}]}
+        ///    {"userid" : "test4",  "orgidlist":[1,2,3]}
         ///        
         /// </remarks>
         /// <response code="200">OK</response>
@@ -246,7 +246,7 @@ namespace MasterMS.Areas.Master.Controller
                 var resultList = _IOrgStructureMaster.UpdateUserOrgStructure(userDomainOrgModel);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return new JsonResult(resultList);
+                    return new JsonResult(JsonConvert.SerializeObject(resultList));
                 }
                 return Ok(JsonConvert.SerializeObject(resultList));
             }
