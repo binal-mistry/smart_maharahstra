@@ -172,7 +172,7 @@ namespace IdentityManagementAPIs.Controllers
                         }
                         else
                         {
-                            userID = ISDataAccess.FetchUserID(Username, realmname, false);
+                            userID = ISDataAccess.FetchUserID(Username, realmname, true);
                         }
 
                         // Fetch details from database
