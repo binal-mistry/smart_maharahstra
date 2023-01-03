@@ -76,6 +76,8 @@ namespace UserManagementMS.Areas.Master.Models
         public int? userid { get; set; }
         public string userroles { get; set; }
 
+        public string Roleid { get; set; }
+
     }
 
     public class ClientRoles

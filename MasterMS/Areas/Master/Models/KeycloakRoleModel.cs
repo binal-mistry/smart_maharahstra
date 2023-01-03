@@ -7,16 +7,14 @@ namespace MasterMS.Areas.Master.Models
 {
     public class KeycloakRoleModel
     {
-        public int keycloak_role_master_id { get; set; }
-        public string keycloak_role_id { get; set; }
-        public string client_realm_constraint { get; set; }
-        public bool client_role { get; set; }
-        public string description { get; set; }
+        public string roleId { get; set; }
+        public string parentroleId { get; set; }
         public string name { get; set; }
-        public string realm_id { get; set; }
-        public string client { get; set; }
-        public string realm { get; set; }
-        public bool isparent { get; set; }
-        public int? parent_role_id { get; set; }
+        public bool isParent { get; set; }
+        public bool status { get; set; }
+        public string createdon { get; set; }
+        public string createdBy { get; set; }
+        public string modifiedon { get; set; }
+        public string modifiedby { get; set; }
     }
 }

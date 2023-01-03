@@ -108,6 +108,17 @@
             <response code="500">If any error occured</response>
             <response code="401">If token not found or is invalid</response>
         </member>
+        <member name="M:IdentityManagementAPIs.Controllers.IdentityController.FetchRealmFromUsername(System.String)">
+            <summary>
+            Fetches realm and username of the email id passed
+            </summary>
+            <param name="email">Email ID of user</param>
+            <returns>Details if found</returns>
+            <response code="200">If user fetched successfully</response>
+            <response code="500">If any error occured</response>
+            <response code="404">If user not found</response>
+            
+        </member>
         <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleMenuMappingsofClientUser(System.String,System.String)">
             <summary>
             Fetches role menu mapping of user and client of the token
@@ -116,7 +127,7 @@
             <response code="500">If any error occured</response>
             <response code="401">If token not found or is invalid</response>
         </member>
-        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleMenuMappingsofClient(System.String,System.String,System.String)">
+        <member name="M:IdentityManagementAPIs.Controllers.RoleMenuController.FetchRoleMenuMappingsofClient(System.String,System.String)">
             <summary>
             Fetches role menu mapping of client and specific Role if given
             </summary>
@@ -347,7 +358,6 @@
             </summary>
             <param name="UserID">ID of user whose details are to be fetched, if not passed, then token details are fetched from User</param>
             <param name="realmname">Realmname in the URL</param>
-             /// <param name="Username">UserName in the URL</param>
             <response code="200">OK</response>
             <response code="500">If any error occured</response>
             <response code="401">If token not found or is invalid</response>
