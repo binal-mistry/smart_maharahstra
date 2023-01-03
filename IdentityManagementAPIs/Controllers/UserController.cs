@@ -157,7 +157,7 @@ namespace IdentityManagementAPIs.Controllers
                     {
                         string userID = string.Empty;
                         // If userid not passed in the request, then fetch from the token
-                        if (string.IsNullOrEmpty(Username))
+                        if (string.IsNullOrEmpty(Username)) 
                         {
                             TokenParameters tokenParams = apiObject.ParseToken(accessToken);
 
