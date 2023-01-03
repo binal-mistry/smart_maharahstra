@@ -128,9 +128,10 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     //Get Role for ELK role wise logs : START
                                     string masterRole = "";
                                     var response0 = _ClientConfigurationService.GetUserData(loginResponse.Result.Data.accessToken, tokenParams.realm_name, user.UserName).Result;
+                                    UserModelLinq userLinq = JsonConvert.DeserializeObject<UserModelLinq>(response0.Data);
                                     if (response0.IsSuccess && response0.Data != null)
                                     {
-                                        UserModelLinq userLinq = JsonConvert.DeserializeObject<UserModelLinq>(response0.Data);
+
                                         if (userLinq.clientRoles != null && userLinq.clientRoles != "")
                                             userLinq.clientRoles0 = JsonConvert.DeserializeObject<ClientRoles>(userLinq.clientRoles);
                                         if (userLinq.clientRoles0 != null && userLinq.clientRoles0.MASTER != null)
@@ -169,7 +170,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                         loginusername = userInfo.loginusername,
                                         rsdx,
                                         //logid = login_srno.Result.ToString(),
-                                        masterrole = masterRole,
+                                        masterrole = userLinq.Roleid,
                                         //landingpageInfo,
                                         //ModuleInfo = ModuleInfo
                                         //ModuleInfo = masterMenuResultstring,

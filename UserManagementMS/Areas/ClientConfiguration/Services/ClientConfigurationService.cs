@@ -1503,7 +1503,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             {
 
                                 //var CreateRoleMasterUrl = _baseMasterUrl + "KeycloakRoleMaster/UpdateKeycloakRole";
-                                KeycloakRoleModel keycloakRoleModel = new KeycloakRoleModel()
+                                KeycloakRoleModel obj = new KeycloakRoleModel()
                                 {
                                     roleId = roleModel.roleID,
                                     isParent = roleModel.isparent,
@@ -1536,17 +1536,24 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
 
                                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
-                                param.Add(_baseRepository.PrepareCommand("@p_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.roleId));
-                                param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.parentroleId));
-                                param.Add(_baseRepository.PrepareCommand("@p_is_parent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.isParent));
-                                param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.name));
-                                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, keycloakRoleModel.status));
-                                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.createdon));
-                                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.createdBy));
-                                param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, keycloakRoleModel.modifiedon));
-                                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, keycloakRoleModel.modifiedby));
+                                param.Add(_baseRepository.PrepareCommand("@p_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.roleId));
+                                param.Add(_baseRepository.PrepareCommand("@p_is_parent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isParent));
+                                param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
+                                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.status));
+                                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now)); //Convert.ToDateTime(obj.createdon).ToString("dd-MM-yyyy")
+                                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdBy));
+                                param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.modifiedby));
+                                if (obj.parentroleId != null)
+                                {
+                                    param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.parentroleId));
+                                }
+                                else
+                                {
+                                    param.Add(_baseRepository.PrepareCommand("@p_parent_role_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, DBNull.Value));
+                                }
 
-                                var resultList = _resultListDI.InsertUpdateResult("usermanagement.parentRolemappingcrud", param);
+                                var resultList = _resultListDI.InsertUpdateResult("usermanagement.parentRolemappingcrud_v1", param);
                                 if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 1)
                                 {
                                     return roleMenuResponse.Content.ReadAsStringAsync().Result;
