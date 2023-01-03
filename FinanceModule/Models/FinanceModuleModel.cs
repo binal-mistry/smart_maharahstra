@@ -34,6 +34,7 @@ namespace FinanceModule.Models
     {
         public int check { get; set; }
         public string UserId { get; set; }
+        public string RoleId { get; set; }
         public List<CostDataUpdateModel> financeModuleModels { get; set; }
         public List<FinanceModuleModel> financeModuleModelsNew { get; set; }
         public string SelectedFinancialYear { get; set; }
