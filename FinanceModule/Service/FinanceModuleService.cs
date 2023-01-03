@@ -76,6 +76,8 @@ namespace FinanceModule.Service
                 var data = JsonConvert.SerializeObject(obj.financeModuleModels);
                 param.Add(_baseRepository.PrepareCommand("@p_achievementdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, data));
 
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnInsertPhysicalFinancialAchievementsData", param);
             }
             catch (Exception ex)
