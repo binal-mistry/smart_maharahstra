@@ -346,83 +346,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             resultList.RowCount = lstClientSystem.ClientSystem.Count;
             resultList.Message = "Successfully added";
             return resultList;
-        }
-        //public async Task<Result<string>> SaveUserData(UserModel userModel, string authToken, string tokenParameters)
-        //{
-        //    List<string> clientRole = new List<string>();
-        //    clientRole.Add("clientadmin");
-
-        //    var apireqparameters = "{" +
-        //        "\"username\":" + "\"" + userModel.username + "\"" +
-        //             ",\"enabled\":true" +
-        //             ",\"firstName\":" + "\"" + userModel.firstname + "\"" +
-        //             ",\"lastName\":" + "\"" + userModel.lastname + "\"";
-
-        //    if (userModel.emailid != null)
-        //        apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
-
-        //    if (userModel.mobileNo != null)
-        //        apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
-
-        //    apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
-        //    ",\"password\":" + "\"" + userModel.password + "\"" +
-        //    ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
-
-        //    if (userModel.reqfrom == 0)
-        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
-
-        //    //if (userModel.MASTER != null && userModel.MASTER.Count > 0)
-        //    //    apireqparameters += ",\"NMDC_Rohan\":" + JsonConvert.SerializeObject(userModel.MASTER);
-
-        //    if (userModel.NMDC != null && userModel.NMDC.Count > 0)
-        //        apireqparameters += ",\"" + userModel.idam_realmid + "\":" + JsonConvert.SerializeObject(userModel.NMDC);
-
-        //    /*if (userModel.AVLS != null && userModel.AVLS.Count > 0)
-        //        apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
-
-        //    if (userModel.AFCS != null && userModel.AFCS.Count > 0)
-        //        apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
-
-        //    if (userModel.PNS != null && userModel.PNS.Count > 0)
-        //        apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);*/
-
-        //    //if (userModel.MASTER != null || userModel.AVLS != null)
-        //    //    apireqparameters += "}";
-        //    //else
-        //    //    apireqparameters += "}";
-
-        //    apireqparameters += "}}";
-
-        //    var resultList = new Result<string>();
-        //    var response = await CallPostAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
-        //    //var response = await CallPostAsyncAPI<Object>(authToken, "/api/User/", JsonConvert.DeserializeObject(apireqparameters));
-        //    if (!response.IsSuccessStatusCode)
-        //    {
-        //        //var newRes = JsonConvert.DeserializeObject(response);
-        //        resultList.Data = response.StatusCode.ToString();
-        //        resultList.IsSuccess = false;
-        //        resultList.RowCount = 1;
-
-        //        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
-        //            resultList.Message = "Data Not exists";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
-        //            resultList.Message = "Error while updating data";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
-        //            resultList.Message = "Data already exists";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-        //            resultList.Message = "Session Expired";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
-        //            resultList.Message = "An Internal Server Error Occured";
-
-        //        return resultList;
-        //    }
-        //    var model = response.Content.ReadAsAsync<object>();
-        //    resultList.Data = model.Result.ToString();
-        //    resultList.IsSuccess = true;
-        //    resultList.RowCount = 1;
-        //    resultList.Message = "Successfully added";
-        //    return resultList;
-        //}
+        }      
         public async Task<Result<string>> UpdateClientSecurityMappingData(ClientSecurityMapping clientSecurityMappingModel, string authToken)
         {
             var apireqparameters = "{" +
@@ -451,78 +375,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             resultList.RowCount = 1;
             resultList.Message = "Successfully updated";
             return resultList;
-        }
-        //public async Task<Result<string>> UpdateUserData(UserModel userModel, string authToken, string tokenParameters)
-        //{
-        //    List<string> clientRole = new List<string>();
-        //    clientRole.Add("clientadmin");
-
-        //    var apireqparameters = "{ \"ID\":" + "\"" + userModel.id + "\"" +
-        //        ",\"username\":" + "\"" + userModel.username + "\"" +
-        //             ",\"enabled\":true" +
-        //             ",\"firstName\":" + "\"" + userModel.firstname + "\"";
-
-        //    if (userModel.lastname != null && userModel.lastname != "")
-        //        apireqparameters += ",\"lastName\":" + "\"" + userModel.lastname + "\"";
-        //    else
-        //        apireqparameters += ",\"lastName\":" + "\"\"";
-
-        //    if (userModel.emailid != null)
-        //        apireqparameters += ",\"email\":" + "\"" + userModel.emailid + "\"";
-
-        //    if (userModel.mobileNo != null && userModel.mobileNo != "")
-        //        apireqparameters += ",\"mobileno\":" + "\"" + userModel.mobileNo + "\"";
-
-        //    apireqparameters += ",\"access\":" + "{\"maproles\":true" + ",\"manage\":true" + ",\"view\":true" + "}" +
-        //         ",\"clientRoles\":{\"realm-management\":[\"realm-admin\"]"; // for role creation need to add role realm-admin
-
-        //    if (userModel.reqfrom == 0)
-        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(clientRole);
-
-        //    if (userModel.NMDC != null && userModel.NMDC.Count > 0)
-        //        apireqparameters += ",\"NMDC\":" + JsonConvert.SerializeObject(userModel.NMDC);
-
-        //    if (userModel.MASTER != null && userModel.MASTER.Count > 0)
-        //        apireqparameters += ",\"MASTER\":" + JsonConvert.SerializeObject(userModel.MASTER);
-
-        //    if (userModel.AVLS != null && userModel.AVLS.Count > 0)
-        //        apireqparameters += ",\"AVLS\":" + JsonConvert.SerializeObject(userModel.AVLS);
-
-        //    if (userModel.AFCS != null && userModel.AFCS.Count > 0)
-        //        apireqparameters += ",\"AFCS\":" + JsonConvert.SerializeObject(userModel.AFCS);
-
-        //    if (userModel.PNS != null && userModel.PNS.Count > 0)
-        //        apireqparameters += ",\"PNS\":" + JsonConvert.SerializeObject(userModel.PNS);
-
-        //    apireqparameters += "}}";
-
-        //    var resultList = new Result<string>();
-        //    var response = await CallPutAsyncAPI<Object>(authToken, "api/User/" + tokenParameters, JsonConvert.DeserializeObject(apireqparameters));
-        //    if (!response.IsSuccessStatusCode)
-        //    {
-        //        //var newRes = JsonConvert.DeserializeObject(response);
-        //        resultList.Data = response.StatusCode.ToString();
-        //        resultList.IsSuccess = false;
-        //        resultList.RowCount = 1;
-        //        if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
-        //            resultList.Message = "Data Not exists";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Forbidden || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
-        //            resultList.Message = "Error while updating data";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
-        //            resultList.Message = "Data already exists";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
-        //            resultList.Message = "Session Expired";
-        //        else if (response.StatusCode == System.Net.HttpStatusCode.InternalServerError)
-        //            resultList.Message = "An Internal Server Error Occured";
-
-        //        return resultList;
-        //    }
-        //    resultList.Data = JsonConvert.SerializeObject(response);
-        //    resultList.IsSuccess = true;
-        //    resultList.RowCount = 1;
-        //    resultList.Message = "Successfully added";
-        //    return resultList;
-        //}
+        }       
 
         public async Task<Result<string>> UpdateUserPassword(UserModel userModel, string authToken, string tokenParameters)
         {
@@ -978,11 +831,6 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             return null;
         }
 
-        //public Task<Result<string>> SaveRoleMenu(List<Userroleassignment> rolelist, string authToken)
-        //{
-        //    throw new NotImplementedException();
-        //}
-
         #region "Clientsystemmapping"
         public async Task<string> CreateNewToken()
         {
@@ -1094,8 +942,6 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
         }
 
         #endregion
-
-
         public async Task<HttpResponseMessage> SaveRole(RoleMasterModel roleMasterModel, string authToken, string realmName = "")
         {
             roleMasterModel.description = string.IsNullOrEmpty(roleMasterModel.description) ? "" : roleMasterModel.description;

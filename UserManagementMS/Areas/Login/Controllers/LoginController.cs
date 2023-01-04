@@ -87,106 +87,49 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //Get IDAM values from access token
                                 var tokenParams = ParseToken(loginResponse.Result.Data.accessToken);
 
-                                //Get User Id from Database
-                                var userInfo = GetUserId(tokenParams.sub);
-                                //Get Licence Menu
-
-
-                                //var landingpageInfo = GetLandingpageData(tokenParams.sub);
-
-                                //var ModuleInfo = GetModuleData();
-
-                                if (userInfo.userId != 0)
+                                var masterMenuResultstring = new Result<string>();
+                                
+                                masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, "Smart_Maharashtra", loginResponse.Result.Data.accessToken, false);
+                                //Get Role for ELK role wise logs : START
+                                string masterRole = "";
+                                var response0 = _ClientConfigurationService.GetUserData(loginResponse.Result.Data.accessToken, tokenParams.realm_name, tokenParams.preferred_username).Result;
+                                UserModelLinq userLinq = JsonConvert.DeserializeObject<UserModelLinq>(response0.Data);
+                                if (response0.IsSuccess && response0.Data != null)
                                 {
-                                    //var licencemenu = GetMenuListByLicence(userInfo.staffid.ToString());
 
-                                    //var latlongdetails = GetLatLongDetails(userInfo.userId);
+                                    if (userLinq.clientRoles != null && userLinq.clientRoles != "")
+                                        masterRole = userLinq.Roleid;
 
-                                    //var responsesystemid = GetClientsystemmappingListByClient(userInfo.clientId);
-                                    //var login_srno = InsertLoginTransAction(userInfo.userId, 1, userInfo.clientId, 0, user.UserName, GetIP(), null, loginResponse.Result.Data.accessToken); // 0 stands for login sr no
-                                    //List<Clientsystemmapping> lstAddedsystem = JsonConvert.DeserializeObject<List<Clientsystemmapping>>(responsesystemid.Data);
-
-                                    var masterMenuResultstring = new Result<string>();
-                                    //var avlsMenuResultstring = new Result<string>();
-                                    //var pnsMenuResultstring = new Result<string>();
-
-                                    ////Get Menu List assigned to user from IDAM
-                                    //for (int i = 0; i < lstAddedsystem.Count; i++)
-                                    //{
-                                    //    if (lstAddedsystem[i].clientname == tokenParams.client_id && user.UserName != "bmtcsuperadmin")
-                                    //        masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                    //    else if (lstAddedsystem[i].clientname == "Smart_Maharashtra" && user.UserName == "Smartmaharashtra_admin")
-                                    //        masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                    //    else if (lstAddedsystem[i].clientname == "AVLS")
-                                    //        avlsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                    //    else if (lstAddedsystem[i].clientname == "PNS")
-                                    //        pnsMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, lstAddedsystem[i].clientname, loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-                                    //}
-
-                                    masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, "Smart_Maharashtra", loginResponse.Result.Data.accessToken, userInfo.isClientAdmin, userInfo.staffid.ToString());
-
-                                    //Get Role for ELK role wise logs : START
-                                    string masterRole = "";
-                                    var response0 = _ClientConfigurationService.GetUserData(loginResponse.Result.Data.accessToken, tokenParams.realm_name, user.UserName).Result;
-
-                                    if (response0.IsSuccess && response0.Data != null)
+                                    userLinq.clientRoles0 = JsonConvert.DeserializeObject<ClientRoles>(userLinq.clientRoles);
+                                    if (userLinq.clientRoles0 != null && userLinq.clientRoles0.MASTER != null)
                                     {
-                                        UserModelLinq userLinq = JsonConvert.DeserializeObject<UserModelLinq>(response0.Data);
-                                        if (userLinq.clientRoles != null && userLinq.clientRoles != "")
-                                            masterRole = userLinq.Roleid;
-
-                                        userLinq.clientRoles0 = JsonConvert.DeserializeObject<ClientRoles>(userLinq.clientRoles);
-                                        if (userLinq.clientRoles0 != null && userLinq.clientRoles0.MASTER != null)
-                                        {
-                                            foreach (var role in userLinq.clientRoles0.MASTER)
-                                                masterRole += (masterRole == "" ? role : string.Format(", {0}", role));
-                                        }
+                                        foreach (var role in userLinq.clientRoles0.MASTER)
+                                            masterRole += (masterRole == "" ? role : string.Format(", {0}", role));
                                     }
-                                    //Get Role for ELK role wise logs : END
-
-
-                                    response = Ok(new
-                                    {
-                                        orgid = userInfo.orgid,
-                                        orgids = userInfo.orgids,
-                                        token = loginResponse.Result.Data.accessToken,
-                                        loginResponse.Result.Data.refreshToken,
-                                        idamUserId = tokenParams.sub,
-                                        userInfo.userId,
-                                        userInfo.firstName,
-                                        userInfo.lastName,
-                                        realmName = tokenParams.realm_name,
-                                        //userName = userRealmData.username,
-                                        userName = user.UserName,
-                                        //licencemenu = JsonConvert.SerializeObject(licencemenu),
-
-                                        //latlongdetails = JsonConvert.SerializeObject(latlongdetails),
-                                        latlongdetails = JsonConvert.SerializeObject(null),
-                                        userMenu = masterMenuResultstring?.Data ?? "[]",
-                                        //avlsMenu = avlsMenuResultstring?.Data ?? "[]",
-                                        //pnsMenu = pnsMenuResultstring?.Data ?? "[]",
-                                        systemId = tokenParams.client_id,
-                                        userInfo.clientId,
-                                        standardDateFormat = "dd/MM/yyyy HH:mm:ss",
-                                        //login_srno = login_srno.Result,
-                                        loginusername = userInfo.loginusername,
-                                        rsdx,
-                                        //logid = login_srno.Result.ToString(),
-                                        masterrole = masterRole,
-                                        //landingpageInfo,
-                                        //ModuleInfo = ModuleInfo
-                                        //ModuleInfo = masterMenuResultstring,
-                                        //ModuleInfo = ModuleInfo,
-                                        userInfo.employeecode,
-                                        logindatetime = userInfo.logindatetime,
-                                        IPAddress = GetIPAddress()
-                                        //ModuleInfo = masterMenuResultstring
-                                    });
                                 }
-                                else
-                                {
-                                    response = Ok(new { message = "Invalid Credentials" });
-                                }
+                                //Get Role for ELK role wise logs : END
+
+
+                                response = Ok(new
+                                {                                    
+                                    token = loginResponse.Result.Data.accessToken,
+                                    loginResponse.Result.Data.refreshToken,
+                                    idamUserId = tokenParams.sub,
+                                    userLinq.id,
+                                    userLinq.firstname,
+                                    userLinq.lastname,
+                                    realmName = tokenParams.realm_name,                                    
+                                    userName = user.UserName,                                    
+                                    userMenu = masterMenuResultstring?.Data ?? "[]",                                    
+                                    systemId = tokenParams.client_id,
+                                    clientId = 13,                                    
+                                    standardDateFormat = "dd/MM/yyyy HH:mm:ss",                                    
+                                    loginusername = userLinq.userName,
+                                    rsdx,                                    
+                                    masterrole = masterRole,
+                                    //logindatetime = logindatetime,
+                                    IPAddress = GetIPAddress()
+                                });                              
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Unauthorized))
                             {
@@ -306,7 +249,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             return resultList;
         }
 
-        private Result<string> GetIDAMRoleAssignment(string userID, string clientId, string accessToken, bool isClientAdmin, string staffID)
+        private Result<string> GetIDAMRoleAssignment(string userID, string clientId, string accessToken, bool isClientAdmin)
         {
             var menuresultList = new Result<string>();
             var requestUrl = "";
