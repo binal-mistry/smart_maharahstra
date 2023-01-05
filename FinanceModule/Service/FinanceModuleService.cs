@@ -129,7 +129,7 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
-                resultList = _resultListDI.InsertUpdateResult("Grievance.FnGetAllDropdownList", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
             }
             catch (Exception ex)
             {
