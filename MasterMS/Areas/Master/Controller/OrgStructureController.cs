@@ -115,7 +115,7 @@ namespace MasterMS.Areas.Master.Controller
 
         private IEnumerable<OrgStructureModel> BuildOrgStructureTree(OrgStructureModel current, List<OrgStructureModel> allItems)
         {
-            var childs = allItems.Where(c => c.parentseqno == current.seqno && c.domainid == current.domainid).ToArray();
+            var childs = allItems.Where(c => c.parentseqno == current.seqno && current.isparent && c.domainid == current.domainid).ToArray();
             foreach (var child in childs)
             {
                 child.children = BuildOrgStructureTree(child, allItems);
