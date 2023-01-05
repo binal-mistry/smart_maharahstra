@@ -28,6 +28,8 @@ namespace FinanceModule.Models
         public string financeyear { get; set; }
         public int? month { get; set; }
         public int? CostDataId { get; set; }
+        public string RoleId { get; set; }
+        public int? OrgId { get; set; }
     }
 
     public class FinanceModuleModelUpdate
@@ -39,6 +41,7 @@ namespace FinanceModule.Models
         public List<FinanceModuleModel> financeModuleModelsNew { get; set; }
         public string SelectedFinancialYear { get; set; }
         public int SelectedMonth { get; set; }
+        public int OrgId { get; set; }
     }
 
     public class CostDataUpdateModel
