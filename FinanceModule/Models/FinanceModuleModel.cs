@@ -49,8 +49,8 @@ namespace FinanceModule.Models
         public int? componentid { get; set; }
         public int? subactivityid { get; set; }
         public string costtableactivity { get; set; }
-        public int? physicalachievements { get; set; }
-        public int? financialachievements { get; set; }
+        public decimal physicalachievements { get; set; }
+        public decimal financialachievements { get; set; }
         public int? CostDataId { get; set; }
     }
 
