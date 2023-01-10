@@ -27,6 +27,7 @@ namespace SmartMaharashtra.Business.Common
         public static JWTSetting JWTSettings { get; set; }
 
         public static EmailSettings EmailSettings { get; set; }
+        public static SMSSettings smsSettings { get; set; }
 
         public static readonly string ApiAuthenticationKey = "AmneXAIPL#2$@AM!";
 
