@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MasterMS.Areas.Master.Models
+{
+    public class ValueChainMasterModel
+    {
+        public Int64 valuechainId { get; set; }
+        public string valueChainImage { get; set; }
+        public string valueChainImageLocal { get; set; }
+        public string title { get; set; }
+        public string titleLocal { get; set; }
+        public string description { get; set; }
+        public string descriptionLocal { get; set; }
+        public bool isactive { get; set; }
+        public Int64 userId { get; set; }
+    }
+}
