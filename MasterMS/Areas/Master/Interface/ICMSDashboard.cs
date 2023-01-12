@@ -37,5 +37,40 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateExternalLinkMasterData(ExternalLinkMasterModel obj);
         Result<DataTable> DeleteExternalLinkMasterData(ExternalLinkMasterModel obj);
         #endregion
+
+
+        #region Footer Master Data for FooterLocationandFollowOnMaster, ContactDetailsMaster
+        Result<string> FetchMediaLinkDetails(MediaLinkModel obj);
+        Result<DataTable> AddMediaLinkDetails(MediaLinkModel obj);
+        Result<DataTable> UpdateMediaLinkDetails(MediaLinkModel obj);
+        Result<DataTable> DeleteMediaLinkDetails(MediaLinkModel obj);
+
+        Result<string> FatchContactDetails(ContactDetailsModel obj);
+        Result<DataTable> AddContactDetails(ContactDetailsModel obj);
+        Result<DataTable> UpdateContactDetails(ContactDetailsModel obj);
+        Result<DataTable> DeleteContactDetails(ContactDetailsModel obj);
+        #endregion
+
+        #region Events Master Data
+        Result<string> FetchEventDetails(EventMasterModel obj);
+        Result<DataTable> AddEventDetails(EventMasterModel obj);
+        Result<DataTable> UpdateEventDetails(EventMasterModel obj);
+        Result<DataTable> DeleteEventDetails(EventMasterModel obj);
+        #endregion
+
+        #region Tender Master Data
+        Result<string> FetchTenderDetails(TenderMasterModel obj);
+        Result<DataTable> AddTenderDetails(TenderMasterModel obj);
+        Result<DataTable> UpdateTenderDetails(TenderMasterModel obj);
+        Result<DataTable> DeleteTenderDetails(TenderMasterModel obj);
+        #endregion
+
+        #region Tender Master Data
+        Result<string> FetchNewsletterDetails(NewsletterMasterModel obj);
+        Result<DataTable> AddNewsletterDetails(NewsletterMasterModel obj);
+        Result<DataTable> UpdateNewsletterDetails(NewsletterMasterModel obj);
+        Result<DataTable> DeleteNewsletterDetails(NewsletterMasterModel obj);
+        #endregion
+
     }
 }
