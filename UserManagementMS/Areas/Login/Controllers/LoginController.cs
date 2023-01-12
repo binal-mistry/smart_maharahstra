@@ -88,10 +88,11 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 var tokenParams = ParseToken(loginResponse.Result.Data.accessToken);
 
                                 var masterMenuResultstring = new Result<string>();
-                                
+
                                 masterMenuResultstring = GetIDAMRoleAssignment(tokenParams.sub, "Smart_Maharashtra", loginResponse.Result.Data.accessToken, false);
                                 //Get Role for ELK role wise logs : START
                                 string masterRole = "";
+                                string roleName = "";
                                 var response0 = _ClientConfigurationService.GetUserData(loginResponse.Result.Data.accessToken, tokenParams.realm_name, tokenParams.preferred_username).Result;
                                 UserModelLinq userLinq = JsonConvert.DeserializeObject<UserModelLinq>(response0.Data);
                                 if (response0.IsSuccess && response0.Data != null)
@@ -99,37 +100,37 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                     if (userLinq.clientRoles != null && userLinq.clientRoles != "")
                                         masterRole = userLinq.Roleid;
-
                                     userLinq.clientRoles0 = JsonConvert.DeserializeObject<ClientRoles>(userLinq.clientRoles);
-                                    if (userLinq.clientRoles0 != null && userLinq.clientRoles0.MASTER != null)
+                                    if (userLinq.clientRoles0 != null && userLinq.clientRoles0.Smart_Maharashtra != null)
                                     {
-                                        foreach (var role in userLinq.clientRoles0.MASTER)
-                                            masterRole += (masterRole == "" ? role : string.Format(", {0}", role));
+                                        foreach (var role in userLinq.clientRoles0.Smart_Maharashtra)
+                                            roleName += (roleName == "" ? role : string.Format(", {0}", role));
                                     }
                                 }
                                 //Get Role for ELK role wise logs : END
 
 
                                 response = Ok(new
-                                {                                    
+                                {
                                     token = loginResponse.Result.Data.accessToken,
                                     loginResponse.Result.Data.refreshToken,
                                     idamUserId = tokenParams.sub,
                                     userLinq.id,
                                     userLinq.firstname,
                                     userLinq.lastname,
-                                    realmName = tokenParams.realm_name,                                    
-                                    userName = user.UserName,                                    
-                                    userMenu = masterMenuResultstring?.Data ?? "[]",                                    
+                                    realmName = tokenParams.realm_name,
+                                    userName = user.UserName,
+                                    userMenu = masterMenuResultstring?.Data ?? "[]",
                                     systemId = tokenParams.client_id,
-                                    clientId = 13,                                    
-                                    standardDateFormat = "dd/MM/yyyy HH:mm:ss",                                    
+                                    clientId = 13,
+                                    standardDateFormat = "dd/MM/yyyy HH:mm:ss",
                                     loginusername = userLinq.userName,
-                                    rsdx,                                    
+                                    rsdx,
                                     masterrole = masterRole,
+                                    rolename = roleName,
                                     //logindatetime = logindatetime,
                                     IPAddress = GetIPAddress()
-                                });                              
+                                });
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Unauthorized))
                             {
