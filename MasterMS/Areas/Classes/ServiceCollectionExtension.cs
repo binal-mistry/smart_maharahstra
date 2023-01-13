@@ -35,6 +35,8 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
 
+            services.AddTransient<ICMSDashboard, CMSDashboardService>();
+
             return services;
         }
     }

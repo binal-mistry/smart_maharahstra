@@ -15,6 +15,6 @@ namespace MasterMS.Areas.Master.Models
         public string description { get; set; }
         public string descriptionLocal { get; set; }
         public bool isactive { get; set; }
-        public Int64 userId { get; set; }
+        public string userId { get; set; }
     }
 }
