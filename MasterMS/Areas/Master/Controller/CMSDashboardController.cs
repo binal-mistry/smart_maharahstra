@@ -2339,7 +2339,156 @@ namespace MasterMS.Areas.Master.Controller
         }
         #endregion
 
+        #region Menu Master Data
+        [HttpPost, Route("FetchMenuMasterData")]
+        public IActionResult FetchMenuMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchMenuMasterData(menuModel);
 
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddMenuMasterData")]
+        public IActionResult AddMenuMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddMenuMasterData(menuModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Menu added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Menu already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Menu";
+                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Menu";
+                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Menu";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateMenuMasterData")]
+        public IActionResult UpdateMenuMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateMenuMasterData(menuModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Menu updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Menu already exists";
+                        return Conflict(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Menu already exists";
+                        return Conflict(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Menu";
+                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Menu";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteMenuMasterData")]
+        public IActionResult DeleteMenuMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteMenuMasterData(menuModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Menu deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while deleting Dignitary";
+                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while deleting Menu";
+                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                if (resultList.Message == null)
+                {
+                    resultList.Message = "Error while deleting Menu";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                resultList.Message = "Error while deleting Menu";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
 
 
 

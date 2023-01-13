@@ -114,5 +114,11 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> DeleteNewsletterDetails(NewsletterMasterModel obj);
         #endregion
 
+        #region Menu Master Data
+        Result<string> FetchMenuMasterData(MenuMasterModel obj);
+        Result<DataTable> AddMenuMasterData(MenuMasterModel obj);
+        Result<DataTable> UpdateMenuMasterData(MenuMasterModel obj);
+        Result<DataTable> DeleteMenuMasterData(MenuMasterModel obj);
+        #endregion
     }
 }
