@@ -105,9 +105,80 @@ namespace FinanceModule.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
             try
             {
-                var resultList = _IFinanceModule.GetOrganizationStructureList(obj);
+                var resultList = _IFinanceModule.GetOrganizationStructureList(obj, authToken, refreshTokens);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetRIURoleList")]
+        public IActionResult GetRIURoleList(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _IFinanceModule.GetRIURoleList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
+        [HttpPost, Route("GetPIURoleList")]
+        public IActionResult GetPIURoleList(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _IFinanceModule.GetPIURoleList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetActiveUsersRIU")]
+        public IActionResult GetActiveUsersRIU(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
+            try
+            {
+                var resultList = _IFinanceModule.GetActiveUsersRIU(obj, authToken, refreshTokens);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
