@@ -77,17 +77,13 @@ namespace UserManagementMS.Areas.Master.Models
         public string userroles { get; set; }
 
         public string Roleid { get; set; }
+        public string rolename { get; set; }
 
     }
 
     public class ClientRoles
     {
-        public string[] MASTER { get; set; }
-        public string[] AVLS { get; set; }
-        public string[] AFCS { get; set; }
-        public string[] PNS { get; set; }
-        public string[] NMDC { get; set; }
-
+        public string[] Smart_Maharashtra { get; set; }
         //public Result AddUserData(List<UserModel> listUser) { 
 
         //}

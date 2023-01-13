@@ -37,7 +37,7 @@ namespace GrievanceMS.Areas.Shared
         ICustomLogger _customLogger;
         string page = "All Dropdown API";
 
-        public AllDropdownAPIController(ICustomLogger customLogger, IOptions<EmailSettings> emailsettings)
+        public AllDropdownAPIController(ICustomLogger customLogger, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             Constant.EmailSettings = emailsettings.Value;
@@ -186,6 +186,7 @@ namespace GrievanceMS.Areas.Shared
         public IActionResult VerifyOTP(OTPVerificationModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
+            var name = "Web form Application - SMART Project";
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
@@ -208,6 +209,8 @@ namespace GrievanceMS.Areas.Shared
                 {
                     if(obj.check == 1)
                     {
+                        string strMessage = resultList.Data.Rows[0]["mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["mobileno"].ToString());
                         var isSent = SendEmailNotification(resultList.Data);
                     }
                     return Ok(UtilityHelper.SerializeObject(resultList));
