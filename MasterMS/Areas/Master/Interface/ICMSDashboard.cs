@@ -116,6 +116,7 @@ namespace MasterMS.Areas.Master.Interface
 
         #region Menu Master Data
         Result<string> FetchMenuMasterData(MenuMasterModel obj);
+        Result<string> FetchSiteMapMasterData(MenuMasterModel obj); 
         Result<DataTable> AddMenuMasterData(MenuMasterModel obj);
         Result<DataTable> UpdateMenuMasterData(MenuMasterModel obj);
         Result<DataTable> DeleteMenuMasterData(MenuMasterModel obj);
