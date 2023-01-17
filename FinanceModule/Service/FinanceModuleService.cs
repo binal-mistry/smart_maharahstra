@@ -1,22 +1,29 @@
 ﻿using FinanceModule.Interface;
 using FinanceModule.Models;
+using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using static GrievanceMS.Areas.Classes.CommonModels;
+using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
 
 namespace FinanceModule.Service
 {
-    public class FinanceModuleService: IFinanceModule
+    public class FinanceModuleService : IFinanceModule
     {
         string page = "Grievance Services";
         ICustomLogger _customLogger;
@@ -25,6 +32,10 @@ namespace FinanceModule.Service
         private readonly IResultListDI _resultListDI;
         public readonly IHttpClientFactory _httpClientFactory;
         public HttpClient _httpClient;
+
+        private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+        string token = string.Empty;
+        string refresh_token = string.Empty;
 
         public FinanceModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
@@ -106,9 +117,12 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYear));
                 param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Month));
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
-                //param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhysicalFinancialAchievementsForm", param);
+                if(obj.OrgId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhysicalFinancialAchievementsForm_V1", param);
+                //resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhysicalFinancialAchievementsForm", param);
             }
             catch (Exception ex)
             {
@@ -118,13 +132,52 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<DataTable> GetOrganizationStructureList(DropdownModel obj)
+        public Result<DataTable> GetOrganizationStructureList(DropdownModel obj, string authToken, string refreshTokens)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
+
+            var RoleName = "";
+            string v_AssignUsers = "";
+
+            if (obj.roleid == "65b7f452-aab1-4c04-a7f8-d0def8c4aafb" || obj.roleid == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.roleid == "11354b88-3879-45a1-b316-6c49d4c5adbe" ||
+                obj.roleid == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.roleid == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.roleid == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" ||
+                obj.roleid == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+            {
+                obj.check = 3;
+                RoleName = "DIU-Accountant";
+            }
+
+            try
+            {
+                v_AssignUsers = GetUserList(RoleName, authToken);
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetRIURoleList(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -132,6 +185,55 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        
+        public Result<DataTable> GetPIURoleList(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetActiveUsersRIU(DropdownModel obj, string authToken, string refreshTokens)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            var RoleName = "";
+            string v_AssignUsers = "";
+            try
+            {
+                v_AssignUsers = GetUserList(obj.roleid, authToken);
+
+                resultList.Data = v_AssignUsers;
+                resultList.IsSuccess = true;
             }
             catch (Exception ex)
             {
@@ -162,6 +264,80 @@ namespace FinanceModule.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+
+        string GetUserList(string RoleName, string authToken)
+        {
+            string v_AssignUsers = "";
+
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+            authToken = GenerateProductAdminToken();
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
+
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
+
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+                        var menus = Conversion.ConvertJSonToObject<List<UserMenuModelIDAM>>(apiResponse).ToList();
+
+                        var properties = new List<string>();
+                        for (int i = 0; i < menus.Count; i++)
+                        {
+                            properties.Add(menus[i].id);
+                        }
+                        v_AssignUsers = string.Join(",", properties);
+                    }
+                }
+            }
+            return v_AssignUsers;
+        }
+
+        string GenerateProductAdminToken()
+        {
+            var jString = "";
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
+            {
+                try
+                {
+                    byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
+                    string password = Encoding.UTF8.GetString(passwordbytes);
+                    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
+                    keyCloakLoginModel.realm_id = Convert.ToString(Constant.IDAMConfigurationConfig.MasterRealmId);
+                    keyCloakLoginModel.client_id = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientid);
+                    keyCloakLoginModel.client_secret = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientsecret);
+                    keyCloakLoginModel.username = Convert.ToString(Constant.IDAMConfigurationConfig.idmusername);
+                    keyCloakLoginModel.password = password;
+                    keyCloakLoginModel.grant_type = "password";
+                    var httpContentGenerateAccess = new StringContent(JsonConvert.SerializeObject(keyCloakLoginModel), Encoding.UTF8, "application/json");
+                    var loginresponse = client.PostAsync(_baseUrl + "api/Token/GenerateAccess", httpContentGenerateAccess).Result;
+                    if (loginresponse.IsSuccessStatusCode)
+                    {
+                        var contents = loginresponse.Content.ReadAsStringAsync().Result;
+                        KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<KeyCloakLoginResponseModel>(contents);
+                        token = responseToken.accessToken;
+                        refresh_token = responseToken.refreshToken;
+                        return responseToken.accessToken;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                }
+
+            }
+            return null;
         }
     }
 }
