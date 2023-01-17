@@ -21,5 +21,6 @@ namespace MasterMS.Areas.Master.Models
         public string createdon { get; set; }
         //public string modifiedby { get; set; }
         public string modifiedon { get; set; }
+        public string lang { get; set; }
     }
 }

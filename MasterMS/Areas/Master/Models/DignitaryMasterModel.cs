@@ -19,5 +19,6 @@ namespace MasterMS.Areas.Master.Models
         public string closedTooltipLocal { get; set; }
         public bool isActive { get; set; }
         public Int64 userId { get; set; }
+        public string lang { get; set; }
     }
 }
