@@ -14,10 +14,14 @@ namespace MasterMS.Areas.Master.Models
         public string titlelocal { get; set; }
         public string venue { get; set; }
         public string venuelocal { get; set; }
+        public string description { get; set; }
+        public string descriptionlocal { get; set; }
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string createdon { get; set; }
         //public string modifiedby { get; set; }
         public string modifiedon { get; set; }
+        public string lang { get; set; }
+        public int pcheck { get; set; }
     }
 }

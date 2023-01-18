@@ -1576,14 +1576,14 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Footer Master Data for FooterLocationandFollowOnMaster, ContactDetailsMaster
 
-        [HttpGet, Route("FetchMediaLinkDetails")]
-        public IActionResult FetchMediaLinkDetails()
+        [HttpPost, Route("FetchMediaLinkDetails")]
+        public IActionResult FetchMediaLinkDetails(MediaLinkModel mediaLinkModel)
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchMediaLinkDetails(new MediaLinkModel { });
+                var resultList = _ICMSDashboard.FetchMediaLinkDetails(mediaLinkModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1725,14 +1725,14 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        [HttpGet, Route("FatchContactDetails")]
-        public IActionResult FatchContactDetails()
+        [HttpPost, Route("FatchContactDetails")]
+        public IActionResult FatchContactDetails(ContactDetailsModel contactDetailsModel)
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FatchContactDetails(new ContactDetailsModel { });
+                var resultList = _ICMSDashboard.FatchContactDetails(contactDetailsModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1879,14 +1879,14 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Event Master Data
 
-        [HttpGet, Route("FetchEventDetails")]
-        public IActionResult FetchEventDetails()
+        [HttpPost, Route("FetchEventDetails")]
+        public IActionResult FetchEventDetails(EventMasterModel eventMasterModel)
         {
-            var jString = JsonConvert.SerializeObject("");
+            var jString = JsonConvert.SerializeObject(eventMasterModel);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchEventDetails(new EventMasterModel { });
+                var resultList = _ICMSDashboard.FetchEventDetails(eventMasterModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -2033,14 +2033,14 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Tender Master Data
 
-        [HttpGet, Route("FetchTenderDetails")]
-        public IActionResult FetchTenderDetails()
+        [HttpPost, Route("FetchTenderDetails")]
+        public IActionResult FetchTenderDetails(TenderMasterModel tenderMasterModel)
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchEventDetails(new EventMasterModel { });
+                var resultList = _ICMSDashboard.FetchTenderDetails(tenderMasterModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -2187,14 +2187,14 @@ namespace MasterMS.Areas.Master.Controller
 
         #region News letter Master Data
 
-        [HttpGet, Route("FetchNewsletterDetails")]
-        public IActionResult FetchNewsletterDetails()
+        [HttpPost, Route("FetchNewsletterDetails")]
+        public IActionResult FetchNewsletterDetails(NewsletterMasterModel newsletterMasterModel)
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchEventDetails(new EventMasterModel { });
+                var resultList = _ICMSDashboard.FetchNewsletterDetails(newsletterMasterModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -2361,6 +2361,29 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("FetchSiteMapMasterData")]
+        public IActionResult FetchSiteMapMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchSiteMapMasterData(menuModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        
 
         [HttpPost, Route("AddMenuMasterData")]
         public IActionResult AddMenuMasterData(MenuMasterModel menuModel)
