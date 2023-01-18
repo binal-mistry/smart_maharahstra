@@ -1879,14 +1879,14 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Event Master Data
 
-        [HttpGet, Route("FetchEventDetails")]
-        public IActionResult FetchEventDetails()
+        [HttpPost, Route("FetchEventDetails")]
+        public IActionResult FetchEventDetails(EventMasterModel eventMasterModel)
         {
-            var jString = JsonConvert.SerializeObject("");
+            var jString = JsonConvert.SerializeObject(eventMasterModel);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchEventDetails(new EventMasterModel { });
+                var resultList = _ICMSDashboard.FetchEventDetails(eventMasterModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
