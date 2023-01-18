@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <Folder Include="Areas\Master\Shared\Controllers\" />
+    <Folder Include="wwwroot\CMSAttachments\" />
   </ItemGroup>
 
   <ItemGroup>
