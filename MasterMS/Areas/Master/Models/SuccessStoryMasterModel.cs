@@ -7,7 +7,7 @@ namespace MasterMS.Areas.Master.Models
 {
     public class SuccessStoryMasterModel
     {
-        public Int64 successStoryId { get; set; }
+        public int successStoryId { get; set; }
         public string sectionTitle { get; set; }
         public string sectionTitleLocal { get; set; }
         public string storyTitle { get; set; }
@@ -19,7 +19,7 @@ namespace MasterMS.Areas.Master.Models
         public string storyDoc { get; set; }
         public string storyDocLocal { get; set; }
         public bool isActive { get; set; }
-        public Int64 userId { get; set; }
+        public string userId { get; set; }        
         public string lang { get; set; }
     }
 }

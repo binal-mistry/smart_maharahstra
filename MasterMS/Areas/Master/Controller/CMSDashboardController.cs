@@ -1882,7 +1882,7 @@ namespace MasterMS.Areas.Master.Controller
         [HttpPost, Route("FetchEventDetails")]
         public IActionResult FetchEventDetails(EventMasterModel eventMasterModel)
         {
-            var jString = JsonConvert.SerializeObject("");
+            var jString = JsonConvert.SerializeObject(eventMasterModel);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
