@@ -813,14 +813,25 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
-            param.Add(_baseRepository.PrepareCommand("@p_datetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
-            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.title));
-            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.titlelocal));
-            param.Add(_baseRepository.PrepareCommand("@p_venue", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.venue));
-            param.Add(_baseRepository.PrepareCommand("@p_venuelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.venuelocal));
-            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
-            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            
+            param.Add(_baseRepository.PrepareCommand("@p_startdatetimeeng", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.StartDateTimeEng)));
+            param.Add(_baseRepository.PrepareCommand("@p_enddatetimeeng", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.EndDateTimeEng)));
+            param.Add(_baseRepository.PrepareCommand("@p_startdatetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.StartDateTimeLocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_enddatetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.EndDateTimeLocal)));
+
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.TitleEng));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.TitleLocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DescriptionEng));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DescriptionLocal));
+
+            param.Add(_baseRepository.PrepareCommand("@p_imageeng", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ImageEng));
+            param.Add(_baseRepository.PrepareCommand("@p_imagelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ImageLocal));
+            param.Add(_baseRepository.PrepareCommand("@p_desceng", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.DocumentEng));
+            param.Add(_baseRepository.PrepareCommand("@p_desclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.DocumentLocal));
+
+            param.Add(_baseRepository.PrepareCommand("@p_venue", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.VenueEng));
+            param.Add(_baseRepository.PrepareCommand("@p_venuelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.VenueLocal));
+            
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
@@ -837,12 +848,12 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
             param.Add(_baseRepository.PrepareCommand("@p_datetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
-            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.title));
-            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.titlelocal));
-            param.Add(_baseRepository.PrepareCommand("@p_venue", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.venue));
-            param.Add(_baseRepository.PrepareCommand("@p_venuelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.venuelocal));
-            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
-            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.TitleEng));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.TitleLocal));
+            param.Add(_baseRepository.PrepareCommand("@p_venue", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.VenueEng));
+            param.Add(_baseRepository.PrepareCommand("@p_venuelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.VenueLocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DescriptionEng));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DescriptionLocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
