@@ -61,7 +61,7 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
                 //param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhysicalFinancialAchievementsForm", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhysicalFinancialAchievementsForm_V1", param);
             }
             catch (Exception ex)
             {
