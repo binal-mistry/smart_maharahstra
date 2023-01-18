@@ -7,7 +7,7 @@ namespace MasterMS.Areas.Master.Models
 {
     public class ValueChainMasterModel
     {
-        public Int64 valuechainId { get; set; }
+        public int valuechainId { get; set; }
         public string valueChainImage { get; set; }
         public string valueChainImageLocal { get; set; }
         public string title { get; set; }

@@ -831,17 +831,17 @@ namespace MasterMS.Areas.Master.Controller
                     {
                         resultList.Message = "Dignitary already exists.";
                         resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Dignitary";
@@ -873,17 +873,18 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Dignitary already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        resultList.IsSuccess = false;
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Dignitary already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Dignitary";
@@ -915,12 +916,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while deleting Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while deleting Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
@@ -1175,7 +1176,7 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Market Intelligence & Risk Integration already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
@@ -2383,7 +2384,7 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
-        
+
 
         [HttpPost, Route("AddMenuMasterData")]
         public IActionResult AddMenuMasterData(MenuMasterModel menuModel)

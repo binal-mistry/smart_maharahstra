@@ -11,6 +11,8 @@ namespace MasterMS.Areas.Master.Models
         public string sectionTitle { get; set; }
         public string sectionTitleLocal { get; set; }
         public string imageIcon { get; set; }
+        public string title { get; set; }
+        public string titleLocal { get; set; }
         public string description { get; set; }
         public string descriptionLocal { get; set; }
         public string document { get; set; }

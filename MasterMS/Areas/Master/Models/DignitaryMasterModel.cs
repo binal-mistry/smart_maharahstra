@@ -7,7 +7,7 @@ namespace MasterMS.Areas.Master.Models
 {
     public class DignitaryMasterModel
     {
-        public Int64 dignitaryId { get; set; }
+        public int dignitaryId { get; set; }
         public string dignitaryName { get; set; }
         public string dignitaryNameLocal { get; set; }
         public string designation { get; set; }
@@ -18,7 +18,7 @@ namespace MasterMS.Areas.Master.Models
         public string closedTooltip { get; set; }
         public string closedTooltipLocal { get; set; }
         public bool isActive { get; set; }
-        public Int64 userId { get; set; }
+        public string userId { get; set; }
         public string lang { get; set; }
     }
 }
