@@ -1969,16 +1969,16 @@ namespace MasterMS.Areas.Master.Controller
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating Event Details";
+                        resultList.Message = "Error while updating Event Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating Event Details";
+                        resultList.Message = "Error while updating Event Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating Event Details";
+                resultList.Message = "Error while updating Event Details";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -2012,16 +2012,16 @@ namespace MasterMS.Areas.Master.Controller
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating Event Details";
+                        resultList.Message = "Error while deleting Event Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating Event Details";
+                        resultList.Message = "Error while deleting Event Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating Event Details";
+                resultList.Message = "Error while deleting Event Details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
