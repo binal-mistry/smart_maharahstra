@@ -31,13 +31,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Master\Shared\Controllers\" />
-    <Folder Include="wwwroot\CMSAttachments\" />
+    <ProjectReference Include="..\SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj" />
+    <ProjectReference Include="..\SmartMaharashtra.Business\SmartMaharashtra.Business.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj" />
-    <ProjectReference Include="..\SmartMaharashtra.Business\SmartMaharashtra.Business.csproj" />
+    <Folder Include="wwwroot\CMSAttachments\" />
   </ItemGroup>
 
 

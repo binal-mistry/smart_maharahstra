@@ -2266,7 +2266,7 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Newsletter Details added successfully";
+                        resultList.Message = "Newsletter Details Updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -2277,16 +2277,16 @@ namespace MasterMS.Areas.Master.Controller
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating Newsletter Details";
+                        resultList.Message = "Error while updating Newsletter Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating Newsletter Details";
+                        resultList.Message = "Error while updating Newsletter Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating Newsletter Details";
+                resultList.Message = "Error while updating Newsletter Details";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -2309,7 +2309,7 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Newsletter Details added successfully";
+                        resultList.Message = "Newsletter Details deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -2320,16 +2320,16 @@ namespace MasterMS.Areas.Master.Controller
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating Newsletter Details";
+                        resultList.Message = "Error while delete Newsletter Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating Newsletter Details";
+                        resultList.Message = "Error while delete Newsletter Details";
                         return Conflict(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating Newsletter Details";
+                resultList.Message = "Error while delete Newsletter Details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
