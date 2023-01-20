@@ -21,5 +21,8 @@ namespace MasterMS.Areas.Master.Models
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string lang { get; set; }
+        public string description { get; set; }
+        public string descriptionlocal { get; set; }
+        public bool issitemapmenu { get; set; }
     }
 }

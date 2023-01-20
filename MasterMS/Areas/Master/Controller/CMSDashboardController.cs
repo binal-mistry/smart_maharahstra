@@ -2363,6 +2363,28 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
+        [HttpPost, Route("GetMenuMasterData")]
+        public IActionResult GetMenuMasterData(MenuMasterModel menuModel)
+        {
+            var jString = JsonConvert.SerializeObject(menuModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.GetMenuMasterData(menuModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("FetchSiteMapMasterData")]
         public IActionResult FetchSiteMapMasterData(MenuMasterModel menuModel)
         {
