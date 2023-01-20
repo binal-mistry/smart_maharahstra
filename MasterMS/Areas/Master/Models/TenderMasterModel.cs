@@ -11,15 +11,15 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
         public string datetimelocal { get; set; }
         public string title { get; set; }
-        public string titlelocal { get; set; }
-        public string description { get; set; }
-        public string descriptionlocal { get; set; }
-        public string doc { get; set; }
-        public string doclocal { get; set; }
-        public string estimatedcost { get; set; }
-        public string estimatedcostlocal { get; set; }
-        public string closedatetime { get; set; }
-        public string closedatetimelocal { get; set; }
+        public string titleLocal { get; set; }
+        public string tenderDesc { get; set; }
+        public string tenderDescLocal { get; set; }
+        public string docupload { get; set; }
+        public string docuploadlocal { get; set; }
+        public string estimatedCost { get; set; }
+        public string estimatedCostLocal { get; set; }
+        public string closingDateTime { get; set; }
+        public string closingDateTimeLocal { get; set; }
         public string linktext { get; set; }
         public string linktextlocal { get; set; }
         public bool isactive { get; set; }
