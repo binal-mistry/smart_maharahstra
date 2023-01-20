@@ -122,5 +122,19 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateMenuMasterData(MenuMasterModel obj);
         Result<DataTable> DeleteMenuMasterData(MenuMasterModel obj);
         #endregion
+
+        #region Follow On Master
+        Result<string> FetchFollowOnMasterData(FollowOnMasterModel obj);
+        Result<DataTable> AddFollowOnMasterData(FollowOnMasterModel obj);
+        Result<DataTable> UpdateFollowOnMasterData(FollowOnMasterModel obj);
+        Result<DataTable> DeleteFollowOnMasterData(FollowOnMasterModel obj);
+        #endregion
+
+        #region Location Master
+        Result<string> FetchLocationMasterData(LocationMasterModel obj);
+        Result<DataTable> AddLocationMasterData(LocationMasterModel obj);
+        Result<DataTable> UpdateLocationMasterData(LocationMasterModel obj);
+        Result<DataTable> DeleteLocationMasterData(LocationMasterModel obj);
+        #endregion
     }
 }
