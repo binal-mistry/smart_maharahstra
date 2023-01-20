@@ -1132,5 +1132,135 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        #region Follow On Master
+        public Result<string> FetchFollowOnMasterData(FollowOnMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnfollowonmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddFollowOnMasterData(FollowOnMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_socialmedianame", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.socialmedianame));
+            param.Add(_baseRepository.PrepareCommand("@p_socialmedianamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.socialmedianamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_icon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.icon));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_tooltipname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.tooltipname));
+            param.Add(_baseRepository.PrepareCommand("@p_tooltipnamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.tooltipnamelocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfollowonmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateFollowOnMasterData(FollowOnMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_socialmedianame", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.socialmedianame));
+            param.Add(_baseRepository.PrepareCommand("@p_socialmedianamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.socialmedianamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_icon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.icon));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_tooltipname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.tooltipname));
+            param.Add(_baseRepository.PrepareCommand("@p_tooltipnamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.tooltipnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfollowonmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteFollowOnMasterData(FollowOnMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfollowonmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Location Master
+        public Result<string> FetchLocationMasterData(LocationMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnlocationmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddLocationMasterData(LocationMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_locationame", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.locationame));
+            param.Add(_baseRepository.PrepareCommand("@p_locationnamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.locationnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_latitude", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.latitude));
+            param.Add(_baseRepository.PrepareCommand("@p_longitude", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.longitude));            
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnlocationmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateLocationMasterData(LocationMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_locationame", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.locationame));
+            param.Add(_baseRepository.PrepareCommand("@p_locationnamelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.locationnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_latitude", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.latitude));
+            param.Add(_baseRepository.PrepareCommand("@p_longitude", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.longitude));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnlocationmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteLocationMasterData(LocationMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnlocationmastercrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
