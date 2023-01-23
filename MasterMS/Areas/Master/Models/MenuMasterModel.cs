@@ -8,7 +8,7 @@ namespace MasterMS.Areas.Master.Models
     public class MenuMasterModel
     {
         public Int64 menuId { get; set; }
-        public Int64 parentMenuId { get; set; }
+        public Int64? parentMenuId { get; set; }
         public string menuname { get; set; }
         public string menunameLocal { get; set; }
         public string menuUrl { get; set; }
