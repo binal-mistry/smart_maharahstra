@@ -1099,8 +1099,13 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_isenable", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isEnable));
             if (obj.parentMenuId != null)
                 param.Add(_baseRepository.PrepareCommand("@p_parentid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parentMenuId));
-            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
-            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            
+            if (!string.IsNullOrEmpty(obj.description))
+                param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+
+            if (!string.IsNullOrEmpty(obj.descriptionlocal))
+                param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+
             param.Add(_baseRepository.PrepareCommand("@p_sequencenumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.sequenceNumber));
             param.Add(_baseRepository.PrepareCommand("@p_parentsequencenumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parentSequenceNumber));
             param.Add(_baseRepository.PrepareCommand("@p_issitemap", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.issitemapmenu));
