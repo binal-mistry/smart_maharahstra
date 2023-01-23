@@ -1291,5 +1291,21 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        #region Section Data
+        public Result<string> FetchSectionMasterData(SectionDataModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnsectionmastercrud", param);
+            return resultList;
+        }
+
+        #endregion
     }
 }

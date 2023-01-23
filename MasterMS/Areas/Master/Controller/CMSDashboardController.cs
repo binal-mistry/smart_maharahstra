@@ -2843,5 +2843,30 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+        #region Section Master
+        [HttpPost, Route("FetchSectionMasterData")]
+        public IActionResult FetchSectionMasterData(SectionDataModel sectionModel)
+        {
+            var jString = JsonConvert.SerializeObject(sectionModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchSectionMasterData(sectionModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        #endregion
     }
 }

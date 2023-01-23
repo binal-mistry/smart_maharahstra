@@ -136,5 +136,9 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateLocationMasterData(LocationMasterModel obj);
         Result<DataTable> DeleteLocationMasterData(LocationMasterModel obj);
         #endregion
+
+        #region Section Data
+        Result<string> FetchSectionMasterData(SectionDataModel obj);
+        #endregion
     }
 }
