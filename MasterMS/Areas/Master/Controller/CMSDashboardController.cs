@@ -118,17 +118,17 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Banner already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Banner already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Banner";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Banner";
@@ -232,12 +232,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Value Chain";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Value Chain";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Banner";
@@ -269,17 +269,17 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Value Chain already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Value Chain already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Value Chain";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Value Chain";
@@ -311,18 +311,18 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while deleting Value Chain";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while deleting Value Chain";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
                 {
                     resultList.Message = "Error while deleting Value Chain";
-                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 resultList.Message = "Error while deleting Value Chain";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
@@ -988,12 +988,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Success Story";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Success Story";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Success Story";
@@ -1025,17 +1025,17 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Success Story already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Success Story already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Success Story";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Success Story";
@@ -1067,21 +1067,21 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while deleting Success Story";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while deleting Success Story";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
                 {
                     resultList.Message = "Error while deleting Success Story";
-                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 resultList.Message = "Error while deleting Success Story";
-                return BadRequest(JsonConvert.SerializeObject(resultList));
+                return Ok(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
@@ -1927,12 +1927,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Event Details";
@@ -1970,12 +1970,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while updating Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Event Details";
@@ -2013,12 +2013,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while deleting Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while deleting Event Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while deleting Event Details";
@@ -2081,12 +2081,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Tender Details";
@@ -2124,12 +2124,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Tender Details";
@@ -2167,12 +2167,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Tender Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Tender Details";
@@ -2235,12 +2235,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Newsletter Details";
@@ -2278,12 +2278,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while updating Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Newsletter Details";
@@ -2321,12 +2321,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while delete Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while delete Newsletter Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while delete Newsletter Details";
@@ -2433,12 +2433,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating Menu";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating Menu";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating Menu";
@@ -2470,17 +2470,17 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
                         resultList.Message = "Menu already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Menu already exists";
-                        return Conflict(JsonConvert.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating Menu";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating Menu";
@@ -2512,18 +2512,18 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while deleting Dignitary";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while deleting Menu";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
                 {
                     resultList.Message = "Error while deleting Menu";
-                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 resultList.Message = "Error while deleting Menu";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
@@ -2585,12 +2585,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating FollowOn Details";
@@ -2628,12 +2628,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while updating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating FollowOn Details";
@@ -2671,12 +2671,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while delete FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while delete FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while delete FollowOn Details";
@@ -2739,12 +2739,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while creating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while creating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while creating FollowOn Details";
@@ -2782,12 +2782,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while updating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while updating FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while updating FollowOn Details";
@@ -2825,12 +2825,12 @@ namespace MasterMS.Areas.Master.Controller
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while delete FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
                         resultList.Message = "Error while delete FollowOn Details";
-                        return Conflict(UtilityHelper.SerializeObject(resultList));
+                        return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 resultList.Message = "Error while delete FollowOn Details";
