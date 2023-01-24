@@ -139,6 +139,9 @@ namespace MasterMS.Areas.Master.Interface
 
         #region Section Data
         Result<string> FetchSectionMasterData(SectionDataModel obj);
+        Result<DataTable> AddSectionMasterData(SectionDataModel obj);
+        Result<DataTable> UpdateSectionMasterData(SectionDataModel obj);
+        Result<DataTable> DeleteSectionMasterData(SectionDataModel obj);
         #endregion
     }
 }

@@ -7,11 +7,13 @@ namespace MasterMS.Areas.Master.Models
 {
     public class SectionDataModel
     {
-        public int Id { get; set; }
-        public string sectionName { get; set; }
-        public string sectionNameLocal { get; set; }
-        public bool isActive { get; set; }
+        public int id { get; set; }
+        public string name { get; set; }
+        public string namelocal { get; set; }
+        public bool isenable { get; set; }
+        public bool isactive { get; set; }
         public string userId { get; set; }
+        public string createdon { get; set; }
         public string lang { get; set; }
     }
 }
