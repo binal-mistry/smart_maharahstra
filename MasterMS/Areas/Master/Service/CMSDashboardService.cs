@@ -279,6 +279,12 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_fieldname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedbackName));
             param.Add(_baseRepository.PrepareCommand("@p_fieldnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedbackNameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_fieldtypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.feedbackTypeId));
+            if(!string.IsNullOrEmpty(obj.radioBtnValues))
+                param.Add(_baseRepository.PrepareCommand("@p_radiobtnvalues", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.radioBtnValues));
+
+            if (!string.IsNullOrEmpty(obj.radioBtnValuesLocal))
+                param.Add(_baseRepository.PrepareCommand("@p_radiobtnvalueslocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.radioBtnValuesLocal));
+
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
@@ -298,6 +304,10 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_fieldname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedbackName));
             param.Add(_baseRepository.PrepareCommand("@p_fieldnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedbackNameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_fieldtypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.feedbackTypeId));
+            if (!string.IsNullOrEmpty(obj.radioBtnValues))
+                param.Add(_baseRepository.PrepareCommand("@p_radiobtnvalues", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.radioBtnValues));
+            if (!string.IsNullOrEmpty(obj.radioBtnValuesLocal))
+                param.Add(_baseRepository.PrepareCommand("@p_radiobtnvalueslocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.radioBtnValuesLocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
