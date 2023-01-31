@@ -69,6 +69,8 @@ namespace UserManagementMS.Areas.ClientConfiguration.Interface
 
         public string GetAllMenuMaster(string ClientID, string RealmID, string authToken);
 
+        public string FetchClientMenus(string authToken);
+
         public string FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken);
 
         public string CreateUser(UserModel userModel, string authToken, string refreshTokens);

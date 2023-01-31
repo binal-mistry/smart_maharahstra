@@ -1469,6 +1469,52 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             return menuTree;
         }
 
+        public string FetchClientMenus(string authToken)
+        {
+            bool status;
+            string menuTree = null;
+            // TO do API call to fetch Menu deta
+            var clientFetchMenuUrl = _baseUrl + "api/RoleMenu/FetchClientMenus";
+            //var clientFetchMenuUrl = "https://localhost:44332/api/RoleMenu/FetchClientMenus?ClientID=New_client2&RealmID=New_client2";
+            using (HttpClient fetchClientMenus = new HttpClient())
+            {
+
+                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                //Pass access token as authentication parameter .
+                fetchClientMenus.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                // Validate user using email and password.Call Identity Management API .
+                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(clientFetchMenuUrl).Result;
+                if (roleMenuResponse.IsSuccessStatusCode)
+                {
+
+                    //var menus = Conversion.ConvertJSonToObject<List<OrgStructureModel>>(dt).ToList();
+                    //var serObj = JsonConvert.SerializeObject(roleMenuResponse.Content.ReadAsStringAsync().Result);
+                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
+                    var menus = JsonConvert.DeserializeObject<List<UserManagementModel>>(responseString);
+                    //var parentMenus = menus.Where(x => x.isparent && x.parentseqno == 0);
+                    var parentMenus = menus.Where(x => x.isParentMenu && x.parentMenuID == 0);
+                    foreach (var root in parentMenus)
+                        BuildTree(root, menus);
+                    menuTree = JsonConvert.SerializeObject(parentMenus, Formatting.Indented);
+                    //dynamic json = JsonConvert.DeserializeObject(menuTree);
+                    status = true;
+                }
+                else
+                {
+                    status = false;
+                }
+
+            }
+
+            if (status == false)
+            {
+                menuTree = Convert.ToString(HttpStatusCode.InternalServerError);
+            }
+            //httpResponse.Content = new StringContent(JsonConvert.SerializeObject(menuTree));
+            return menuTree;
+        }
+
         public string FetchRoleMenuMappingsofClient(string ClientID, string RoleID, string authToken)
         {
             bool status;
