@@ -169,6 +169,30 @@ namespace UserManagementMS.Areas.Login.Controllers
         }
         #endregion
 
+        /// <summary>
+        /// Gets All ClientMenus.
+        /// </summary>
+        /// /// <remarks>
+        ///    Method : GET
+        /// 
+        ///    URL : */api/UserManagement/FetchClientMenus
+        ///
+        /// </remarks>
+        /// <response code="200">OK</response>
+        /// <response code="400">Bad Request</response>
+        /// <response code="500">Internal Server Error</response>
+        [HttpGet, Route("FetchClientMenus")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public IActionResult FetchClientMenus()
+        {
+            bool status;
+            string authToken = Request.Headers["authToken"].ToString();
+            var menuTree = _ClientConfigurationService.FetchClientMenus(authToken);
+            return new JsonResult(menuTree);
+        }
+
     }
 }
 
