@@ -2996,5 +2996,617 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+        #region About Smart Master
+        [HttpPost, Route("FetchAboutSmartMaster")]
+        public IActionResult FetchAboutSmartMaster(AboutSmartModel aboutSmartModel)
+        {
+            var jString = JsonConvert.SerializeObject(aboutSmartModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchAboutSmartMaster(aboutSmartModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddAboutSmartMaster")]
+        public IActionResult AddAboutSmartMaster(AboutSmartModel aboutSmartModel)
+        {
+            var jString = JsonConvert.SerializeObject(aboutSmartModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddAboutSmartMaster(aboutSmartModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "About Smart Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "About Smart Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating About Smart Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateAboutSmartMaster")]
+        public IActionResult UpdateAboutSmartMaster(AboutSmartModel aboutSmartModel)
+        {
+            var jString = JsonConvert.SerializeObject(aboutSmartModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateAboutSmartMaster(aboutSmartModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "About Smart Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "About Smart Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating About Smart Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteAboutSmartMaster")]
+        public IActionResult DeleteAboutSmartMaster(AboutSmartModel aboutSmartModel)
+        {
+            var jString = JsonConvert.SerializeObject(aboutSmartModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteAboutSmartMaster(aboutSmartModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "About Smart Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "About Smart Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete About Smart Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete About Smart Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Project Structure Master
+        [HttpPost, Route("FetchProjectStructureMaster")]
+        public IActionResult FetchProjectStructureMaster(ProjectStructureModel projectStructureModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectStructureModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchProjectStructureMaster(projectStructureModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddProjectStructureMaster")]
+        public IActionResult AddProjectStructureMaster(ProjectStructureModel projectStructureModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectStructureModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddProjectStructureMaster(projectStructureModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Structure Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Structure Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Project Structure Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateProjectStructureMaster")]
+        public IActionResult UpdateProjectStructureMaster(ProjectStructureModel projectStructureModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectStructureModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateProjectStructureMaster(projectStructureModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Structure Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Structure Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Project Structure Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteProjectStructureMaster")]
+        public IActionResult DeleteProjectStructureMaster(ProjectStructureModel projectStructureModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectStructureModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteProjectStructureMaster(projectStructureModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Structure Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Structure Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Project Structure Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Project Structure Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Project Steering Committee Master
+        [HttpPost, Route("FetchProjectSteeringCommitteeMaster")]
+        public IActionResult FetchProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel projectSteeringCommitteeMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectSteeringCommitteeMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchProjectSteeringCommitteeMaster(projectSteeringCommitteeMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddProjectSteeringCommitteeMaster")]
+        public IActionResult AddProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel projectSteeringCommitteeMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectSteeringCommitteeMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddProjectSteeringCommitteeMaster(projectSteeringCommitteeMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Steering Committee Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Steering Committee Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Project Steering Committee Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateProjectSteeringCommitteeMaster")]
+        public IActionResult UpdateProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel projectSteeringCommitteeMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectSteeringCommitteeMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateProjectSteeringCommitteeMaster(projectSteeringCommitteeMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Steering Committee Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Steering Committee Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Project Steering Committee Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteProjectSteeringCommitteeMaster")]
+        public IActionResult DeleteProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel projectSteeringCommitteeMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectSteeringCommitteeMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteProjectSteeringCommitteeMaster(projectSteeringCommitteeMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Steering Committee Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Steering Committee Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Project Steering Committee Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Project Steering Committee Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region PCMU Team Master
+        [HttpPost, Route("FetchPCMUTeamMaster")]
+        public IActionResult FetchPCMUTeamMaster(PCMUTeamMasterModel pCMUTeamMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(pCMUTeamMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchPCMUTeamMaster(pCMUTeamMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddPCMUTeamMaster")]
+        public IActionResult AddPCMUTeamMaster(PCMUTeamMasterModel pCMUTeamMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(pCMUTeamMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddPCMUTeamMaster(pCMUTeamMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "PCMU Team Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "PCMU Team Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating PCMU Team Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdatePCMUTeamMaster")]
+        public IActionResult UpdatePCMUTeamMaster(PCMUTeamMasterModel pCMUTeamMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(pCMUTeamMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdatePCMUTeamMaster(pCMUTeamMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "PCMU Team Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "PCMU Team Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating PCMU Team Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeletePCMUTeamMaster")]
+        public IActionResult DeletePCMUTeamMaster(PCMUTeamMasterModel pCMUTeamMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(pCMUTeamMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeletePCMUTeamMaster(pCMUTeamMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "PCMU Team Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "PCMU Team Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete PCMU Team Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete PCMU Team Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

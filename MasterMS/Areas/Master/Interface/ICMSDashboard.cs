@@ -117,7 +117,7 @@ namespace MasterMS.Areas.Master.Interface
         #region Menu Master Data
         Result<string> FetchMenuMasterData(MenuMasterModel obj);
         Result<string> GetMenuMasterData(MenuMasterModel obj);
-        Result<string> FetchSiteMapMasterData(MenuMasterModel obj); 
+        Result<string> FetchSiteMapMasterData(MenuMasterModel obj);
         Result<DataTable> AddMenuMasterData(MenuMasterModel obj);
         Result<DataTable> UpdateMenuMasterData(MenuMasterModel obj);
         Result<DataTable> DeleteMenuMasterData(MenuMasterModel obj);
@@ -142,6 +142,34 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddSectionMasterData(SectionDataModel obj);
         Result<DataTable> UpdateSectionMasterData(SectionDataModel obj);
         Result<DataTable> DeleteSectionMasterData(SectionDataModel obj);
+        #endregion
+
+        #region About Smart Master
+        Result<string> FetchAboutSmartMaster(AboutSmartModel obj);
+        Result<DataTable> AddAboutSmartMaster(AboutSmartModel obj);
+        Result<DataTable> UpdateAboutSmartMaster(AboutSmartModel obj);
+        Result<DataTable> DeleteAboutSmartMaster(AboutSmartModel obj);
+        #endregion
+
+        #region Project Structure Master
+        Result<string> FetchProjectStructureMaster(ProjectStructureModel obj);
+        Result<DataTable> AddProjectStructureMaster(ProjectStructureModel obj);
+        Result<DataTable> UpdateProjectStructureMaster(ProjectStructureModel obj);
+        Result<DataTable> DeleteProjectStructureMaster(ProjectStructureModel obj);
+        #endregion
+
+        #region Project Steering Committee Master
+        Result<string> FetchProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel obj);
+        Result<DataTable> AddProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel obj);
+        Result<DataTable> UpdateProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel obj);
+        Result<DataTable> DeleteProjectSteeringCommitteeMaster(ProjectSteeringCommitteeMasterModel obj);
+        #endregion
+
+        #region PCMU Team Master
+        Result<string> FetchPCMUTeamMaster(PCMUTeamMasterModel obj);
+        Result<DataTable> AddPCMUTeamMaster(PCMUTeamMasterModel obj);
+        Result<DataTable> UpdatePCMUTeamMaster(PCMUTeamMasterModel obj);
+        Result<DataTable> DeletePCMUTeamMaster(PCMUTeamMasterModel obj);
         #endregion
     }
 }
