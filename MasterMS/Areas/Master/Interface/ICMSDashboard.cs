@@ -170,6 +170,13 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> UpdatePCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> DeletePCMUTeamMaster(PCMUTeamMasterModel obj);
+       
+        #region All Tender Master 
+        Result<string> GetTenderStatusMaster();
+        Result<string> GetTenderFormOfContractMaster();
+        Result<string> GetTenderCategoryMaster();
+        Result<string> GetTenderTypeMaster();
+
         #endregion
     }
 }
