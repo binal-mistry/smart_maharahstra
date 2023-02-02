@@ -13,5 +13,15 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddMouDetails(MouMasterModel obj);
         Result<string> GetMouMasterDetails();
         Result<string> getAllMouType();
+
+
+        #region Work With US
+        Result<string> FetchWorkWithUsCategory();
+        Result<string> FetchWorkWithUsDetails(WorkWithUsMasterModel obj);
+        Result<DataTable> AddWorkWithUsDetails(WorkWithUsMasterModel obj);
+        Result<DataTable> UpdateWorkWithUsDetails(WorkWithUsMasterModel obj);
+        Result<DataTable> DeleteWorkWithUsDetails(WorkWithUsMasterModel obj);
+
+        #endregion
     }
 }

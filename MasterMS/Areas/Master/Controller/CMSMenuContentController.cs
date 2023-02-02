@@ -27,14 +27,14 @@ namespace MasterMS.Areas.Master.Controller
         [HttpGet, Route("getAllMouType")]
         public IActionResult getAllMouType()
         {
-                var resultList = _ICMSMenuContent.getAllMouType();
+            var resultList = _ICMSMenuContent.getAllMouType();
 
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(UtilityHelper.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                return Ok(UtilityHelper.SerializeObject(resultList));
+            }
+            return BadRequest(JsonConvert.SerializeObject(resultList));
+
         }
 
         [HttpGet, Route("GetMouMasterDetails")]
@@ -64,7 +64,7 @@ namespace MasterMS.Areas.Master.Controller
                     {
                         resultList.Message = "Mou Details added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
-                    }                   
+                    }
                     else
                     {
                         resultList.Message = "Error while creating Mou Details";
@@ -80,5 +80,148 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        #region Work With Us
+
+        [HttpGet, Route("GetWorkWithUSCategory")]
+        public IActionResult GetWorkWithUSCategory()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.FetchWorkWithUsCategory();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+          
+        [HttpPost, Route("FetchWorkWithUSDetails")]
+        public IActionResult FetchWorkWithUSDetails(WorkWithUsMasterModel WorkWithUSMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.FetchWorkWithUsDetails(WorkWithUSMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddWorkWithUSDetails")]
+        public IActionResult AddWorkWithUSDetails(WorkWithUsMasterModel WorkWithUSMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(WorkWithUSMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.AddWorkWithUsDetails(WorkWithUSMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating WorkWithUS Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating WorkWithUS Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateWorkWithUSDetails")]
+        public IActionResult UpdateWorkWithUSDetails(WorkWithUsMasterModel WorkWithUSMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(WorkWithUSMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.UpdateWorkWithUsDetails(WorkWithUSMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    } 
+                    else
+                    {
+                        resultList.Message = "Error while creating WorkWithUS Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating WorkWithUS Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteWorkWithUSDetails")]
+        public IActionResult DeleteWorkWithUSDetails(WorkWithUsMasterModel WorkWithUSMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(WorkWithUSMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.DeleteWorkWithUsDetails(WorkWithUSMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating WorkWithUS Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating WorkWithUS Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }
