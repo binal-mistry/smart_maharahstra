@@ -1746,8 +1746,6 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
-        #endregion
-
 
         #region Tender Masters 
         public Result<string> GetTenderStatusMaster()
