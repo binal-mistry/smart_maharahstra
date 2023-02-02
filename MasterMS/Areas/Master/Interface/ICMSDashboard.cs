@@ -179,5 +179,12 @@ namespace MasterMS.Areas.Master.Interface
         Result<string> GetTenderTypeMaster();
 
         #endregion
+
+        #region Press Release Master
+        Result<string> FetchPressReleaseMaster(PressReleaseMasterModel obj);
+        Result<DataTable> AddPressReleaseMaster(PressReleaseMasterModel obj);
+        Result<DataTable> UpdatePressReleaseMaster(PressReleaseMasterModel obj);
+        Result<DataTable> DeletePressReleaseMaster(PressReleaseMasterModel obj);
+        #endregion
     }
 }
