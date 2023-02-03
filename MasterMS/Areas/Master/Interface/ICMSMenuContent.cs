@@ -11,7 +11,11 @@ namespace MasterMS.Areas.Master.Interface
     public interface ICMSMenuContent
     {
         Result<DataTable> AddMouDetails(MouMasterModel obj);
+        Result<DataTable> UpdateMouDetails(MouMasterModel obj);
         Result<string> GetMouMasterDetails();
         Result<string> getAllMouType();
+        Result<DataTable> DeleteMouDetails(MouMasterModel obj);
+        Result<string> GetMouMasterDetailById(int id);
+        
     }
 }
