@@ -170,7 +170,8 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> UpdatePCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> DeletePCMUTeamMaster(PCMUTeamMasterModel obj);
-       
+        #endregion
+
         #region All Tender Master 
         Result<string> GetTenderStatusMaster();
         Result<string> GetTenderFormOfContractMaster();
@@ -184,6 +185,20 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddPressReleaseMaster(PressReleaseMasterModel obj);
         Result<DataTable> UpdatePressReleaseMaster(PressReleaseMasterModel obj);
         Result<DataTable> DeletePressReleaseMaster(PressReleaseMasterModel obj);
+        #endregion
+
+        #region News Article Master
+        Result<string> FetchNewsArticleMaster(NewsArticleModel obj);
+        Result<DataTable> AddNewsArticleMaster(NewsArticleModel obj);
+        Result<DataTable> UpdateNewsArticleMaster(NewsArticleModel obj);
+        Result<DataTable> DeleteNewsArticleMaster(NewsArticleModel obj);
+        #endregion
+
+        #region Guide Line Master
+        Result<string> FetchGuideLineMaster(GuideLineModel obj);
+        //Result<DataTable> AddGuideLineMaster(GuideLineModel obj);
+        //Result<DataTable> UpdateGuideLineMaster(GuideLineModel obj);
+        //Result<DataTable> DeleteGuideLineMaster(GuideLineModel obj);
         #endregion
     }
 }
