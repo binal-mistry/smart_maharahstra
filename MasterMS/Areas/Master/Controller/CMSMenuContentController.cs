@@ -322,5 +322,138 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+
+        #region Project Document
+        [HttpGet, Route("GetProjectDocumentDetails")]
+        public IActionResult GetProjectDocumentDetails()
+        {
+            var resultList = _ICMSMenuContent.GetProjectDocumentDetails();
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                return Ok(UtilityHelper.SerializeObject(resultList));
+            }
+            return BadRequest(JsonConvert.SerializeObject(resultList));
+        }
+
+        [HttpPost, Route("AddProjectDocumentDetails")]
+        public IActionResult AddProjectDocumentDetails(ProjectDocumentModel projectDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ICMSMenuContent.AddProjectDocumentDetails(projectDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Document Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Project Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Project Document Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateProjectDocumentDetails")]
+        public IActionResult UpdateProjectDocumentDetails(ProjectDocumentModel projectDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.UpdateProjectDocumentDetails(projectDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Document Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Document Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Project Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Project Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Project Document Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteProjectDocumentDetails")]
+        public IActionResult DeleteProjectDocumentDetails(ProjectDocumentModel projectDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(projectDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSMenuContent.DeleteProjectDocumentDetails(projectDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Document Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Document Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Project Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Project Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Project Document Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

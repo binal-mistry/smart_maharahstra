@@ -27,5 +27,12 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> DeleteWorkWithUsDetails(WorkWithUsMasterModel obj);
 
         #endregion
+
+        #region Project Document
+        Result<string> GetProjectDocumentDetails();
+        Result<DataTable> AddProjectDocumentDetails(ProjectDocumentModel obj);
+        Result<DataTable> UpdateProjectDocumentDetails(ProjectDocumentModel obj);
+        Result<DataTable> DeleteProjectDocumentDetails(ProjectDocumentModel obj);
+        #endregion
     }
 }
