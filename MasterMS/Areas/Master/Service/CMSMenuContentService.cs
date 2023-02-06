@@ -97,12 +97,12 @@ namespace MasterMS.Areas.Master.Service
 
             var resultList = _resultListDI.SelectResult("masterms.fngetmoumasterdetails", param);
 
-            foreach(var data in JsonConvert.DeserializeObject<List<MouMasterModel>>(resultList.Data))
-            {
-               data.documenturl = Path.Combine(_hostingEnvironment.WebRootPath, "CMSAttachments",data.docupload);
-                modelData.Add(data);
-            }
-            results.Data = JsonConvert.SerializeObject(modelData);
+            //foreach(var data in JsonConvert.DeserializeObject<List<MouMasterModel>>(resultList.Data))
+            //{
+            //   data.documenturl = Path.Combine(_hostingEnvironment.WebRootPath, "CMSAttachments",c);
+            //    modelData.Add(data);
+            //}
+            results.Data = resultList.Data;
             results.Message = resultList.Message;
             results.Exception = resultList.Exception;
             results.IsSuccess = resultList.IsSuccess;
