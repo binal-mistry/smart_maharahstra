@@ -28,5 +28,15 @@ namespace MasterMS.Areas.Master.Models
         //public string modifiedby { get; set; }
         public string modifiedon { get; set; }
         public string lang { get; set; }
+
+        public int tenderStatusId { get; set; }
+        public int tenderFormOfContractId { get; set; }
+        public int tenderCategoryId { get; set; }
+        public int tenderTypeId { get; set; }
+
+        public string tenderstatusname { get; set; }
+        public string formofcontractname { get; set; }
+        public string tendercategoryname { get; set; }
+        public string tendertypename { get; set; }
     }
 }

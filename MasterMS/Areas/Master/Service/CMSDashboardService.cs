@@ -909,7 +909,22 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             if (obj.lang != null)
                 param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
-
+            if (obj.tenderStatusId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderstatusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderStatusId));
+            }
+            if (obj.tenderTypeId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderTypeId));
+            }
+            if (obj.tenderCategoryId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendercategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderCategoryId));
+            }
+            if (obj.tenderFormOfContractId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderformofcontractid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderFormOfContractId));
+            }
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
@@ -937,6 +952,23 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            if (obj.tenderStatusId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderstatusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderStatusId));
+            }
+            if (obj.tenderTypeId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderTypeId));
+            }
+            if (obj.tenderCategoryId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendercategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderCategoryId));
+            }
+            if (obj.tenderFormOfContractId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderformofcontractid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderFormOfContractId));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
@@ -968,6 +1000,22 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
+            if (obj.tenderStatusId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderstatusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderStatusId));
+            }
+            if (obj.tenderTypeId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderTypeId));
+            }
+            if (obj.tenderCategoryId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tendercategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderCategoryId));
+            }
+            if (obj.tenderFormOfContractId != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tenderformofcontractid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderFormOfContractId));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
@@ -984,7 +1032,6 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
-
         #region News letter Master Data
         public Result<string> FetchNewsletterDetails(NewsletterMasterModel obj)
         {
@@ -1621,6 +1668,212 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnpcmuteammastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Press Release Master
+        public Result<string> FetchPressReleaseMaster(PressReleaseMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnpressreleasemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddPressReleaseMaster(PressReleaseMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenews", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenews));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenewslocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenewslocal));
+            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
+            param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_content", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.content));
+            param.Add(_baseRepository.PrepareCommand("@p_contentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.contentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnpressreleasemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdatePressReleaseMaster(PressReleaseMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenews", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenews));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenewslocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenewslocal));
+            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
+            param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_content", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.content));
+            param.Add(_baseRepository.PrepareCommand("@p_contentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.contentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnpressreleasemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeletePressReleaseMaster(PressReleaseMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnpressreleasemastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Tender Masters 
+        public Result<string> GetTenderStatusMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fngettenderstatusmaster", param);
+            return resultList;
+        }
+
+        public Result<string> GetTenderFormOfContractMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fngettenderformofcontractmaster", param);
+            return resultList;
+        }
+
+
+        public Result<string> GetTenderCategoryMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fngettendercategorymaster", param);
+            return resultList;
+        }
+
+        public Result<string> GetTenderTypeMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fngettendertypemaster", param);
+            return resultList;
+        }
+
+        #endregion 
+
+        #region News Article Master
+        public Result<string> FetchNewsArticleMaster(NewsArticleModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnnewsarticlemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddNewsArticleMaster(NewsArticleModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenews", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenews));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenewslocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenewslocal));
+            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
+            param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsarticlemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateNewsArticleMaster(NewsArticleModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenews", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenews));
+            param.Add(_baseRepository.PrepareCommand("@p_headlineofthenewslocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.headlineofthenewslocal));
+            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
+            param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
+            param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsarticlemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteNewsArticleMaster(NewsArticleModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsarticlemastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+
+        #region Guide Line Master
+        public Result<string> FetchGuideLineMaster(GuideLineModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnguidelinemasterrud", param);
             return resultList;
         }
         #endregion
