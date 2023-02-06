@@ -15,6 +15,7 @@ namespace FinanceModule.Interface
         //Result<DataTable> UpdatePFAchievementsDetails(FinanceModuleModel obj);
         Result<DataTable> UpdatePFAchievementsDetails(FinanceModuleModelUpdate obj);
         Result<DataTable> ViewPFAchievementData(ViewPFAchievementModel obj);
+        Result<DataTable> PFAchievementDataYearlyReport(ViewPFAchievementModel obj);
         Result<DataTable> GetOrganizationStructureList(DropdownModel obj, string authToken, string refreshTokens);
         Result<DataTable> GetRoleList(DropdownModel obj);
         Result<DataTable> GetRIURoleList(DropdownModel obj);
