@@ -1150,6 +1150,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuname));
             param.Add(_baseRepository.PrepareCommand("@p_namelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menunameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuUrl));
+            param.Add(_baseRepository.PrepareCommand("@p_urllocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuUrllocal));
             param.Add(_baseRepository.PrepareCommand("@p_tooltipname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tooltipName));
             param.Add(_baseRepository.PrepareCommand("@p_localtooltipname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tooltipNameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_isparent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isParent));
@@ -1181,6 +1182,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuname));
             param.Add(_baseRepository.PrepareCommand("@p_namelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menunameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuUrl));
+            param.Add(_baseRepository.PrepareCommand("@p_urllocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.menuUrllocal));
             param.Add(_baseRepository.PrepareCommand("@p_tooltipname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tooltipName));
             param.Add(_baseRepository.PrepareCommand("@p_localtooltipname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tooltipNameLocal));
             param.Add(_baseRepository.PrepareCommand("@p_isparent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isParent));
@@ -1816,7 +1818,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
             param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
             param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
-            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));
             param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
             param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
@@ -1838,7 +1840,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
             param.Add(_baseRepository.PrepareCommand("@p_datelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datelocal)));
             param.Add(_baseRepository.PrepareCommand("@p_keyword", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keyword));
-            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_keywordlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.keywordlocal));
             param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
             param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));

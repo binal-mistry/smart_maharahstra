@@ -12,6 +12,7 @@ namespace MasterMS.Areas.Master.Models
         public string menuname { get; set; }
         public string menunameLocal { get; set; }
         public string menuUrl { get; set; }
+        public string menuUrllocal { get; set; }
         public string tooltipName { get; set; }
         public string tooltipNameLocal { get; set; }
         public Int32 sequenceNumber { get; set; }
