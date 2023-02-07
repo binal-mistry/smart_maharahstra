@@ -3492,28 +3492,69 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "PCMU Team Details added successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details added successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details added successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "PCMU Team Details already exists.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while creating Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while creating Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else
                     {
-                        resultList.Message = "Error while creating PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while creating PCMU Team Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while creating Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                 }
-                resultList.Message = "Error while creating PCMU Team Details";
-                return BadRequest(JsonConvert.SerializeObject(resultList));
+                if (pCMUTeamMasterModel.ispcmuteam == true)
+                {
+                    resultList.Message = "Error while creating PCMU Team Details";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                else
+                {
+                    resultList.Message = "Error while creating Who's Who Details";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
             }
             catch (Exception ex)
             {
@@ -3535,28 +3576,69 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "PCMU Team Details Updated successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details Updated successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details Updated successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "PCMU Team Details already exists.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while updating PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while updating PCMU Team Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while updating Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else
                     {
-                        resultList.Message = "Error while updating PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while updating PCMU Team Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while updating Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                 }
-                resultList.Message = "Error while updating PCMU Team Details";
-                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+                if (pCMUTeamMasterModel.ispcmuteam == true)
+                {
+                    resultList.Message = "Error while updating PCMU Team Details";
+                    return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+                }
+                else
+                {
+                    resultList.Message = "Error while updating Who's Who Details";
+                    return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+                }
             }
             catch (Exception ex)
             {
@@ -3578,28 +3660,69 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "PCMU Team Details deleted successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details deleted successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details deleted successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "PCMU Team Details already exists.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "PCMU Team Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Who's Who Details already exists.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while delete PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while delete PCMU Team Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while delete Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                     else
                     {
-                        resultList.Message = "Error while delete PCMU Team Details";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        if (pCMUTeamMasterModel.ispcmuteam == true)
+                        {
+                            resultList.Message = "Error while delete PCMU Team Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while delete Who's Who Details";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
                 }
-                resultList.Message = "Error while delete PCMU Team Details";
-                return BadRequest(JsonConvert.SerializeObject(resultList));
+                if (pCMUTeamMasterModel.ispcmuteam == true)
+                {
+                    resultList.Message = "Error while delete PCMU Team Details";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                else
+                {
+                    resultList.Message = "Error while delete Who's Who Details";
+                    return BadRequest(UtilityHelper.SerializeObject(resultList));
+                }
             }
             catch (Exception ex)
             {
@@ -4028,6 +4151,135 @@ namespace MasterMS.Areas.Master.Controller
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddGuideLineMaster")]
+        public IActionResult AddGuideLineMaster(GuideLineModel guideLineModel)
+        {
+            var jString = JsonConvert.SerializeObject(guideLineModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddGuideLineMaster(guideLineModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Guide Line Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Guide Line Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Guide Line Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateGuideLineMaster")]
+        public IActionResult UpdateGuideLineMaster(GuideLineModel guideLineModel)
+        {
+            var jString = JsonConvert.SerializeObject(guideLineModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateGuideLineMaster(guideLineModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Guide Line Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Guide Line Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Guide Line Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteGuideLineMaster")]
+        public IActionResult DeleteGuideLineMaster(GuideLineModel guideLineModel)
+        {
+            var jString = JsonConvert.SerializeObject(guideLineModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteGuideLineMaster(guideLineModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Guide Line Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Guide Line Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Guide Line Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Guide Line Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
         #endregion
