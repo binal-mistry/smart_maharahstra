@@ -17,4 +17,15 @@ namespace MasterMS.Areas.Master.Models
         public string radioBtnValues { get; set; }
         public string radioBtnValuesLocal { get; set; }
     }
+
+    public class FeedbackModel
+    {
+        public string fullName { get; set; }
+        public string mobileNo { get; set; }
+        public string emailAddress { get; set; }
+        public string gender { get; set; }
+        public string message { get; set; }
+        public string userId { get; set; }
+        public string lang { get; set; }
+    }
 }

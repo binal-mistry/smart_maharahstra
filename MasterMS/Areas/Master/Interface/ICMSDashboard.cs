@@ -200,5 +200,8 @@ namespace MasterMS.Areas.Master.Interface
         //Result<DataTable> UpdateGuideLineMaster(GuideLineModel obj);
         //Result<DataTable> DeleteGuideLineMaster(GuideLineModel obj);
         #endregion
+
+        Result<DataTable> AddFeedbackFormData(FeedbackModel obj);
+        Result<string> FetchFeedbackDetails(FeedbackModel obj);
     }
 }

@@ -1879,5 +1879,39 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        #region Feedback Form Data
+        public Result<DataTable> AddFeedbackFormData(FeedbackModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_fullname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.fullName));
+            param.Add(_baseRepository.PrepareCommand("@p_emailaddress", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.emailAddress));
+            param.Add(_baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.mobileNo));
+            if (!string.IsNullOrEmpty(obj.gender))
+            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.gender));
+            param.Add(_baseRepository.PrepareCommand("@p_message", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.message));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+            param.Add(_baseRepository.PrepareCommand("@p_smssent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackformdata", param);
+            return resultList;
+        }
+
+        public Result<string> FetchFeedbackDetails(FeedbackModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            //if (obj.lang != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnfeedbackformdata", param);
+            return resultList;
+        }
+        #endregion
     }
 }

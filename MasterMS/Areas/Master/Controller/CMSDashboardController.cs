@@ -4031,5 +4031,70 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+        [HttpPost, Route("AddFeedbackFormData")]
+        public IActionResult AddFeedbackFormData(FeedbackModel feedbackModel)
+        {
+            var jString = JsonConvert.SerializeObject(feedbackModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddFeedbackFormData(feedbackModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Feedback added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    /*else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Feedback already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }*/
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Feedback";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Feedback";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Feedback";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("FetchFeedbackDetails")]
+        public IActionResult FetchFeedbackDetails(FeedbackModel feedbackModel)
+        {
+            var jString = JsonConvert.SerializeObject(feedbackModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchFeedbackDetails(feedbackModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }
