@@ -34,5 +34,12 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateProjectDocumentDetails(ProjectDocumentModel obj);
         Result<DataTable> DeleteProjectDocumentDetails(ProjectDocumentModel obj);
         #endregion
+
+        #region General Publication
+        Result<string> GetGeneralPublicationDetails();
+        Result<DataTable> AddGeneralPublicationDetails(GeneralPublicationMasterModel obj);
+        Result<DataTable> UpdateGeneralPublicationDetails(GeneralPublicationMasterModel obj);
+        Result<DataTable> DeleteGeneralPublicationDetails(GeneralPublicationMasterModel obj);
+        #endregion
     }
 }

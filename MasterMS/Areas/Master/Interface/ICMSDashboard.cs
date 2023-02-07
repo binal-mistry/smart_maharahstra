@@ -196,9 +196,9 @@ namespace MasterMS.Areas.Master.Interface
 
         #region Guide Line Master
         Result<string> FetchGuideLineMaster(GuideLineModel obj);
-        //Result<DataTable> AddGuideLineMaster(GuideLineModel obj);
-        //Result<DataTable> UpdateGuideLineMaster(GuideLineModel obj);
-        //Result<DataTable> DeleteGuideLineMaster(GuideLineModel obj);
+        Result<DataTable> AddGuideLineMaster(GuideLineModel obj);
+        Result<DataTable> UpdateGuideLineMaster(GuideLineModel obj);
+        Result<DataTable> DeleteGuideLineMaster(GuideLineModel obj);
         #endregion
 
         Result<DataTable> AddFeedbackFormData(FeedbackModel obj);
