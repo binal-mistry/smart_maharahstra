@@ -12,7 +12,7 @@ namespace MasterMS.Areas.Master.Models
         public string namelocal { get; set; }
         public string designation { get; set; }
         public string designationlocal { get; set; }
-        public bool ispcmuteam { get; set; }
+        public bool? ispcmuteam { get; set; }
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string createdon { get; set; }
