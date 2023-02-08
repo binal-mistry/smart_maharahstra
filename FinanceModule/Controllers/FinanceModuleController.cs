@@ -121,6 +121,7 @@ namespace FinanceModule.Controllers
 
         }
 
+        #region Physical-Financial Dropdown
         //Get OrganizationStructureList for Dropdown
         [HttpPost, Route("GetOrganizationStructureList")]
         public IActionResult GetOrganizationStructureList(DropdownModel obj)
@@ -167,7 +168,7 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("GetPIURoleList")]
         public IActionResult GetPIURoleList(DropdownModel obj)
         {
@@ -235,5 +236,50 @@ namespace FinanceModule.Controllers
             }
         }
         //Get OrganizationStructureList for Dropdown
+        #endregion
+
+        #region Physical-Financial Reports APIs
+        [HttpPost, Route("GetCommulativeReportData")]
+        public IActionResult GetCommulativeReportData(ViewPFAchievementModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IFinanceModule.GetCommulativeReportData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetFinancialDataof31And33")]
+        public IActionResult GetFinancialDataof31And33(ViewPFAchievementModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IFinanceModule.GetFinancialDataof31And33(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }
