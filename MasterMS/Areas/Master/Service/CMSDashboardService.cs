@@ -1041,6 +1041,10 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             if (obj.lang != null)
                 param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+            if (obj.monthName != 0)
+            param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.monthName)));
+            if (obj.yearName != null)
+            param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.yearName)));
 
             var resultList = _resultListDI.SelectResult("masterms.fnnewslettermastercrud", param);
             return resultList;
