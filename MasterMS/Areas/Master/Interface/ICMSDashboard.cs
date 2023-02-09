@@ -203,5 +203,13 @@ namespace MasterMS.Areas.Master.Interface
 
         Result<DataTable> AddFeedbackFormData(FeedbackModel obj);
         Result<string> FetchFeedbackDetails(FeedbackModel obj);
+
+        #region Common Document Master
+        Result<string> FetchMenuDetailsPageList(CommonDocumentModel obj);
+        Result<string> FetchCommonDocumentMaster(CommonDocumentModel obj);
+        Result<DataTable> AddCommonDocumentMaster(CommonDocumentModel obj);
+        Result<DataTable> UpdateCommonDocumentMaster(CommonDocumentModel obj);
+        Result<DataTable> DeleteCommonDocumentMaster(CommonDocumentModel obj);
+        #endregion
     }
 }

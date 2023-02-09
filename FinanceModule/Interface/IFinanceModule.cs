@@ -21,5 +21,10 @@ namespace FinanceModule.Interface
         Result<DataTable> GetRIURoleList(DropdownModel obj);
         Result<DataTable> GetPIURoleList(DropdownModel obj);
         Result<string> GetActiveUsersRIU(DropdownModel obj, string authToken, string refreshTokens);
+
+        #region Reports APIs
+        Result<DataTable> GetCommulativeReportData(ViewPFAchievementModel obj);
+        Result<DataTable> GetFinancialDataof31And33(ViewPFAchievementModel obj);
+        #endregion
     }
 }
