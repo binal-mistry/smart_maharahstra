@@ -62,5 +62,8 @@ namespace FinanceModule.Models
         public int OrgId { get; set; }
         public string FinancialYear { get; set; }
         public int? Month { get; set; }
-}
+        public int? Achievement { get; set; }
+        public int FromMonth { get; set; }
+        public int ToMonth { get; set; }
+    }
 }
