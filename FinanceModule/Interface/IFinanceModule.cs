@@ -25,6 +25,9 @@ namespace FinanceModule.Interface
         #region Reports APIs
         Result<DataTable> GetCommulativeReportData(ViewPFAchievementModel obj);
         Result<DataTable> GetFinancialDataof31And33(ViewPFAchievementModel obj);
+        Result<DataTable> GetCumulativeProgressReport(ViewPFAchievementModel obj);
+        Result<DataTable> GetHeaderDetails(ViewPFAchievementModel obj);
+        Result<DataTable> GetComponentWiseReport(ViewPFAchievementModel obj);
         #endregion
     }
 }
