@@ -1988,6 +1988,7 @@ namespace MasterMS.Areas.Master.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_isallowedmultipalattachment", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isallowedmultipalattachment));
 
             var resultList = _resultListDI.SelectResult("masterms.fncommondocumentmastercrud", param);
             return resultList;
@@ -1999,6 +2000,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_menudetailspageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.menudetailspageid));
+            param.Add(_baseRepository.PrepareCommand("@p_isallowedmultipalattachment", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isallowedmultipalattachment));
             if (obj.lang != null)
                 param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
 
