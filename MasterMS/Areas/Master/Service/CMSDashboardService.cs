@@ -1042,9 +1042,9 @@ namespace MasterMS.Areas.Master.Service
             if (obj.lang != null)
                 param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
             if (obj.monthName != 0)
-            param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.monthName)));
+                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.monthName)));
             if (obj.yearName != null)
-            param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.yearName)));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.yearName)));
 
             var resultList = _resultListDI.SelectResult("masterms.fnnewslettermastercrud", param);
             return resultList;
@@ -2060,6 +2060,79 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fncommondocumentmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Common Project Component Master
+        public Result<string> FetchProjectComponentPageList(CommonProjectComponentModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+
+            var resultList = _resultListDI.SelectResult("masterms.fncommonprojectcomponentmastercrud", param);
+            return resultList;
+        }
+        public Result<string> FetchCommonProjectComponentMaster(CommonProjectComponentModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcomponentpageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projectcomponentpageid));
+            if (obj.lang != null)
+                param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fncommonprojectcomponentmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddCommonProjectComponentMaster(CommonProjectComponentModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcomponentpageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projectcomponentpageid));
+            param.Add(_baseRepository.PrepareCommand("@p_documentcontent", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentcontent));
+            param.Add(_baseRepository.PrepareCommand("@p_documentcontentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentcontentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommonprojectcomponentmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateCommonProjectComponentMaster(CommonProjectComponentModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcomponentpageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projectcomponentpageid));
+            param.Add(_baseRepository.PrepareCommand("@p_documentcontent", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentcontent));
+            param.Add(_baseRepository.PrepareCommand("@p_documentcontentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentcontentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommonprojectcomponentmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteCommonProjectComponentMaster(CommonProjectComponentModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcomponentpageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projectcomponentpageid));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommonprojectcomponentmastercrud", param);
             return resultList;
         }
         #endregion

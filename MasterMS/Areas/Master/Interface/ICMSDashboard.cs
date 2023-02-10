@@ -211,5 +211,13 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateCommonDocumentMaster(CommonDocumentModel obj);
         Result<DataTable> DeleteCommonDocumentMaster(CommonDocumentModel obj);
         #endregion
+
+        #region Common Project Component Master
+        Result<string> FetchProjectComponentPageList(CommonProjectComponentModel obj);
+        Result<string> FetchCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> AddCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> UpdateCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> DeleteCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        #endregion
     }
 }
