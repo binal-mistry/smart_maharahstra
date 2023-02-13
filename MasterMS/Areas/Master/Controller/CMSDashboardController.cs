@@ -4,12 +4,14 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -4295,6 +4297,8 @@ namespace MasterMS.Areas.Master.Controller
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
+                    var isSent = SendEmailNotification(resultList.Data);
+
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
                         resultList.Message = "Feedback added successfully";
@@ -4325,6 +4329,41 @@ namespace MasterMS.Areas.Master.Controller
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
+        }
+
+        private int SendEmailNotification(DataTable Data)
+        {
+            int isSent = 0;
+
+            var Name = "User";
+            var OPTCode = Data.Rows[0]["v_otpcode"].ToString();
+            var MobileNo = Data.Rows[0]["p_mobileno"].ToString();
+
+            var ToEmailIds = Data.Rows[0]["p_emailid"].ToString();
+
+            var EmailSubject = "Smart Maharashtra :: OTP Verification";
+
+            var EmailContent = "";
+            EmailContent = "<HTML><BODY>Dear <b>" + Name + ",</b>";
+            EmailContent = EmailContent + "<p></p>";
+            EmailContent = EmailContent + "<p></p>";
+            EmailContent = EmailContent + "<p>The one time password " + OPTCode + " to reset your password, This OTP will be expired in 5 minutes.</p>";
+
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+
+            return isSent;
         }
 
         [HttpPost, Route("FetchFeedbackDetails")]
