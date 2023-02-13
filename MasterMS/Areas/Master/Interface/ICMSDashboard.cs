@@ -166,6 +166,8 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region PCMU Team Master
+
+        Result<string> FetchWhosWhoPagelist(PCMUTeamMasterModel obj);
         Result<string> FetchPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> AddPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> UpdatePCMUTeamMaster(PCMUTeamMasterModel obj);

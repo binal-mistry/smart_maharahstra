@@ -1617,12 +1617,26 @@ namespace MasterMS.Areas.Master.Service
         #endregion
 
         #region PCMU Team Master
+
+        public Result<string> FetchWhosWhoPagelist(PCMUTeamMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));            
+
+            var resultList = _resultListDI.SelectResult("masterms.fnpcmuteammastercrud", param);
+            return resultList;
+        }
         public Result<string> FetchPCMUTeamMaster(PCMUTeamMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.whoswhopageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_whoswhopageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.whoswhopageid));
+
             if (obj.ispcmuteam != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ispcmuteam", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispcmuteam));
             if (obj.lang != null)
@@ -1638,6 +1652,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.whoswhopageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_whoswhopageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.whoswhopageid));
             param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
             param.Add(_baseRepository.PrepareCommand("@p_namelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.namelocal));
             param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
@@ -1657,6 +1673,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            if (obj.whoswhopageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_whoswhopageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.whoswhopageid));
             param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
             param.Add(_baseRepository.PrepareCommand("@p_namelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.namelocal));
             param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
@@ -1676,6 +1694,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            if (obj.whoswhopageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_whoswhopageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.whoswhopageid));
             param.Add(_baseRepository.PrepareCommand("@p_ispcmuteam", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispcmuteam));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
