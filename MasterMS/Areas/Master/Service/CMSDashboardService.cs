@@ -1973,8 +1973,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.titlelocal));
             param.Add(_baseRepository.PrepareCommand("@p_publicationcode", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.publicationcode));
             param.Add(_baseRepository.PrepareCommand("@p_publicationcodelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.publicationcodelocal));
-            param.Add(_baseRepository.PrepareCommand("@p_publicationdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.publicationdate).ToString("dd/MM/yyyy"))));
-            param.Add(_baseRepository.PrepareCommand("@p_publicationdatelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.publicationdatelocal).ToString("dd/MM/yyyy"))));
+            param.Add(_baseRepository.PrepareCommand("@p_publicationdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.publicationdate))));
+            param.Add(_baseRepository.PrepareCommand("@p_publicationdatelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.publicationdatelocal))));
             param.Add(_baseRepository.PrepareCommand("@p_biddoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoc));
             param.Add(_baseRepository.PrepareCommand("@p_biddoclocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.biddoclocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
