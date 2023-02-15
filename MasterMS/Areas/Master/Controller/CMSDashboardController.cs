@@ -2038,6 +2038,28 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Tender Master Data
 
+        [HttpPost, Route("FatchTenderAgenciesMaster")]
+        public IActionResult FatchTenderAgenciesMaster(TenderMasterModel tenderMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FatchTenderAgenciesMaster(tenderMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("FetchTenderDetails")]
         public IActionResult FetchTenderDetails(TenderMasterModel tenderMasterModel)
         {
