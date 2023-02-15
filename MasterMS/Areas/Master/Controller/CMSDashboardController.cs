@@ -29,12 +29,13 @@ namespace MasterMS.Areas.Master.Controller
         ICustomLogger _customLogger;
         string page = "CMS Dashboard";
 
-        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment, IOptions<EmailSettings> emailsettings)
+        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _ICMSDashboard = ICMSDashboard;
             _hostingEnvironment = hostingEnvironment;
             Constant.EmailSettings = emailsettings.Value;
+            Constant.smsSettings = smsSettings.Value;
         }
 
         #region Banner Master Data
@@ -4345,7 +4346,8 @@ namespace MasterMS.Areas.Master.Controller
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     feedbackModel.feedbackId = resultList.Data.Rows[0][0].ToString();
-                    var isSent = SendEmailNotification(feedbackModel);
+                    var isSent = SendEmailNotification(feedbackModel);                    
+                    //var isSMSSent = Constant.smsSettings.SendSMS("Grievance Id-Abc transfer to abc level.SMART_AMNEX", Constant.SMSSentNumber); // Constant.SMSSentNumber
 
                     if (resultList.Data.Rows[0][0].ToString() != string.Empty)
                     {
