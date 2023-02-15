@@ -15,6 +15,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Options;
 
 namespace MasterMS.Areas.Master.Controller
 {
@@ -28,11 +29,12 @@ namespace MasterMS.Areas.Master.Controller
         ICustomLogger _customLogger;
         string page = "CMS Dashboard";
 
-        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment)
+        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _ICMSDashboard = ICMSDashboard;
             _hostingEnvironment = hostingEnvironment;
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         #region Banner Master Data
@@ -4320,23 +4322,13 @@ namespace MasterMS.Areas.Master.Controller
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    var isSent = SendEmailNotification(resultList.Data);
+                    feedbackModel.feedbackId = resultList.Data.Rows[0][0].ToString();
+                    var isSent = SendEmailNotification(feedbackModel);
 
-                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    if (resultList.Data.Rows[0][0].ToString() != string.Empty)
                     {
                         resultList.Message = "Feedback added successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
-                    }
-                    /*else if (resultList.Data.Rows[0][0].ToString() == "2")
-                    {
-                        resultList.Message = "Feedback already exists.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }*/
-                    else if (resultList.Data.Rows[0][0].ToString() == "3")
-                    {
-                        resultList.Message = "Error while creating Feedback";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        return Created("",UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
@@ -4354,24 +4346,20 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        private int SendEmailNotification(DataTable Data)
+        private int SendEmailNotification(FeedbackModel feedbackModel)
         {
             int isSent = 0;
 
-            var Name = "User";
-            var OPTCode = Data.Rows[0]["v_otpcode"].ToString();
-            var MobileNo = Data.Rows[0]["p_mobileno"].ToString();
+            var ToEmailIds = feedbackModel.emailAddress.ToString();
 
-            var ToEmailIds = Data.Rows[0]["p_emailid"].ToString();
-
-            var EmailSubject = "Smart Maharashtra :: OTP Verification";
+            var EmailSubject = "New Feedback Added";
 
             var EmailContent = "";
-            EmailContent = "<HTML><BODY>Dear <b>" + Name + ",</b>";
-            EmailContent = EmailContent + "<p></p>";
-            EmailContent = EmailContent + "<p></p>";
-            EmailContent = EmailContent + "<p>The one time password " + OPTCode + " to reset your password, This OTP will be expired in 5 minutes.</p>";
-
+            EmailContent = "<HTML><BODY>Dear <b>" + feedbackModel.fullName + ",</b>";
+            EmailContent = EmailContent + "<p>Feedback ID: "+ feedbackModel.feedbackId + " has been Created.</p>";
+            EmailContent = EmailContent + "<p>FeedBack Details :</p>";
+            EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Full Name</th><th>Email Address</th><th>Mobile</th><th>Gender</th><th>Message</th></tr>" +
+                "<tr><td>" + feedbackModel.fullName + "</td><td>" + feedbackModel.emailAddress + "</td><td>" + feedbackModel.mobileNo + "</td><td>" + feedbackModel.gender + "</td><td>" + feedbackModel.message + "</td></tr></table>";
             EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
             EmailContent = EmailContent + "<p>Administrator.</p>";
             EmailContent = EmailContent + "</BODY></HTML>";
