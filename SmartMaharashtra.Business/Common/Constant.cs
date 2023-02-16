@@ -57,5 +57,9 @@ namespace SmartMaharashtra.Business.Common
         #region Role Names For Grievances
         public static RoleNames RoleNames = new RoleNames();
         #endregion
+
+        #region FEEDBACK SMS SENT NUMBER
+        public const string SMSSentNumber = "9021748505";
+        #endregion
     }
 }

@@ -26,17 +26,22 @@ namespace SmartMaharashtra.Business.Common
                 {
                     email.Bcc.Add(bcc);
                 }
+                email.Subject = subject;
+                email.SubjectEncoding = System.Text.Encoding.UTF8;
+                email.Body = body;
+                email.BodyEncoding = System.Text.Encoding.UTF8;
+                email.IsBodyHtml = true;
+                email.Priority = System.Net.Mail.MailPriority.High;
+
                 var client = new SmtpClient();
 
                 client.Port = Convert.ToInt32(Constant.EmailSettings.SmtpPort);
                 client.EnableSsl = Convert.ToBoolean(Constant.EmailSettings.EnableSsl);
                 client.DeliveryMethod = SmtpDeliveryMethod.Network;
-                client.UseDefaultCredentials = Convert.ToBoolean(Constant.EmailSettings.SmtpUseDefaultCredentials);
+                //client.UseDefaultCredentials = Convert.ToBoolean(Constant.EmailSettings.SmtpUseDefaultCredentials);
+                client.UseDefaultCredentials = false;
                 client.Credentials = new System.Net.NetworkCredential(Constant.EmailSettings.EmailId, Constant.EmailSettings.Password);
                 client.Host = Constant.EmailSettings.SmtpServer;
-                email.Subject = subject;
-                email.IsBodyHtml = true;
-                email.Body = body;
                 client.Send(email);
 
                 result = 1;

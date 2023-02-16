@@ -65,5 +65,6 @@ namespace FinanceModule.Models
         public int? Achievement { get; set; }
         public int FromMonth { get; set; }
         public int ToMonth { get; set; }
+        public string SelectedMonth { get; set; }
     }
 }

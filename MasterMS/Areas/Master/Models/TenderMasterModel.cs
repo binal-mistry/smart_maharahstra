@@ -34,6 +34,8 @@ namespace MasterMS.Areas.Master.Models
         public int tenderCategoryId { get; set; }
         public int tenderTypeId { get; set; }
 
+        public int tenderagenciesid { get; set; }
+
         public string tenderstatusname { get; set; }
         public string formofcontractname { get; set; }
         public string tendercategoryname { get; set; }

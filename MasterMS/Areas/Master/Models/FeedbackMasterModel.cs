@@ -21,6 +21,7 @@ namespace MasterMS.Areas.Master.Models
     public class FeedbackModel
     {
         public int check { get; set; }
+        public string feedbackId { get; set; }
         public string fullName { get; set; }
         public string mobileNo { get; set; }
         public string emailAddress { get; set; }

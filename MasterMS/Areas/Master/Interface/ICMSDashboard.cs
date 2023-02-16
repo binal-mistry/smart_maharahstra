@@ -101,6 +101,7 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region Tender Master Data
+        Result<string> FatchTenderAgenciesMaster(TenderMasterModel obj);
         Result<string> FetchTenderDetails(TenderMasterModel obj);
         Result<DataTable> AddTenderDetails(TenderMasterModel obj);
         Result<DataTable> UpdateTenderDetails(TenderMasterModel obj);
@@ -109,7 +110,7 @@ namespace MasterMS.Areas.Master.Interface
 
         #endregion
 
-        #region Tender Master Data
+        #region News letter Details
         Result<string> FetchNewsletterDetails(NewsletterMasterModel obj);
         Result<DataTable> AddNewsletterDetails(NewsletterMasterModel obj);
         Result<DataTable> UpdateNewsletterDetails(NewsletterMasterModel obj);
@@ -176,7 +177,7 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> DeletePCMUTeamMaster(PCMUTeamMasterModel obj);
         #endregion
 
-        #region All Tender Master 
+        #region All Tender Master         
         Result<string> GetTenderStatusMaster();
         Result<string> GetTenderFormOfContractMaster();
         Result<string> GetTenderCategoryMaster();
