@@ -8,6 +8,7 @@ namespace MasterMS.Areas.Master.Models
     public class PCMUTeamMasterModel
     {
         public int id { get; set; }
+        public int? whoswhopageid { get; set; }
         public string name { get; set; }
         public string namelocal { get; set; }
         public string designation { get; set; }

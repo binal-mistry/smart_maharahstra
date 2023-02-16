@@ -31,6 +31,7 @@ namespace FinanceModule.Interface
         Result<DataTable> GetCumulativeProgressReport(ViewPFAchievementModel obj);
         Result<DataTable> GetHeaderDetails(ViewPFAchievementModel obj);
         Result<DataTable> GetComponentWiseReport(ViewPFAchievementModel obj);
+        Result<DataTable> GetUnitWiseReport(ViewPFAchievementModel obj);
         #endregion
     }
 }

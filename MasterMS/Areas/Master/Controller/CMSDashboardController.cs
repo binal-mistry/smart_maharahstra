@@ -4,15 +4,18 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Options;
 
 namespace MasterMS.Areas.Master.Controller
 {
@@ -26,11 +29,13 @@ namespace MasterMS.Areas.Master.Controller
         ICustomLogger _customLogger;
         string page = "CMS Dashboard";
 
-        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment)
+        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _ICMSDashboard = ICMSDashboard;
             _hostingEnvironment = hostingEnvironment;
+            Constant.EmailSettings = emailsettings.Value;
+            Constant.smsSettings = smsSettings.Value;
         }
 
         #region Banner Master Data
@@ -2034,6 +2039,28 @@ namespace MasterMS.Areas.Master.Controller
 
         #region Tender Master Data
 
+        [HttpPost, Route("FatchTenderAgenciesMaster")]
+        public IActionResult FatchTenderAgenciesMaster(TenderMasterModel tenderMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FatchTenderAgenciesMaster(tenderMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("FetchTenderDetails")]
         public IActionResult FetchTenderDetails(TenderMasterModel tenderMasterModel)
         {
@@ -3457,6 +3484,29 @@ namespace MasterMS.Areas.Master.Controller
         #endregion
 
         #region PCMU Team Master
+
+        [HttpPost, Route("FetchWhosWhoPagelist")]
+        public IActionResult FetchWhosWhoPagelist(PCMUTeamMasterModel pCMUTeamMasterModel)
+        {
+            var jString = JsonConvert.SerializeObject(pCMUTeamMasterModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchWhosWhoPagelist(pCMUTeamMasterModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("FetchPCMUTeamMaster")]
         public IActionResult FetchPCMUTeamMaster(PCMUTeamMasterModel pCMUTeamMasterModel)
         {
@@ -4295,21 +4345,14 @@ namespace MasterMS.Areas.Master.Controller
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    feedbackModel.feedbackId = resultList.Data.Rows[0][0].ToString();
+                    var isSent = SendEmailNotification(feedbackModel);                    
+                    //var isSMSSent = Constant.smsSettings.SendSMS("Grievance Id-Abc transfer to abc level.SMART_AMNEX", Constant.SMSSentNumber); // Constant.SMSSentNumber
+
+                    if (resultList.Data.Rows[0][0].ToString() != string.Empty)
                     {
                         resultList.Message = "Feedback added successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
-                    }
-                    /*else if (resultList.Data.Rows[0][0].ToString() == "2")
-                    {
-                        resultList.Message = "Feedback already exists.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }*/
-                    else if (resultList.Data.Rows[0][0].ToString() == "3")
-                    {
-                        resultList.Message = "Error while creating Feedback";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
+                        return Created("",UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
@@ -4325,6 +4368,37 @@ namespace MasterMS.Areas.Master.Controller
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
+        }
+
+        private int SendEmailNotification(FeedbackModel feedbackModel)
+        {
+            int isSent = 0;
+
+            var ToEmailIds = feedbackModel.emailAddress.ToString();
+
+            var EmailSubject = "New Feedback Added";
+
+            var EmailContent = "";
+            EmailContent = "<HTML><BODY>Dear <b>" + feedbackModel.fullName + ",</b>";
+            EmailContent = EmailContent + "<p>Feedback ID: "+ feedbackModel.feedbackId + " has been Created.</p>";
+            EmailContent = EmailContent + "<p>FeedBack Details :</p>";
+            EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Full Name</th><th>Email Address</th><th>Mobile</th><th>Gender</th><th>Message</th></tr>" +
+                "<tr><td>" + feedbackModel.fullName + "</td><td>" + feedbackModel.emailAddress + "</td><td>" + feedbackModel.mobileNo + "</td><td>" + feedbackModel.gender + "</td><td>" + feedbackModel.message + "</td></tr></table>";
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+
+            return isSent;
         }
 
         [HttpPost, Route("FetchFeedbackDetails")]
@@ -4514,6 +4588,181 @@ namespace MasterMS.Areas.Master.Controller
                     }
                 }
                 resultList.Message = "Error while delete Document Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Common Project Component Master
+        [HttpPost, Route("FetchProjectComponentPageList")]
+        public IActionResult FetchProjectComponentPageList(CommonProjectComponentModel commonProjectComponentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonProjectComponentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchProjectComponentPageList(commonProjectComponentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("FetchCommonProjectComponentMaster")]
+        public IActionResult FetchCommonProjectComponentMaster(CommonProjectComponentModel commonProjectComponentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonProjectComponentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchCommonProjectComponentMaster(commonProjectComponentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddCommonProjectComponentMaster")]
+        public IActionResult AddCommonProjectComponentMaster(CommonProjectComponentModel commonProjectComponentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonProjectComponentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddCommonProjectComponentMaster(commonProjectComponentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Component Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Component Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Project Component Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateCommonProjectComponentMaster")]
+        public IActionResult UpdateCommonProjectComponentMaster(CommonProjectComponentModel commonProjectComponentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonProjectComponentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateCommonProjectComponentMaster(commonProjectComponentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Component Details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Component Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Project Component Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteCommonProjectComponentMaster")]
+        public IActionResult DeleteCommonProjectComponentMaster(CommonProjectComponentModel commonProjectComponentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonProjectComponentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteCommonProjectComponentMaster(commonProjectComponentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Project Component Details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Project Component Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Project Component Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Project Component Details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)

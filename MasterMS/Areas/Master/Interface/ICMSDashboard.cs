@@ -101,13 +101,14 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region Tender Master Data
+        Result<string> FatchTenderAgenciesMaster(TenderMasterModel obj);
         Result<string> FetchTenderDetails(TenderMasterModel obj);
         Result<DataTable> AddTenderDetails(TenderMasterModel obj);
         Result<DataTable> UpdateTenderDetails(TenderMasterModel obj);
         Result<DataTable> DeleteTenderDetails(TenderMasterModel obj);
         #endregion
 
-        #region Tender Master Data
+        #region News letter Details
         Result<string> FetchNewsletterDetails(NewsletterMasterModel obj);
         Result<DataTable> AddNewsletterDetails(NewsletterMasterModel obj);
         Result<DataTable> UpdateNewsletterDetails(NewsletterMasterModel obj);
@@ -166,13 +167,15 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region PCMU Team Master
+
+        Result<string> FetchWhosWhoPagelist(PCMUTeamMasterModel obj);
         Result<string> FetchPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> AddPCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> UpdatePCMUTeamMaster(PCMUTeamMasterModel obj);
         Result<DataTable> DeletePCMUTeamMaster(PCMUTeamMasterModel obj);
         #endregion
 
-        #region All Tender Master 
+        #region All Tender Master         
         Result<string> GetTenderStatusMaster();
         Result<string> GetTenderFormOfContractMaster();
         Result<string> GetTenderCategoryMaster();
@@ -210,6 +213,14 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddCommonDocumentMaster(CommonDocumentModel obj);
         Result<DataTable> UpdateCommonDocumentMaster(CommonDocumentModel obj);
         Result<DataTable> DeleteCommonDocumentMaster(CommonDocumentModel obj);
+        #endregion
+
+        #region Common Project Component Master
+        Result<string> FetchProjectComponentPageList(CommonProjectComponentModel obj);
+        Result<string> FetchCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> AddCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> UpdateCommonProjectComponentMaster(CommonProjectComponentModel obj);
+        Result<DataTable> DeleteCommonProjectComponentMaster(CommonProjectComponentModel obj);
         #endregion
     }
 }
