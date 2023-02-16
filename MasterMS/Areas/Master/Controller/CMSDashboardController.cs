@@ -4392,7 +4392,7 @@ namespace MasterMS.Areas.Master.Controller
                     if(feedbackModel.check == 1)
                     {
                         feedbackModel.feedbackId = resultList.Data.Rows[0][0].ToString();
-                        var isSent = SendEmailNotification(resultList.Data);
+                        var isSent = SendEmailNotification(feedbackModel);
                     }
 
                     if (resultList.Data.Rows[0][0].ToString() != string.Empty)

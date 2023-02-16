@@ -1101,7 +1101,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.otpcode));
 
 
-            var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud1", param);
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             if (obj.check == 6)
             {
                 string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_OTPCode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
