@@ -1,7 +1,9 @@
 ﻿using MasterMS.Areas.Master.Interface;
 using MasterMS.Areas.Master.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Npgsql;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
@@ -17,10 +19,11 @@ namespace MasterMS.Areas.Master.Service
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        public CMSDashboardService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public CMSDashboardService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
             _baseRepository = baseRepository.ElementAt(0);
             _resultListDI = resultList.ElementAt(0);
+            Constant.smsSettings = smsSettings.Value;
         }
         #region Banner Master Data
         public Result<string> FetchBannerMasterData(BannerMasterModel obj)
@@ -1031,6 +1034,35 @@ namespace MasterMS.Areas.Master.Service
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
         }
+        public Result<DataTable> AddTenderDocumentValidateDetails(TenderDocumentValidateModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderid));
+            if(!string.IsNullOrEmpty(obj.fullname))
+                param.Add(_baseRepository.PrepareCommand("@p_fullname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.fullname));
+            param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.email));
+            if(!string.IsNullOrEmpty(obj.gender))
+                param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.gender));
+            param.Add(_baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.mobileno));
+            if (!string.IsNullOrEmpty(obj.message))
+                param.Add(_baseRepository.PrepareCommand("@p_message", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.message));
+            param.Add(_baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.otpcode));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud1", param);
+            if (obj.check == 6)
+            {
+                string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_OTPCode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
+                // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
+                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_OTPCode"].ToString());
+                //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
+                //var isSent = SendEmailNotification(resultList.Data);
+            }
+            return resultList;
+        }
         #endregion
         #region News letter Master Data
         public Result<string> FetchNewsletterDetails(NewsletterMasterModel obj)
@@ -1977,17 +2009,28 @@ namespace MasterMS.Areas.Master.Service
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-            param.Add(_baseRepository.PrepareCommand("@p_fullname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.fullName));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+            if(!string.IsNullOrEmpty(obj.fullName))
+                param.Add(_baseRepository.PrepareCommand("@p_fullname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.fullName));
             param.Add(_baseRepository.PrepareCommand("@p_emailaddress", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.emailAddress));
             param.Add(_baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.mobileNo));
             if (!string.IsNullOrEmpty(obj.gender))
                 param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.gender));
-            param.Add(_baseRepository.PrepareCommand("@p_message", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.message));
+            if (!string.IsNullOrEmpty(obj.message))
+                param.Add(_baseRepository.PrepareCommand("@p_message", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.message));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
             param.Add(_baseRepository.PrepareCommand("@p_smssent", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
+            param.Add(_baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.otpcode));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackformdata", param);
+            if (obj.check == 3)
+            {
+                string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_otpcode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
+                // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
+                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_otpcode"].ToString());
+                //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
+                //var isSent = SendEmailNotification(resultList.Data);
+            }
             return resultList;
         }
 
@@ -2154,7 +2197,7 @@ namespace MasterMS.Areas.Master.Service
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fncommonprojectcomponentmastercrud", param);
             return resultList;
-        }
+        }       
         #endregion
     }
 }

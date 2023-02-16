@@ -3,6 +3,7 @@ using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
@@ -28,11 +29,12 @@ namespace MasterMS.Areas.Master.Controller
         ICustomLogger _customLogger;
         string page = "CMS Dashboard";
 
-        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment)
+        public CMSDashboardController(ICustomLogger customLogger, ICMSDashboard ICMSDashboard, IWebHostEnvironment hostingEnvironment, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _ICMSDashboard = ICMSDashboard;
             _hostingEnvironment = hostingEnvironment;
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         #region Banner Master Data
@@ -2186,6 +2188,49 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        
+       [HttpPost, Route("AddTenderDocumentValidateDetails")]
+        public IActionResult AddTenderDocumentValidateDetails(TenderDocumentValidateModel tenderDocumentValidateModel)
+        {
+            var jString = JsonConvert.SerializeObject(tenderDocumentValidateModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddTenderDocumentValidateDetails(tenderDocumentValidateModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Tender Document Validate Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Tender Document Validate Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while validate Tender Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while validate Tender Document Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while validate Tender Document Validate Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
 
         #region News letter Master Data
@@ -4319,8 +4364,11 @@ namespace MasterMS.Areas.Master.Controller
                 var resultList = _ICMSDashboard.AddFeedbackFormData(feedbackModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    var isSent = SendEmailNotification(resultList.Data);
+                { 
+                    if(feedbackModel.check == 1)
+                    {
+                        var isSent = SendEmailNotification(resultList.Data);
+                    }
 
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {

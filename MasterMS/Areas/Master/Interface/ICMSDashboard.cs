@@ -105,6 +105,8 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> AddTenderDetails(TenderMasterModel obj);
         Result<DataTable> UpdateTenderDetails(TenderMasterModel obj);
         Result<DataTable> DeleteTenderDetails(TenderMasterModel obj);
+        Result<DataTable> AddTenderDocumentValidateDetails(TenderDocumentValidateModel obj);
+
         #endregion
 
         #region Tender Master Data

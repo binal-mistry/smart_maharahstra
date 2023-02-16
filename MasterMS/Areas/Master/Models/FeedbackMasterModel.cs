@@ -20,6 +20,7 @@ namespace MasterMS.Areas.Master.Models
 
     public class FeedbackModel
     {
+        public int check { get; set; }
         public string fullName { get; set; }
         public string mobileNo { get; set; }
         public string emailAddress { get; set; }
@@ -27,5 +28,6 @@ namespace MasterMS.Areas.Master.Models
         public string message { get; set; }
         public string userId { get; set; }
         public string lang { get; set; }
+        public int otpcode { get; set; }
     }
 }
