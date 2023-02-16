@@ -121,6 +121,52 @@ namespace FinanceModule.Controllers
 
         }
 
+        [HttpPost, Route("GetCostActivityTrail")]
+        public IActionResult GetCostActivityTrail(FinanceModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                var resultList = _IFinanceModule.GetCostActivityTrailCount(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
+        [HttpPost, Route("GetCostActivityTrailDetail")]
+        public IActionResult GetCostActivityTrailDetail(FinanceModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                var resultList = _IFinanceModule.GetCostActivityTrailDetail(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
         #region Physical-Financial Dropdown
         //Get OrganizationStructureList for Dropdown
         [HttpPost, Route("GetOrganizationStructureList")]

@@ -21,6 +21,9 @@ namespace FinanceModule.Interface
         Result<DataTable> GetRIURoleList(DropdownModel obj);
         Result<DataTable> GetPIURoleList(DropdownModel obj);
         Result<string> GetActiveUsersRIU(DropdownModel obj, string authToken, string refreshTokens);
+        Result<DataTable> GetCostActivityTrailCount(FinanceModuleModel obj, string authToken);
+        Result<DataTable> GetCostActivityTrailDetail(FinanceModuleModel obj, string authToken);
+
 
         #region Reports APIs
         Result<DataTable> GetCommulativeReportData(ViewPFAchievementModel obj);

@@ -368,6 +368,143 @@ namespace FinanceModule.Service
             return null;
         }
 
+
+        public Result<DataTable> GetCostActivityTrailCount(FinanceModuleModel obj, string authToken)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailroles", param);
+                var role_result = resultList.Data.AsEnumerable().ToList();
+                var roleList = new List<string>();
+                var activeUserRoleList = new List<string>();
+                foreach (var r in role_result)
+                {
+                    roleList.Add(r.ItemArray[0].ToString());
+                }
+
+                List<string> userRoleList = GetActiveUserRoles(authToken);
+                
+                activeUserRoleList = (roleList.Intersect(userRoleList)).ToList();
+                
+                string coast_activity_roles = string.Join(",", activeUserRoleList);
+
+                param = new List<NpgsqlParameter>();
+                resultList = new Result<DataTable>();
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
+                param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, coast_activity_roles));
+
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailcount", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetCostActivityTrailDetail(FinanceModuleModel obj, string authToken)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailroles", param);
+                var role_result = resultList.Data.AsEnumerable().ToList();
+                var roleList = new List<string>();
+                var activeUserRoleList = new List<string>();
+                foreach (var r in role_result)
+                {
+                    roleList.Add(r.ItemArray[0].ToString());
+                }
+
+                List<string> userRoleList = GetActiveUserRoles(authToken);
+
+                activeUserRoleList = (roleList.Intersect(userRoleList)).ToList();
+
+                string coast_activity_roles = string.Join(",", activeUserRoleList);
+
+                param = new List<NpgsqlParameter>();
+                resultList = new Result<DataTable>();
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                //param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
+                //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, coast_activity_roles));
+
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytraildetail", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
+        List<string> GetActiveUserRoles(string authToken)
+        {
+            var userRoles = new List<string>();
+
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+            authToken = GenerateProductAdminToken();
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/Identity/FetchUsers?realmname=" + RealmID;
+
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
+
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+
+                        var userList = JsonConvert.DeserializeObject<List<FinanceModuleModel>>(apiResponse); ;// Conversion.ConvertJSonToObject<IDictionary<string, object>>(apiResponse).ToList(); //(IDictionary<string, object>)JsonConvert.DeserializeObject(apiResponse);
+                        
+                        foreach(var u in userList)
+                        {
+                            userRoles.Add(u.RoleId);
+                        }
+                        //userRoles = string.Join(",", properties);
+                    }
+                }
+            }
+            return userRoles;
+        }
+
+
         #region Phy-Fin Ach. Reports APIs
         public Result<DataTable> GetCommulativeReportData(ViewPFAchievementModel obj)
         {
