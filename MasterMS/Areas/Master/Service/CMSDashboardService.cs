@@ -1110,7 +1110,7 @@ namespace MasterMS.Areas.Master.Service
             {
                 string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_OTPCode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
                 // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
-                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_OTPCode"].ToString());
+                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
                 //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
                 //var isSent = SendEmailNotification(resultList.Data);
             }
@@ -2099,7 +2099,7 @@ namespace MasterMS.Areas.Master.Service
             {
                 string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_otpcode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
                 // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
-                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_otpcode"].ToString());
+                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
                 //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
                 //var isSent = SendEmailNotification(resultList.Data);
             }
