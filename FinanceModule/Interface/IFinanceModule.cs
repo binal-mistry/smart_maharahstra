@@ -32,6 +32,7 @@ namespace FinanceModule.Interface
         Result<DataTable> GetHeaderDetails(ViewPFAchievementModel obj);
         Result<DataTable> GetComponentWiseReport(ViewPFAchievementModel obj);
         Result<DataTable> GetUnitWiseReport(ViewPFAchievementModel obj);
+        Result<DataTable> GetCategoryWiseReport(ViewPFAchievementModel obj);
         #endregion
     }
 }
