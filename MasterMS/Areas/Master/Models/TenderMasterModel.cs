@@ -41,4 +41,15 @@ namespace MasterMS.Areas.Master.Models
         public string tendercategoryname { get; set; }
         public string tendertypename { get; set; }
     }
+    public class TenderDocumentValidateModel
+    {        
+        public int check { get; set; }
+        public int tenderid { get; set; }
+        public string fullname { get; set; }
+        public string email { get; set; }
+        public string mobileno { get; set; }
+        public string gender { get; set; }
+        public string message { get; set; }
+        public int otpcode { get; set; }
+    }
 }
