@@ -75,5 +75,6 @@ namespace UserManagementMS.Areas.ClientConfiguration.Interface
 
         public string CreateUser(UserModel userModel, string authToken, string refreshTokens);
 
+        public Task<Result<string>> GetActiveUsersCount(string authToken);
     }
 }

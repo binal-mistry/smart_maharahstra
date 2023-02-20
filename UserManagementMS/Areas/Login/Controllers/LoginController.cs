@@ -25,6 +25,8 @@ using System.Text;
 using System.Threading.Tasks;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
+using UserManagementMS.Areas.Login.Interface;
+using UserManagementMS.Areas.Login.Model;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
 
@@ -41,12 +43,14 @@ namespace UserManagementMS.Areas.Login.Controllers
         public readonly IHttpClientFactory _httpClientFactory;
         public HttpClient _httpClient;
         string IPAddress = string.Empty;
+        private readonly ILoginUserService _ILoginUserService;
 
-        public LoginController(ICustomLogger customLogger, IClientConfigurationService ClientConfigurationService, IHttpClientFactory factory)
+        public LoginController(ICustomLogger customLogger, IClientConfigurationService ClientConfigurationService, IHttpClientFactory factory, ILoginUserService loginUserService)
         {
             _customLogger = customLogger;
             _ClientConfigurationService = ClientConfigurationService;
             _httpClientFactory = factory;
+            _ILoginUserService = loginUserService;
         }
 
         [HttpPost, Route("Login")]
@@ -75,7 +79,7 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                         var userRealmData = JsonConvert.DeserializeObject<KeyCloakLoginModel>(userRealmDataJson.Data);
                         var loginResponse = _ClientConfigurationService.GenerateKeyCloakWebToken(user.UserName, user.Password, userRealmData.realm_name);
-
+                                          
                         if (loginResponse != null)
                         {
                             if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.OK))
@@ -833,5 +837,25 @@ namespace UserManagementMS.Areas.Login.Controllers
             }
         }
 
+        [HttpGet, Route("LoginActiveUsersCount")]
+        public IActionResult LoginActiveUsersCount()
+        {
+            //var jString = JsonConvert.SerializeObject();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ILoginUserService.LoginActiveUser();
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

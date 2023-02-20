@@ -470,5 +470,50 @@ namespace IdentityManagementAPIs.Controllers
             }
             return null;
         }
+
+        /// <summary>
+        /// Get Active Client User Current Session Count
+        /// </summary>
+        /// <response code="204">If realm security param updated successfully</response>
+        /// <response code="500">If any error occured</response>
+        /// <response code="401">If token not found or is invalid</response>
+        [HttpGet]
+        public string GetActiveLoginUserData()
+        {
+            try
+            {
+                // First fetch the token and pass same token data to server
+                bool authHeaderPresent = Request.Headers.TryGetValue("Authorization", out var authToken);
+
+                if (!authHeaderPresent)
+                {
+                    Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                }
+                else
+                {
+                    // Validate the token then insert rolemenu mappings in database
+                    string accessToken = authToken[0].Replace("Bearer ", "");
+
+                    if (!apiObject.ValidateToken(accessToken, ISDataAccess, false))
+                    {
+                        Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                    }
+                    else
+                    {
+                        // Call the API to update  realm security param
+                        TokenParameters tokenData = apiObject.ParseToken(accessToken);
+                        var response = apiObject.FetchActiveLoginUserData(accessToken);
+                        return response;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
+                Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            }
+
+            return null;
+        }
     }
 }

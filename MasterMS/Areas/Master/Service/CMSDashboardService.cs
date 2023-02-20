@@ -2207,5 +2207,43 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        public Result<string> FetchSiteVisitCountData(SiteVisitModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnsitevisitcount", param);
+            return resultList;
+        }
+
+        public Result<DataTable> AddSiteVisitCountData(SiteVisitModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_sitecount", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.visitorCount));
+            //param.Add(_baseRepository.PrepareCommand("@p_loggedinusercount", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.loggedInUserCount));
+            //param.Add(_baseRepository.PrepareCommand("@p_activeusercount", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.activeUserCount));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnsitevisitcount", param);
+            return resultList;
+        }
+
+        public Result<DataTable> AddLoggedInUserCountData(SiteVisitModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_loggedinusercount", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.loggedInUserCount));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnsitevisitcount", param);
+            return resultList;
+        }
+        
     }
 }

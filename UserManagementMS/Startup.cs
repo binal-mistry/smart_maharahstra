@@ -115,6 +115,8 @@ namespace UserManagementMS
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
 
+            
+
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
             //Constant.logConfiguration.ErrorLoggingAPIUrl = Configuration["CustomLoggingConfig:BaseUrl"] + Configuration["CustomLoggingConfig:ErrorLoggingAPIUrl"];
@@ -136,6 +138,13 @@ namespace UserManagementMS
             Constant.IDAMConfigurationConfig.RelamName = Configuration["IDAMConfiguration:RealmName"];
             Constant.IDAMConfigurationConfig.MasterRealmName = Configuration["IDAMConfiguration:MasterRealmName"];
             Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+
+            Constant.IDAMConfigurationConfig.MasterRealmId = Configuration["IDAMConfiguration:MasterRealmId"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+            Constant.IDAMConfigurationConfig.idmproductclientid = Configuration["IDAMConfiguration:idmproductclientid"];
+            Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
+            Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
+            Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
 
             #endregion
 

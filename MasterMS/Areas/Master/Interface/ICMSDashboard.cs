@@ -222,5 +222,9 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateCommonProjectComponentMaster(CommonProjectComponentModel obj);
         Result<DataTable> DeleteCommonProjectComponentMaster(CommonProjectComponentModel obj);
         #endregion
+
+        Result<string> FetchSiteVisitCountData(SiteVisitModel obj);
+        Result<DataTable> AddSiteVisitCountData(SiteVisitModel obj);
+        Result<DataTable> AddLoggedInUserCountData(SiteVisitModel obj);
     }
 }
