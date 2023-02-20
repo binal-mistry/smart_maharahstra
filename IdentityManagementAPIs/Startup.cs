@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi.Models;
+using SmartMaharashtra.Business.Common;
 
 namespace IdentityManagementAPIs
 {
@@ -70,16 +71,34 @@ namespace IdentityManagementAPIs
                 c.IncludeXmlComments(xmlPath);
             });
 
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy("EnableCORS", builder =>
+            //    {
+            //        builder.AllowAnyOrigin()
+            //           .AllowAnyHeader()
+            //           //.WithExposedHeaders("authToken", "refreshToken")
+            //           .AllowAnyMethod();
+            //    });
+            //});
+
+            //For VAPT Change on --- 20-02-2023
+            Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+
+            string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
+            var array = accessURLS.Split(',');
+
             services.AddCors(options =>
             {
                 options.AddPolicy("EnableCORS", builder =>
                 {
-                    builder.AllowAnyOrigin()
-                       .AllowAnyHeader()
-                       //.WithExposedHeaders("authToken", "refreshToken")
-                       .AllowAnyMethod();
+                    //Change Simple String to StringArray 
+                    //Because of Multiple URLs
+                    builder.WithOrigins(array)
+                        .AllowAnyHeader();
                 });
             });
+            //For VAPT Change on --- 20-02-2023
         }
 
         //// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

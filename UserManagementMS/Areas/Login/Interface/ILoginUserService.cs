@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
-using UserManagementMS.Areas.Login.Model;
+using UserManagementMS.Areas.Login.Models;
 
 namespace UserManagementMS.Areas.Login.Interface
 {
