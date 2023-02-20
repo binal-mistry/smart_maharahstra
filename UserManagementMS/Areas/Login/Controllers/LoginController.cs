@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.Login.Interface;
-using UserManagementMS.Areas.Login.Model;
+using UserManagementMS.Areas.Login;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
 
