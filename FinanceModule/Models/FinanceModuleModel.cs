@@ -67,4 +67,26 @@ namespace FinanceModule.Models
         public int ToMonth { get; set; }
         public string SelectedMonth { get; set; }
     }
+
+    public class ActivityTrailReportModel{
+        public int? check { get; set; }
+        public int accountCenter { get; set; }
+        public string componentName { get; set; }
+        public string financialYear { get; set; }
+
+    }
+
+    public class ActivityTrailDetailReportModel
+    {
+        public int? check { get; set; }
+        public int? accountcenter { get; set; }
+        public string componentname { get; set; }
+        public string financeyear { get; set; }
+        public int? month { get; set; }
+        public string type { get; set; }
+        public string roleId { get; set; }
+
+    }
+
+
 }
