@@ -14,5 +14,6 @@ namespace MasterMS.Areas.Master.Models
         public string sectionTitleLocal { get; set; }
         public bool isactive { get; set; }
         public string userId { get; set; }
+        public int? sequence { get; set; }
     }
 }
