@@ -7,6 +7,8 @@ using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.ClientConfiguration.Services;
 using UserManagementMS.Areas.Shared;
 using UserManagementMS.Areas.Shared.Models;
+using UserManagementMS.Areas.Login.Interface;
+using UserManagementMS.Areas.Login.Service;
 //using NMDC.Business.Services.Repository.TPMS;
 
 namespace Microsoft.Extensions.DependencyInjection
@@ -30,6 +32,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IBaseRepository, BaseRepository>();
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
+            services.AddTransient<ILoginUserService, LoginUserService>();
             return services;
         }
     }

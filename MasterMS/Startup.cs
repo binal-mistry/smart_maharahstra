@@ -8,6 +8,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using SmartMaharashtra.Business.Common;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -82,17 +83,37 @@ namespace MasterMS
                         });
             });
 
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy("EnableCORS", builder =>
+            //    {
+            //        builder.SetIsOriginAllowed(origin => true)
+            //           .AllowAnyHeader()
+            //           .WithExposedHeaders("authToken", "refreshToken")
+            //           .AllowAnyMethod()
+            //           .AllowCredentials();
+            //    });
+            //});
+
+            //For VAPT Change on --- 20-02-2023
+            Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+
+            string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
+            var array = accessURLS.Split(',');
+
             services.AddCors(options =>
             {
                 options.AddPolicy("EnableCORS", builder =>
                 {
-                    builder.SetIsOriginAllowed(origin => true)
-                       .AllowAnyHeader()
-                       .WithExposedHeaders("authToken", "refreshToken")
-                       .AllowAnyMethod()
-                       .AllowCredentials();
+                    //Change Simple String to StringArray 
+                    //Because of Multiple URLs
+                    builder.WithOrigins(array)
+                        .WithExposedHeaders("authToken", "refreshToken")
+                        .AllowAnyHeader()
+                        .AllowCredentials();
                 });
             });
+            //For VAPT Change on --- 20-02-2023
 
             services.AddMvc();
 

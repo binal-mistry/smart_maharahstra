@@ -12,6 +12,7 @@ using Constant = SmartMaharashtra.Business.Common.Constant;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using UserManagementMS.Areas.ClientConfiguration.Services;
+using System;
 
 namespace UserManagementMS
 {
@@ -84,17 +85,37 @@ namespace UserManagementMS
                         });
             });
 
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy("EnableCORS", builder =>
+            //    {
+            //        builder.SetIsOriginAllowed(origin => true)
+            //           .AllowAnyHeader()
+            //           .WithExposedHeaders("authToken", "refreshToken")
+            //           .AllowAnyMethod()
+            //           .AllowCredentials();
+            //    });
+            //});
+
+            //For VAPT Change on --- 20-02-2023
+            Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+
+            string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
+            var array = accessURLS.Split(',');
+
             services.AddCors(options =>
             {
                 options.AddPolicy("EnableCORS", builder =>
                 {
-                    builder.SetIsOriginAllowed(origin => true)
-                       .AllowAnyHeader()
-                       .WithExposedHeaders("authToken", "refreshToken")
-                       .AllowAnyMethod()
-                       .AllowCredentials();
+                    //Change Simple String to StringArray 
+                    //Because of Multiple URLs
+                    builder.WithOrigins(array)
+                        .WithExposedHeaders("authToken", "refreshToken")
+                        .AllowAnyHeader()
+                        .AllowCredentials();
                 });
             });
+            //For VAPT Change on --- 20-02-2023
 
             services.AddMvc();
 
@@ -114,6 +135,8 @@ namespace UserManagementMS
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
+
+            
 
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
@@ -136,6 +159,13 @@ namespace UserManagementMS
             Constant.IDAMConfigurationConfig.RelamName = Configuration["IDAMConfiguration:RealmName"];
             Constant.IDAMConfigurationConfig.MasterRealmName = Configuration["IDAMConfiguration:MasterRealmName"];
             Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+
+            Constant.IDAMConfigurationConfig.MasterRealmId = Configuration["IDAMConfiguration:MasterRealmId"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+            Constant.IDAMConfigurationConfig.idmproductclientid = Configuration["IDAMConfiguration:idmproductclientid"];
+            Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
+            Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
+            Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
 
             #endregion
 

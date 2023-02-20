@@ -4818,5 +4818,62 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+
+        [HttpPost, Route("FetchSiteVisitCountData")]
+        public IActionResult FetchSiteVisitCountData(SiteVisitModel siteVisitModel)
+        {
+            var jString = JsonConvert.SerializeObject(siteVisitModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchSiteVisitCountData(siteVisitModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddSiteVisitCountData")]
+        public IActionResult AddSiteVisitCountData(SiteVisitModel siteVisitModel)
+        {
+            var jString = JsonConvert.SerializeObject(siteVisitModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddSiteVisitCountData(siteVisitModel);
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddLoggedInUserCountData")]
+        public IActionResult AddLoggedInUserCountData(SiteVisitModel siteVisitModel)
+        {
+            var jString = JsonConvert.SerializeObject(siteVisitModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddLoggedInUserCountData(siteVisitModel);
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

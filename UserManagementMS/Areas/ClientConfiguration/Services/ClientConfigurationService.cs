@@ -1686,5 +1686,15 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             return "Failure";
         }
         #endregion
+
+        public async Task<Result<string>> GetActiveUsersCount(string authToken)
+        {
+            var resultList = new Result<string>();
+            var response = await CallGetAsyncAPI<object>(authToken, "auth/admin/realms/Smart_Maharashtra/client-session-stats");
+
+            resultList.Data = JsonConvert.SerializeObject(response);
+            resultList.IsSuccess = true;
+            return resultList;
+        }
     }
 }

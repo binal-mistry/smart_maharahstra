@@ -1534,5 +1534,21 @@ namespace IdentityManagementAPIs.Model
                 return response.StatusCode;
             }
         }
+
+        internal string FetchActiveLoginUserData(string access_token)
+        {
+            // Set default value of max time to block user if its zero ;
+
+            string url = KeycloakUrl + "/admin/realms/Smart_Maharashtra/client-session-stats";
+
+            using (HttpClient httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access_token);
+                HttpResponseMessage response = httpClient.GetAsync(url).Result;
+                var resultList = response.Content.ReadAsStringAsync().Result;
+
+                return resultList;
+            }
+        }
     }
 }
