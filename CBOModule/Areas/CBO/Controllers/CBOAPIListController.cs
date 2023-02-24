@@ -212,7 +212,7 @@ namespace CBOModule.Areas.CBO.Controllers
             {
                 try
                 {
-                    
+
                     byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
                     string password = System.Text.Encoding.UTF8.GetString(passwordbytes);
                     KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
@@ -247,7 +247,7 @@ namespace CBOModule.Areas.CBO.Controllers
                                 {
                                     var apiResponse = reader.ReadToEnd();
                                     var data = Conversion.ConvertJSonToObject<string>(apiResponse).ToList();
-                                   // var menus = Conversion.ConvertJSonToObject<List<UserMenuModelIDAM>>(apiResponse).ToList();
+                                    // var menus = Conversion.ConvertJSonToObject<List<UserMenuModelIDAM>>(apiResponse).ToList();
 
 
                                 }
@@ -255,7 +255,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         return Ok(JsonConvert.SerializeObject(responseToken));
                     }
-                    
+
                 }
                 catch (Exception ex)
                 {
@@ -265,7 +265,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return null;
             }
         }
-        
+
         [HttpPost, Route("SaveCBORegistationDetail")]
         public IActionResult SaveCBORegistationDetail(CBORegistrationDataModel model)
         {
@@ -326,7 +326,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         #endregion
 
         private string SaveFileInFolder(byte[] file, string fileName, string WebRootPath)
@@ -608,7 +608,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         #endregion
-    }
+
 
         #region Proposal Submission Checklist
         [HttpPost, Route("GetProposalSubmissionChecklistMasterData")]
