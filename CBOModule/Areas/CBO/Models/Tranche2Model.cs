@@ -1,0 +1,26 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class Tranche2Model
+    {
+        public int id { get; set; }
+        public int caseid { get; set; }
+        public bool istotalamountrisedforfirsttrancheisexpended { get; set; }
+        public string utilizationcertificatehiredbycbodoc { get; set; }
+        public string attestedcopyofbankpassbookofloanaccountofcbodoc { get; set; }
+        public string attestedcopyofbankpassbookofcurrentaccountofcbodoc { get; set; }
+        public string cboattestedcpoiesofinvoiceforexpendituredoc { get; set; }
+        public bool? isdepositionofequivalentbeneficiarycontributionbyCBO { get; set; }
+        public string attestedcopyofbankpassbookofspecialaccountofcbodoc { get; set; }
+        public bool? isinspectionbytheconcerneddiuaccountant { get; set; }
+        public bool? isfieldvisitbythetecnicalteamoftheproject { get; set; }
+        public string secondtranchedemandcertificates { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+        public string createdon { get; set; }
+    }
+}
