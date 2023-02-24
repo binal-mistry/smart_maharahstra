@@ -294,5 +294,83 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        #region Proposal Submission Checklist
+        public Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetproposalsubmissionchecklistmasterdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+
+                resultList = _resultListDI.SelectResult("cbo.fnproposalsubmissionchecklistcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> InsertProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                //param.Add(_baseRepository.PrepareCommand("@p_ischecklistselected", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ischecklistselected));
+                //param.Add(_baseRepository.PrepareCommand("@p_checklistmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.proposalSubmissionChecklistMasterId));
+                param.Add(_baseRepository.PrepareCommand("@p_selectedchecklistids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.selectedchecklistids));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.createdBy));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsubmissionchecklistcrud", param);
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+        }
+        #endregion
     }
 }

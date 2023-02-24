@@ -14,5 +14,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
         Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
+        Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj);
+        Result<string> GetProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj);
+        Result<DataTable> InsertProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj);
     }
 }

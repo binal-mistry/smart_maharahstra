@@ -278,4 +278,26 @@ namespace CBOModule.Areas.CBO.Models
         public double? SmartVGFGrant { get; set; }
         public double? Total { get; set; }
     }
+
+    public class ProposalSubmissionChecklistMasterModel
+    {
+        public int id { get; set; }
+        public string checklistSectionName { get; set; }
+        public string checklistName { get; set; }
+        public int checklistParentId { get; set; }
+        public bool isparent { get; set; }
+        public string userId { get; set; }
+    }
+
+    public class ProposalSubmissionChecklistModel
+    {
+        public int id { get; set; }
+        public bool ischecklistselected { get; set; }
+        public int proposalSubmissionChecklistMasterId { get; set; }
+        public string userId { get; set; }
+        public string createdBy { get; set; }
+        public string createdOn { get; set; }
+        public string selectedchecklistids { get; set; }
+
+    }
 }
