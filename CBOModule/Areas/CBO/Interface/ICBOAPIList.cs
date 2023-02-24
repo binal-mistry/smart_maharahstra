@@ -14,5 +14,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
         Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
+        Result<string> GetDistrictList(RegistrationFilterModel obj);
+        Result<string> GetTalukaList(RegistrationFilterModel obj);
+        Result<string> GetVillageList(RegistrationFilterModel obj);
+        Result<string> GetFarmerDetail();
+        Result<DataTable> SaveCBORegistationDetail(CBORegistrationDataModel obj);
+
+        public string CreateUser(UserModel userModel, string authToken, string refreshTokens);
+        //public Task<Result<KeyCloakLoginResponseModel>> GenerateKeyCloakWebToken(string userName, string password, string realmid);
     }
 }

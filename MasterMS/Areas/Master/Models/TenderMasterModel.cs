@@ -40,6 +40,7 @@ namespace MasterMS.Areas.Master.Models
         public string formofcontractname { get; set; }
         public string tendercategoryname { get; set; }
         public string tendertypename { get; set; }
+        public string bidopeningdate { get; set; }
     }
     public class TenderDocumentValidateModel
     {        
