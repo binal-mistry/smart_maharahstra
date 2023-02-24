@@ -689,5 +689,137 @@ namespace CBOModule.Areas.CBO.Service
             }
         }
         #endregion
+
+        #region Proposal Sanction Details
+        public Result<string> fatchProposalSanctionDetails(ProposalSanctionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnproposalsanctiondetailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddProposalSanctionDetails(ProposalSanctionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.spacnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_spacdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.spacdate)));
+            param.Add(_baseRepository.PrepareCommand("@p_ordernumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ordernumber));
+            param.Add(_baseRepository.PrepareCommand("@p_orderdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.orderdate)));
+            param.Add(_baseRepository.PrepareCommand("@p_detailscomponentwisedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.detailscomponentwisedetails));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateProposalSanctionDetails(ProposalSanctionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.spacnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_spacdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.spacdate)));
+            param.Add(_baseRepository.PrepareCommand("@p_ordernumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ordernumber));
+            param.Add(_baseRepository.PrepareCommand("@p_orderdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.orderdate)));
+            param.Add(_baseRepository.PrepareCommand("@p_detailscomponentwisedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.detailscomponentwisedetails));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Tranche2 Details
+
+        public Result<string> fatchCaseMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcasemaster", param);
+            return resultList;
+        }
+        public Result<string> fatchTranche2Details(Tranche2Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntranche2detailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddTranche2Details(Tranche2Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
+            param.Add(_baseRepository.PrepareCommand("@p_istotalamountrisedforfirsttrancheisexpended", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.istotalamountrisedforfirsttrancheisexpended));
+            param.Add(_baseRepository.PrepareCommand("@p_utilizationcertificatehiredbycbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.utilizationcertificatehiredbycbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofloanaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofloanaccountofcbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofcurrentaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofcurrentaccountofcbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_cboattestedcpoiesofinvoiceforexpendituredoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cboattestedcpoiesofinvoiceforexpendituredoc));
+            if (obj.isdepositionofequivalentbeneficiarycontributionbyCBO != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isdepositionofequivalentbeneficiarycontributionbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdepositionofequivalentbeneficiarycontributionbyCBO));
+            if (obj.attestedcopyofbankpassbookofspecialaccountofcbodoc != null)
+                param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofspecialaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofspecialaccountofcbodoc));
+            if (obj.isinspectionbytheconcerneddiuaccountant != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isinspectionbytheconcerneddiuaccountant", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinspectionbytheconcerneddiuaccountant));
+            if (obj.isfieldvisitbythetecnicalteamoftheproject != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isfieldvisitbythetecnicalteamoftheproject", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isfieldvisitbythetecnicalteamoftheproject));
+            if (obj.secondtranchedemandcertificates != null)
+                param.Add(_baseRepository.PrepareCommand("@p_secondtranchedemandcertificates", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.secondtranchedemandcertificates));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateTranche2Details(Tranche2Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
+            param.Add(_baseRepository.PrepareCommand("@p_istotalamountrisedforfirsttrancheisexpended", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.istotalamountrisedforfirsttrancheisexpended));
+            param.Add(_baseRepository.PrepareCommand("@p_utilizationcertificatehiredbycbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.utilizationcertificatehiredbycbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofloanaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofloanaccountofcbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofcurrentaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofcurrentaccountofcbodoc));
+            param.Add(_baseRepository.PrepareCommand("@p_cboattestedcpoiesofinvoiceforexpendituredoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cboattestedcpoiesofinvoiceforexpendituredoc));
+            if (obj.isdepositionofequivalentbeneficiarycontributionbyCBO != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isdepositionofequivalentbeneficiarycontributionbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdepositionofequivalentbeneficiarycontributionbyCBO));
+            if (obj.attestedcopyofbankpassbookofspecialaccountofcbodoc != null)
+                param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofbankpassbookofspecialaccountofcbodoc", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.attestedcopyofbankpassbookofspecialaccountofcbodoc));
+            if (obj.isinspectionbytheconcerneddiuaccountant != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isinspectionbytheconcerneddiuaccountant", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinspectionbytheconcerneddiuaccountant));
+            if (obj.isfieldvisitbythetecnicalteamoftheproject != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isfieldvisitbythetecnicalteamoftheproject", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isfieldvisitbythetecnicalteamoftheproject));
+            if (obj.secondtranchedemandcertificates != null)
+                param.Add(_baseRepository.PrepareCommand("@p_secondtranchedemandcertificates", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.secondtranchedemandcertificates));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
