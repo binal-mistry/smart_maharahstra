@@ -85,7 +85,16 @@ namespace FinanceModule.Models
         public int? month { get; set; }
         public string type { get; set; }
         public string roleId { get; set; }
+        public string level { get; set; }
+    }
 
+    public class CostActivityTrailModel
+    {
+        public int physical { get; set; }
+        public int finance { get; set; }
+        public int both { get; set; }
+        public string level { get; set; }
+        public int sequence { get; set; }
     }
 
 
