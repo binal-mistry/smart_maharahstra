@@ -502,6 +502,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ActivityId));
                 param.Add(_baseRepository.PrepareCommand("@p_subactivityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SubActivityName));
                 param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Description));
+                if(obj.CategoryId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_categoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CategoryId));
+                if (obj.ObjectCode != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_objectcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ObjectCode));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnCRUD_SubActivityMaster", param);
             }
@@ -532,6 +536,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ActivityId));
                 param.Add(_baseRepository.PrepareCommand("@p_subactivityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SubActivityName));
                 param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Description));
+                if (obj.CategoryId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_categoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CategoryId));
+                if (obj.ObjectCode != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_objectcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ObjectCode));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnCRUD_SubActivityMaster", param);
             }

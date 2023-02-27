@@ -69,6 +69,8 @@ namespace FinanceModule.Models
         public string Description { get; set; }
         public string RoleId { get; set; }
         public int? OrgId { get; set; }
+        public int? CategoryId { get; set; }
+        public int? ObjectCode { get; set; }
     }
 
     public class SubActivityMappingMasterModel
