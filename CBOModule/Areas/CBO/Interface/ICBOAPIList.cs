@@ -17,5 +17,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj);
         Result<string> GetProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj);
         Result<DataTable> InsertProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj);
+        Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
+        Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
     }
 }

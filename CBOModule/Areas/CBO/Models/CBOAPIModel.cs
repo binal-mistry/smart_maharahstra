@@ -300,4 +300,23 @@ namespace CBOModule.Areas.CBO.Models
         public string selectedchecklistids { get; set; }
 
     }
+
+    public class ProposalSubmissionProposalModel
+    {
+        public int? id { get; set; }
+        public string landownerdoc { get; set; }
+        public string civilworkdoc1 { get; set; }
+        public string civilworkdoc2 { get; set; }
+        public string machineryqoutedoc1 { get; set; }
+        public string machineryqoutedoc2 { get; set; }
+        public string machineryqoutedoc3 { get; set; }
+        public string machineryqoutedoc4 { get; set; }
+        public string machineryqoutedoc5 { get; set; }
+        public string machineryqoutedoc6 { get; set; }
+        public string machineryqoutedoc7 { get; set; }
+        public string machineryqoutedoc8 { get; set; }
+        public string machineryqoutedoc9 { get; set; }
+        public string machineryqoutedoc10 { get; set; }
+        public string userId { get; set; }
+    }
 }
