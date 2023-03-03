@@ -76,7 +76,8 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
                 param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
-                param.Add(_baseRepository.PrepareCommand("@p_cbobasicdetailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOBasicDetailId));
+                if(obj.CBOBasicDetailId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbobasicdetailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOBasicDetailId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOName));
                 param.Add(_baseRepository.PrepareCommand("@p_cbotype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOType));
@@ -194,24 +195,27 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_movableimmovableassetsform", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MovableImmovableAssetsForm));
                 }
 
+                param.Add(_baseRepository.PrepareCommand("@p_commodity1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity1));
+                param.Add(_baseRepository.PrepareCommand("@p_commodity2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity2));
+                param.Add(_baseRepository.PrepareCommand("@p_commodity3", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity3));
+                param.Add(_baseRepository.PrepareCommand("@p_old_commodity1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Old_Commodity1));
+                param.Add(_baseRepository.PrepareCommand("@p_old_commodity2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Old_Commodity2));
+                param.Add(_baseRepository.PrepareCommand("@p_old_commodity3", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Old_Commodity3));
                 if (obj.MajorCommoditiesForm1 != null)
                 {
                     var MajorCommoditiesForm1 = JsonConvert.SerializeObject(obj.MajorCommoditiesForm1);
-                    param.Add(_baseRepository.PrepareCommand("@p_commodity1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity1));
                     param.Add(_baseRepository.PrepareCommand("@p_majorcommoditiesform1", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MajorCommoditiesForm1));
                 }
 
                 if (obj.MajorCommoditiesForm2 != null)
                 {
                     var MajorCommoditiesForm2 = JsonConvert.SerializeObject(obj.MajorCommoditiesForm2);
-                    param.Add(_baseRepository.PrepareCommand("@p_commodity2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity2));
                     param.Add(_baseRepository.PrepareCommand("@p_majorcommoditiesform2", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MajorCommoditiesForm2));
                 }
 
                 if (obj.MajorCommoditiesForm3 != null)
                 {
                     var MajorCommoditiesForm3 = JsonConvert.SerializeObject(obj.MajorCommoditiesForm3);
-                    param.Add(_baseRepository.PrepareCommand("@p_commodity3", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Commodity3));
                     param.Add(_baseRepository.PrepareCommand("@p_majorcommoditiesform3", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MajorCommoditiesForm3));
                 }
 
@@ -241,7 +245,8 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
                 param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
-                param.Add(_baseRepository.PrepareCommand("@p_f2detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F2DetailId));
+                if(obj.F2DetailId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_f2detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F2DetailId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_buyername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyerName));
                 param.Add(_baseRepository.PrepareCommand("@p_regunderact", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RegUnderAct));

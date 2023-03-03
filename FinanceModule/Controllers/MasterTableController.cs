@@ -598,7 +598,7 @@ namespace FinanceModule.Controllers
 
         #region Dropdown APIs
         [HttpPost, Route("GetAllDropDownList")]
-        public IActionResult GetAllDropDownList(ComponentMasterModel obj)
+        public IActionResult GetAllDropDownList(SubActivityMappingMasterModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;

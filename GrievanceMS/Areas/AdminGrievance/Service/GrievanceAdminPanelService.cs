@@ -1,5 +1,6 @@
 ﻿using GrievanceMS.Areas.AdminGrievance.Interface;
 using GrievanceMS.Areas.AdminGrievance.Models;
+using GrievanceMS.Areas.GrievanceLodge.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
@@ -15,6 +16,8 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using static GrievanceMS.Areas.Classes.CommonModels;
 using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
@@ -27,6 +30,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
+        private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+        string token = string.Empty;
+        string refresh_token = string.Empty;
 
         public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
@@ -36,7 +43,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
-        {
+       {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -47,6 +54,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
 
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceDetailList", param);
             }
@@ -71,6 +79,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
 
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceDetailCount", param);
             }
@@ -89,7 +98,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
+            var param2 = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+            var resultList1 = new Result<DataTable>();
+            var resultList2 = new Result<string>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -97,7 +109,66 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_grievanceid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.grievanceid));
 
+                //resultList1 = _resultListDI.InsertUpdateResult("Grievance.FnGetGrievanceHistoryLog", param);
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceHistoryLog", param);
+                if (!string.IsNullOrEmpty(resultList.Data))
+                {
+                    var GrievanceHistoryTbl = new DataTable();
+                    var UserDetails = new DataTable();
+                    GrievanceHistoryTbl = resultList1.Data;
+
+                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                    
+                    resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
+
+                    var data = JsonConvert.DeserializeObject<List<GrievanceHistoryModel>>(resultList.Data);
+                    var Userdata = JsonConvert.DeserializeObject<List<UserDetailModel>>(resultList2.Data);
+                    var query = (from dr in data
+                                 join UM in Userdata on dr.grievanceassigneduser equals UM.id into gau
+                                 from gauResult in gau.DefaultIfEmpty()
+                                 join UM1 in Userdata on dr.createdby equals UM1.id into cb
+                                 from cbResult in cb.DefaultIfEmpty()
+                                 join FUM in Userdata on dr.forwardeduserid equals FUM.id into fum
+                                 from fumResult in cb.DefaultIfEmpty()
+                                 join RUM in Userdata on dr.revertuserid equals RUM.id into rum
+                                 from rumResult in cb.DefaultIfEmpty()
+                                 join AUM in Userdata on dr.grievanceassigneduser equals AUM.id into aum
+                                 from aumResult in cb.DefaultIfEmpty()
+                                 select new //List<GrievanceHistoryModel>()
+                                {
+                                    grievancedetailid = dr.grievancedetailid,
+                                    grievanceid = dr.grievanceid,
+                                    grievancecode = dr.grievancecode,
+                                    name = dr.name,
+                                    address = dr.address,
+                                    districtname = dr.districtname,
+                                    talukaname = dr.talukaname,
+                                    villagename = dr.villagename,
+                                    pincode = dr.pincode,
+                                    correspondenceaddress = dr.correspondenceaddress,
+                                    emailid = dr.emailid,
+                                    raiseduserattachment = dr.raiseduserattachment,
+                                    naturename = dr.naturename,
+                                    mode = dr.mode,
+                                    grievancedescription = dr.grievancedescription,
+                                    createdon = dr.createdon,
+                                    levelid = dr.levelid,
+                                    levelname = dr.levelname,
+                                    escalatedlevel = dr.escalatedlevel,
+                                    statusname = dr.statusname,
+                                    remarks = dr.remarks,
+                                    attachment = dr.attachment,
+                                    designatedofficer = gauResult?.name ?? cbResult?.name,
+                                    forwardedtolevel = dr.forwardedtolevel,
+                                    forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
+                                    revertedtolevel = dr.revertedtolevel,
+                                    revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
+                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A"
+                                 }).ToList();
+                    
+                    var fd = JsonConvert.SerializeObject(query);
+                    resultList.Data = fd;
+                }
             }
             catch (Exception ex)
             {
@@ -173,10 +244,11 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     //param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                     resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
-                } 
-                else
+                }
+                
+                if(obj.StatusId != 6 || obj.StatusId != 2)
                 {
-                    //var authToken = funobj.GenerateProductAdminToken();
+                    authToken = GenerateProductAdminToken();
 
                     requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
 
@@ -233,6 +305,48 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 return resultList;
             }
             return resultList;
+        }
+
+        string GenerateProductAdminToken()
+        {
+            var jString = "";
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            //DataTable PRoductAdminDetails = GetProductMasterDetails();
+            //if (PRoductAdminDetails.Rows.Count > 0)
+            //{
+            using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
+            {
+                try
+                {
+                    byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
+                    string password = Encoding.UTF8.GetString(passwordbytes);
+                    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
+                    keyCloakLoginModel.realm_id = Convert.ToString(Constant.IDAMConfigurationConfig.MasterRealmId);
+                    keyCloakLoginModel.client_id = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientid);
+                    keyCloakLoginModel.client_secret = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientsecret);
+                    keyCloakLoginModel.username = Convert.ToString(Constant.IDAMConfigurationConfig.idmusername);
+                    keyCloakLoginModel.password = password;
+                    keyCloakLoginModel.grant_type = "password";
+                    var httpContentGenerateAccess = new StringContent(JsonConvert.SerializeObject(keyCloakLoginModel), Encoding.UTF8, "application/json");
+                    var loginresponse = client.PostAsync(_baseUrl + "api/Token/GenerateAccess", httpContentGenerateAccess).Result;
+                    if (loginresponse.IsSuccessStatusCode)
+                    {
+                        var contents = loginresponse.Content.ReadAsStringAsync().Result;
+                        KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<KeyCloakLoginResponseModel>(contents);
+                        token = responseToken.accessToken;
+                        refresh_token = responseToken.refreshToken;
+                        return responseToken.accessToken;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                }
+
+            }
+            //}
+            return null;
         }
     }
 }

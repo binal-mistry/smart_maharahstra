@@ -40,6 +40,6 @@ namespace FinanceModule.Interface
         Result<DataTable> UpdateSubActivityMappingMasterData(SubActivityMappingMasterModel obj);
         Result<DataTable> DeleteSubActivityMappingMasterData(SubActivityMappingMasterModel obj);
 
-        Result<string> GetAllDropdown(ComponentMasterModel obj);
+        Result<string> GetAllDropdown(SubActivityMappingMasterModel obj);
     }
 }
