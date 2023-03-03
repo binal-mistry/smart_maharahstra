@@ -690,7 +690,7 @@ namespace FinanceModule.Service
         #endregion
 
         #region Dropdown Services
-        public Result<string> GetAllDropdown(ComponentMasterModel obj)
+        public Result<string> GetAllDropdown(SubActivityMappingMasterModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -703,6 +703,14 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if(obj.ComponentId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_componentid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ComponentId));
+                if (obj.SubComponentId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_subcomponentid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SubComponentId));
+                if (obj.ActivityId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ActivityId));
+                if (obj.SubActivityId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_subactivityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SubActivityId));
 
                 resultList = _resultListDI.SelectResult("MasterMs.FnGetAllDropdownList", param);
             }

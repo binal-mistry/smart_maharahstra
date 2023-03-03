@@ -25,6 +25,7 @@ namespace GrievanceMS.Areas.Classes
         {
             public int check { get; set; }
             public string userid { get; set; }
+            public string roleid { get; set; }
             public int grievanceid { get; set; }
         }
 

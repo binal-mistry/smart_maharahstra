@@ -69,11 +69,15 @@ namespace SmartMaharashtra.Business.Services.Repository
         }
         public Result<DataTable> ExecuteDataTableResultCustom(string queryText, List<NpgsqlParameter> parameterList, string connectionstring = "", int timeOut = 3000)
         {
-            return _npgDBHelper.ExecuteDataTableResultCustom(queryText, _connectionString, parameterList, connectionstring, timeOut);
+            return _npgDBHelper.ExecuteDataTableResultCustom(queryText, connectionstring, parameterList, _connectionString, timeOut);
+            //Changed By Maharshi on 01-03-2023
+            //return _npgDBHelper.ExecuteDataTableResultCustom(queryText, _connectionString, parameterList, connectionstring, timeOut);
         }
         public Result<DataTable> ExecuteDataTableResult_New(string queryText, List<NpgsqlParameter> parameterList, string connectionstring = "", int timeOut = 3000)
         {
-            return _npgDBHelper.ExecuteDataTableResult_New(queryText, _connectionString, parameterList, connectionstring, timeOut);
+            return _npgDBHelper.ExecuteDataTableResult_New(queryText, connectionstring, parameterList, _connectionString, timeOut);
+            //Changed By Maharshi on 01-03-2023
+            //return _npgDBHelper.ExecuteDataTableResult_New(queryText, _connectionString, parameterList, connectionstring, timeOut);
         }
         public Result<DataSet> ExecuteDataSetResult(string queryText, NpgsqlParameter parameter, int timeOut = 3000)
         {

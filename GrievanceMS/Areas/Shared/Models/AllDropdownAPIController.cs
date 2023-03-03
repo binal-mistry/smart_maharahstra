@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Models;
+using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -36,11 +37,15 @@ namespace GrievanceMS.Areas.Shared
         private readonly IBaseRepository baseRepository = new BaseRepository();
         ICustomLogger _customLogger;
         string page = "All Dropdown API";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
+        private readonly IResultListDI _resultListDI;
 
-        public AllDropdownAPIController(ICustomLogger customLogger, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings)
+        public AllDropdownAPIController(ICustomLogger customLogger, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings, IEnumerable<IResultListDI> resultList)
         {
             _customLogger = customLogger;
             Constant.EmailSettings = emailsettings.Value;
+            Constant.smsSettings = smsSettings.Value;
+            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         //[Authorize]
@@ -209,9 +214,10 @@ namespace GrievanceMS.Areas.Shared
                 {
                     if(obj.check == 1)
                     {
-                        string strMessage = resultList.Data.Rows[0]["mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
-                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["mobileno"].ToString());
-                        var isSent = SendEmailNotification(resultList.Data);
+                        //string strMessage = resultList.Data.Rows[0]["mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
+                        string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_otpcode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
+                        //var isSent = SendEmailNotification(resultList.Data);
                     }
                     return Ok(UtilityHelper.SerializeObject(resultList));
                 }
@@ -329,8 +335,9 @@ namespace GrievanceMS.Areas.Shared
                 param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
 
-                var resultList = ResultList.SelectResult("Grievance.FnGetAllDropdownList", param);
+                var resultList = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserRoleDetails", param, KeycloakConnectionString);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(UtilityHelper.SerializeObject(resultList));

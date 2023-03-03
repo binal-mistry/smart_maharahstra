@@ -61,6 +61,10 @@ namespace CBOModule.Areas.CBO.Models
         public string Commodity2 { get; set; }
         public string Commodity3 { get; set; }
 
+        public string Old_Commodity1 { get; set; }
+        public string Old_Commodity2 { get; set; }
+        public string Old_Commodity3 { get; set; }
+
         public string ProductionChallengeProblem { get; set; }
         public string PostProductionChallengeProblem { get; set; }
         public string MarketChallengeProblem { get; set; }

@@ -1,4 +1,5 @@
-﻿using GrievanceMS.Areas.GrievanceLodgeAppeal.Interface;
+﻿using GrievanceMS.Areas.AdminGrievance.Models;
+using GrievanceMS.Areas.GrievanceLodgeAppeal.Interface;
 using GrievanceMS.Areas.GrievanceLodgeAppeal.Models;
 using GrievanceMS.Areas.GrievanceLodgeStatus.Models;
 using GrievanceMS.Areas.Shared.Models;
@@ -28,6 +29,7 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
 
         public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
@@ -43,6 +45,7 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
+            var GetGrievanceData = new Result<string>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -51,7 +54,47 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                 param.Add(_baseRepository.PrepareCommand("@p_phoneno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.contactno));
                 param.Add(_baseRepository.PrepareCommand("@p_grievancecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancecode));
 
-                resultList = _resultListDI.InsertUpdateResult("Grievance.FnGetUserWiseGrievanceStatus", param);
+                GetGrievanceData = _resultListDI.SelectResult("Grievance.FnGetUserWiseGrievanceStatus", param);
+
+                if (!string.IsNullOrEmpty(GetGrievanceData.Data))
+                {
+                    var GetUserResult = new Result<string>();
+                    var param2 = new List<NpgsqlParameter>();
+
+                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+
+                    GetUserResult = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
+
+                    var data = JsonConvert.DeserializeObject<List<GrievanceStatusModel>>(GetGrievanceData.Data);
+                    var Userdata = JsonConvert.DeserializeObject<List<UserDetailModel>>(GetUserResult.Data);
+                    var query = (from dr in data
+                                 join UM in Userdata on dr.designatedofficer equals UM.id into gau
+                                 from dumResult in gau.DefaultIfEmpty()
+                                 select new //List<GrievanceHistoryModel>()
+                                 {
+                                     srno = dr.srno,
+                                     grievanceid = dr.grievanceid,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     grievancenature = dr.grievancenature,
+                                     naturename = dr.naturename,
+                                     grievancedescription = dr.grievancedescription,
+                                     createdon = dr.createdon,
+                                     levelname = dr.levelname,
+                                     levelid = dr.levelid,
+                                     statusid = dr.statusid,
+                                     statusname = dr.statusname,
+                                     mobileno = dr.mobileno,
+                                     designatedofficer = dumResult?.name ?? "",
+                                     attachement = dr.attachement,
+                                     attachementname = dr.attachementname,
+                                     remarksbyauthority = dr.remarksbyauthority
+                                 }).ToList();
+
+                    var fd = Conversion.ToDataTable(query);
+                    resultList.Data = fd;
+                    resultList.IsSuccess = true;
+                }
             }
             catch (Exception ex)
             {
