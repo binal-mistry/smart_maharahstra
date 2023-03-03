@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class Tranche4Model
+    {
+        public int id { get; set; }
+        public bool isauditbythecaappointedbytheproject { get; set; }
+        public bool isfieldvisitbythetecnicalteamoftheproject { get; set; }
+        public string attestedcopyOfbankpassbookloanamountofcbodoc { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+        public string createdon { get; set; }
+    }
+}
