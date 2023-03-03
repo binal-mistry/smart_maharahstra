@@ -502,7 +502,11 @@ namespace SmartMaharashtra.Database.Domain
                         command.CommandType = CommandType.StoredProcedure;
                         command.Transaction = tran;
 
-                        resultList = FetchResultFromCursorDataTableResultCustom(command);
+                        var cursorName = command.ExecuteScalar();
+                        //command.CommandType = CommandType.StoredProcedure;
+                        //command.Transaction = tran;
+
+                        resultList = FetchResultFromCursorDataTableResult(cursorName.ToString(), conn);
                         tran.Commit();
                         resultList.IsSuccess = true;
                     }
@@ -546,7 +550,11 @@ namespace SmartMaharashtra.Database.Domain
                         command.CommandType = CommandType.StoredProcedure;
                         command.Transaction = tran;
 
-                        resultList = FetchResultFromCursorDataTableResultCustom(command);
+                        var cursorName = command.ExecuteScalar();
+                        //command.CommandType = CommandType.StoredProcedure;
+                        //command.Transaction = tran;
+
+                        resultList = FetchResultFromCursorDataTableResult(cursorName.ToString(), conn);
                         tran.Commit();
                         resultList.IsSuccess = true;
                     }

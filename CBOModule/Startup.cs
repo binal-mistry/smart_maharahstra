@@ -85,17 +85,38 @@ namespace CBOModule
                     });
             });
 
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy("EnableCORS", builder =>
+            //    {
+            //        builder.SetIsOriginAllowed(origin => true)
+            //           .AllowAnyHeader()
+            //           .WithExposedHeaders("authToken", "refreshToken")
+            //           .AllowAnyMethod()
+            //           .AllowCredentials();
+            //    });
+            //});
+
+            //For VAPT Change on --- 20-02-2023
+            Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+
+            string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
+            var array = accessURLS.Split(',');
+
             services.AddCors(options =>
             {
                 options.AddPolicy("EnableCORS", builder =>
                 {
-                    builder.SetIsOriginAllowed(origin => true)
-                       .AllowAnyHeader()
-                       .WithExposedHeaders("authToken", "refreshToken")
-                       .AllowAnyMethod()
-                       .AllowCredentials();
+                    //Change Simple String to StringArray 
+                    //Because of Multiple URLs
+                    builder.WithOrigins(array)
+                        //.WithMethods("GET", "POST")
+                        .WithExposedHeaders("authToken", "refreshToken")
+                        .AllowAnyHeader()
+                        .AllowCredentials();
                 });
             });
+            //For VAPT Change on --- 20-02-2023
 
             services.AddMvc();
 
@@ -114,6 +135,21 @@ namespace CBOModule
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
+
+            #region Set IDMConfiguration
+            Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
+            Constant.IDAMConfigurationConfig.RelamName = Configuration["IDAMConfiguration:RealmName"];
+            Constant.IDAMConfigurationConfig.MasterRealmName = Configuration["IDAMConfiguration:MasterRealmName"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+
+            Constant.IDAMConfigurationConfig.MasterRealmId = Configuration["IDAMConfiguration:MasterRealmId"];
+            Constant.IDAMConfigurationConfig.MasterUserName = Configuration["IDAMConfiguration:MasterUserName"];
+            Constant.IDAMConfigurationConfig.idmproductclientid = Configuration["IDAMConfiguration:idmproductclientid"];
+            Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
+            Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
+            Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
+
+            #endregion
 
             #region Set KibanaLog project's constants
             Constants.KibanaApiURL = Configuration["ELKAPIConfiguration:ElasticConnectionString"];

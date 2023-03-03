@@ -20,6 +20,7 @@ namespace Microsoft.Extensions.DependencyInjection
         public static IServiceCollection AddFinanceModuleServiceCollection(this IServiceCollection services, IConfiguration config)
         {
             services.AddTransient<IFinanceModule, FinanceModuleService>();
+            services.AddTransient<IMasterTable, MasterTableService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();

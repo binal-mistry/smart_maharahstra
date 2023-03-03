@@ -85,23 +85,45 @@ namespace GrievanceMS
                     });
             });
 
+            //services.AddCors(options =>
+            //{
+            //    options.AddPolicy("EnableCORS", builder =>
+            //    {
+            //        builder.SetIsOriginAllowed(origin => true)
+            //           .AllowAnyHeader()
+            //           .WithExposedHeaders("authToken", "refreshToken")
+            //           .AllowAnyMethod()
+            //           .AllowCredentials();
+            //    });
+            //});
+
+            //For VAPT Change on --- 20-02-2023
+            Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+
+            string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
+            var array = accessURLS.Split(',');
+
             services.AddCors(options =>
             {
                 options.AddPolicy("EnableCORS", builder =>
                 {
-                    builder.SetIsOriginAllowed(origin => true)
-                       .AllowAnyHeader()
-                       .WithExposedHeaders("authToken", "refreshToken")
-                       .AllowAnyMethod()
-                       .AllowCredentials();
+                    //Change Simple String to StringArray 
+                    //Because of Multiple URLs
+                    builder.WithOrigins(array)
+                        //.WithMethods("GET", "POST")
+                        .WithExposedHeaders("authToken", "refreshToken")
+                        .AllowAnyHeader()
+                        .AllowCredentials();
                 });
             });
+            //For VAPT Change on --- 20-02-2023
 
             services.AddMvc();
 
             services.AddOptions();
             services.Configure<JWTSetting>(Configuration.GetSection("JWT"));
             services.Configure<EmailSettings>(Configuration.GetSection("Email"));
+            services.Configure<SMSSettings>(Configuration.GetSection("SMS"));
             services.AddSingleton<IConfiguration>(Configuration);
             services.Configure<Folders>(Configuration.GetSection("Folders"));
             //services.AddSingleton<IFileProvider>(new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/VehicleDocs")));

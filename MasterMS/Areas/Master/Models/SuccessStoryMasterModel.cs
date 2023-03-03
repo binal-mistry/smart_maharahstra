@@ -19,7 +19,8 @@ namespace MasterMS.Areas.Master.Models
         public string storyDoc { get; set; }
         public string storyDocLocal { get; set; }
         public bool isActive { get; set; }
-        public string userId { get; set; }        
+        public string userId { get; set; }
         public string lang { get; set; }
+        public int? sequence { get; set; }
     }
 }

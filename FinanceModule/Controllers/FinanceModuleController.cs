@@ -145,7 +145,7 @@ namespace FinanceModule.Controllers
         }
 
         [HttpPost, Route("GetCostActivityTrailDetail")]
-        public IActionResult GetCostActivityTrailDetail(FinanceModuleModel obj)
+        public IActionResult GetCostActivityTrailDetail(ActivityTrailDetailReportModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -162,6 +162,51 @@ namespace FinanceModule.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
+        [HttpPost, Route("GetActivityTrailDetail")]
+        public IActionResult GetActivityTrailDetail(ActivityTrailReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            
+            try
+            {
+                var resultList = _IFinanceModule.GetActivityTrailDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
+        [HttpGet, Route("GetAccountCenterList")]
+        public IActionResult GetAccountCenterList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _IFinanceModule.GetAccountCenterList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
 

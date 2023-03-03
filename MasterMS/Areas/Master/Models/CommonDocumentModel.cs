@@ -7,7 +7,7 @@ namespace MasterMS.Areas.Master.Models
 {
     public class CommonDocumentModel
     {
-        public int id { get; set; }        
+        public int id { get; set; }
         public int menudetailspageid { get; set; }
         public string documentname { get; set; }
         public string documentnamelocal { get; set; }
@@ -18,5 +18,6 @@ namespace MasterMS.Areas.Master.Models
         public string userId { get; set; }
         public string createdon { get; set; }
         public string lang { get; set; }
+        public int? sequence { get; set; }
     }
 }

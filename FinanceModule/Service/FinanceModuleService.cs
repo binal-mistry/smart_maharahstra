@@ -380,7 +380,8 @@ namespace FinanceModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
-                
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailroles", param);
                 var role_result = resultList.Data.AsEnumerable().ToList();
@@ -407,8 +408,50 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, coast_activity_roles));
 
+                //List<CostActivityTrailModel> cc = new List<CostActivityTrailModel>();
+                //cc.Add(new CostActivityTrailModel() { physical = 0, finance = 0, both = 0, level = "PCMU", sequence = 1 });
+                //cc.Add(new CostActivityTrailModel() { physical = 0, finance = 0, both = 0, level = "PIU", sequence = 2 });
+                //cc.Add(new CostActivityTrailModel() { physical = 0, finance = 0, both = 0, level = "RIU", sequence = 3 });
+                //cc.Add(new CostActivityTrailModel() { physical = 0, finance = 0, both = 0, level = "DIU", sequence = 4 });
+
+
+                //case "pcmu":
+                //            obj.roleId = "0e9cc8d3-c73d-4959-b0d4-01bf8c9907c8";
+                //chk = 1;
+                //break;
+                //        case "piu":
+                //            obj.roleId = "3c1000cb-21d2-43f2-8be7-0d89c71ad0e4";
+                //chk = 1;
+                //break;
+                //        case "riu":
+                //            obj.roleId = "3cbf371e-be2d-4535-a6af-68b6a6672a72";
+                //chk = 1;
+                //break;
+                //        case "diu":
+                //            obj.roleId = "868ee6fd-a583-4d7b-8d54-c8f35d5d04c3";
+                //chk = 1;
+                //break;
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailcount", param);
+                //var costActivityTrailList = (from DataRow dr in resultList.Data.Rows
+                //               select new CostActivityTrailModel()
+                //               {
+                //                   physical = Convert.ToInt32(dr["physical"]),
+                //                   finance = Convert.ToInt32(dr["finance"]),
+                //                   both = Convert.ToInt32(dr["both"]),
+                //                   level = dr["level"].ToString()
+                //               }).ToList();
+                //if(obj.RoleId == "0e9cc8d3-c73d-4959-b0d4-01bf8c9907c8")
+                //{
+                //    var result = cc.Where(p => costActivityTrailList.All(p2 => p2.level != p.level));
+                //    foreach(var r in result)
+                //    {
+                //        resultList.Data.Rows.Add(new Object[] { r.physical, r.finance, r.both, r.level, r.sequence });
+                //    }
+                //}
+
+                
+
             }
             catch (Exception ex)
             {
@@ -418,17 +461,43 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<DataTable> GetCostActivityTrailDetail(FinanceModuleModel obj, string authToken)
+        public Result<DataTable> GetCostActivityTrailDetail(ActivityTrailDetailReportModel obj, string authToken)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
+            int chk = 0;
             try
             {
+                if (!string.IsNullOrEmpty(obj.level))
+                {
+                    switch (obj.level.ToLower())
+                    {
+                        case "pcmu":
+                            obj.roleId = "0e9cc8d3-c73d-4959-b0d4-01bf8c9907c8";
+                            chk = 1;
+                            break;
+                        case "piu":
+                            obj.roleId = "3c1000cb-21d2-43f2-8be7-0d89c71ad0e4";
+                            chk = 1;
+                            break;
+                        case "riu":
+                            obj.roleId = "3cbf371e-be2d-4535-a6af-68b6a6672a72";
+                            chk = 1;
+                            break;
+                        case "diu":
+                            obj.roleId = "868ee6fd-a583-4d7b-8d54-c8f35d5d04c3";
+                            chk = 1;
+                            break;
+                    }
+
+                }
+
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleId));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, chk));
 
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytrailroles", param);
@@ -450,11 +519,13 @@ namespace FinanceModule.Service
                 resultList = new Result<DataTable>();
 
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                //param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
-                //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, coast_activity_roles));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
+                param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.type));
+                param.Add(_baseRepository.PrepareCommand("@p_componentname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentname));
+                
 
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetcostactivitytraildetail", param);
@@ -462,6 +533,57 @@ namespace FinanceModule.Service
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetActivityTrailDetail(ActivityTrailReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                //if(obj.componentName == "All")
+                //{
+                //    obj.componentName = "A,B,C,D";
+                //}
+                
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financialYear));
+                param.Add(_baseRepository.PrepareCommand("@p_accountcenter", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountCenter));
+                param.Add(_baseRepository.PrepareCommand("@p_componentname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentName));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fngetactivitytraildetailreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetAccountCenterList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("UserManagement.fngetaccountcenterlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 resultList.Message = ex.Message;
             }
             return resultList;
@@ -491,7 +613,7 @@ namespace FinanceModule.Service
                     {
                         var apiResponse = reader.ReadToEnd();
 
-                        var userList = JsonConvert.DeserializeObject<List<FinanceModuleModel>>(apiResponse); ;// Conversion.ConvertJSonToObject<IDictionary<string, object>>(apiResponse).ToList(); //(IDictionary<string, object>)JsonConvert.DeserializeObject(apiResponse);
+                        var userList = JsonConvert.DeserializeObject<List<FinanceModuleModel>>(apiResponse);// Conversion.ConvertJSonToObject<IDictionary<string, object>>(apiResponse).ToList(); //(IDictionary<string, object>)JsonConvert.DeserializeObject(apiResponse);
                         
                         foreach(var u in userList)
                         {
