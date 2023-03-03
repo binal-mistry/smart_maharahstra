@@ -180,6 +180,9 @@ namespace UserManagementMS.Areas.Login.Controllers
 
         private string DecryptString(string cipherText)
         {
+            string operation = null;
+            operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(cipherText);
             try
             {
                 Aes aes = GetEncryptionAlgorithm();
