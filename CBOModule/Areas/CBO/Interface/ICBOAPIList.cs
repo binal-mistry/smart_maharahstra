@@ -32,11 +32,29 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateProposalSanctionDetails(ProposalSanctionModel obj);
         #endregion
 
+        #region Tranche1 Details        
+        //Result<string> fatchTranche4Details(Tranche4Model obj);
+        //Result<DataTable> AddTranche1Details(Tranche1Model obj);
+        //Result<DataTable> UpdateTranche4Details(Tranche4Model obj);
+        #endregion
+
         #region Tranche2 Details
         Result<string> fatchCaseMaster();
         Result<string> fatchTranche2Details(Tranche2Model obj);
         Result<DataTable> AddTranche2Details(Tranche2Model obj);
         Result<DataTable> UpdateTranche2Details(Tranche2Model obj);
+        #endregion
+
+        #region Tranche3 Details        
+        Result<string> fatchTranche3Details(Tranche3Model obj);
+        Result<DataTable> AddTranche3Details(Tranche3Model obj);
+        Result<DataTable> UpdateTranche3Details(Tranche3Model obj);
+        #endregion
+
+        #region Tranche4 Details        
+        Result<string> fatchTranche4Details(Tranche4Model obj);
+        Result<DataTable> AddTranche4Details(Tranche4Model obj);
+        Result<DataTable> UpdateTranche4Details(Tranche4Model obj);
         #endregion
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
