@@ -431,56 +431,14 @@ namespace CBOModule.Areas.CBO.Service
                         if (ds.Tables.Count > 1)
                             return JsonConvert.SerializeObject(ds.Tables[1]);
 
-            //                if (ds == null)
-            //                {
-            //                    response = Responses.FailOnError;
-            //                }
-            //                else if (ds.Tables.Count > 1)
-            //                {
-            //                    response = Responses.Success;
-            //                    return JsonConvert.SerializeObject(ds.Tables[1]);
-            //                }
-            //                else
-            //                    response = Responses.FailOnError;
-            //            }
-            //        }
-            //        catch (Exception ex)
-            //        {
-            //            ex.Message.ToString();
-            //            response = Responses.FailOnError;
-            //            return null;
-            //        }
-            //    }
-
-            //    //foreach (var item in userModel.id)
-            //    //{ 
-            //    //var jsonObj = JsonConvert.SerializeObject(userModel);
-            //    //string UserAPIUrl = _baseUrl + "api/User/" + userModel.realmName;
-            //    //var localResonse = GenerateKeyCloakWebToken(userModel.username, userModel.password, userModel.realmName);
-            //    //using (HttpClient createUser = new HttpClient())
-            //    //{
-            //    //    createUser.DefaultRequestHeaders.Accept.Clear();
-
-            //    //    createUser.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            //    //    System.Net.Http.HttpContent httpUserContent = new StringContent(jstring, Encoding.UTF8, "application/json");
-            //    //    //Pass access token as authentication parameter .
-
-
-
-            //    //    var tokenparam = localResonse.Result.Data.accessToken;
-            //    //    createUser.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", tokenparam);
-            //    //    //Validate user using email and password.Call Identity Management API .
-            //    //    System.Net.Http.HttpResponseMessage UserResponse = createUser.PostAsync(UserAPIUrl, httpUserContent).Result;
-            //    //    return JsonConvert.SerializeObject(localResonse);
-
-            //    }
-
-            //catch (Exception ex)
-            //{
-            //    //CDA.Errorlog(page, Convert.ToString(ex.StackTrace), Convert.ToString(ex.Message), Operation, Convert.ToString(jstring));
-            //    return "Failure";
-            //}
-            //return "Failure";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    return ex.Message;
+                }
+            }
+            return "failure";
         }
 
        
