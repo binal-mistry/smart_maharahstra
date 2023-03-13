@@ -3,13 +3,16 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
+using CBOModule.Areas.Shared.Models;
 using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
@@ -33,12 +36,17 @@ namespace CBOModule.Areas.CBO.Controllers
         private string token = string.Empty;
         private string refresh_token = string.Empty;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
-
-        public CBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment)
+        private string UserManagementUrl = string.Empty;
+        private readonly IConfiguration Configuration;
+        public CBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration)
         {
+            var AppConfig = new AppSettings();
+            Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
+
             _customLogger = customLogger;
             _ICBOAPIList = icboapiList;
             _hostingEnvironment = environment;
+            UserManagementUrl = AppConfig.UserManagementAPIUrl;
         }
 
         [HttpPost, Route("GenerateUniqueCBOCOde")]
@@ -124,7 +132,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
+        #region CBO Registration
         [HttpPost, Route("GetDistrictList")]
         public IActionResult GetDistrictList(RegistrationFilterModel obj)
         {
@@ -208,64 +216,58 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GenerateCBOToken")]
         public IActionResult GenerateCBOToken(UserModel model)
         {
-            using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
+
+            var jstring = JsonConvert.SerializeObject(model);
+            var funobj = new CommonFunctions();
+            var authToken = funobj.GenerateProductAdminToken();
+           
+            //var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchRoleMenuMappingsofClient?ClientID=Smart_Maharashtra&RoleID=ccd29e86-d506-47f3-bf1e-17222ac614e0";
+            //var requestUrl = UserManagementUrl + "api/UserManagement/GetAllMenuMaster?ClientID=Smart_Maharashtra&RealmID=Smart_Maharashtra";
+            var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchClientMenus?ClientID=Smart_Maharashtra&RealmID=Smart_Maharashtra";
+            using (HttpClient fetchClientMenus = new HttpClient())
             {
-                try
+
+                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                //Pass access token as authentication parameter .
+                fetchClientMenus.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
+                // Validate user using email and password.Call Identity Management API .
+                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(requestUrl).Result;
+                if (roleMenuResponse.IsSuccessStatusCode)
                 {
-
-                    byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
-                    string password = System.Text.Encoding.UTF8.GetString(passwordbytes);
-                    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
-                    keyCloakLoginModel.realm_id = Convert.ToString(Constant.IDAMConfigurationConfig.MasterRealmId);
-                    keyCloakLoginModel.client_id = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientid);
-                    keyCloakLoginModel.client_secret = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientsecret);
-                    keyCloakLoginModel.username = Convert.ToString(Constant.IDAMConfigurationConfig.idmusername);
-                    keyCloakLoginModel.password = password;
-                    keyCloakLoginModel.grant_type = "password";
-                    var httpContentGenerateAccess = new StringContent(JsonConvert.SerializeObject(keyCloakLoginModel), System.Text.Encoding.UTF8, "application/json");
-                    var loginresponse = client.PostAsync(_baseUrl + "api/Token/GenerateAccess", httpContentGenerateAccess).Result;
-                    if (loginresponse.IsSuccessStatusCode)
-                    {
-                        var contents = loginresponse.Content.ReadAsStringAsync().Result;
-                        Models.KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<Models.KeyCloakLoginResponseModel>(contents);
-                        token = responseToken.accessToken;
-                        refresh_token = responseToken.refreshToken;
-
-                        _ICBOAPIList.CreateUser(model, token, refresh_token);
-                        //environment.idmurl + 'RoleMenu/FetchRoleMenuMappingsofClient'
-                        var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchRoleMenuMappingsofClient?ClientID=Smart_Maharashtra&RoleID=ccd29e86-d506-47f3-bf1e-17222ac614e0";
-                        var httpWebRequest = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(requestUrl);
-
-                        httpWebRequest.Headers.Add("Authorization", "Bearer " + token);
-                        httpWebRequest.ContentType = "application/json";
-                        httpWebRequest.Method = "GET";
-                        using (System.Net.HttpWebResponse httpResponse = (System.Net.HttpWebResponse)httpWebRequest.GetResponse())
-                        {
-                            if (httpResponse.StatusCode == System.Net.HttpStatusCode.OK)
-                            {
-                                using (var reader = new StreamReader(httpResponse.GetResponseStream()))
-                                {
-                                    var apiResponse = reader.ReadToEnd();
-                                    var data = Conversion.ConvertJSonToObject<string>(apiResponse).ToList();
-                                    // var menus = Conversion.ConvertJSonToObject<List<UserMenuModelIDAM>>(apiResponse).ToList();
-
-
-                                }
-                            }
-                        }
-                        return Ok(JsonConvert.SerializeObject(responseToken));
-                    }
+                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
+                    var menus = JsonConvert.DeserializeObject<List<UserManagementModel>>(responseString);
+                    var paentMenu = menus.Where(x => x.menuName == "CBO" && x.isParentMenu == true).FirstOrDefault();
+                    var subMenuList = menus.Where(x => x.parentMenuID == paentMenu.menuID).ToList();
+                }
 
                 }
-                catch (Exception ex)
-                {
-                    //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                    return BadRequest(new { message = ex.Message, isException = true });
-                }
+            return Ok(JsonConvert.SerializeObject(new { authToken }));
+
+           
+        }
+        public static TokenParameters ParseToken(string accessToken)
+        {
+            try
+            {
+                System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+                var tokenData = handler.ReadToken(accessToken) as System.IdentityModel.Tokens.Jwt.JwtSecurityToken;
+
+                string tokenJson = tokenData.ToString();
+                tokenJson = tokenJson.Substring(80);
+                TokenParameters parameters = JsonConvert.DeserializeObject<TokenParameters>(tokenJson);
+                parameters.realm_name = tokenData.Issuer.Substring(tokenData.Issuer.LastIndexOf('/') + 1);
+                parameters.client_id = parameters.azp;
+
+                return parameters;
+            }
+            catch (Exception ex)
+            {
+                // To Do: Log error in Logging module
                 return null;
             }
+            //}
         }
-
         [HttpPost, Route("SaveCBORegistationDetail")]
         public IActionResult SaveCBORegistationDetail(CBORegistrationDataModel model)
         {
@@ -286,6 +288,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #endregion
+
         #region Upload Attchments
         [HttpPost, Route("UploadAttchments")]
         public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
