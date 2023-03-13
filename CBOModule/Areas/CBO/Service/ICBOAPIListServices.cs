@@ -77,7 +77,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
                 param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
-                if(obj.CBOBasicDetailId != null)
+                if (obj.CBOBasicDetailId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_cbobasicdetailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOBasicDetailId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOName));
@@ -246,7 +246,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
                 param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
-                if(obj.F2DetailId != null)
+                if (obj.F2DetailId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_f2detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F2DetailId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_buyername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyerName));
@@ -639,6 +639,107 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
+        #region Tranche1 Details    
+
+        public Result<string> fatchStageMasterDetails(Tranche1Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+
+        public Result<string> fatchCategoryMasterDetails(Tranche1Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+        public Result<string> fatchTranche1Details(Tranche1Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddTranche1Details(Tranche1Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
+            param.Add(_baseRepository.PrepareCommand("@p_isopeningdedicatedbankac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isopeningdedicatedbankac));
+            param.Add(_baseRepository.PrepareCommand("@p_bankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankname));
+            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress));
+            param.Add(_baseRepository.PrepareCommand("@p_bankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankaccountnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_ifcscode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ifcscode));
+            param.Add(_baseRepository.PrepareCommand("@p_grantagreementdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grantagreementdoc));
+            param.Add(_baseRepository.PrepareCommand("@p_sanctionbankloan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionbankloan));
+            if (obj.isspecialaccountforsmart != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isspecialaccountforsmart", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isspecialaccountforsmart));
+            param.Add(_baseRepository.PrepareCommand("@p_ismoneydepositedincurrac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ismoneydepositedincurrac));
+            param.Add(_baseRepository.PrepareCommand("@p_istechnicalapproval", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.istechnicalapproval));
+            param.Add(_baseRepository.PrepareCommand("@p_ishiretallypersonbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ishiretallypersonbycbo));
+            param.Add(_baseRepository.PrepareCommand("@p_ispurchaseoftallyacbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispurchaseoftallyacbycbo));
+            param.Add(_baseRepository.PrepareCommand("@p_firsttranchecertificates", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.firsttranchecertificates));
+            param.Add(_baseRepository.PrepareCommand("@p_tranchedetail_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.tranchedetail)));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateTranche1Details(Tranche1Model obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
+            param.Add(_baseRepository.PrepareCommand("@p_isopeningdedicatedbankac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isopeningdedicatedbankac));
+            param.Add(_baseRepository.PrepareCommand("@p_bankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankname));
+            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress));
+            param.Add(_baseRepository.PrepareCommand("@p_bankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankaccountnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_ifcscode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ifcscode));
+            param.Add(_baseRepository.PrepareCommand("@p_grantagreementdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grantagreementdoc));
+            param.Add(_baseRepository.PrepareCommand("@p_sanctionbankloan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionbankloan));
+            if (obj.isspecialaccountforsmart != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isspecialaccountforsmart", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isspecialaccountforsmart));
+            param.Add(_baseRepository.PrepareCommand("@p_isspecialaccountforsmart", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isspecialaccountforsmart));
+            param.Add(_baseRepository.PrepareCommand("@p_ismoneydepositedincurrac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ismoneydepositedincurrac));
+            param.Add(_baseRepository.PrepareCommand("@p_istechnicalapproval", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.istechnicalapproval));
+            param.Add(_baseRepository.PrepareCommand("@p_ishiretallypersonbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ishiretallypersonbycbo));
+            param.Add(_baseRepository.PrepareCommand("@p_ispurchaseoftallyacbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispurchaseoftallyacbycbo));
+            param.Add(_baseRepository.PrepareCommand("@p_firsttranchecertificates", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.firsttranchecertificates));
+            if (obj.tranchedetail != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_tranchedetail_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.tranchedetail)));
+            }
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+        #endregion
+
         #region Tranche2 Details
 
         public Result<string> fatchCaseMaster()
@@ -758,32 +859,32 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                if(obj.landownerdoc != null)
-                param.Add(_baseRepository.PrepareCommand("@p_landownerdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landownerdoc));
-                if(obj.civilworkdoc1 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_civilworkdoc1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.civilworkdoc1));
-                if(obj.civilworkdoc2 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_civilworkdoc2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.civilworkdoc2));
-                if(obj.machineryqoutedoc1 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc1));
-                if(obj.machineryqoutedoc2 != null)    
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc2));
-                if(obj.machineryqoutedoc3 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc3", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc3));
-                if(obj.machineryqoutedoc4 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc4", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc4));
-                if(obj.machineryqoutedoc5 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc5", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc5));
-                if(obj.machineryqoutedoc6 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc6", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc6));
-                if(obj.machineryqoutedoc7 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc7", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc7));
-                if(obj.machineryqoutedoc8 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc8", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc8));
-                if(obj.machineryqoutedoc9 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc9", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc9));
-                if(obj.machineryqoutedoc10 != null)
-                param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc10", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc10));                
+                if (obj.landownerdoc != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_landownerdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landownerdoc));
+                if (obj.civilworkdoc1 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_civilworkdoc1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.civilworkdoc1));
+                if (obj.civilworkdoc2 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_civilworkdoc2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.civilworkdoc2));
+                if (obj.machineryqoutedoc1 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc1));
+                if (obj.machineryqoutedoc2 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc2));
+                if (obj.machineryqoutedoc3 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc3", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc3));
+                if (obj.machineryqoutedoc4 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc4", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc4));
+                if (obj.machineryqoutedoc5 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc5", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc5));
+                if (obj.machineryqoutedoc6 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc6", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc6));
+                if (obj.machineryqoutedoc7 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc7", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc7));
+                if (obj.machineryqoutedoc8 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc8", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc8));
+                if (obj.machineryqoutedoc9 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc9", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc9));
+                if (obj.machineryqoutedoc10 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_machineryqoutedoc10", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.machineryqoutedoc10));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
 
