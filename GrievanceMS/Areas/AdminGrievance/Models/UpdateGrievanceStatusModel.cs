@@ -17,5 +17,6 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string ExpertUserId { get; set; }
         public int LevelId { get; set; }
         public string NatureName { get; set; }
+        public bool isReopened { get; set; }
     }
 }

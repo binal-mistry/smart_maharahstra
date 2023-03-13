@@ -60,8 +60,8 @@ namespace UserManagementMS.Areas.Login.Controllers
             user.email = user.UserName;
             var jString = JsonConvert.SerializeObject(user);
             //var password = DecryptString("5euTqV22N4AfFKZ+5JEnAh6sT34U8KtBqf1E0bmFxuE=");
-            //var password = DecryptString(user.Password);
-            //user.Password = password;
+            var password = DecryptString(user.Password);
+            user.Password = password;
 
             string operation = null;
             IActionResult response;

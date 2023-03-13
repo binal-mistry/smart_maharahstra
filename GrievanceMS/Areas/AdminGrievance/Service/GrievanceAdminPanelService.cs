@@ -30,7 +30,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
+        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
@@ -43,7 +43,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
-       {
+        {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -161,7 +161,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     designatedofficer = gauResult?.name ?? cbResult?.name,
                                     forwardedtolevel = dr.forwardedtolevel,
                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
-                                    revertedtolevel = dr.revertedtolevel,
+                                     revertedtolevel = dr.revertedtolevel,
                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A"
                                  }).ToList();
@@ -195,34 +195,74 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 if(obj.StatusId == 3)
                 {
                     // Status =  3 is Forwarding
-                    if (obj.LevelId == 1)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.PCMURedressal;
+                    if(obj.isReopened)
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PCMUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PCMURedressal;
+                    }
+                    
                 } 
                 else if(obj.StatusId == 4)
                 {
                     // Status =  4 is Reverting
-                    if (obj.LevelId == 4)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.DIURedressal;
+                    if (obj.isReopened)
+                    {
+                        if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.DIUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.DIURedressal;
+                    }
+                    
                 }
                 else if (obj.StatusId == 5)
                 {
                     // Status =  5 is Transferring 
-                    if (obj.LevelId == 1)
-                        RoleName = Constant.RoleNames.DIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 4)
-                        RoleName = Constant.RoleNames.PCMURedressal;
+                    if (obj.isReopened)
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.DIUAppellate;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PCMUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.DIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PCMURedressal;
+                    }
                 }
                 else if(obj.StatusId == 6 || obj.StatusId == 2)
                 {
