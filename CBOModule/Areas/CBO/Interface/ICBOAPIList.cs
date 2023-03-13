@@ -33,9 +33,11 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Tranche1 Details        
-        //Result<string> fatchTranche4Details(Tranche4Model obj);
-        //Result<DataTable> AddTranche1Details(Tranche1Model obj);
-        //Result<DataTable> UpdateTranche4Details(Tranche4Model obj);
+        Result<string> fatchStageMasterDetails(Tranche1Model obj);
+        Result<string> fatchCategoryMasterDetails(Tranche1Model obj);
+        Result<string> fatchTranche1Details(Tranche1Model obj);
+        Result<DataTable> AddTranche1Details(Tranche1Model obj);
+        Result<DataTable> UpdateTranche1Details(Tranche1Model obj);
         #endregion
 
         #region Tranche2 Details
