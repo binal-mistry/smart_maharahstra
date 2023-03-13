@@ -41,5 +41,6 @@
         public string KafkaUrl { get; set; }
         public string DomainName { get; set; }
         public string CORSSite { get; set; }
+        public string IS_Connection { get; set; }
     }
 }
