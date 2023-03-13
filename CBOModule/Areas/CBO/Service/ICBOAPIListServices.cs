@@ -2,6 +2,7 @@
 using CBOModule.Areas.CBO.Models;
 using MasterMS.Areas.Master.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
@@ -28,7 +29,7 @@ namespace CBOModule.Areas.CBO.Service
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-
+        
         public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory)
         {
             _customLogger = customLogger;
@@ -320,7 +321,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-
+        #region CBO Registration
         public Result<string> GetDistrictList(RegistrationFilterModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -401,35 +402,34 @@ namespace CBOModule.Areas.CBO.Service
             string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var jstring = JsonConvert.SerializeObject(userModel);
             var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
+            var resultList = new Result<DataTable>();
 
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userModel.clientid));
-            param.Add(_baseRepository.PrepareCommand("@p_realmid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userModel.realmName));
-            param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userModel.clientid));
+            //param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            //param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "Smart_Maharashtra"));
+            //param.Add(_baseRepository.PrepareCommand("@p_realmid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "Smart_Maharashtra"));
+            //param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "ccd29e86-d506-47f3-bf1e-17222ac614e0"));
 
-            resultList = _resultListDI.SelectResult("cbo.fngetalldropdownlist", param);
-            return JsonConvert.SerializeObject(resultList);
-            //try
-            //{
-            //    using (NpgsqlConnection dbconn = new NpgsqlConnection(DefaultConnection.connectionString))
-            //    {
-            //        string spName = "public.spFetchRoleMenuofClient";
+            //resultList = _resultListDI.SelectResult("public.spFetchRoleMenuofClient", param);
+            //return JsonConvert.SerializeObject(resultList);
+            using (NpgsqlConnection dbconn = new NpgsqlConnection(Constant.siteConfiguration.IS_Connection))
+            {
+                string spName = "public.spFetchRoleMenuofClient";
 
-            //        try
-            //        {
-            //            string cmdText = "SELECT * from " + spName + "('ref1', @p_clientid, @p_realmid, @p_roleid); fetch all in \"ref1\"";
+                try
+                {
+                    string cmdText = "SELECT * from " + spName + "('ref1', @p_clientid, @p_realmid, @p_roleid); fetch all in \"ref1\"";
 
-            //            dbconn.Open();
-            //            using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
-            //            {
-            //                cmd.Parameters.AddWithValue("p_clientid", NpgsqlDbType.Text, ClientID);
-            //                cmd.Parameters.AddWithValue("p_realmid", NpgsqlDbType.Text, RealmID);
-            //                cmd.Parameters.AddWithValue("p_roleid", NpgsqlDbType.Text, RoleID);
+                    dbconn.Open();
+                    using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
+                    {
+                        cmd.Parameters.AddWithValue("p_clientid", NpgsqlTypes.NpgsqlDbType.Text, "Smart_Maharashtra");
+                        cmd.Parameters.AddWithValue("p_realmid", NpgsqlTypes.NpgsqlDbType.Text, userModel.realmName);
+                        cmd.Parameters.AddWithValue("p_roleid", NpgsqlTypes.NpgsqlDbType.Text, userModel.rolesId);
 
-            //                DataSet ds = new DataSet();
-            //                NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
-            //                adapter.Fill(ds);
+                        NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
+                        adapter.Fill(ds);
+                        if (ds.Tables.Count > 1)
+                            return JsonConvert.SerializeObject(ds.Tables[1]);
 
             //                if (ds == null)
             //                {
@@ -483,69 +483,7 @@ namespace CBOModule.Areas.CBO.Service
             //return "Failure";
         }
 
-        //public  async Task<Result<MasterMS.Areas.Master.Models.KeyCloakLoginResponseModel>> GenerateKeyCloakWebToken(string userName, string password, string realmid)
-        //{
-        //    var resultList = new Result<MasterMS.Areas.Master.Models.KeyCloakLoginResponseModel>();
-        //    MasterMS.Areas.Master.Models.KeyCloakLoginModel keyCloakLoginModel = new MasterMS.Areas.Master.Models.KeyCloakLoginModel();
-        //    keyCloakLoginModel.realm_id = realmid;
-
-        //    if (realmid == "master")
-        //    {
-        //        keyCloakLoginModel.client_id = "master";
-        //    }
-        //    else if (realmid == "Smart_Maharashtra")
-        //    {
-        //        keyCloakLoginModel.client_id = "Smart_Maharashtra";
-        //    }
-        //    else if (realmid == "NMDC_Stagging")
-        //    {
-        //        keyCloakLoginModel.client_id = "NMDC_Stagging";
-        //    }
-        //    else
-        //    {
-        //        keyCloakLoginModel.client_id = "MASTER";
-        //    }
-        //    //Get Client Secret based on client id and relam id of IDAM
-
-        //    var clientSecret = keyCloakLoginModel.GetClientSecret(keyCloakLoginModel.realm_id, keyCloakLoginModel.client_id);
-
-        //    if (clientSecret != "")
-        //    {
-        //        //keyCloakLoginModel.client_secret = "95bc489c-df3a-4f18-9665-26ca7e61e8ae";
-        //        keyCloakLoginModel.client_secret = clientSecret;
-        //        keyCloakLoginModel.grant_type = "password";
-        //        keyCloakLoginModel.username = userName.ToLower();
-        //        keyCloakLoginModel.password = password;
-        //        //keyCloakLoginModel.email = password;
-
-        //        MasterMS.Areas.Master.Models.KeyCloakLoginResponseModel responseObj = new MasterMS.Areas.Master.Models.KeyCloakLoginResponseModel();
-
-        //        var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(keyCloakLoginModel));
-        //        var response = await CallPostAsyncAPI<object>("api/token/GenerateAccess", jsonObj);
-        //        if (response.IsSuccessStatusCode)
-        //        {
-        //            var contents = await response.Content.ReadAsStringAsync();
-        //            responseObj = JsonConvert.DeserializeObject<MasterMS.Areas.Master.Models.KeyCloakLoginResponseModel>(contents);
-        //            resultList.Data = responseObj;
-        //            resultList.Message = response.StatusCode.ToString();
-        //            return resultList;
-        //        }
-        //        resultList.Message = response.StatusCode.ToString();
-        //        return resultList;
-        //    }
-        //    resultList.Message = Microsoft.AspNetCore.Http.StatusCodes.Status500InternalServerError.ToString();
-        //    return resultList;
-        //}
-        //public async Task<HttpResponseMessage> CallPostAsyncAPI<T>(string APIUrl, T request)
-        //{
-
-        //     _httpClient = _httpClientFactory.CreateClient();
-        //    _httpClient.BaseAddress = new Uri(_baseUrl);
-        //    _httpClient.DefaultRequestHeaders.Accept.Clear();
-        //    _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        //    return await _httpClient.PostAsJsonAsync(APIUrl, request);
-        //}
-
+       
         public Result<string> GetFarmerDetail()
         {
             var param = new List<NpgsqlParameter>();
@@ -616,7 +554,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-
+        #endregion
         #region Proposal Submission Checklist
         public Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj)
         {
