@@ -91,19 +91,32 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "1"));
-                            param.Add(_baseRepository.PrepareCommand("@p_grievancesubject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.GrievanceSubject));
+
+                            if(!string.IsNullOrEmpty(obj.GrievanceSubject))
+                                param.Add(_baseRepository.PrepareCommand("@p_grievancesubject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.GrievanceSubject));
+
                             param.Add(_baseRepository.PrepareCommand("@p_grievancedesc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.GrievanceDescription));
                             param.Add(_baseRepository.PrepareCommand("@p_raisedusername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RaisedUserName));
-                            param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Address));
+                            
+                            if(!string.IsNullOrEmpty(obj.Address))
+                                param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Address));
+
                             //param.Add(_baseRepository.PrepareCommand("@p_correspondenceaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CorrespondenceAddress));
                             param.Add(_baseRepository.PrepareCommand("@p_phoneno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MobileNo));
                             param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EmailId));
                             param.Add(_baseRepository.PrepareCommand("@p_natureid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.GrievanceNature));
                             param.Add(_baseRepository.PrepareCommand("@p_stateid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StateId));
-                            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
-                            param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TalukaId));
-                            param.Add(_baseRepository.PrepareCommand("@p_villageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.VillageId));
-                            param.Add(_baseRepository.PrepareCommand("@p_pincode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PinCode));
+
+                            if(obj.DistrictId != null)
+                                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
+                            if (obj.TalukaId != null)
+                                param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TalukaId));
+                            if (obj.VillageId != null)
+                                param.Add(_baseRepository.PrepareCommand("@p_villageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.VillageId));
+
+                            if(!string.IsNullOrEmpty(obj.PinCode))
+                                param.Add(_baseRepository.PrepareCommand("@p_pincode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PinCode));
+
                             param.Add(_baseRepository.PrepareCommand("@p_isresidence", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isResidenceMH));
                             param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
@@ -112,8 +125,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
 
+                            //Grievance Id-"{#var#}" Generated.SMART_AMNEX
                             string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Generated.SMART_AMNEX";
-                            var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_phoneno"].ToString());
+                            var d = Constant.smsSettings.SendSMS(strMessage, obj.MobileNo);
                         }
                     }
                 }

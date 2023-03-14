@@ -4,6 +4,7 @@ using GrievanceMS.Areas.GrievanceLodgeAppeal.Models;
 using GrievanceMS.Areas.GrievanceLodgeStatus.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
@@ -29,13 +30,14 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
+        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
-        public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<DataTable> GetUserwiseGrievanceList(GrievanceStatusModel obj)
@@ -166,6 +168,28 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                             param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+
+                            if(resultList.Data.Rows.Count > 0)
+                            {
+                                var param2 = new List<NpgsqlParameter>();
+                                var resultList2 = new Result<DataTable>();
+
+                                param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                                param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                                resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                                string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " submitted for Appeal. SMART_AMNEX";
+                                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+
+                                if(resultList2.Data.Rows.Count > 0)
+                                {
+                                    for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                    {
+                                        var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                    }
+                                }
+                            }
                         }
                     }
                 }

@@ -303,13 +303,13 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
 
-                        string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList.Data.Rows[0]["grievancecode"].ToString() + " SMART_AMNEX";
+                        string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
                     }
 
                 }
                 
-                if(obj.StatusId != 6 || obj.StatusId != 2)
+                if(obj.StatusId != 6 && obj.StatusId != 2)
                 {
                     authToken = GenerateProductAdminToken();
 
@@ -357,32 +357,44 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
 
-                                var param2 = new List<NpgsqlParameter>();
-                                var resultList2 = new Result<DataTable>();
-
-                                param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
-                                param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
-
-                                resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
-
-                                if (obj.StatusId == 3)
+                                if(resultList.Data.Rows.Count > 0)
                                 {
-                                    //Forwarded
-                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Forwarded to Next " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
-                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
-                                }
-                                else if (obj.StatusId == 4)
-                                {
-                                    //Reverted
-                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Reverted to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
-                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
-                                }
-                                else if (obj.StatusId == 5)
-                                {
-                                    //Transfer
-                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " transfer to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
-                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
-                                }
+                                    var param2 = new List<NpgsqlParameter>();
+                                    var resultList2 = new Result<DataTable>();
+                                    string strMessage = "";
+                                    string GrievanceCode = resultList.Data.Rows[0]["grievancecode"].ToString();
+                                    string LevelName = resultList.Data.Rows[0]["levelname"].ToString();
+
+                                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                                    param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                                    resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                                    if (obj.StatusId == 3)
+                                    {
+                                        //Forwarded
+                                        strMessage = "Grievance Id-" + GrievanceCode + " Forwarded to Next " + LevelName + " level. SMART_AMNEX";
+                                    }
+                                    else if (obj.StatusId == 4)
+                                    {
+                                        //Reverted
+                                        strMessage = "Grievance Id-" + GrievanceCode + " Reverted to " + LevelName + " level. SMART_AMNEX";
+                                    }
+                                    else if (obj.StatusId == 5)
+                                    {
+                                        //Transfer
+                                        var LevelDis = LevelName + "-" + resultList.Data.Rows[0]["v_districtname"].ToString();
+                                        strMessage = "Grievance Id-" + GrievanceCode + " transfer to " + LevelDis + " level. SMART_AMNEX";
+                                    }
+
+                                    if (resultList2.Data.Rows.Count > 0)
+                                    {
+                                        for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                        {
+                                            var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                        }
+                                    }
+                                } 
                             }
                         }
                     }
