@@ -3,7 +3,9 @@ using GrievanceMS.Areas.AdminGrievance.Models;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
@@ -30,20 +32,21 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak";
+        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
-       {
+        {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -132,7 +135,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  from fumResult in cb.DefaultIfEmpty()
                                  join RUM in Userdata on dr.revertuserid equals RUM.id into rum
                                  from rumResult in cb.DefaultIfEmpty()
-                                 join AUM in Userdata on dr.grievanceassigneduser equals AUM.id into aum
+                                 join AUM in Userdata on dr.sssigntoofficer equals AUM.id into aum
                                  from aumResult in cb.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
                                 {
@@ -161,7 +164,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     designatedofficer = gauResult?.name ?? cbResult?.name,
                                     forwardedtolevel = dr.forwardedtolevel,
                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
-                                    revertedtolevel = dr.revertedtolevel,
+                                     revertedtolevel = dr.revertedtolevel,
                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A"
                                  }).ToList();
@@ -195,34 +198,74 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 if(obj.StatusId == 3)
                 {
                     // Status =  3 is Forwarding
-                    if (obj.LevelId == 1)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.PCMURedressal;
+                    if(obj.isReopened)
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PCMUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PCMURedressal;
+                    }
+                    
                 } 
                 else if(obj.StatusId == 4)
                 {
                     // Status =  4 is Reverting
-                    if (obj.LevelId == 4)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.DIURedressal;
+                    if (obj.isReopened)
+                    {
+                        if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.DIUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.DIURedressal;
+                    }
+                    
                 }
                 else if (obj.StatusId == 5)
                 {
                     // Status =  5 is Transferring 
-                    if (obj.LevelId == 1)
-                        RoleName = Constant.RoleNames.DIURedressal;
-                    else if (obj.LevelId == 2)
-                        RoleName = Constant.RoleNames.RIURedressal;
-                    else if (obj.LevelId == 3)
-                        RoleName = Constant.RoleNames.PIURedressal;
-                    else if (obj.LevelId == 4)
-                        RoleName = Constant.RoleNames.PCMURedressal;
+                    if (obj.isReopened)
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.DIUAppellate;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.RIUAppellate;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PIUAppellate;
+                        else if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PCMUAppellate;
+                    }
+                    else
+                    {
+                        if (obj.LevelId == 1)
+                            RoleName = Constant.RoleNames.DIURedressal;
+                        else if (obj.LevelId == 2)
+                            RoleName = Constant.RoleNames.RIURedressal;
+                        else if (obj.LevelId == 3)
+                            RoleName = Constant.RoleNames.PIURedressal;
+                        else if (obj.LevelId == 4)
+                            RoleName = Constant.RoleNames.PCMURedressal;
+                    }
                 }
                 else if(obj.StatusId == 6 || obj.StatusId == 2)
                 {
@@ -244,6 +287,26 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     //param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                     resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+
+                    if (obj.StatusId == 2)
+                    {
+                        string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Closed.SMART_AMNEX";
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+                    }
+                    else if (obj.StatusId == 6)
+                    {
+                        var param2 = new List<NpgsqlParameter>();
+                        var resultList2 = new Result<DataTable>();
+
+                        param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                        param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                        resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                        string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList.Data.Rows[0]["grievancecode"].ToString() + " SMART_AMNEX";
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
+                    }
+
                 }
                 
                 if(obj.StatusId != 6 || obj.StatusId != 2)
@@ -293,6 +356,33 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                 param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+
+                                var param2 = new List<NpgsqlParameter>();
+                                var resultList2 = new Result<DataTable>();
+
+                                param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                                param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                                resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                                if (obj.StatusId == 3)
+                                {
+                                    //Forwarded
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Forwarded to Next " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
+                                }
+                                else if (obj.StatusId == 4)
+                                {
+                                    //Reverted
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Reverted to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
+                                }
+                                else if (obj.StatusId == 5)
+                                {
+                                    //Transfer
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " transfer to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
+                                }
                             }
                         }
                     }

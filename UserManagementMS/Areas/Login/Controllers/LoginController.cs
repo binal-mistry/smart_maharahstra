@@ -180,13 +180,24 @@ namespace UserManagementMS.Areas.Login.Controllers
 
         private string DecryptString(string cipherText)
         {
-            Aes aes = GetEncryptionAlgorithm();
-            byte[] buffer = Convert.FromBase64String(cipherText);
-            MemoryStream memoryStream = new MemoryStream(buffer);
-            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
-            CryptoStream cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read);
-            StreamReader streamReader = new StreamReader(cryptoStream);
-            return streamReader.ReadToEnd();
+            string operation = null;
+            operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(cipherText);
+            try
+            {
+                Aes aes = GetEncryptionAlgorithm();
+                byte[] buffer = Convert.FromBase64String(cipherText);
+                MemoryStream memoryStream = new MemoryStream(buffer);
+                ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+                CryptoStream cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read);
+                StreamReader streamReader = new StreamReader(cryptoStream);
+                return streamReader.ReadToEnd();
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return "Exception";
+            }
         }
 
         private Aes GetEncryptionAlgorithm()

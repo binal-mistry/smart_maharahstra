@@ -1,6 +1,7 @@
 ﻿using GrievanceMS.Areas.GrievanceLodge.Interface;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
@@ -34,11 +35,12 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
-        public GrievanceServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<DataTable> AddRaisedGrievance(LodgeGrievanceModel obj, string authToken, string refreshTokens)
@@ -109,6 +111,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                                 param.Add(_baseRepository.PrepareCommand("@p_attachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachement));
 
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
+
+                            string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Generated.SMART_AMNEX";
+                            var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_phoneno"].ToString());
                         }
                     }
                 }

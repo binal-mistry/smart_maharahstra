@@ -10,5 +10,6 @@ namespace FinanceModule.Models
         public int Check { get; set; }
         public string UserId { get; set; }
         public string ImplementingUnit { get; set; }
+        public int? OrgId { get; set; }
     }
 }
