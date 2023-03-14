@@ -3,7 +3,9 @@ using GrievanceMS.Areas.AdminGrievance.Models;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using GrievanceMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
@@ -35,11 +37,12 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
@@ -132,7 +135,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  from fumResult in cb.DefaultIfEmpty()
                                  join RUM in Userdata on dr.revertuserid equals RUM.id into rum
                                  from rumResult in cb.DefaultIfEmpty()
-                                 join AUM in Userdata on dr.grievanceassigneduser equals AUM.id into aum
+                                 join AUM in Userdata on dr.sssigntoofficer equals AUM.id into aum
                                  from aumResult in cb.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
                                 {
@@ -284,6 +287,26 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     //param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                     resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+
+                    if (obj.StatusId == 2)
+                    {
+                        string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Closed.SMART_AMNEX";
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+                    }
+                    else if (obj.StatusId == 6)
+                    {
+                        var param2 = new List<NpgsqlParameter>();
+                        var resultList2 = new Result<DataTable>();
+
+                        param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                        param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                        resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                        string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList.Data.Rows[0]["grievancecode"].ToString() + " SMART_AMNEX";
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
+                    }
+
                 }
                 
                 if(obj.StatusId != 6 || obj.StatusId != 2)
@@ -333,6 +356,33 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                 param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+
+                                var param2 = new List<NpgsqlParameter>();
+                                var resultList2 = new Result<DataTable>();
+
+                                param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                                param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, resultList.Data.Rows[0]["v_assignuserid"].ToString()));
+
+                                resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                                if (obj.StatusId == 3)
+                                {
+                                    //Forwarded
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Forwarded to Next " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
+                                }
+                                else if (obj.StatusId == 4)
+                                {
+                                    //Reverted
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Reverted to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
+                                }
+                                else if (obj.StatusId == 5)
+                                {
+                                    //Transfer
+                                    string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " transfer to " + resultList.Data.Rows[0]["levelname"].ToString() + " level. SMART_AMNEX";
+                                    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["value"].ToString());
+                                }
                             }
                         }
                     }
