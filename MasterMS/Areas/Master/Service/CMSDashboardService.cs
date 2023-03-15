@@ -957,6 +957,24 @@ namespace MasterMS.Areas.Master.Service
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
+        public Result<string> FetchTenderCBODistrictMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
+
+            var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
+            return resultList;
+        }
+        public Result<string> FetchTenderImplementingUnitMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
+
+            var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
+            return resultList;
+        }
         public Result<string> FetchTenderDetails(TenderMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -985,9 +1003,18 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_tenderagenciesid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderagenciesid));
             }
+            if (!string.IsNullOrEmpty(obj.loginUserId))
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_loginuserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.loginUserId));
+            }
+            if (!string.IsNullOrEmpty(obj.loginUserRole))
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_loginuserrole", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.loginUserRole));
+            }
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
+        
         public Result<DataTable> AddTenderDetails(TenderMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -1036,6 +1063,14 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_tenderformofcontractid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderFormOfContractId));
             }
             param.Add(_baseRepository.PrepareCommand("@p_tenderagenciesid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderagenciesid));
+            if (obj.cbodistrict != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_cbodistrictid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbodistrict));
+            }
+            if (obj.implementingunit != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_implementingunit", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingunit));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
@@ -1090,7 +1125,14 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_tenderformofcontractid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderFormOfContractId));
             }
             param.Add(_baseRepository.PrepareCommand("@p_tenderagenciesid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderagenciesid));
-
+            if (obj.cbodistrict != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_cbodistrictid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbodistrict));
+            }
+            if (obj.implementingunit != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_implementingunit", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingunit));
+            }
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
         }

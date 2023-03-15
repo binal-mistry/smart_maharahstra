@@ -17,6 +17,9 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
+using System.Net.Http.Headers;
+using System.Net.Http;
+using System.Net;
 
 namespace MasterMS.Areas.Master.Controller
 {
@@ -27,6 +30,7 @@ namespace MasterMS.Areas.Master.Controller
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICMSDashboard _ICMSDashboard;
         private readonly IWebHostEnvironment _hostingEnvironment;
+        private readonly string _baseMasterAPIUrl = Constant.siteConfiguration.MasterAPIUrl;
         ICustomLogger _customLogger;
         string page = "CMS Dashboard";
 
@@ -2061,15 +2065,81 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
-
-        [HttpPost, Route("FetchTenderDetails")]
-        public IActionResult FetchTenderDetails(TenderMasterModel tenderMasterModel)
+        [HttpGet, Route("FetchTenderCBODistrictMaster")]
+        public IActionResult FetchTenderCBODistrictMaster()
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchTenderDetails(tenderMasterModel);
+                var resultList = _ICMSDashboard.FetchTenderCBODistrictMaster();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpGet, Route("FetchTenderImplementingUnitMaster")]
+        public IActionResult FetchTenderImplementingUnitMaster()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchTenderImplementingUnitMaster();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("FetchTenderDetails")]
+        public IActionResult FetchTenderDetails(TenderMasterModel tenderMasterModel)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                //var requestUrl = "http://localhost:23460/api/KeycloakRoleMaster/GetKeycloakChildParentRole/"+ tenderMasterModel.loginUserRole;
+                var requestUrl = _baseMasterAPIUrl + "KeycloakRoleMaster/GetKeycloakChildParentRole/"+ tenderMasterModel.loginUserRole;
+                using (HttpClient fetchClientMenus = new HttpClient())
+                {
+                    //var fetchClientMenus = (HttpWebRequest)WebRequest.Create(requestUrl);
+                    fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                    fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    //Pass access token as authentication parameter .
+                    fetchClientMenus.DefaultRequestHeaders.Add("authToken", " " + authToken);
+                    fetchClientMenus.DefaultRequestHeaders.Add("refreshToken", " " + refreshToken);
+
+                    // Validate user using email and password.Call Identity Management API .
+                    HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(requestUrl).Result;
+                    if (roleMenuResponse.IsSuccessStatusCode)
+                    {
+                        var responseString = Newtonsoft.Json.Linq.JObject.Parse(roleMenuResponse.Content.ReadAsStringAsync().Result.ToString());// roleMenuResponse.Content.ReadAsStringAsync().Result;
+                        var resData = responseString.Value<string>("data");
+                        var data = JsonConvert.DeserializeObject<List<RoleModel>>(resData);
+                        tenderMasterModel.loginUserRole = data.Count > 0 ? data[0].name : "ClientAdminRole";
+                    }
+
+                    }
+                    var resultList = _ICMSDashboard.FetchTenderDetails(tenderMasterModel);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
