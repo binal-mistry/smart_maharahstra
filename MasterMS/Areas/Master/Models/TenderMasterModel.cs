@@ -64,7 +64,7 @@ namespace MasterMS.Areas.Master.Models
         public string role_id { get; set; }
         public string name { get; set; }
         public string realm_id { get; set; }
-        public bool status{get;set;}
+        public bool status { get; set; }
         public bool is_parent { get; set; }
         public string parent_role_id { get; set; }
     }

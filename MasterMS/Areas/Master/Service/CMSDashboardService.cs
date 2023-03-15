@@ -962,7 +962,7 @@ namespace MasterMS.Areas.Master.Service
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
-            
+
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
@@ -1003,7 +1003,7 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_tenderagenciesid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderagenciesid));
             }
-            if(!string.IsNullOrEmpty(obj.loginUserId))
+            if (!string.IsNullOrEmpty(obj.loginUserId))
             {
                 param.Add(_baseRepository.PrepareCommand("@p_loginuserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.loginUserId));
             }
@@ -1014,6 +1014,7 @@ namespace MasterMS.Areas.Master.Service
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
+        
         public Result<DataTable> AddTenderDetails(TenderMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -2375,6 +2376,7 @@ namespace MasterMS.Areas.Master.Service
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnsitevisitcount", param);
             return resultList;
-        }        
+        }
+
     }
 }
