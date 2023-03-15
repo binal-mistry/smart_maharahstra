@@ -1011,6 +1011,14 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_loginuserrole", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.loginUserRole));
             }
+            if (obj.cbodistrict != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_cbodistrictid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbodistrict));
+            }
+            if (obj.implementingunit != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_implementingunit", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingunit));
+            }
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
