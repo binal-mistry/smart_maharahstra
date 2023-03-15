@@ -135,6 +135,7 @@ namespace MasterMS
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.ConnectionMasterMs = Configuration["SiteConfiguration:ConnectionMasterMs"];
             Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["SiteConfiguration:UsermanagementAPIUrl"];
+            Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
 
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];

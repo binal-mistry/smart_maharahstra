@@ -41,6 +41,12 @@ namespace MasterMS.Areas.Master.Models
         public string tendercategoryname { get; set; }
         public string tendertypename { get; set; }
         public string bidopeningdate { get; set; }
+        public string loginUserRole { get; set; }
+        public string loginUserId { get; set; }
+        public int? cbodistrict { get; set; }
+        public string cbodistrictname { get; set; }
+        public int? implementingunit { get; set; }
+        public string implementingunitname { get; set; }
     }
     public class TenderDocumentValidateModel
     {        
@@ -52,5 +58,14 @@ namespace MasterMS.Areas.Master.Models
         public string gender { get; set; }
         public string message { get; set; }
         public int otpcode { get; set; }
+    }
+    public class RoleModel
+    {
+        public string role_id { get; set; }
+        public string name { get; set; }
+        public string realm_id { get; set; }
+        public bool status{get;set;}
+        public bool is_parent { get; set; }
+        public string parent_role_id { get; set; }
     }
 }

@@ -102,6 +102,8 @@ namespace MasterMS.Areas.Master.Interface
 
         #region Tender Master Data
         Result<string> FatchTenderAgenciesMaster(TenderMasterModel obj);
+        Result<string> FetchTenderCBODistrictMaster();
+        Result<string> FetchTenderImplementingUnitMaster();
         Result<string> FetchTenderDetails(TenderMasterModel obj);
         Result<DataTable> AddTenderDetails(TenderMasterModel obj);
         Result<DataTable> UpdateTenderDetails(TenderMasterModel obj);
