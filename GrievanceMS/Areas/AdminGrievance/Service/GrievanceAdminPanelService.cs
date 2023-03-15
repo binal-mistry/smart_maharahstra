@@ -37,12 +37,14 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, 
+            IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             Constant.smsSettings = smsSettings.Value;
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         public Result<string> GetUserwiseGrievanceList(CommonGetListModel obj)
@@ -291,7 +293,21 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     if (obj.StatusId == 2)
                     {
                         string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Closed.SMART_AMNEX";
-                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+                        //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+
+                        var param2 = new List<NpgsqlParameter>();
+                        var resultList2 = new Result<DataTable>();
+
+                        param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                        param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                        resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
+
+                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
+
+                        var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
+                        resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
+                        email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
                     else if (obj.StatusId == 6)
                     {
@@ -309,7 +325,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                 }
                 
-                if(obj.StatusId != 6 || obj.StatusId != 2)
+                if(obj.StatusId != 6 && obj.StatusId != 2)
                 {
                     authToken = GenerateProductAdminToken();
 
@@ -437,6 +453,46 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             //}
             return null;
+        }
+
+        private int SendEmailNotification(DataTable data, string EmailIds, int GrievanceStatusId)
+        {
+            int isSent = 0;
+
+            var ToEmailIds = "";
+            var EmailSubject = "";
+            var EmailContent = "";
+
+            if (!string.IsNullOrEmpty(EmailIds))
+                ToEmailIds = EmailIds;
+            else
+                ToEmailIds = data.Rows[0]["useremailid"].ToString();
+
+            EmailContent = "<HTML><BODY>Dear <b>" + data.Rows[0]["username"] + ",</b>";
+            if (GrievanceStatusId == 2)
+            {
+                //When Grievance is Closed
+                EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Closed";
+                EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been closed.";
+                EmailContent = EmailContent + "<p>Grievance Details :</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Grievance Initiation Date</th><th>Authority Name</th><th>Level</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["createdon"] + "</td><td>" + data.Rows[0]["authorityname"] + "</td><td>" + data.Rows[0]["levelname"] + "</td></tr></table>";
+            }
+            
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+            return isSent;
         }
     }
 }
