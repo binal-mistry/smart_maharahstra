@@ -320,8 +320,8 @@ namespace CBOModule.Areas.CBO.Models
       //  public Access access { get; set; }
 
       //  public List<string> roles { get; set; }
-       // public string rolesId { get; set; }
-       // public List<MenuModel> menuUIModel { get; set; }
+       public string rolesId { get; set; }
+        public List<MenuModel> menuUIModel { get; set; }
         public string realmName { get; set; }
     }
     public class Access
@@ -376,7 +376,33 @@ namespace CBOModule.Areas.CBO.Models
         public int statusCode { get; set; }
         public string message { get; set; }
     }
-
+    public class KeyCloakLoginModel
+    {
+        public string username { get; set; }
+        public string password { get; set; }
+        public string realm_id { get; set; }
+        public string realm_name { get; set; }
+        public string client_id { get; set; }
+        public string client_secret { get; set; }
+        public string grant_type { get; set; }
+    }
+    public class UserManagementModel
+    {
+        public int roleMenuID { get; set; }
+        public int permissions { get; set; }
+        public int menuID { get; set; }
+        public int displaySeqNo { get; set; }
+        public string menuName { get; set; }
+        public string description { get; set; }
+        public string menuUrl { get; set; }
+        public string imgUrl { get; set; }
+        public string realmID { get; set; }
+        public int parentMenuID { get; set; }
+        public int menusrno { get; set; }
+        public int clientID { get; set; }
+        public bool isParentMenu { get; set; }
+        public IEnumerable<UserManagementModel> items { get; set; }
+    }
     public class ProposalSubmissionChecklistMasterModel
     {
         public int id { get; set; }

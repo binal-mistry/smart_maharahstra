@@ -21,6 +21,7 @@ namespace Microsoft.Extensions.DependencyInjection
         {
             services.AddTransient<IFinanceModule, FinanceModuleService>();
             services.AddTransient<IMasterTable, MasterTableService>();
+            services.AddTransient<IFinanceDashboard, FinanceDashboardService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();

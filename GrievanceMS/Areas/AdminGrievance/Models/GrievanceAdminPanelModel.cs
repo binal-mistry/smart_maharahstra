@@ -48,6 +48,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string attachment { get; set; }
         public string forwardeduserid { get; set; }
         public string revertuserid { get; set; }
+        public string sssigntoofficer { get; set; }
     }
 
     public class UserDetailModel
