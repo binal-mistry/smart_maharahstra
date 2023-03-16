@@ -58,5 +58,11 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
+        Result<string> GetCBOFormatOneData(CBOAPIModel obj);
+        Result<string> GetCBOFormatTwoData(CBOAPIModel obj);
+        Result<string> GetCBOFormatFourData(CBOAPIModel obj);
+
+        Result<DataTable> InsertCBOFormat3Details(CBOFormat3Model obj);
+        Result<string> GetCBOFormatThreeData(CBOAPIModel obj); 
     }
 }

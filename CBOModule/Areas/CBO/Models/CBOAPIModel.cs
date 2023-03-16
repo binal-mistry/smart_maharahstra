@@ -417,4 +417,28 @@ namespace CBOModule.Areas.CBO.Models
         public string machineryqoutedoc10 { get; set; }
         public string userId { get; set; }
     }
+
+    public class CBOFormat3Model
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+
+        public string CBOUniqueCode { get; set; }
+        public int CBOMasterTypeId { get; set; }
+        public int? F3DetailId { get; set; }
+        public string F3ProblemANDChallenges { get; set; }
+        public bool F3MarketResearchGrant { get; set; }
+        public string F3PercentagePriceRealization { get; set; }
+        public bool F3ProvidedInfoStatus { get; set; }
+        public List<ProposedNewMarketPlan> F3ProposedNewMarketPlan { get; set; }
+    }
+
+    public class ProposedNewMarketPlan
+    {
+        public int? Id { get; set; }
+        public string SelectedCommodity { get; set; }
+        public string MarketableSurplus { get; set; }
+        public string MarketName { get; set; }
+        public string Address { get; set; }
+    }
 }
