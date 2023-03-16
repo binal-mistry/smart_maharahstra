@@ -132,67 +132,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        #region CBO Registration
-        [HttpPost, Route("GetDistrictList")]
-        public IActionResult GetDistrictList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.GetDistrictList(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-        [HttpPost, Route("GetTalukaList")]
-        public IActionResult GetTalukaList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.GetTalukaList(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-        [HttpPost, Route("GetVillageList")]
-        public IActionResult GetVillageList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.GetVillageList(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
+        #region CBO Registration      
         [HttpGet, Route("GetFarmerDetail")]
         public IActionResult GetFarmerDetail()
         {
@@ -210,81 +150,6 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-        [HttpPost, Route("GenerateCBOToken")]
-        public IActionResult GenerateCBOToken(UserModel model)
-        {
-
-            var jstring = JsonConvert.SerializeObject(model);
-            var funobj = new CommonFunctions();
-            var authToken = funobj.GenerateProductAdminToken();
-           
-            //var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchRoleMenuMappingsofClient?ClientID=Smart_Maharashtra&RoleID=ccd29e86-d506-47f3-bf1e-17222ac614e0";
-            //var requestUrl = UserManagementUrl + "api/UserManagement/GetAllMenuMaster?ClientID=Smart_Maharashtra&RealmID=Smart_Maharashtra";
-            var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchClientMenus?ClientID=Smart_Maharashtra&RealmID=Smart_Maharashtra";
-            using (HttpClient fetchClientMenus = new HttpClient())
-            {
-
-                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
-                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                //Pass access token as authentication parameter .
-                fetchClientMenus.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
-                // Validate user using email and password.Call Identity Management API .
-                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(requestUrl).Result;
-                if (roleMenuResponse.IsSuccessStatusCode)
-                {
-                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
-                    var menus = JsonConvert.DeserializeObject<List<UserManagementModel>>(responseString);
-                    var paentMenu = menus.Where(x => x.menuName == "CBO" && x.isParentMenu == true).FirstOrDefault();
-                    var subMenuList = menus.Where(x => x.parentMenuID == paentMenu.menuID).ToList();
-                }
-
-                }
-            return Ok(JsonConvert.SerializeObject(new { authToken }));
-
-           
-        }
-        public static TokenParameters ParseToken(string accessToken)
-        {
-            try
-            {
-                System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
-                var tokenData = handler.ReadToken(accessToken) as System.IdentityModel.Tokens.Jwt.JwtSecurityToken;
-
-                string tokenJson = tokenData.ToString();
-                tokenJson = tokenJson.Substring(80);
-                TokenParameters parameters = JsonConvert.DeserializeObject<TokenParameters>(tokenJson);
-                parameters.realm_name = tokenData.Issuer.Substring(tokenData.Issuer.LastIndexOf('/') + 1);
-                parameters.client_id = parameters.azp;
-
-                return parameters;
-            }
-            catch (Exception ex)
-            {
-                // To Do: Log error in Logging module
-                return null;
-            }
-            //}
-        }
-        [HttpPost, Route("SaveCBORegistationDetail")]
-        public IActionResult SaveCBORegistationDetail(CBORegistrationDataModel model)
-        {
-            var jString = JsonConvert.SerializeObject(model);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.SaveCBORegistationDetail(model);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
@@ -468,6 +333,162 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                 }
                 resultList.Message = "Error while updating Proposal Sanction Details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        #endregion
+
+        #region Tranche1 Details        
+
+        [HttpPost, Route("fatchStageMasterDetails")]
+        public IActionResult fatchStageMasterDetails(Tranche1Model tranche1Model)
+        {
+            var jString = JsonConvert.SerializeObject(tranche1Model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.fatchStageMasterDetails(tranche1Model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("fatchCategoryMasterDetails")]
+        public IActionResult fatchCategoryMasterDetails(Tranche1Model tranche1Model)
+        {
+            var jString = JsonConvert.SerializeObject(tranche1Model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.fatchCategoryMasterDetails(tranche1Model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("fatchTranche1Details")]
+        public IActionResult fatchTranche1Details(Tranche1Model tranche1Model)
+        {
+            var jString = JsonConvert.SerializeObject(tranche1Model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.fatchTranche1Details(tranche1Model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddTranche1Details")]
+        public IActionResult AddTranche1Details(Tranche1Model tranche1Model)
+        {
+            var jString = JsonConvert.SerializeObject(tranche1Model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.AddTranche1Details(tranche1Model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Tranche1 Details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Tranche1 Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Tranche1 Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Tranche1 Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Tranche1 Details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateTranche1Details")]
+        public IActionResult UpdateTranche1Details(Tranche1Model tranche1Model)
+        {
+            var jString = JsonConvert.SerializeObject(tranche1Model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.UpdateTranche1Details(tranche1Model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Tranche1 Details updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Tranche1 Details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Tranche1 Details already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Tranche1 Details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Tranche1 Details";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
