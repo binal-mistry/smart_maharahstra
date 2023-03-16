@@ -32,12 +32,14 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
         private readonly IResultListDI _resultListDI;
         private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
-        public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
+        public GrievanceAppealService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, 
+            IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             Constant.smsSettings = smsSettings.Value;
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         public Result<DataTable> GetUserwiseGrievanceList(GrievanceStatusModel obj)
@@ -188,6 +190,12 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                                     {
                                         var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
                                     }
+
+                                    var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
+                                    var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
+
+                                    resultList.Data.Rows[0]["username"] = usernames;
+                                    var email = SendEmailNotification(resultList.Data, emailids);
                                 }
                             }
                         }
@@ -201,6 +209,42 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                 return resultList;
             }
             return resultList;
+        }
+
+        private int SendEmailNotification(DataTable data, string EmailIds)
+        {
+            int isSent = 0;
+
+            var ToEmailIds = "";
+            var EmailSubject = "";
+            var EmailContent = "";
+
+            if (!string.IsNullOrEmpty(EmailIds))
+                ToEmailIds = EmailIds;
+            else
+                ToEmailIds = data.Rows[0]["useremailid"].ToString();
+
+            EmailContent = "<HTML><BODY>Dear <b>" + data.Rows[0]["username"] + ",</b>";
+            EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " submitted for Appeal";
+            EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been sent for appeal.";
+            EmailContent = EmailContent + "<p>Grievance Details :</p>";
+            EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
+
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+            return isSent;
         }
     }
 }

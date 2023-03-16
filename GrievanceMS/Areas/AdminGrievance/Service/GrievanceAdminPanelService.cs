@@ -152,6 +152,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     pincode = dr.pincode,
                                     correspondenceaddress = dr.correspondenceaddress,
                                     emailid = dr.emailid,
+                                    mobileno = dr.mobileno,
                                     raiseduserattachment = dr.raiseduserattachment,
                                     naturename = dr.naturename,
                                     mode = dr.mode,
@@ -293,7 +294,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     if (obj.StatusId == 2)
                     {
                         string strMessage = "Grievance Id- " + resultList.Data.Rows[0]["grievancecode"].ToString() + " Closed.SMART_AMNEX";
-                        //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+                        var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
 
                         var param2 = new List<NpgsqlParameter>();
                         var resultList2 = new Result<DataTable>();
@@ -321,6 +322,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
+
+                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
+                        var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
 
                 }
@@ -409,6 +413,12 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                         {
                                             var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
                                         }
+                                        
+                                        var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
+                                        var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
+
+                                        resultList.Data.Rows[0]["username"] = usernames;
+                                        var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
                                 } 
                             }
@@ -490,7 +500,43 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Grievance Initiation Date</th><th>Authority Name</th><th>Level</th></tr>" +
                     "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["createdon"] + "</td><td>" + data.Rows[0]["authorityname"] + "</td><td>" + data.Rows[0]["levelname"] + "</td></tr></table>";
             }
-            
+            else if(GrievanceStatusId == 3)
+            {
+                //When Grievance is Forwarded
+                EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Forwarded to Next " + data.Rows[0]["levelname"] + " level ";
+                EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been forwarded to you.";
+                EmailContent = EmailContent + "<p>Grievance Details :</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
+            }
+            else if (GrievanceStatusId == 4)
+            {
+                //When Grievance is Reverted
+                EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Reverted to " + data.Rows[0]["levelname"] + " level ";
+                EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been reverted to you.";
+                EmailContent = EmailContent + "<p>Grievance Details :</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
+            }
+            else if (GrievanceStatusId == 5)
+            {
+                //When Grievance is Transfer
+                EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Transfer to " + data.Rows[0]["levelname"] + " level ";
+                EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been transfer to you.";
+                EmailContent = EmailContent + "<p>Grievance Details :</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
+            }
+            else if (GrievanceStatusId == 6)
+            {
+                //When Grievance is Assign
+                EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Assign to " + data.Rows[0]["authorityname"];
+                EmailContent = EmailContent + "<p>Grievance Id:" + data.Rows[0]["grievancecode"] + " has been assign to you.";
+                EmailContent = EmailContent + "<p>Grievance Details :</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
+                    "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
+            }
+
             EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
             EmailContent = EmailContent + "<p>Administrator.</p>";
             EmailContent = EmailContent + "</BODY></HTML>";

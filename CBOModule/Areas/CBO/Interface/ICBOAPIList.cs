@@ -14,15 +14,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
         Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
-        #region CBO Registration
-        Result<string> GetDistrictList(RegistrationFilterModel obj);
-        Result<string> GetTalukaList(RegistrationFilterModel obj);
-        Result<string> GetVillageList(RegistrationFilterModel obj);
+        #region CBO Registration      
         Result<string> GetFarmerDetail();
-        Result<DataTable> SaveCBORegistationDetail(CBORegistrationDataModel obj);
-
-        public string CreateUser(UserModel userModel, string authToken, string refreshTokens);
-        //public Task<Result<KeyCloakLoginResponseModel>> GenerateKeyCloakWebToken(string userName, string password, string realmid);
         #endregion
         Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj);
         Result<string> GetProposalSubmissionChecklist(ProposalSubmissionChecklistModel obj);
@@ -62,5 +55,11 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
+        Result<string> GetCBOFormatOneData(CBOAPIModel obj);
+        Result<string> GetCBOFormatTwoData(CBOAPIModel obj);
+        Result<string> GetCBOFormatFourData(CBOAPIModel obj);
+
+        Result<DataTable> InsertCBOFormat3Details(CBOFormat3Model obj);
+        Result<string> GetCBOFormatThreeData(CBOAPIModel obj); 
     }
 }

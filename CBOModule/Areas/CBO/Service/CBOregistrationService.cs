@@ -1,0 +1,267 @@
+﻿using CBOModule.Areas.CBO.Interface;
+using CBOModule.Areas.CBO.Models;
+using CBOModule.Areas.Shared.Models;
+using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
+using Npgsql;
+using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Logger.ELK;
+using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Service
+{
+    public class CBOregistrationService : ICBOregistration
+    {
+        public HttpClient _httpClient;
+        public readonly IHttpClientFactory _httpClientFactory;
+        ICustomLogger _customLogger;
+        string page = "ICBOAPIListServices";
+        private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+        private readonly string _baseUserManageeUrl = Constant.siteConfiguration.UsermanagementAPIUrl;
+        private readonly INpgRepository _baseRepository;
+        private readonly IResultListDI _resultListDI;
+        private string token = string.Empty;
+        private string refresh_token = string.Empty;
+
+        public CBOregistrationService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory)
+        {
+            _customLogger = customLogger;
+            _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
+            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            _httpClientFactory = factory;
+        }
+
+        public List<UserMenuModelUI> userMenuModellist = new List<UserMenuModelUI>();
+        public Result<DataTable> CreateCBOregistration(CBORegistrationModel obj)
+        {
+            var resultList = new Result<DataTable>();
+            var existresilt = CheckCBOregistrationExist(obj.registrationid);
+            if (existresilt.IsSuccess && existresilt.Data != null)
+            {
+                if (existresilt.Data.Rows[0][0].ToString() == "1")
+                {
+
+                    var funobj = new CommonFunctions();
+                    string userId = "";
+
+                    KeyCloakLoginResponseModel authToken = funobj.GenerateProductAdminToken();
+                    if (authToken != null)
+                    {
+                        token = authToken.accessToken;
+                        refresh_token = authToken.refreshToken;
+                    }
+                    //List<MenuModel> menuUIModel = new List<MenuModel>();
+
+
+                    Dictionary<string, List<string>> clientrole = new Dictionary<string, List<string>>();
+                    clientrole.Add(Constant.IDAMConfigurationConfig.idmproductclientid, new List<string> { "CBO User" });
+
+
+                    UserModel userModel = new UserModel()
+                    {
+                        employeeid = null,
+                        password = obj.password,
+                        username = obj.cbousername,
+                        Email = obj.cboemail,
+                        enabled = true,
+                        realmName = "Smart_Maharashtra",
+                        clientid = 13,
+                        clientname = Constant.IDAMConfigurationConfig.idmproductclientid,
+                        clientRoles = clientrole,
+                        rolesId = "ccd29e86-d506-47f3-bf1e-17222ac614e0",
+                        designation = null,
+                        phoneNo = obj.cbomobile,
+                        mobileNo = obj.cbomobile,
+                        menuUIModel = GetRoleaccessDataByRoleId("Smart_Maharashtra", "Smart_Maharashtra"),
+                        firstName = obj.cbousername,
+                        lastName = null
+
+                    };
+                    using (HttpClient createUserMaster = new HttpClient())
+                    {
+                        createUserMaster.DefaultRequestHeaders.Accept.Clear();
+                        createUserMaster.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        createUserMaster.DefaultRequestHeaders.Add("authToken", token);
+                        createUserMaster.DefaultRequestHeaders.Add("refreshToken", refresh_token);
+                        HttpContent httpRoleMasterContent = new StringContent(JsonConvert.SerializeObject(userModel), Encoding.UTF8, "application/json");
+                        //Pass access token as authentication parameter .                                                       
+                        HttpResponseMessage roleMasterResponse = createUserMaster.PostAsync((_baseUserManageeUrl + "api/UserManagement/CreateUser"), httpRoleMasterContent).Result;
+                        if (roleMasterResponse.IsSuccessStatusCode)
+                        {
+                            userId = Convert.ToString(JsonConvert.DeserializeObject(roleMasterResponse.Content.ReadAsStringAsync().Result)).Replace("\"", "");
+
+                        }
+                        else
+                        {
+                            resultList.Data = null;
+                            resultList.Exception = new Exception(userId);
+                            resultList.IsSuccess = false;
+                            resultList.RowCount = 0;
+                            resultList.Message = "";
+                            return resultList;
+                        }
+                    }
+
+                    var jString = JsonConvert.SerializeObject(obj);
+                    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+                    var param = new List<NpgsqlParameter>();
+
+
+                    try
+                    {
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                        param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userId));
+                        param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.registrationid));
+                        param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.district));
+                        param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
+                        param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
+                        param.Add(_baseRepository.PrepareCommand("@p_farmerdetail", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.farmerdetail));
+                        param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cboname));
+                        param.Add(_baseRepository.PrepareCommand("@p_responsiblemanager", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanager));
+                        param.Add(_baseRepository.PrepareCommand("@p_responsiblemanagermobile", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanagermobile));
+                        param.Add(_baseRepository.PrepareCommand("@p_cbomobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbomobile));
+                        param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+
+                        resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
+
+
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                        resultList.Message = ex.Message;
+                        return resultList;
+                    }
+                }
+                else
+                {
+                    return existresilt;
+                }
+                
+            }
+
+            return resultList;
+        }
+
+        public List<MenuModel> GetRoleaccessDataByRoleId(string clientid, string realmID)
+        {
+            List<MenuModel> menuUIModel = new List<MenuModel>();
+            //"api/RoleMenu/FetchRoleMenuMappingsofClientUser"
+            //var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchRoleMenuMappingsofClient?ClientID=" + clientid + "&RoleID=" + roleid;
+            //var requestUrl = _baseUserManageeUrl + "api/UserManagement/GetAllMenuMaster?ClientID=" + clientid + "&RealmID=" + realmID;
+            var requestUrl = _baseUrl + "api/RoleMenu/FetchClientMenus?ClientID=" + clientid + "&RealmID=" + realmID;
+            using (HttpClient fetchClientMenus = new HttpClient())
+            {
+
+                fetchClientMenus.DefaultRequestHeaders.Accept.Clear();
+                fetchClientMenus.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                //Pass access token as authentication parameter .
+                fetchClientMenus.DefaultRequestHeaders.Add("Authorization", token);
+                //fetchClientMenus.DefaultRequestHeaders.Add("refreshToken", refresh_token);
+                // Validate user using email and password.Call Identity Management API .
+                HttpResponseMessage roleMenuResponse = fetchClientMenus.GetAsync(requestUrl).Result;
+                if (roleMenuResponse.IsSuccessStatusCode)
+                {
+                    var responseString = roleMenuResponse.Content.ReadAsStringAsync().Result.Replace("null", "0");
+                    var menus = JsonConvert.DeserializeObject<List<UserMenuModelIDAM>>(responseString);
+                    var menuListUI = menus.AsEnumerable()
+                           .Select(x => new UserMenuModelUI
+                           {
+                               title = x.menuName,
+                               routerlink = x.menuUrl,
+                               menuID = x.menuID,
+                               parentMenuID = x.parentMenuID,
+                               permissions = 15, // 15 for all permissions i.e. Add, Edit, Delete
+                               isParentMenu = x.isParentMenu,
+                               displaySeqNo = x.displaySeqNo,
+                               menumappingid = x.menumappingid,
+                               icon = x.imgUrl
+                           }).ToList();
+
+
+                    var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.title == "CBO").FirstOrDefault();
+                    userMenuModellist.Add(parentMenus);
+                    //foreach (var root in parentMenus)
+                    var chiddata = BuildTreeIDAM(parentMenus, menuListUI);
+                    foreach (var item in userMenuModellist)
+                    {
+                        MenuModel menuModel = new MenuModel()
+                        {
+                            menuName = item.title,
+                            menuUrl = item.routerlink,
+                            menuID = item.menuID,
+                            parentMenuID = item.parentMenuID,
+                            Permissions = 15, // 15 for all permissions i.e. Add, Edit, Delete
+                            isParentMenu = item.isParentMenu,
+                            displaySeqNo = item.displaySeqNo,
+                            menumappingid = item.menumappingid,
+                            icon = item.icon
+                        };
+                        menuUIModel.Add(menuModel);
+                    }
+
+
+                }
+
+            }
+            return menuUIModel;
+        }
+
+        public List<UserMenuModelUI> BuildTreeIDAM(UserMenuModelUI current, List<UserMenuModelUI> allItems)
+        {
+            var childs = allItems.Where(c => c.parentMenuID == current.menuID).OrderBy(x => x.displaySeqNo).ToArray();
+            var childsList = allItems.Where(c => c.parentMenuID == current.menuID).OrderBy(x => x.displaySeqNo).ToList();
+            foreach (var item in childsList)
+            {
+                userMenuModellist.Add(item);
+            }
+            foreach (var child in childs)
+            {
+
+                child.children = BuildTreeIDAM(child, allItems);
+            }
+            current.children = childs;
+            return childsList;
+        }
+
+        public Result<DataTable> CheckCBOregistrationExist(string registrationid)
+        {
+            var resultList = new Result<DataTable>();
+            var jString = JsonConvert.SerializeObject(registrationid);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+                param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, registrationid));
+
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
+
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+    }
+}
