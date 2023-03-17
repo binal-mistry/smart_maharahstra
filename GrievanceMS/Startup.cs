@@ -1,3 +1,4 @@
+using GrievanceMS.Areas.GrievanceEscalation;
 using KibanaLog;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -126,6 +127,8 @@ namespace GrievanceMS
             services.Configure<SMSSettings>(Configuration.GetSection("SMS"));
             services.AddSingleton<IConfiguration>(Configuration);
             services.Configure<Folders>(Configuration.GetSection("Folders"));
+            services.AddHostedService<GrievanceEscalationService>();
+
             //services.AddSingleton<IFileProvider>(new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/VehicleDocs")));
             Constant.siteConfiguration.ConnectionMaster = Configuration["SiteConfiguration:ConnectionMaster"];
             Constant.siteConfiguration.ITMSWebAPIUrl = Configuration["SiteConfiguration:ITMSWebAPIUrl"];

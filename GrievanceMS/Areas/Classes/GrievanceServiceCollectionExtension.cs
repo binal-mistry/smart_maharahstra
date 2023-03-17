@@ -1,5 +1,6 @@
 ﻿using GrievanceMS.Areas.AdminGrievance.Interface;
 using GrievanceMS.Areas.AdminGrievance.Service;
+using GrievanceMS.Areas.GrievanceEscalation;
 using GrievanceMS.Areas.GrievanceLodge.Interface;
 using GrievanceMS.Areas.GrievanceLodge.Service;
 using GrievanceMS.Areas.GrievanceLodgeAppeal.Interface;
@@ -45,6 +46,8 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
+
+            //services.AddHostedService<GrievanceEscalationService>();
 
             return services;
         }
