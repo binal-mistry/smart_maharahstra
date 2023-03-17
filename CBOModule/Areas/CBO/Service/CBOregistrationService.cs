@@ -263,5 +263,17 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+        #region CBO DIU Dashboard
+        public Result<string> GetCBORegistreredUserDetail()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("cbo.fncboregistrationcrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
