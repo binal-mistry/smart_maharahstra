@@ -1,0 +1,78 @@
+﻿using CBOModule.Areas.CBO.Interface;
+using CBOModule.Areas.CBO.Models;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
+using SmartMaharashtra.Business.Helpers;
+using SmartMaharashtra.Business.Interfaces.Repository;
+using SmartMaharashtra.Business.Logger.ELK;
+using SmartMaharashtra.Business.Services.Repository;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class CBORegistrationController : ControllerBase
+    {
+        private readonly IBaseRepository baseRepository = new BaseRepository();
+        private readonly ICBOregistration _ICBOregistration;
+        ICustomLogger _customLogger;
+        string page = "CBO Registration API";
+        private IHostingEnvironment _hostingEnvironment;
+
+        public CBORegistrationController(ICustomLogger customLogger, ICBOregistration iCBOregistration, IHostingEnvironment environment, IConfiguration Configuration)
+        {
+            _customLogger = customLogger;
+            _ICBOregistration = iCBOregistration;
+            _hostingEnvironment = environment;
+        }
+
+        [HttpPost, Route("SaveCBORegistationDetail")]
+        public IActionResult SaveCBORegistationDetail(CBORegistrationModel model)
+        {
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOregistration.CreateCBOregistration(model);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "CBO Registation added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "CBO Registation already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating CBO Registation";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating CBO Registation";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating CBO Registation";
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+    }
+}
