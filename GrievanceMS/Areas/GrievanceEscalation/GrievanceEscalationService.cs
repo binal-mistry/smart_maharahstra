@@ -90,7 +90,7 @@ namespace GrievanceMS.Areas.GrievanceEscalation
         {
             if(startPoint == 0)
             {
-                lowProcessTime = (300 * 1000); //interval in milli seconds
+                lowProcessTime = (180 * 1000); //interval in milli seconds
                 startPoint = 1;
             }
             else
