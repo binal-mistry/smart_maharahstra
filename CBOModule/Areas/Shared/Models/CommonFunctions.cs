@@ -15,7 +15,7 @@ namespace CBOModule.Areas.Shared.Models
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         private string token = string.Empty;
         private string refresh_token = string.Empty;
-        public string GenerateProductAdminToken()
+        public KeyCloakLoginResponseModel GenerateProductAdminToken()
         {
             using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
             {
@@ -38,7 +38,7 @@ namespace CBOModule.Areas.Shared.Models
                         KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<KeyCloakLoginResponseModel>(contents);
                         token = responseToken.accessToken;
                         refresh_token = responseToken.refreshToken;
-                        return responseToken.accessToken;
+                        return responseToken;
                     }
                 }
                 catch (Exception ex)

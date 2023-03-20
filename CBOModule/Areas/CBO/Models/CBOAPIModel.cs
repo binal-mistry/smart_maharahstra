@@ -293,16 +293,16 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class UserModel
     {
-        //public string id { get; set; }
+        public string id { get; set; }
         //public string combotextforstaff { get; set; }
         public string username { get; set; }
-        //public string clientname { get; set; }
-        //public bool enabled { get; set; }
+        public string clientname { get; set; }
+        public bool enabled { get; set; }
         public long? userid { get; set; }
         public string password { get; set; }
         public string Email { get; set; }
         public string employeeid { get; set; }
-       // public string phoneNo { get; set; }
+        public string phoneNo { get; set; }
         public long? clientid { get; set; }
         public string idam_realmid { get; set; }
         //public string roleids { get; set; }
@@ -312,15 +312,15 @@ namespace CBOModule.Areas.CBO.Models
         public string designation { get; set; }
         public string rolenames { get; set; }
 
-        //public string mobileNo { get; set; }
-      //  public string firstName { get; set; }
-      //  public string lastName { get; set; }
-        //public Dictionary<string, List<string>> clientRoles { get; set; }
+        public string mobileNo { get; set; }
+        public string firstName { get; set; }
+        public string lastName { get; set; }
+        public Dictionary<string, List<string>> clientRoles { get; set; }
         //public ClientRoles clientRoles0 { get; set; }
-      //  public Access access { get; set; }
+        public Access access { get; set; }
 
-      //  public List<string> roles { get; set; }
-       public string rolesId { get; set; }
+        public List<string> roles { get; set; }
+        public string rolesId { get; set; }
         public List<MenuModel> menuUIModel { get; set; }
         public string realmName { get; set; }
     }
@@ -335,7 +335,7 @@ namespace CBOModule.Areas.CBO.Models
         public int RoleMenuID { get; set; }
         public long? parentMenuID { get; set; }
         public int value { get; set; }
-        public long menuID { get; set; }
+        public long? menuID { get; set; }
         public string menuName { get; set; }
         public bool isParentMenu { get; set; }
         public bool isParent { get; set; }
@@ -345,16 +345,18 @@ namespace CBOModule.Areas.CBO.Models
         public string menuUrl { get; set; } = "";
         public string realmID { get; set; }
         public string imgUrl { get; set; } = "";
-        public int displaySeqNo { get; set; }
+        public int? displaySeqNo { get; set; }
         public int menusrno { get; set; }
         public string description { get; set; }
         public bool isactive { get; set; }
         public bool isClientMenu { get; set; } = true;
         public int Permissions { get; set; }
         public string userID { get; set; }
+        public int? menumappingid { get; set; }
+        public string icon { get; set; }
         public List<MenuModel> items { get; set; }
     }
-
+      
     public class CBORegistrationDataModel
     {
         public string registrationid { get; set; }
@@ -442,5 +444,29 @@ namespace CBOModule.Areas.CBO.Models
         public string machineryqoutedoc9 { get; set; }
         public string machineryqoutedoc10 { get; set; }
         public string userId { get; set; }
+    }
+
+    public class CBOFormat3Model
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+
+        public string CBOUniqueCode { get; set; }
+        public int CBOMasterTypeId { get; set; }
+        public int? F3DetailId { get; set; }
+        public string F3ProblemANDChallenges { get; set; }
+        public bool F3MarketResearchGrant { get; set; }
+        public string F3PercentagePriceRealization { get; set; }
+        public bool F3ProvidedInfoStatus { get; set; }
+        public List<ProposedNewMarketPlan> F3ProposedNewMarketPlan { get; set; }
+    }
+
+    public class ProposedNewMarketPlan
+    {
+        public int? Id { get; set; }
+        public string SelectedCommodity { get; set; }
+        public string MarketableSurplus { get; set; }
+        public string MarketName { get; set; }
+        public string Address { get; set; }
     }
 }

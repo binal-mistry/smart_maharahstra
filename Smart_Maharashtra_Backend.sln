@@ -31,7 +31,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GrievanceMS", "GrievanceMS\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CBOModule", "CBOModule\CBOModule.csproj", "{211709C3-5B62-485F-A26B-021D2FF8A20F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceModule", "FinanceModule\FinanceModule.csproj", "{346FFBCF-ED03-4F41-BC77-8CC15B6ACC59}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FinanceModule", "FinanceModule\FinanceModule.csproj", "{346FFBCF-ED03-4F41-BC77-8CC15B6ACC59}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

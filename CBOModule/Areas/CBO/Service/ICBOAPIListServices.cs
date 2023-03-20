@@ -321,126 +321,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        #region CBO Registration
-        public Result<string> GetDistrictList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
-                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("cbo.fngetalldropdownlist", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-                return resultList;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetTalukaList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
-                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
-
-                resultList = _resultListDI.SelectResult("cbo.fngetalldropdownlist", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-                return resultList;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetVillageList(RegistrationFilterModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
-                param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.talukaid));
-
-                resultList = _resultListDI.SelectResult("cbo.fngetalldropdownlist", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-                return resultList;
-            }
-            return resultList;
-        }
-
-        public string CreateUser(UserModel userModel, string authToken, string refreshTokens)
-        {
-            DataTable dt = new DataTable();
-            DataSet ds;
-            ds = new DataSet();
-            string Operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var jstring = JsonConvert.SerializeObject(userModel);
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<DataTable>();
-
-            //param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            //param.Add(_baseRepository.PrepareCommand("@p_clientid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "Smart_Maharashtra"));
-            //param.Add(_baseRepository.PrepareCommand("@p_realmid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "Smart_Maharashtra"));
-            //param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "ccd29e86-d506-47f3-bf1e-17222ac614e0"));
-
-            //resultList = _resultListDI.SelectResult("public.spFetchRoleMenuofClient", param);
-            //return JsonConvert.SerializeObject(resultList);
-            using (NpgsqlConnection dbconn = new NpgsqlConnection(Constant.siteConfiguration.IS_Connection))
-            {
-                string spName = "public.spFetchRoleMenuofClient";
-
-                try
-                {
-                    string cmdText = "SELECT * from " + spName + "('ref1', @p_clientid, @p_realmid, @p_roleid); fetch all in \"ref1\"";
-
-                    dbconn.Open();
-                    using (NpgsqlCommand cmd = new NpgsqlCommand(cmdText, dbconn))
-                    {
-                        cmd.Parameters.AddWithValue("p_clientid", NpgsqlTypes.NpgsqlDbType.Text, "Smart_Maharashtra");
-                        cmd.Parameters.AddWithValue("p_realmid", NpgsqlTypes.NpgsqlDbType.Text, userModel.realmName);
-                        cmd.Parameters.AddWithValue("p_roleid", NpgsqlTypes.NpgsqlDbType.Text, userModel.rolesId);
-
-                        NpgsqlDataAdapter adapter = new NpgsqlDataAdapter(cmd);
-                        adapter.Fill(ds);
-                        if (ds.Tables.Count > 1)
-                            return JsonConvert.SerializeObject(ds.Tables[1]);
-
-                    }
-                }
-                catch (Exception ex)
-                {
-                    return ex.Message;
-                }
-            }
-            return "failure";
-        }
-
+        #region CBO Registration      
        
         public Result<string> GetFarmerDetail()
         {
@@ -460,58 +341,7 @@ namespace CBOModule.Areas.CBO.Service
                 return resultList;
             }
             return resultList;
-        }
-
-        public Result<DataTable> SaveCBORegistationDetail(CBORegistrationDataModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<DataTable>();
-            // userID = ISDataAccess.FetchUserID(obj.Username, obj.realmname, false);
-
-            //UserEntityModel keycloakRoleModel = new UserEntityModel()
-            //{
-            //    user_entity_Master_id = 0,
-            //    user_entity_id = UserResponse.Content.ReadAsStringAsync().Result.Replace("\"", ""),
-            //    role_id = userModel.rolesId,
-            //    email = userModel.Email,
-            //    email_constraint = userModel.Email,
-            //    email_verified = false,
-            //    enabled = true,
-            //    federation_link = "",
-            //    first_name = userModel.firstName,
-            //    last_name = userModel.lastName,
-            //    realm_id = userModel.realmName,
-            //    username = userModel.username,
-            //    clientid = userModel.clientid,
-            //    isclientadmin = false
-
-            //};
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                param.Add(_baseRepository.PrepareCommand("@p_registration_id", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.registrationid));
-                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.district));
-                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
-                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
-                param.Add(_baseRepository.PrepareCommand("@p_farmer_detail", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.farmerdetailid));
-                param.Add(_baseRepository.PrepareCommand("@p_responsible_manager", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanager));
-                param.Add(_baseRepository.PrepareCommand("@p_responsible_manager_mobile", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanagermobile));
-                param.Add(_baseRepository.PrepareCommand("@p_cbo_mobile_number", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbomobile));
-
-                resultList = _resultListDI.InsertUpdateResult("cbo.fninsertcboregistrationdata", param);
-
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-                return resultList;
-            }
-            return resultList;
-        }
+        }        
         #endregion
         #region Proposal Submission Checklist
         public Result<string> GetProposalSubmissionChecklistMasterData(ProposalSubmissionChecklistMasterModel obj)
@@ -1016,6 +846,131 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO Format One Data
+        public Result<string> GetCBOFormatOneData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboformatonedata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO Format Two Data
+        public Result<string> GetCBOFormatTwoData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboformattwodata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO Format Two Data
+        public Result<string> GetCBOFormatFourData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboformatfourdata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Insert & Get CBO Format THREE Data
+        public Result<DataTable> InsertCBOFormat3Details(CBOFormat3Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_cbouniquecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
+                param.Add(_baseRepository.PrepareCommand("@p_cbomastertypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOMasterTypeId));
+                param.Add(_baseRepository.PrepareCommand("@p_f3detailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.F3DetailId == null ? 0 : obj.F3DetailId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_f3problemandchallenges", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.F3ProblemANDChallenges));
+                param.Add(_baseRepository.PrepareCommand("@p_f3marketresearchgrant", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.F3MarketResearchGrant));
+                param.Add(_baseRepository.PrepareCommand("@p_f3percentagepricerealization", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.F3PercentagePriceRealization));
+                param.Add(_baseRepository.PrepareCommand("@p_f3providedinfostatus", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.F3ProvidedInfoStatus));
+
+                if (obj.F3ProposedNewMarketPlan != null)
+                {
+                    var ProposedMarketPlanData = JsonConvert.SerializeObject(obj.F3ProposedNewMarketPlan);
+                    param.Add(_baseRepository.PrepareCommand("@p_f3proposednewmarketplan", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ProposedMarketPlanData));
+                }
+
+                resultList = _resultListDI.InsertUpdateResult("CBO.fninsertcboformat3data", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        
+        public Result<string> GetCBOFormatThreeData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboformatthreedata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO User Form Master Data
+        public Result<string> GetCBOUserFormMasterData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO Registration Primary Saction Data
+        public Result<string> GetCBORegistrationPrimarySactionData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "b6f99da2-524e-4bab-ac78-210966764a9e")); //obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "CBO125")); //obj.CBOUniqueCode
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationprimarysactiondata", param);
             return resultList;
         }
         #endregion

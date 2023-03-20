@@ -20,6 +20,7 @@ namespace Microsoft.Extensions.DependencyInjection
         public static IServiceCollection AddCBOIServiceCollection(this IServiceCollection services, IConfiguration config)
         {
             services.AddTransient<ICBOAPIList, ICBOAPIListServices>();
+            services.AddTransient<ICBOregistration, CBOregistrationService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();
