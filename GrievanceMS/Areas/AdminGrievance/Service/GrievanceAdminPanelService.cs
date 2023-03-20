@@ -230,7 +230,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                             RoleName = Constant.RoleNames.PIUAppellate;
                         else if (obj.LevelId == 3)
                             RoleName = Constant.RoleNames.RIUAppellate;
-                        else if (obj.LevelId == 3)
+                        else if (obj.LevelId == 2)
                             RoleName = Constant.RoleNames.DIUAppellate;
                     }
                     else
