@@ -62,5 +62,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormat3Details(CBOFormat3Model obj);
         Result<string> GetCBOFormatThreeData(CBOAPIModel obj);
         Result<string> GetCBOUserFormMasterData(CBOAPIModel obj);
+        Result<string> GetCBORegistrationPrimarySactionData(CBOAPIModel obj);
     }
 }
