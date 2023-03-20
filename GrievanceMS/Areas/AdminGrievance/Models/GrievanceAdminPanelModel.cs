@@ -7,7 +7,33 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
 {
     public class GrievanceAdminPanelModel
     {
-        
+        public int srno { get; set; }
+        public int id { get; set; }
+        public string grievancecode { get; set; }
+        public string name { get; set; }
+        public string districtname { get; set; }
+        public string isresidencemh { get; set; }
+        public string grievanceraiseddate { get; set; }
+        public string mode { get; set; }
+        public string grievancecloseddate { get; set; }
+        public int? levelid { get; set; }
+        public int? districtid { get; set; }
+        public string grievancestagelevel { get; set; }
+        public string grievancenature { get; set; }
+        public string naturename { get; set; }
+        public string grievancedescription { get; set; }
+        public string assigntoofficer { get; set; }
+        public string actiontaken { get; set; }
+        public string actiontakendate { get; set; }
+        public int statusid { get; set; }
+        public string statuscode { get; set; }
+        public string statusname { get; set; }
+        public bool? isassigntoyou { get; set; }
+        public bool? allowtoaction { get; set; }
+        public bool? isreplayed { get; set; }
+        public bool? reopned { get; set; }
+        public string currentdigoffcer { get; set; }
+        public string processflow { get; set; }
     }
 
     public class GrievanceHistoryModel
