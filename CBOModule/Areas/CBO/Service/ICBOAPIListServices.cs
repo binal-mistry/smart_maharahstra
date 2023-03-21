@@ -967,8 +967,22 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "b6f99da2-524e-4bab-ac78-210966764a9e")); //obj.UserId));
-            param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "CBO125")); //obj.CBOUniqueCode
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId)); 
+            param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUniqueCode));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationprimarysactiondata", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Get CBO Status screen
+        public Result<string> GetCBOStatusData(CBOAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationprimarysactiondata", param);
             return resultList;

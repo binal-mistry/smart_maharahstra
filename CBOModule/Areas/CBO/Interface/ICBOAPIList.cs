@@ -63,5 +63,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOFormatThreeData(CBOAPIModel obj);
         Result<string> GetCBOUserFormMasterData(CBOAPIModel obj);
         Result<string> GetCBORegistrationPrimarySactionData(CBOAPIModel obj);
+        Result<string> GetCBOStatusData(CBOAPIModel obj);
     }
 }
