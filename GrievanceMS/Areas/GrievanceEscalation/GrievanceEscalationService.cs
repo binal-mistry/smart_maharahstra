@@ -29,10 +29,9 @@ namespace GrievanceMS.Areas.GrievanceEscalation
         System.Timers.Timer lowTimer;
         double lowProcessTime = 1;
         public int startPoint = 0;
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
-        //int lowId, criticalId, securityId, majorId, minorId = 0;
 
-        //EscalationService objProcessing = new EscalationService();
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
         private readonly EscalationService _EscalationService;
         private readonly INpgRepository _baseRepository;

@@ -37,8 +37,10 @@ namespace GrievanceMS.Areas.Shared
         private readonly IBaseRepository baseRepository = new BaseRepository();
         ICustomLogger _customLogger;
         string page = "All Dropdown API";
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly IResultListDI _resultListDI;
+
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=masterms";
 
         public AllDropdownAPIController(ICustomLogger customLogger, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings, IEnumerable<IResultListDI> resultList)
         {
