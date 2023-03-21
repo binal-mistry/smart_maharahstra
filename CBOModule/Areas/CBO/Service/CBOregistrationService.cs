@@ -264,7 +264,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #region CBO DIU Dashboard
-        public Result<string> GetCBORegistreredUserDetail()
+        public Result<string> GetCBORegisteredUserDetail()
         {
             var param = new List<NpgsqlParameter>();
 

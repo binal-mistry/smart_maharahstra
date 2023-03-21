@@ -469,4 +469,22 @@ namespace CBOModule.Areas.CBO.Models
         public string MarketName { get; set; }
         public string Address { get; set; }
     }
+    public class ScrutinyActivityChecklistModel
+    {
+        public int id { get; set; }
+        public bool ischecklistselected { get; set; }
+        public int proposalSubmissionChecklistMasterId { get; set; }
+        public string userId { get; set; }
+        public string createdBy { get; set; }
+        public string createdOn { get; set; }
+        public string selectedchecklistids { get; set; }
+        public List<CheckListModel> CheckListModel { get; set; }
+
+    }
+    public class CheckListModel
+    {
+        public int checklistid { get; set; }
+        public bool isactive { get; set; }
+        public string detail { get; set; }
+    }
 }
