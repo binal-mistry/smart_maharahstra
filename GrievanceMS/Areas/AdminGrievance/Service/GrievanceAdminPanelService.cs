@@ -38,7 +38,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, 
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList,
             IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
@@ -128,7 +128,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             return resultList;
         }
-        
+
         public Result<string> GetAssignedGrievanceCount(CommonGetListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -180,7 +180,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     GrievanceHistoryTbl = resultList1.Data;
 
                     param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
-                    
+
                     resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
 
                     var data = JsonConvert.DeserializeObject<List<GrievanceHistoryModel>>(resultList.Data);
@@ -236,7 +236,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     escalatedlevelofficer = escResult?.name ?? "N/A",
                                     escalatedoffname = dr.escalatedlevelofficer,
                                  }).ToList();
-                    
+
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
                 }
@@ -263,10 +263,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             var requestUrl = "";
             try
             {
-                if(obj.StatusId == 3)
+                if (obj.StatusId == 3)
                 {
                     // Status =  3 is Forwarding
-                    if(obj.isReopened)
+                    if (obj.isReopened)
                     {
                         if (obj.LevelId == 1)
                             RoleName = Constant.RoleNames.RIUAppellate;
@@ -284,9 +284,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         else if (obj.LevelId == 3)
                             RoleName = Constant.RoleNames.PCMURedressal;
                     }
-                    
-                } 
-                else if(obj.StatusId == 4)
+
+                }
+                else if (obj.StatusId == 4)
                 {
                     // Status =  4 is Reverting
                     if (obj.isReopened)
@@ -307,7 +307,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         else if (obj.LevelId == 2)
                             RoleName = Constant.RoleNames.DIURedressal;
                     }
-                    
+
                 }
                 else if (obj.StatusId == 5)
                 {
@@ -335,7 +335,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                             RoleName = Constant.RoleNames.PCMURedressal;
                     }
                 }
-                else if(obj.StatusId == 6 || obj.StatusId == 2)
+                else if (obj.StatusId == 6 || obj.StatusId == 2)
                 {
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
@@ -393,8 +393,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     }
 
                 }
-                
-                if(obj.StatusId != 6 && obj.StatusId != 2)
+
+                if (obj.StatusId != 6 && obj.StatusId != 2)
                 {
                     authToken = GenerateProductAdminToken();
 
@@ -442,7 +442,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
 
-                                if(resultList.Data.Rows.Count > 0)
+                                if (resultList.Data.Rows.Count > 0)
                                 {
                                     var param2 = new List<NpgsqlParameter>();
                                     var resultList2 = new Result<DataTable>();
@@ -478,14 +478,14 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                         {
                                             var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
                                         }
-                                        
+
                                         var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                         var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                         resultList.Data.Rows[0]["username"] = usernames;
                                         var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
-                                } 
+                                }
                             }
                         }
                     }
@@ -565,7 +565,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Grievance Initiation Date</th><th>Authority Name</th><th>Level</th></tr>" +
                     "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["createdon"] + "</td><td>" + data.Rows[0]["authorityname"] + "</td><td>" + data.Rows[0]["levelname"] + "</td></tr></table>";
             }
-            else if(GrievanceStatusId == 3)
+            else if (GrievanceStatusId == 3)
             {
                 //When Grievance is Forwarded
                 EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Forwarded to Next " + data.Rows[0]["levelname"] + " level ";

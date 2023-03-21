@@ -1,5 +1,7 @@
 ﻿using GrievanceMS.Areas.AdminGrievance.Interface;
 using GrievanceMS.Areas.AdminGrievance.Service;
+using GrievanceMS.Areas.GrievanceDetailMaster.Interface;
+using GrievanceMS.Areas.GrievanceDetailMaster.Service;
 using GrievanceMS.Areas.GrievanceEscalation;
 using GrievanceMS.Areas.GrievanceLodge.Interface;
 using GrievanceMS.Areas.GrievanceLodge.Service;
@@ -33,6 +35,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<ILodgeGrievanceStatus, GrievanceStatusService>();
             services.AddTransient<IGrievanceAppeal, GrievanceAppealService>();
             services.AddTransient<IGrievanceReport, GrievanceReportService>();
+            services.AddTransient<IGrievanceDetailMaster, GrievanceDetailMasterService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();
