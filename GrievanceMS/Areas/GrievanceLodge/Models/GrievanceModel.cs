@@ -17,10 +17,10 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public string CorrespondenceAddress { get; set; }
             public string MobileNo { get; set; }
             public string EmailId { get; set; }
-            public int StateId { get; set; }
-            public int DistrictId { get; set; }
-            public int TalukaId { get; set; }
-            public int VillageId { get; set; }
+            public int? StateId { get; set; }
+            public int? DistrictId { get; set; }
+            public int? TalukaId { get; set; }
+            public int? VillageId { get; set; }
             public string PinCode { get; set; }
             public bool isResidenceMH { get; set; }
             public string GrievanceNature { get; set; }

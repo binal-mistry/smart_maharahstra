@@ -134,7 +134,9 @@ namespace CBOModule
             Constant.siteConfiguration.AVLSServiceUrl = Configuration["SiteConfiguration:AVLSServiceUrl"];
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
-            Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
+            Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["AppSettings:UserManagementAPIUrl"];
+            Constant.siteConfiguration.IS_Connection = Configuration["SiteConfiguration:IS_Connection"];
+            //Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
 
             #region Set IDMConfiguration
             Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
