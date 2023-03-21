@@ -75,13 +75,13 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #region CBO DIU Dashboard
-        [HttpGet, Route("GetCBORegistreredUserDetail")]
-        public IActionResult GetCBORegistreredUserDetail()
+        [HttpGet, Route("GetCBORegisteredUserDetail")]
+        public IActionResult GetCBORegisteredUserDetail()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOregistration.GetCBORegistreredUserDetail();
+                var resultList = _ICBOregistration.GetCBORegisteredUserDetail();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
