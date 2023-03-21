@@ -112,7 +112,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      reopned = dr.reopned,
                                      currentdigoffcer = dr.currentdigoffcer,
                                      currentdigoffcername = gauResult?.name ?? "",
-                                     processflow = dr.processflow
+                                     processflow = dr.processflow,
+                                     lastaddedremarks = dr.lastaddedremarks
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
@@ -193,6 +194,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  from fumResult in fum.DefaultIfEmpty()
                                  join RUM in Userdata on dr.revertuserid equals RUM.id into rum
                                  from rumResult in rum.DefaultIfEmpty()
+                                 join TRNS in Userdata on dr.transferuserid equals TRNS.id into trns
+                                 from trnsResult in trns.DefaultIfEmpty()
                                  join AUM in Userdata on dr.assigntoofficer equals AUM.id into aum
                                  from aumResult in aum.DefaultIfEmpty()
                                  join EUM in Userdata on dr.escalatedlevelofficer equals EUM.id into eum
@@ -227,6 +230,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
                                     revertedtolevel = dr.revertedtolevel,
                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
+                                    transferredtodistrict = dr.transferredtodistrict,
+                                    transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
                                     escalatedlevelofficer = escResult?.name ?? "N/A",
                                     escalatedoffname = dr.escalatedlevelofficer,
