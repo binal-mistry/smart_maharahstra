@@ -32,7 +32,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
@@ -54,6 +55,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+            var resultList1 = new Result<DataTable>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -62,6 +64,60 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
 
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceDetailList", param);
+
+                if (!string.IsNullOrEmpty(resultList.Data))
+                {
+                    var param2 = new List<NpgsqlParameter>();
+                    var resultList2 = new Result<string>();
+
+                    var GrievanceHistoryTbl = new DataTable();
+                    var UserDetails = new DataTable();
+                    GrievanceHistoryTbl = resultList1.Data;
+
+                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                    resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
+
+                    var data = JsonConvert.DeserializeObject<List<GrievanceAdminPanelModel>>(resultList.Data);
+                    var Userdata = JsonConvert.DeserializeObject<List<UserDetailModel>>(resultList2.Data);
+
+                    var query = (from dr in data
+                                 join UM in Userdata on dr.currentdigoffcer equals UM.id into gau
+                                 from gauResult in gau.DefaultIfEmpty()
+                                 select new
+                                 {
+                                     srno = dr.srno,
+                                     id = dr.id,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     districtname = dr.districtname,
+                                     isresidencemh = dr.isresidencemh,
+                                     grievanceraiseddate = dr.grievanceraiseddate,
+                                     mode = dr.mode,
+                                     grievancecloseddate = dr.grievancecloseddate,
+                                     levelid = dr.levelid,
+                                     districtid = dr.districtid,
+                                     grievancenature = dr.grievancenature,
+                                     grievancestagelevel = dr.grievancestagelevel,
+                                     naturename = dr.naturename,
+                                     grievancedescription = dr.grievancedescription,
+                                     assigntoofficer = dr.assigntoofficer,
+                                     actiontaken = dr.actiontaken,
+                                     actiontakendate = dr.actiontakendate,
+                                     statusid = dr.statusid,
+                                     statuscode = dr.statuscode,
+                                     statusname = dr.statusname,
+                                     isassigntoyou = dr.isassigntoyou,
+                                     allowtoaction = dr.allowtoaction,
+                                     isreplayed = dr.isreplayed,
+                                     reopned = dr.reopned,
+                                     currentdigoffcer = dr.currentdigoffcer,
+                                     currentdigoffcername = gauResult?.name ?? "",
+                                     processflow = dr.processflow
+                                 }).ToList();
+
+                    var fd = JsonConvert.SerializeObject(query);
+                    resultList.Data = fd;
+                }
             }
             catch (Exception ex)
             {
@@ -134,11 +190,13 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  join UM1 in Userdata on dr.createdby equals UM1.id into cb
                                  from cbResult in cb.DefaultIfEmpty()
                                  join FUM in Userdata on dr.forwardeduserid equals FUM.id into fum
-                                 from fumResult in cb.DefaultIfEmpty()
+                                 from fumResult in fum.DefaultIfEmpty()
                                  join RUM in Userdata on dr.revertuserid equals RUM.id into rum
-                                 from rumResult in cb.DefaultIfEmpty()
-                                 join AUM in Userdata on dr.sssigntoofficer equals AUM.id into aum
-                                 from aumResult in cb.DefaultIfEmpty()
+                                 from rumResult in rum.DefaultIfEmpty()
+                                 join AUM in Userdata on dr.assigntoofficer equals AUM.id into aum
+                                 from aumResult in aum.DefaultIfEmpty()
+                                 join EUM in Userdata on dr.escalatedlevelofficer equals EUM.id into eum
+                                 from escResult in eum.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
                                 {
                                     grievancedetailid = dr.grievancedetailid,
@@ -167,9 +225,11 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                     designatedofficer = gauResult?.name ?? cbResult?.name,
                                     forwardedtolevel = dr.forwardedtolevel,
                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
-                                     revertedtolevel = dr.revertedtolevel,
+                                    revertedtolevel = dr.revertedtolevel,
                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
-                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A"
+                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
+                                    escalatedlevelofficer = escResult?.name ?? "N/A",
+                                    escalatedoffname = dr.escalatedlevelofficer,
                                  }).ToList();
                     
                     var fd = JsonConvert.SerializeObject(query);
@@ -230,7 +290,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                             RoleName = Constant.RoleNames.PIUAppellate;
                         else if (obj.LevelId == 3)
                             RoleName = Constant.RoleNames.RIUAppellate;
-                        else if (obj.LevelId == 3)
+                        else if (obj.LevelId == 2)
                             RoleName = Constant.RoleNames.DIUAppellate;
                     }
                     else
