@@ -32,12 +32,13 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, 
+        public GrievanceAdminPanelService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList,
             IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
@@ -54,6 +55,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+            var resultList1 = new Result<DataTable>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -62,6 +64,61 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
 
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceDetailList", param);
+
+                if (!string.IsNullOrEmpty(resultList.Data))
+                {
+                    var param2 = new List<NpgsqlParameter>();
+                    var resultList2 = new Result<string>();
+
+                    var GrievanceHistoryTbl = new DataTable();
+                    var UserDetails = new DataTable();
+                    GrievanceHistoryTbl = resultList1.Data;
+
+                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                    resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
+
+                    var data = JsonConvert.DeserializeObject<List<GrievanceAdminPanelModel>>(resultList.Data);
+                    var Userdata = JsonConvert.DeserializeObject<List<UserDetailModel>>(resultList2.Data);
+
+                    var query = (from dr in data
+                                 join UM in Userdata on dr.currentdigoffcer equals UM.id into gau
+                                 from gauResult in gau.DefaultIfEmpty()
+                                 select new
+                                 {
+                                     srno = dr.srno,
+                                     id = dr.id,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     districtname = dr.districtname,
+                                     isresidencemh = dr.isresidencemh,
+                                     grievanceraiseddate = dr.grievanceraiseddate,
+                                     mode = dr.mode,
+                                     grievancecloseddate = dr.grievancecloseddate,
+                                     levelid = dr.levelid,
+                                     districtid = dr.districtid,
+                                     grievancenature = dr.grievancenature,
+                                     grievancestagelevel = dr.grievancestagelevel,
+                                     naturename = dr.naturename,
+                                     grievancedescription = dr.grievancedescription,
+                                     assigntoofficer = dr.assigntoofficer,
+                                     actiontaken = dr.actiontaken,
+                                     actiontakendate = dr.actiontakendate,
+                                     statusid = dr.statusid,
+                                     statuscode = dr.statuscode,
+                                     statusname = dr.statusname,
+                                     isassigntoyou = dr.isassigntoyou,
+                                     allowtoaction = dr.allowtoaction,
+                                     isreplayed = dr.isreplayed,
+                                     reopned = dr.reopned,
+                                     currentdigoffcer = dr.currentdigoffcer,
+                                     currentdigoffcername = gauResult?.name ?? "",
+                                     processflow = dr.processflow,
+                                     lastaddedremarks = dr.lastaddedremarks
+                                 }).ToList();
+
+                    var fd = JsonConvert.SerializeObject(query);
+                    resultList.Data = fd;
+                }
             }
             catch (Exception ex)
             {
@@ -71,7 +128,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             }
             return resultList;
         }
-        
+
         public Result<string> GetAssignedGrievanceCount(CommonGetListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -123,7 +180,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     GrievanceHistoryTbl = resultList1.Data;
 
                     param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
-                    
+
                     resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
 
                     var data = JsonConvert.DeserializeObject<List<GrievanceHistoryModel>>(resultList.Data);
@@ -134,44 +191,52 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  join UM1 in Userdata on dr.createdby equals UM1.id into cb
                                  from cbResult in cb.DefaultIfEmpty()
                                  join FUM in Userdata on dr.forwardeduserid equals FUM.id into fum
-                                 from fumResult in cb.DefaultIfEmpty()
+                                 from fumResult in fum.DefaultIfEmpty()
                                  join RUM in Userdata on dr.revertuserid equals RUM.id into rum
-                                 from rumResult in cb.DefaultIfEmpty()
-                                 join AUM in Userdata on dr.sssigntoofficer equals AUM.id into aum
-                                 from aumResult in cb.DefaultIfEmpty()
+                                 from rumResult in rum.DefaultIfEmpty()
+                                 join TRNS in Userdata on dr.transferuserid equals TRNS.id into trns
+                                 from trnsResult in trns.DefaultIfEmpty()
+                                 join AUM in Userdata on dr.assigntoofficer equals AUM.id into aum
+                                 from aumResult in aum.DefaultIfEmpty()
+                                 join EUM in Userdata on dr.escalatedlevelofficer equals EUM.id into eum
+                                 from escResult in eum.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
-                                {
-                                    grievancedetailid = dr.grievancedetailid,
-                                    grievanceid = dr.grievanceid,
-                                    grievancecode = dr.grievancecode,
-                                    name = dr.name,
-                                    address = dr.address,
-                                    districtname = dr.districtname,
-                                    talukaname = dr.talukaname,
-                                    villagename = dr.villagename,
-                                    pincode = dr.pincode,
-                                    correspondenceaddress = dr.correspondenceaddress,
-                                    emailid = dr.emailid,
-                                    mobileno = dr.mobileno,
-                                    raiseduserattachment = dr.raiseduserattachment,
-                                    naturename = dr.naturename,
-                                    mode = dr.mode,
-                                    grievancedescription = dr.grievancedescription,
-                                    createdon = dr.createdon,
-                                    levelid = dr.levelid,
-                                    levelname = dr.levelname,
-                                    escalatedlevel = dr.escalatedlevel,
-                                    statusname = dr.statusname,
-                                    remarks = dr.remarks,
-                                    attachment = dr.attachment,
-                                    designatedofficer = gauResult?.name ?? cbResult?.name,
-                                    forwardedtolevel = dr.forwardedtolevel,
-                                    forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
+                                 {
+                                     grievancedetailid = dr.grievancedetailid,
+                                     grievanceid = dr.grievanceid,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     address = dr.address,
+                                     districtname = dr.districtname,
+                                     talukaname = dr.talukaname,
+                                     villagename = dr.villagename,
+                                     pincode = dr.pincode,
+                                     correspondenceaddress = dr.correspondenceaddress,
+                                     emailid = dr.emailid,
+                                     mobileno = dr.mobileno,
+                                     raiseduserattachment = dr.raiseduserattachment,
+                                     naturename = dr.naturename,
+                                     mode = dr.mode,
+                                     grievancedescription = dr.grievancedescription,
+                                     createdon = dr.createdon,
+                                     levelid = dr.levelid,
+                                     levelname = dr.levelname,
+                                     escalatedlevel = dr.escalatedlevel,
+                                     statusname = dr.statusname,
+                                     remarks = dr.remarks,
+                                     attachment = dr.attachment,
+                                     designatedofficer = gauResult?.name ?? cbResult?.name,
+                                     forwardedtolevel = dr.forwardedtolevel,
+                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
                                      revertedtolevel = dr.revertedtolevel,
-                                    revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
-                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A"
+                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
+                                     transferredtodistrict = dr.transferredtodistrict,
+                                     transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
+                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
+                                     escalatedlevelofficer = escResult?.name ?? "N/A",
+                                     escalatedoffname = dr.escalatedlevelofficer,
                                  }).ToList();
-                    
+
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
                 }
@@ -198,10 +263,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             var requestUrl = "";
             try
             {
-                if(obj.StatusId == 3)
+                if (obj.StatusId == 3)
                 {
                     // Status =  3 is Forwarding
-                    if(obj.isReopened)
+                    if (obj.isReopened)
                     {
                         if (obj.LevelId == 1)
                             RoleName = Constant.RoleNames.RIUAppellate;
@@ -219,9 +284,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         else if (obj.LevelId == 3)
                             RoleName = Constant.RoleNames.PCMURedressal;
                     }
-                    
-                } 
-                else if(obj.StatusId == 4)
+
+                }
+                else if (obj.StatusId == 4)
                 {
                     // Status =  4 is Reverting
                     if (obj.isReopened)
@@ -242,7 +307,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         else if (obj.LevelId == 2)
                             RoleName = Constant.RoleNames.DIURedressal;
                     }
-                    
+
                 }
                 else if (obj.StatusId == 5)
                 {
@@ -270,7 +335,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                             RoleName = Constant.RoleNames.PCMURedressal;
                     }
                 }
-                else if(obj.StatusId == 6 || obj.StatusId == 2)
+                else if (obj.StatusId == 6 || obj.StatusId == 2)
                 {
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
@@ -328,8 +393,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     }
 
                 }
-                
-                if(obj.StatusId != 6 && obj.StatusId != 2)
+
+                if (obj.StatusId != 6 && obj.StatusId != 2)
                 {
                     authToken = GenerateProductAdminToken();
 
@@ -377,7 +442,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
 
-                                if(resultList.Data.Rows.Count > 0)
+                                if (resultList.Data.Rows.Count > 0)
                                 {
                                     var param2 = new List<NpgsqlParameter>();
                                     var resultList2 = new Result<DataTable>();
@@ -413,14 +478,14 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                         {
                                             var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
                                         }
-                                        
+
                                         var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                         var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                         resultList.Data.Rows[0]["username"] = usernames;
                                         var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
-                                } 
+                                }
                             }
                         }
                     }
@@ -500,7 +565,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                 EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Grievance Initiation Date</th><th>Authority Name</th><th>Level</th></tr>" +
                     "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["createdon"] + "</td><td>" + data.Rows[0]["authorityname"] + "</td><td>" + data.Rows[0]["levelname"] + "</td></tr></table>";
             }
-            else if(GrievanceStatusId == 3)
+            else if (GrievanceStatusId == 3)
             {
                 //When Grievance is Forwarded
                 EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Forwarded to Next " + data.Rows[0]["levelname"] + " level ";
