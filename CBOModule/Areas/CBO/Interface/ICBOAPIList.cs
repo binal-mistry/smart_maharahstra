@@ -62,5 +62,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormat3Details(CBOFormat3Model obj);
         Result<string> GetCBOFormatThreeData(CBOAPIModel obj);
         Result<string> GetCBOUserFormMasterData(CBOAPIModel obj);
+
+        #region Scrutiny view activity checklist
+        Result<string> GetScrutinyActivityChecklistMasterData(ScrutinyActivityChecklistModel obj);
+        Result<string> GetScrutinyActivityScreeningData();
+        Result<DataTable> InsertScrutinyActivityChecklist(ScrutinyActivityChecklistModel obj);
+
+        #endregion
     }
 }

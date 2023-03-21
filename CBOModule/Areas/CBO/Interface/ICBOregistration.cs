@@ -13,7 +13,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> CreateCBOregistration(CBORegistrationModel obj);
         #region CBO DIU Dashboard
-        Result<string> GetCBORegistreredUserDetail();
+        Result<string> GetCBORegisteredUserDetail();
 
         #endregion
     }
