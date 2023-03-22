@@ -1061,7 +1061,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
-            var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationprimarysactiondata", param);
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbostatusdata", param);
             return resultList;
         }
         #endregion
