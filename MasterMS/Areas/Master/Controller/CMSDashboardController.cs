@@ -2065,14 +2065,14 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
-        [HttpGet, Route("FetchTenderCBODistrictMaster")]
-        public IActionResult FetchTenderCBODistrictMaster()
+        [HttpPost, Route("FetchTenderCBODistrictMaster")]
+        public IActionResult FetchTenderCBODistrictMaster(TenderMasterModel obj)
         {
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICMSDashboard.FetchTenderCBODistrictMaster();
+                var resultList = _ICMSDashboard.FetchTenderCBODistrictMaster(obj);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
