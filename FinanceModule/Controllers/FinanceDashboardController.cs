@@ -101,9 +101,12 @@ namespace FinanceModule.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshTokens = Request.Headers["refreshToken"].ToString();
             try
             {
-                var resultList = _IFinanceDashboard.GetAccountingCenterList(obj);
+                var resultList = _IFinanceDashboard.GetAccountingCenterList(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

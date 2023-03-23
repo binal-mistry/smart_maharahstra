@@ -1,18 +1,24 @@
 ﻿using FinanceModule.Interface;
 using FinanceModule.Models;
+using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
+using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
 
 namespace FinanceModule.Service
 {
@@ -119,10 +125,11 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<DataTable> GetAccountingCenterList(FinanceDashboardModel obj)
+        public Result<DataTable> GetAccountingCenterList(FinanceDashboardModel obj, string authToken)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            //string v_AssignUsers = "";
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
@@ -132,7 +139,8 @@ namespace FinanceModule.Service
                 obj.ImplementingUnit == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.ImplementingUnit == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.ImplementingUnit == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
             {
                 obj.ImplementingUnit = "Other PIU";
-                //RoleName = "DIU-Accountant";
+                //var RoleName = "DIU-Accountant";
+                //v_AssignUsers = GetUserList(RoleName, authToken);
             }
 
             try
@@ -153,6 +161,80 @@ namespace FinanceModule.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+
+        string GetUserList(string RoleName, string authToken)
+        {
+            string v_AssignUsers = "";
+
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+            authToken = GenerateProductAdminToken();
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
+
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
+
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+                        var menus = Conversion.ConvertJSonToObject<List<UserMenuModelIDAM>>(apiResponse).ToList();
+
+                        var properties = new List<string>();
+                        for (int i = 0; i < menus.Count; i++)
+                        {
+                            properties.Add(menus[i].id);
+                        }
+                        v_AssignUsers = string.Join(",", properties);
+                    }
+                }
+            }
+            return v_AssignUsers;
+        }
+
+        string GenerateProductAdminToken()
+        {
+            var jString = "";
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            using (System.Net.Http.HttpClient client = new System.Net.Http.HttpClient())
+            {
+                try
+                {
+                    byte[] passwordbytes = Convert.FromBase64String(Constant.IDAMConfigurationConfig.password);
+                    string password = Encoding.UTF8.GetString(passwordbytes);
+                    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
+                    keyCloakLoginModel.realm_id = Convert.ToString(Constant.IDAMConfigurationConfig.MasterRealmId);
+                    keyCloakLoginModel.client_id = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientid);
+                    keyCloakLoginModel.client_secret = Convert.ToString(Constant.IDAMConfigurationConfig.idmproductclientsecret);
+                    keyCloakLoginModel.username = Convert.ToString(Constant.IDAMConfigurationConfig.idmusername);
+                    keyCloakLoginModel.password = password;
+                    keyCloakLoginModel.grant_type = "password";
+                    var httpContentGenerateAccess = new StringContent(JsonConvert.SerializeObject(keyCloakLoginModel), Encoding.UTF8, "application/json");
+                    var loginresponse = client.PostAsync(_baseUrl + "api/Token/GenerateAccess", httpContentGenerateAccess).Result;
+                    if (loginresponse.IsSuccessStatusCode)
+                    {
+                        var contents = loginresponse.Content.ReadAsStringAsync().Result;
+                        KeyCloakLoginResponseModel responseToken = JsonConvert.DeserializeObject<KeyCloakLoginResponseModel>(contents);
+                        token = responseToken.accessToken;
+                        refresh_token = responseToken.refreshToken;
+                        return responseToken.accessToken;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                }
+
+            }
+            return null;
         }
     }
 }

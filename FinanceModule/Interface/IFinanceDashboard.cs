@@ -13,6 +13,6 @@ namespace FinanceModule.Interface
         Result<DataTable> GetCategoryWiseData(FinanceDashboardModel obj);
         Result<DataTable> GetCategoryWiseData_BarChart(FinanceDashboardModel obj);
         Result<DataTable> GetComponentWiseData_HoriBarChart(FinanceDashboardModel obj);
-        Result<DataTable> GetAccountingCenterList(FinanceDashboardModel obj);
+        Result<DataTable> GetAccountingCenterList(FinanceDashboardModel obj, string authToken);
     }
 }
