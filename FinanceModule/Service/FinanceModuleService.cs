@@ -118,10 +118,10 @@ namespace FinanceModule.Service
                 //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Month));
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
 
-                if(obj.OrgId != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+                if (!string.IsNullOrEmpty(obj.OrgId_New))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhyFinAchievementsForm_YearlyReport", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhyFinAchievementsForm_YearlyReport_V1", param);
             }
             catch (Exception ex)
             {
