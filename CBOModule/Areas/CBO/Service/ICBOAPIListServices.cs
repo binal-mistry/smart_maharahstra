@@ -1024,6 +1024,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
                 param.Add(_baseRepository.PrepareCommand("@datajson_scrutinyactivitychecklistdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,JsonConvert.SerializeObject(obj.CheckListModel)));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+                param.Add(_baseRepository.PrepareCommand("@p_screenid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetscrunityactivitychecklistmasterdata", param);
                 return resultList;
