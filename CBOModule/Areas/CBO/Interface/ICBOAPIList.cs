@@ -71,5 +71,10 @@ namespace CBOModule.Areas.CBO.Interface
 
         #endregion
         Result<string> GetCBOStatusData(CBOAPIModel obj);
+
+        #region CBO Forward, Revert and Reject
+        Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
+        Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj);
+        #endregion
     }
 }
