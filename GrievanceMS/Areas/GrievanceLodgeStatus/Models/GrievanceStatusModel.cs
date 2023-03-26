@@ -26,5 +26,6 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus.Models
         public string attachement { get; set; }
         public string attachementname { get; set; }
         public string remarksbyauthority { get; set; }
+        public bool isreopen { get; set; }
     }
 }

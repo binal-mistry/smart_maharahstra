@@ -48,7 +48,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_phoneno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.contactno));
-                param.Add(_baseRepository.PrepareCommand("@p_grievancecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancecode));
+                if(!string.IsNullOrEmpty(obj.grievancecode))
+                    param.Add(_baseRepository.PrepareCommand("@p_grievancecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancecode));
 
                 GetGrievanceData = _resultListDI.SelectResult("Grievance.FnGetUserWiseGrievanceStatus", param);
                 if (!string.IsNullOrEmpty(GetGrievanceData.Data))
