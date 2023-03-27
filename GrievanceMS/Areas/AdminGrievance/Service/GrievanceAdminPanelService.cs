@@ -113,7 +113,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      currentdigoffcer = dr.currentdigoffcer,
                                      currentdigoffcername = gauResult?.name ?? "",
                                      processflow = dr.processflow,
-                                     lastaddedremarks = dr.lastaddedremarks
+                                     lastaddedremarks = dr.lastaddedremarks,
+                                     rolename = gauResult?.rolename ?? ""
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);

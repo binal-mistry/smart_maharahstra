@@ -93,7 +93,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                                      designatedofficer = dumResult?.name ?? "",
                                      attachement = dr.attachement,
                                      attachementname = dr.attachementname,
-                                     remarksbyauthority = dr.remarksbyauthority
+                                     remarksbyauthority = dr.remarksbyauthority,
+                                     isreopen = dr.isreopen
                                  }).ToList();
 
                     var fd = Conversion.ToDataTable(query);
