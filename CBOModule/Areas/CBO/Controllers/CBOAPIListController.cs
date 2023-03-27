@@ -1127,6 +1127,95 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+        #region Scrutiny view activity checklist
+        [HttpPost, Route("GetScrutinyActivityChecklistMasterData")]
+        public IActionResult GetScrutinyActivityChecklistMasterData(ScrutinyActivityChecklistModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetScrutinyActivityChecklistMasterData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpGet, Route("GetScrutinyActivityScreeningData")]
+        public IActionResult GetScrutinyActivityScreeningData()
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetScrutinyActivityScreeningData();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+               // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
+         [HttpPost, Route("InsertScrutinyActivityChecklist")]
+        public IActionResult InsertScrutinyActivityChecklist(ScrutinyActivityChecklistModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertScrutinyActivityChecklist(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Get CBO Status screen
+        public IActionResult GetCBOStatusData(CBOAPIModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOStatusData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
     }
 
 }

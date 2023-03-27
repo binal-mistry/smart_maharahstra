@@ -34,6 +34,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public bool? reopned { get; set; }
         public string currentdigoffcer { get; set; }
         public string processflow { get; set; }
+        public string lastaddedremarks { get; set; }
     }
 
     public class GrievanceHistoryModel
@@ -61,8 +62,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string designatedofficer { get; set; }
         public string assigntoofficer { get; set; }
         public string forwardedtolevel { get; set; }
+        public string transferredtodistrict { get; set; }
         public string revertedtolevel { get; set; }
         public string forwardedtoofficer { get; set; }
+        public string transfertoofficer { get; set; }
         public string revertedtoofficer { get; set; }
         public string escalatedlevel { get; set; }
         public string escalatedlevelofficer { get; set; }
@@ -74,6 +77,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string attachment { get; set; }
         public string forwardeduserid { get; set; }
         public string revertuserid { get; set; }
+        public string transferuserid { get; set; }
         public string sssigntoofficer { get; set; }
     }
 
@@ -82,5 +86,6 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string id { get; set; }
         public string email { get; set; }
         public string name { get; set; }
+        public string rolename { get; set; }
     }
 }

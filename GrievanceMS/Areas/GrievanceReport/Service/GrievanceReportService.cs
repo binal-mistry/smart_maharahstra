@@ -1,4 +1,5 @@
-﻿using GrievanceMS.Areas.GrievanceReport.Interface;
+﻿using GrievanceMS.Areas.AdminGrievance.Models;
+using GrievanceMS.Areas.GrievanceReport.Interface;
 using GrievanceMS.Areas.GrievanceReport.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
@@ -48,6 +49,61 @@ namespace GrievanceMS.Areas.GrievanceReport.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
                 resultList = _resultListDI.SelectResult("Grievance.FnGetGrievanceReportData", param);
+
+                if (!string.IsNullOrEmpty(resultList.Data))
+                {
+                    var param2 = new List<NpgsqlParameter>();
+                    var resultList2 = new Result<string>();
+
+                    var GrievanceHistoryTbl = new DataTable();
+                    var UserDetails = new DataTable();
+
+                    param2.Add(_baseRepository.PrepareCommand("@ref2", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref2"));
+                    resultList2 = _resultListDI.SelectResultCustom("public.fngetalluserdata", param2, KeycloakConnectionString);
+
+                    var data = JsonConvert.DeserializeObject<List<GrievanceAdminPanelModel>>(resultList.Data);
+                    var Userdata = JsonConvert.DeserializeObject<List<UserDetailModel>>(resultList2.Data);
+
+                    var query = (from dr in data
+                                 join UM in Userdata on dr.currentdigoffcer equals UM.id into gau
+                                 from gauResult in gau.DefaultIfEmpty()
+                                 select new
+                                 {
+                                     srno = dr.srno,
+                                     id = dr.id,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     districtname = dr.districtname,
+                                     isresidencemh = dr.isresidencemh,
+                                     grievanceraiseddate = dr.grievanceraiseddate,
+                                     mode = dr.mode,
+                                     grievancecloseddate = dr.grievancecloseddate,
+                                     levelid = dr.levelid,
+                                     districtid = dr.districtid,
+                                     grievancenature = dr.grievancenature,
+                                     grievancestagelevel = dr.grievancestagelevel,
+                                     naturename = dr.naturename,
+                                     grievancedescription = dr.grievancedescription,
+                                     assigntoofficer = dr.assigntoofficer,
+                                     actiontaken = dr.actiontaken,
+                                     actiontakendate = dr.actiontakendate,
+                                     statusid = dr.statusid,
+                                     statuscode = dr.statuscode,
+                                     statusname = dr.statusname,
+                                     isassigntoyou = dr.isassigntoyou,
+                                     allowtoaction = dr.allowtoaction,
+                                     isreplayed = dr.isreplayed,
+                                     reopned = dr.reopned,
+                                     currentdigoffcer = dr.currentdigoffcer,
+                                     currentdigoffcername = gauResult?.name ?? "",
+                                     processflow = dr.processflow,
+                                     lastaddedremarks = dr.lastaddedremarks,
+                                     rolename = gauResult?.rolename ?? ""
+                                 }).ToList();
+
+                    var fd = JsonConvert.SerializeObject(query);
+                    resultList.Data = fd;
+                }
             }
             catch (Exception ex)
             {
