@@ -1065,5 +1065,70 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        #region FPP Section 3
+        public Result<DataTable> GetProposedSubjectTypeList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetproposedsubjecttypemasterdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject type list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetProposedSubjectSocialCategoryList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetsocialcategorymasterdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject social category list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetElectricCityPowerConnectionList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetelectriccitypowerconnectionmasterdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
     }
 }

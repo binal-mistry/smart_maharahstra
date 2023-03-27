@@ -71,5 +71,11 @@ namespace CBOModule.Areas.CBO.Interface
 
         #endregion
         Result<string> GetCBOStatusData(CBOAPIModel obj);
+
+        #region FPP Section 3
+        Result<DataTable> GetProposedSubjectTypeList();
+        Result<DataTable> GetProposedSubjectSocialCategoryList();
+        Result<DataTable> GetElectricCityPowerConnectionList();
+        #endregion
     }
 }

@@ -1127,16 +1127,15 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
-        #region Scrutiny view activity checklist
-        [HttpPost, Route("GetScrutinyActivityChecklistMasterData")]
-        public IActionResult GetScrutinyActivityChecklistMasterData(ScrutinyActivityChecklistModel obj)
+
+        #region FPP Section 3
+        [HttpGet, Route("GetProposedSubjectTypeList")]
+        public IActionResult GetProposedSubjectTypeList()
         {
-            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetScrutinyActivityChecklistMasterData(obj);
-
+                var resultList = _ICBOAPIList.GetProposedSubjectTypeList();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1145,19 +1144,18 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [HttpGet, Route("GetScrutinyActivityScreeningData")]
-        public IActionResult GetScrutinyActivityScreeningData()
+
+        [HttpGet, Route("GetProposedSubjectSocialCategoryList")]
+        public IActionResult GetProposedSubjectSocialCategoryList()
         {
-            //var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetScrutinyActivityScreeningData();
-
+                var resultList = _ICBOAPIList.GetProposedSubjectSocialCategoryList();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1166,20 +1164,18 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-               // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
-         [HttpPost, Route("InsertScrutinyActivityChecklist")]
-        public IActionResult InsertScrutinyActivityChecklist(ScrutinyActivityChecklistModel obj)
+
+        [HttpGet, Route("GetElectricCityPowerConnectionList")]
+        public IActionResult GetElectricCityPowerConnectionList()
         {
-            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.InsertScrutinyActivityChecklist(obj);
-
+                var resultList = _ICBOAPIList.GetElectricCityPowerConnectionList();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1188,20 +1184,19 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        #endregion
 
-        #region Get CBO Status screen
-        public IActionResult GetCBOStatusData(CBOAPIModel obj)
+        [HttpPost, Route("InsertCBOFormatOneDetails")]
+        public IActionResult InsertFPPSectionThreeDetails(CBOAPIModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBOStatusData(obj);
+                var resultList = _ICBOAPIList.InsertCBOFormatOneDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1215,7 +1210,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
-
     }
 
 }
