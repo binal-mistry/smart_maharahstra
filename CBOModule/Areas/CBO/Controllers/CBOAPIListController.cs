@@ -1241,11 +1241,13 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("FormwardCBOFormDetail")]
         public IActionResult FormwardCBOFormDetail(CBOFormActionModel model)
         {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
             var jString = JsonConvert.SerializeObject(model);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model);
+                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
