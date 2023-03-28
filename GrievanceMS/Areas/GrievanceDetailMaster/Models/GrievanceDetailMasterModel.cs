@@ -9,7 +9,6 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Models
     {
         public int id { get; set; }
         public int grievanceid { get; set; }
-        
         public string grievancetype { get; set; }
         public string employeename { get; set; }
         public string employeenamelocal { get; set; }
@@ -23,6 +22,7 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Models
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string lang { get; set; }
-        
+        public int sequence { get; set; }
+
     }
 }
