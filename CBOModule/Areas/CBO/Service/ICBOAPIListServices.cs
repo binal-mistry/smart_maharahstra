@@ -534,7 +534,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ispurchaseoftallyacbycbo", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispurchaseoftallyacbycbo));
             param.Add(_baseRepository.PrepareCommand("@p_firsttranchecertificates", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.firsttranchecertificates));
             param.Add(_baseRepository.PrepareCommand("@p_amountdisbursed", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursed));
-            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.date));
+            param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             //param.Add(_baseRepository.PrepareCommand("@p_tranchedetail_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.tranchedetail)));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
