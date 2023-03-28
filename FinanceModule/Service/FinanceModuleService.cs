@@ -121,7 +121,7 @@ namespace FinanceModule.Service
                 if (!string.IsNullOrEmpty(obj.OrgId_New))
                     param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhyFinAchievementsForm_YearlyReport_V1", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetPhyFinAchievementsForm_YearlyReport_V2", param);
             }
             catch (Exception ex)
             {
