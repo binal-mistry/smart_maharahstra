@@ -24,7 +24,7 @@ namespace CBOModule.Areas.CBO.Service
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
         ICustomLogger _customLogger;
-        string page = "ICBOAPIListServices";
+        string page = "CBOregistrationService";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         private readonly string _baseUserManageeUrl = Constant.siteConfiguration.UsermanagementAPIUrl;
         private readonly INpgRepository _baseRepository;

@@ -19,6 +19,9 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isinspectionbytheconcerneddiuaccountant { get; set; }
         public bool? isfieldvisitbythetecnicalteamoftheproject { get; set; }
         public string thirdtranchedemandcertificatesdoc { get; set; }
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+        public string ordercopy { get; set; }
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
