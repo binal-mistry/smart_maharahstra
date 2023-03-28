@@ -58,10 +58,10 @@ namespace FinanceModule.Service
                 if(!string.IsNullOrEmpty(obj.ImplementingUnit))
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
 
-                if (obj.OrgId != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+                if (!string.IsNullOrEmpty(obj.OrgId_New))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetCategoryWiseData_Chart", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetCategoryWiseData_Chart_V1", param);
             }
             catch (Exception ex)
             {
@@ -85,10 +85,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 if (!string.IsNullOrEmpty(obj.ImplementingUnit))
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
-                if (obj.OrgId != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+                if (!string.IsNullOrEmpty(obj.OrgId_New))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseData_BarChart", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseData_BarChart_V1", param);
             }
             catch (Exception ex)
             {
@@ -112,10 +112,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 if (!string.IsNullOrEmpty(obj.ImplementingUnit))
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
-                if (obj.OrgId != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+                if (!string.IsNullOrEmpty(obj.OrgId_New))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseData_BarChart", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseData_BarChart_V1", param);
             }
             catch (Exception ex)
             {
