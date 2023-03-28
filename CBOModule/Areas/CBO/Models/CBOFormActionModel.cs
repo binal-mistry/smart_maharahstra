@@ -19,6 +19,9 @@ namespace CBOModule.Areas.CBO.Models
         public string remark { get; set; }
         public int? forwarded_level_id { get; set; }
         public bool is_active { get; set; }
+        public int? reverted_level_id { get; set; }
+        public string correctionat { get; set; }
+        public string document { get; set; }
     }
     public class UserIDAMModel
     {

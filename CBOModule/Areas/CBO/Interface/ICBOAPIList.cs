@@ -75,6 +75,11 @@ namespace CBOModule.Areas.CBO.Interface
         #region CBO Forward, Revert and Reject
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj,string authToken);
+        Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken);
+        #endregion
+
+        #region CBO logs Detail
+        Result<string> GetScrutinyFormList();
         #endregion
     }
 }
