@@ -11,6 +11,9 @@ namespace CBOModule.Areas.CBO.Models
         public bool isauditbythecaappointedbytheproject { get; set; }
         public bool isfieldvisitbythetecnicalteamoftheproject { get; set; }
         public string attestedcopyOfbankpassbookloanamountofcbodoc { get; set; }
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+        public string ordercopy { get; set; }
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
