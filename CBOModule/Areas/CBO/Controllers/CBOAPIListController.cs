@@ -1195,6 +1195,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         #region Get CBO Status screen
+        [HttpPost, Route("GetCBOStatusData")]
         public IActionResult GetCBOStatusData(CBOAPIModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
