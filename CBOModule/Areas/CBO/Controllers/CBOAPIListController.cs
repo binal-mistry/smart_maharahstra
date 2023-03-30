@@ -1262,6 +1262,19 @@ namespace CBOModule.Areas.CBO.Controllers
                 FPPSectionThree obj1 = new FPPSectionThree();
                 var resultList = _ICBOAPIList.getFPPSectionThreeInfraStrtuctureDetails(obj);
 
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
         //#region Get CBO Status screen
         //public IActionResult GetCBOStatusData(CBOAPIModel obj)
         //{
@@ -1331,19 +1344,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("RevertedCBOFormDetail")]
         public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken);
+
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(UtilityHelper.SerializeObject(resultList));
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
-                return BadRequest(new { message = ex.Message });
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
         [HttpPost, Route("getFPPSectionThreeBuyerDetails")]
@@ -1371,14 +1393,10 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("getFPPSectionThreeKeyComponenetsDetails")]
         public IActionResult getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj)
         {
-            string authToken = Request.Headers["authToken"].ToString();
-            string refreshToken = Request.Headers["refreshToken"].ToString();
-            var jString = JsonConvert.SerializeObject(model);
+            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken);
-
                 FPPSectionThree obj1 = new FPPSectionThree();
                 var resultList = _ICBOAPIList.getFPPSectionThreeKeyComponenetsDetails(obj);
 
