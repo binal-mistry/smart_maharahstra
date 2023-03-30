@@ -957,11 +957,13 @@ namespace MasterMS.Areas.Master.Service
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
         }
-        public Result<string> FetchTenderCBODistrictMaster()
+        public Result<string> FetchTenderCBODistrictMaster(TenderMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
+            if(!string.IsNullOrEmpty(obj.loginUserId))
+                param.Add(_baseRepository.PrepareCommand("@p_loginuserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.loginUserId));
 
             var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
             return resultList;
