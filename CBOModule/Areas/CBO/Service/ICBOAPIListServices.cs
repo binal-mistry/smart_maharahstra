@@ -1129,6 +1129,228 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> GetBusinessActivityLabelList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetbusinessactivitieslabelsdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> InsertFPPSectionThreeDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var param2 = new List<NpgsqlParameter>();
+            var param3 = new List<NpgsqlParameter>();
+            var param4 = new List<NpgsqlParameter>();
+            var param5 = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
+            var resultList2 = new Result<DataTable>();
+            var resultList3 = new Result<DataTable>();
+            var resultList4 = new Result<DataTable>();
+            var resultList5 = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                param.Add(_baseRepository.PrepareCommand("@p_proposedsubjectname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ProposedSubProjectName));
+                
+                param.Add(_baseRepository.PrepareCommand("@p_proposedsubjecttypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_decidedpriceofcommodity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DecidedPriceofCommodity));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnproposedsubprojectmastercrud", param);
+
+                ////infrastructure details
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+                param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param1.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Village));
+                param1.Add(_baseRepository.PrepareCommand("@p_grampanchayat", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Grampanchayat));
+                param1.Add(_baseRepository.PrepareCommand("@p_block", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Block));
+                param1.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.District));
+                param1.Add(_baseRepository.PrepareCommand("@p_state", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.State));
+                param1.Add(_baseRepository.PrepareCommand("@p_villagelatitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Villagelatitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_villagelongitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Villagelongitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_totalrequiredland", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Totalrequiredland));
+                param1.Add(_baseRepository.PrepareCommand("@p_islandownedbyorganization", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Islandownedbyorganization));
+                param1.Add(_baseRepository.PrepareCommand("@p_surveyno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Surveyno));
+                param1.Add(_baseRepository.PrepareCommand("@p_landlatitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Landlatitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_landlongitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Landlongitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_isleaseland", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Isleaseland));
+                param1.Add(_baseRepository.PrepareCommand("@p_leaselandsurveyno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Leaselandsurveyno));
+                param1.Add(_baseRepository.PrepareCommand("@p_tenureofagreement", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Tenureofagreement));
+                //param1.Add(_baseRepository.PrepareCommand("@p_dateofagreement", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.InfrastructureDetails.Dateofagreement));
+                param1.Add(_baseRepository.PrepareCommand("@p_dateofagreement", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, DateTime.Now));
+                param1.Add(_baseRepository.PrepareCommand("@p_leaselandlatitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Leaselandlatitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_leaselandlongitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Leaselandlongitude));
+                param1.Add(_baseRepository.PrepareCommand("@p_socialcategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Socialcategoryid));
+                param1.Add(_baseRepository.PrepareCommand("@p_isencroachment", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Isencroachment));
+                param1.Add(_baseRepository.PrepareCommand("@p_proposedlanduse", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Proposedlanduse));
+                param1.Add(_baseRepository.PrepareCommand("@p_iselectriccitysupply", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Iselectriccitysupply));
+                param1.Add(_baseRepository.PrepareCommand("@p_electriccityconnectionholdername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Electriccityconnectionholdername));
+                param1.Add(_baseRepository.PrepareCommand("@p_powerconnectiontypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Powerconnectiontypeid));
+                param1.Add(_baseRepository.PrepareCommand("@p_capacity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Capacity));
+                param1.Add(_baseRepository.PrepareCommand("@p_iswaterrequired", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Iswaterrequired));
+                param1.Add(_baseRepository.PrepareCommand("@p_waterdetailsoffacilities", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Waterdetailsoffacilities));
+                param1.Add(_baseRepository.PrepareCommand("@p_wateravailablemonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Wateravailablemonth));
+                param1.Add(_baseRepository.PrepareCommand("@p_isroadconnectivity", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.InfrastructureDetails.Isroadconnectivity));
+                resultList1 = _resultListDI.InsertUpdateResult("cbo.fnproposedsubjectexistinginfrastructuredetailscrud", param1);
+                ////buyer details
+                param2.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param2.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+                param2.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                param2.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param2.Add(_baseRepository.PrepareCommand("@p_buyername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Buyername));
+                param2.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Address));
+                param2.Add(_baseRepository.PrepareCommand("@p_contactnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Contactnumber));
+                param2.Add(_baseRepository.PrepareCommand("@p_authorizedpersonname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Authorizedpersonname));
+                param2.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Designation));
+                param2.Add(_baseRepository.PrepareCommand("@p_authorizedpersoncontactnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Authorizedpersoncontactnumber));
+                param2.Add(_baseRepository.PrepareCommand("@p_authorizedpersonemail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Authorizedpersonemail));
+                param2.Add(_baseRepository.PrepareCommand("@p_buyerorganizationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerorganizationid));
+                param2.Add(_baseRepository.PrepareCommand("@p_buyerannualproduce", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerannualproduce));
+                resultList2 = _resultListDI.InsertUpdateResult("cbo.fnproposedsubjectselectedbuyerdetailsscrud", param2);
+                if (obj.ProposedobjectiveModel != null)
+                {
+                    var ProposedobjectiveModelData = JsonConvert.SerializeObject(obj.ProposedobjectiveModel);
+                    param3.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param3.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+                    param3.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                    param3.Add(_baseRepository.PrepareCommand("@p_proposedobjectivedata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ProposedobjectiveModelData));
+                    param3.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                    resultList3 = _resultListDI.InsertUpdateResult("cbo.fninsertproposedobjectivedata", param3);
+                }
+                if (obj.QualityofAgriProduceModel != null)
+                {
+                    var QualityofAgriProduceModelData = JsonConvert.SerializeObject(obj.QualityofAgriProduceModel);
+                    param4.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param4.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+
+                    param4.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                    param4.Add(_baseRepository.PrepareCommand("@p_qualityofagriproducedata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, QualityofAgriProduceModelData));
+                    param4.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                    resultList4 = _resultListDI.InsertUpdateResult("cbo.fninsertproposedobjectivedata", param4);
+                }
+                if (obj.BusinessActivitiesComponenets != null)
+                {
+                    var BusinessActivitiesComponenetsData = JsonConvert.SerializeObject(obj.BusinessActivitiesComponenets);
+                    param5.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param5.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+
+                    param5.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                    param5.Add(_baseRepository.PrepareCommand("@p_businessactivitiescomponenetsdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, BusinessActivitiesComponenetsData));
+                    param5.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                    resultList5 = _resultListDI.InsertUpdateResult("cbo.fninsertproposedobjectivedata", param5);
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> getFPPSectionThreeDetails(FPPSectionThree obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnproposedsubprojectmastercrud", param);
+            return resultList;
+        }
+        public Result<string> getFPPSectionThreeInfraStrtuctureDetails(FPPSectionThree obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnproposedsubjectexistinginfrastructuredetailscrud", param);
+            return resultList;
+        }
+        public Result<string> getFPPSectionThreeBuyerDetails(FPPSectionThree obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnproposedsubjectselectedbuyerdetailsscrud", param);
+            return resultList;
+        }
+        public Result<string> getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnproposedsubprojectkeycomponentmastercrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> GetBuyerOrganizationTypeList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngebuyerorganizationtypemasterdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject type list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         #endregion
     }
 }

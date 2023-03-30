@@ -76,6 +76,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProposedSubjectTypeList();
         Result<DataTable> GetProposedSubjectSocialCategoryList();
         Result<DataTable> GetElectricCityPowerConnectionList();
+        Result<DataTable> GetBusinessActivityLabelList();
+        Result<DataTable> InsertFPPSectionThreeDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeInfraStrtuctureDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeBuyerDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj);
+        Result<DataTable> GetBuyerOrganizationTypeList();
         #endregion
     }
 }

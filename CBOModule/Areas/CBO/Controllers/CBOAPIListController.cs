@@ -1189,14 +1189,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("InsertCBOFormatOneDetails")]
-        public IActionResult InsertFPPSectionThreeDetails(CBOAPIModel obj)
+        [HttpPost, Route("InsertFPPSectionThreeDetails")]
+        public IActionResult InsertFPPSectionThreeDetails(FPPSectionThree obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.InsertCBOFormatOneDetails(obj);
+                var resultList = _ICBOAPIList.InsertFPPSectionThreeDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1206,6 +1206,135 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetBusinessActivityLabelList")]
+        public IActionResult GetBusinessActivityLabelList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetBusinessActivityLabelList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("getFPPSectionThreeDetails")]
+        public IActionResult getFPPSectionThreeDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("getFPPSectionThreeInfraStrtuctureDetails")]
+        public IActionResult getFPPSectionThreeInfraStrtuctureDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeInfraStrtuctureDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("getFPPSectionThreeBuyerDetails")]
+        public IActionResult getFPPSectionThreeBuyerDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeBuyerDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("getFPPSectionThreeKeyComponenetsDetails")]
+        public IActionResult getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeKeyComponenetsDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpGet, Route("GetBuyerOrganizationTypeList")]
+        public IActionResult GetBuyerOrganizationTypeList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetBuyerOrganizationTypeList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
