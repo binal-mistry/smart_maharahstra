@@ -31,4 +31,31 @@ namespace CBOModule.Areas.CBO.Models
         public string mobileNo { get; set; }
         public string firstName { get; set; }
     }
+    public class OrgatizationWiseUserModel{
+        public int userorgstructuremappingid { get;set; }
+        public string userid { get;set; }
+        public int orgid { get;set; }
+        public int? createdby { get; set; }
+       public DateTime createdon { get; set; }
+        public bool status { get; set; }
+        public bool isdeleted { get; set; }
+        public bool isactive { get; set; }
+
+    }
+    public class CBOUserSectionDetail
+    {
+        public int count { get; set; }
+        public DateTime createdon { get; set; }
+        public string action_taken { get; set; }
+        public string deskname { get; set; }
+        public string level { get; set; }
+        public DateTime action_taken_date { get; set; }
+        public string registrationid{ get; set; }
+        public string responsible_officer { get; set; }
+        public string userid { get; set; }
+        public string districtname { get; set; }
+        public int? district { get; set; }
+        public string userName { get; set; }
+        public string id { get; set; }
+    }
 }
