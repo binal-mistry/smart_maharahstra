@@ -107,6 +107,17 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region About Registration Organization Master Data
+        public Result<string> GetOrganizationtypeMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnaboutregistrationorganizationmastercrud", param);
+            return resultList;
+        }
+
         public Result<string> GetAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -114,7 +125,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fnaboutregistrationorganizationmastercrud", param);
             return resultList;
@@ -130,14 +141,16 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_organizationtypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.organizationtypeid));
             param.Add(_baseRepository.PrepareCommand("@p_isregistered", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isregistered));
-            param.Add(_baseRepository.PrepareCommand("@p_actdescription", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.actdescription));
+            if (obj.isregistered != false)
+                param.Add(_baseRepository.PrepareCommand("@p_actdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.actdescription));
+
             param.Add(_baseRepository.PrepareCommand("@p_registrationyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.registrationyear));
             param.Add(_baseRepository.PrepareCommand("@p_registrationnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.registrationnumber));
             param.Add(_baseRepository.PrepareCommand("@p_pannumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.pannumber));
             param.Add(_baseRepository.PrepareCommand("@p_aadharnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.aadharnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_capitaloforganization", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.capitaloforganization));
-            param.Add(_baseRepository.PrepareCommand("@p_paidupcapitalorganization", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.paidupcapitalorganization));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_capitaloforganization", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.capitaloforganization));
+            param.Add(_baseRepository.PrepareCommand("@p_paidupcapitalorganization", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.paidupcapitalorganization));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
 
@@ -155,15 +168,17 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_organizationtypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.organizationtypeid));
             param.Add(_baseRepository.PrepareCommand("@p_isregistered", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isregistered));
-            param.Add(_baseRepository.PrepareCommand("@p_actdescription", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.actdescription));
+            if (obj.isregistered != false)
+                param.Add(_baseRepository.PrepareCommand("@p_actdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.actdescription));
+
             param.Add(_baseRepository.PrepareCommand("@p_registrationyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.registrationyear));
             param.Add(_baseRepository.PrepareCommand("@p_registrationnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.registrationnumber));
             param.Add(_baseRepository.PrepareCommand("@p_pannumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.pannumber));
             param.Add(_baseRepository.PrepareCommand("@p_aadharnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.aadharnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_capitaloforganization", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.capitaloforganization));
-            param.Add(_baseRepository.PrepareCommand("@p_paidupcapitalorganization", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.paidupcapitalorganization));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Now));
+            param.Add(_baseRepository.PrepareCommand("@p_capitaloforganization", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.capitaloforganization));
+            param.Add(_baseRepository.PrepareCommand("@p_paidupcapitalorganization", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.paidupcapitalorganization));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnaboutregistrationorganizationmastercrud", param);
             return resultList;
@@ -175,7 +190,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnaboutregistrationorganizationmastercrud", param);
@@ -184,6 +199,17 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region Details Board Memebers Master Data
+        public Result<string> GetSocialcategoryMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+            var resultList = _resultListDI.SelectResult("cbo.fndetailsboardmemebersmastercrud", param);
+            return resultList;
+        }
+
         public Result<string> GetDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -191,7 +217,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fndetailsboardmemebersmastercrud", param);
             return resultList;
@@ -204,16 +230,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_bodname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.bodname));
-            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.gender));
-            param.Add(_baseRepository.PrepareCommand("@p_socialcategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.socialcategoryid));
-            param.Add(_baseRepository.PrepareCommand("@p_landholding", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landholding));
-            param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
-            param.Add(_baseRepository.PrepareCommand("@p_education", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.education));
-            param.Add(_baseRepository.PrepareCommand("@p_pannumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.pannumber));
-            param.Add(_baseRepository.PrepareCommand("@p_aadharnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.aadharnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_contactnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.contactnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_boardmemebersmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.detailsBoardMemebersdatalists)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
 
@@ -228,16 +246,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_bodname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.bodname));
-            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.gender));
-            param.Add(_baseRepository.PrepareCommand("@p_socialcategoryid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.socialcategoryid));
-            param.Add(_baseRepository.PrepareCommand("@p_landholding", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landholding));
-            param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
-            param.Add(_baseRepository.PrepareCommand("@p_education", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.education));
-            param.Add(_baseRepository.PrepareCommand("@p_pannumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.pannumber));
-            param.Add(_baseRepository.PrepareCommand("@p_aadharnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.aadharnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_contactnumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.contactnumber));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_boardmemebersmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.detailsBoardMemebersdatalists)));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Now));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fndetailsboardmemebersmastercrud", param);
@@ -249,7 +259,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fndetailsboardmemebersmastercrud", param);
@@ -331,7 +341,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fnshareholdersdetailscbomastercrud", param);
             return resultList;
@@ -345,18 +355,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_totalnoshareholders", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.totalnoshareholders));
-            param.Add(_baseRepository.PrepareCommand("@p_male", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.male));
-            param.Add(_baseRepository.PrepareCommand("@p_female", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.female));
-            param.Add(_baseRepository.PrepareCommand("@p_scheduledcastes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheduledcastes));
-            param.Add(_baseRepository.PrepareCommand("@p_scheduledtribes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheduledtribes));
-            param.Add(_baseRepository.PrepareCommand("@p_marginalfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marginalfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_smallfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.smallfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_mediumfarmer", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.mediumfarmer));
-            param.Add(_baseRepository.PrepareCommand("@p_bigfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bigfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_tenants", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tenants));
-            param.Add(_baseRepository.PrepareCommand("@p_landless", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landless));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_shareholdersdetailscbomaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.shareholdersdetailscbomasters)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
 
@@ -372,18 +372,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_totalnoshareholders", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.totalnoshareholders));
-            param.Add(_baseRepository.PrepareCommand("@p_male", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.male));
-            param.Add(_baseRepository.PrepareCommand("@p_female", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.female));
-            param.Add(_baseRepository.PrepareCommand("@p_scheduledcastes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheduledcastes));
-            param.Add(_baseRepository.PrepareCommand("@p_scheduledtribes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheduledtribes));
-            param.Add(_baseRepository.PrepareCommand("@p_marginalfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marginalfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_smallfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.smallfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_mediumfarmer", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.mediumfarmer));
-            param.Add(_baseRepository.PrepareCommand("@p_bigfarmers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bigfarmers));
-            param.Add(_baseRepository.PrepareCommand("@p_tenants", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tenants));
-            param.Add(_baseRepository.PrepareCommand("@p_landless", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landless));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_shareholdersdetailscbomaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.shareholdersdetailscbomasters)));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Now));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnshareholdersdetailscbomastercrud", param);
@@ -396,7 +386,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnshareholdersdetailscbomastercrud", param);
@@ -481,7 +471,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fnlicensesobtainedcbodetailsmastercrud", param);
             return resultList;
@@ -495,12 +485,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_licensename", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.licensename));
-            param.Add(_baseRepository.PrepareCommand("@p_issuingagencydepartment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.issuingagencydepartment));
-            param.Add(_baseRepository.PrepareCommand("@p_licenseno", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.licenseno));
-            param.Add(_baseRepository.PrepareCommand("@p_dateofissuing", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.dateofissuing));
-            param.Add(_baseRepository.PrepareCommand("@p_validity", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.validity));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_licensesobtainedcbodetailsmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.licensesObtainedCBODetailslists)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
 
@@ -516,12 +502,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_licensename", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.licensename));
-            param.Add(_baseRepository.PrepareCommand("@p_issuingagencydepartment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.issuingagencydepartment));
-            param.Add(_baseRepository.PrepareCommand("@p_licenseno", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.licenseno));
-            param.Add(_baseRepository.PrepareCommand("@p_dateofissuing", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.dateofissuing));
-            param.Add(_baseRepository.PrepareCommand("@p_validity", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.validity));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_licensesobtainedcbodetailsmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.licensesObtainedCBODetailslists)));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Now));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnlicensesobtainedcbodetailsmastercrud", param);
@@ -534,7 +516,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnlicensesobtainedcbodetailsmastercrud", param);
@@ -750,7 +732,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fnmajorcropsdetailsselectedsubprojectmastercrud", param);
             return resultList;
@@ -764,14 +746,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.crop));
-            param.Add(_baseRepository.PrepareCommand("@p_cbomembersareaunderparticularcrop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbomembersareaunderparticularcrop));
-            param.Add(_baseRepository.PrepareCommand("@p_averageproductivity", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.averageproductivity));
-            param.Add(_baseRepository.PrepareCommand("@p_totalproduction", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.totalproduction));
-            param.Add(_baseRepository.PrepareCommand("@p_marketablesurplus", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.marketablesurplus));
-            param.Add(_baseRepository.PrepareCommand("@p_quantityproduceaggregatedsoldbycbo", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.quantityproduceaggregatedsoldbycbo));
-            param.Add(_baseRepository.PrepareCommand("@p_quantityproducesoldmemberindividuallevel", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.quantityproducesoldmemberindividuallevel));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_majorcropsdetailsselectedsubprojectmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.majorCropsDetailsSelectedsubProjectModellists)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
 
@@ -787,14 +763,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.crop));
-            param.Add(_baseRepository.PrepareCommand("@p_cbomembersareaunderparticularcrop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbomembersareaunderparticularcrop));
-            param.Add(_baseRepository.PrepareCommand("@p_averageproductivity", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.averageproductivity));
-            param.Add(_baseRepository.PrepareCommand("@p_totalproduction", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.totalproduction));
-            param.Add(_baseRepository.PrepareCommand("@p_marketablesurplus", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.marketablesurplus));
-            param.Add(_baseRepository.PrepareCommand("@p_quantityproduceaggregatedsoldbycbo", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.quantityproduceaggregatedsoldbycbo));
-            param.Add(_baseRepository.PrepareCommand("@p_quantityproducesoldmemberindividuallevel", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.quantityproducesoldmemberindividuallevel));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_majorcropsdetailsselectedsubprojectmaster_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.majorCropsDetailsSelectedsubProjectModellists)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnmajorcropsdetailsselectedsubprojectmastercrud", param);
@@ -807,7 +777,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnmajorcropsdetailsselectedsubprojectmastercrud", param);

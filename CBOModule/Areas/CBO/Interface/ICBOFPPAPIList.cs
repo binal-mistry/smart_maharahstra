@@ -19,6 +19,8 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region About Registration Organization Master Data
+
+        Result<string> GetOrganizationtypeMaster();
         Result<string> GetAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
         Result<DataTable> AddAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
         Result<DataTable> UpdateAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
@@ -26,6 +28,8 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Details Board Memebers Master Data
+
+        Result<string> GetSocialcategoryMaster();
         Result<string> GetDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> AddDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> UpdateDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
