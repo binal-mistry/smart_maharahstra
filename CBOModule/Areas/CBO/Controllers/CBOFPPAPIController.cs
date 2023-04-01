@@ -193,6 +193,29 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         #region About Registration Organization Master Data
+        [HttpGet, Route("GetOrganizationtypeMaster")]
+        public IActionResult GetOrganizationtypeMaster()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.GetOrganizationtypeMaster();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+
         [HttpPost, Route("GetAboutRegistrationOrganizationMasterData")]
         public IActionResult GetAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj)
         {
@@ -233,22 +256,22 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists.";
+                        resultList.Message = "About Registration Organization already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating About Registration Organization";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating About Registration Organization";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating General Information";
+                resultList.Message = "Error while creating About Registration Organization";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -271,26 +294,26 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information updated successfully";
+                        resultList.Message = "About Registration Organization updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "About Registration Organization already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "About Registration Organization already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while updating General Information";
+                        resultList.Message = "Error while updating About Registration Organization";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating General Information";
+                resultList.Message = "Error while updating About Registration Organization";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -344,6 +367,29 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         #region Details Board Memebers Master Data
+
+        [HttpGet, Route("GetSocialcategoryMaster")]
+        public IActionResult GetSocialcategoryMaster()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.GetSocialcategoryMaster();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("GetDetailsBoardMemebersMasterData")]
         public IActionResult GetDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj)
         {
@@ -379,27 +425,27 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information added successfully";
+                        resultList.Message = "Details of Board Memebers added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists.";
+                        resultList.Message = "Details of Board Memebers already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating Details of Board Memebers ";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating Details of Board Memebers ";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating General Information";
+                resultList.Message = "Error while creating Details of Board Memebers ";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -422,26 +468,26 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information updated successfully";
+                        resultList.Message = "Details of Board Memebers updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "Details of Board Memebers already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "Details of Board Memebers already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while updating General Information";
+                        resultList.Message = "Error while updating Details of Board Memebers";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating General Information";
+                resultList.Message = "Error while updating Details of Board Memebers";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -1337,27 +1383,27 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information added successfully";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists.";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating Details of major crops selected for sub-project and its marketing status";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating General Information";
+                        resultList.Message = "Error while creating Details of major crops selected for sub-project and its marketing status";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating General Information";
+                resultList.Message = "Error while creating Details of major crops selected for sub-project and its marketing status";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -1380,26 +1426,26 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information updated successfully";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "General Information already exists";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while updating General Information";
+                        resultList.Message = "Error while updating Details of major crops selected for sub-project and its marketing status";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating General Information";
+                resultList.Message = "Error while updating Details of major crops selected for sub-project and its marketing status";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)

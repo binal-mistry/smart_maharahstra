@@ -9,6 +9,15 @@ namespace CBOModule.Areas.CBO
     {
         public int id { get; set; }
         public string cbonumber { get; set; }
+        public List<DetailsBoardMemebersdatalist> detailsBoardMemebersdatalists { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+        public string createdon { get; set; }
+    }
+
+    public class DetailsBoardMemebersdatalist
+    {
+        public int boardmemebersmasterid { get; set; }
         public string bodname { get; set; }
         public bool gender { get; set; }
         public int socialcategoryid { get; set; }
@@ -19,7 +28,5 @@ namespace CBOModule.Areas.CBO
         public string aadharnumber { get; set; }
         public string contactnumber { get; set; }
         public bool isactive { get; set; }
-        public string userId { get; set; }
-        public string createdon { get; set; }
     }
 }
