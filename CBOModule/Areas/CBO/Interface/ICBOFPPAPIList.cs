@@ -1,4 +1,5 @@
-﻿using SmartMaharashtra.Database.Domain.Common;
+﻿using CBOModule.Areas.CBO.Models;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -119,6 +120,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSocialActionPlanMasterData(SocialActionPlanModel obj);
         Result<DataTable> AddSocialActionPlanMasterData(SocialActionPlanModel obj);
         #endregion
+        #endregion
+        #region section 8
+        Result<string> GetAgricultureSubprojectMasterData(AgricultureSubProjectPracticeModel obj);
+        Result<DataTable> SaveAgricultureSubprojectDetail(AgricultureSubProjectPracticeModel obj);
         #endregion
     }
 }
