@@ -1127,6 +1127,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
         #region Scrutiny view activity checklist
         [HttpPost, Route("GetScrutinyActivityChecklistMasterData")]
         public IActionResult GetScrutinyActivityChecklistMasterData(ScrutinyActivityChecklistModel obj)
@@ -1335,6 +1336,53 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("GetCBOFormLog")]
+        public IActionResult GetCBOFormLog(CBOFormActionModel model)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOFormLog(model, authToken);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetCBODashboard")]
+        public IActionResult GetCBODashboard()
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODashboard(authToken);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         #endregion
     }
 

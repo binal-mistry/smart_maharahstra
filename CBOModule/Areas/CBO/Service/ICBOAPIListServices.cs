@@ -1255,14 +1255,93 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
+            var userDetail = GetActiveUserRoles(authToken);
             foreach (var item in resultDta)
             {
-               var userDetail = GetActiveUserRoles(authToken);
-               var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                item.responsible_officer = activeUserRoleList.Where(x => x.id == item.responsible_officer).Select(x => x.userName).FirstOrDefault();
+               var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+                var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
+                var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                string roleName = clientRoles["Smart_Maharashtra"][0];
+                item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
+                item.ResponsibleDesignatedOfficer = roleName;
+                
             }
+            string gg = JsonConvert.SerializeObject(resultDta);
+            resultList.Data = gg;
             return resultList;
         }
+
+        public Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail", param);
+            var resultDta = JsonConvert.DeserializeObject<List<CBOFormLog>>(resultList.Data);
+            var userList = new List<string>();
+            var userDetail = GetActiveUserRoles(authToken);
+            var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);
+            foreach (var item in resultDta)
+            {
+                var responsibleUser = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
+                var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(responsibleUser.ClientRoles);
+                string roleName = clientRoles["Smart_Maharashtra"][0];
+                item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", responsibleUser.FirstName, responsibleUser.LastName);
+                item.ResponsibleDesignatedOfficer = roleName;
+
+                var forwardedUser = activeUserRoleList.Where(x => x.Id == item.ForwardedDesignatedOfficer).Select(x => x).FirstOrDefault();
+                if(forwardedUser != null)
+                {
+                    var forwardedClientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(forwardedUser.ClientRoles);
+                    string forwardedRoleName = forwardedClientRoles["Smart_Maharashtra"][0];
+                    item.ForwardedDesignatedOfficerName = string.Format("{0} {1}", forwardedUser.FirstName, forwardedUser.LastName);
+                    item.ForwardedDesignatedOfficer = forwardedRoleName;
+                }
+
+                var revertedUser = activeUserRoleList.Where(x => x.Id == item.RevertedDesignatedOfficer).Select(x => x).FirstOrDefault();
+                if(revertedUser != null)
+                {
+                    var revertedClientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(revertedUser.ClientRoles);
+                    string revertedRoleName = revertedClientRoles["Smart_Maharashtra"][0];
+                    item.RevertedDesignatedOfficerName = string.Format("{0} {1}", revertedUser.FirstName, revertedUser.LastName);
+                    item.RevertedDesignatedOfficer = revertedRoleName;
+                }
+                
+                var rejectedUser = activeUserRoleList.Where(x => x.Id == item.RejectedDesignatedOfficer).Select(x => x).FirstOrDefault();
+                if(rejectedUser != null)
+                {
+                    var rejectedClientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(rejectedUser.ClientRoles);
+                    string rejectedRoleName = rejectedClientRoles["Smart_Maharashtra"][0];
+                    item.RejectedDesignatedOfficerName = string.Format("{0} {1}", rejectedUser.FirstName, rejectedUser.LastName);
+                    item.RejectedDesignatedOfficer = rejectedRoleName;
+                }
+                
+            }
+
+            string gg = JsonConvert.SerializeObject(resultDta);
+            resultList.Data = gg;
+            return resultList;
+        }
+
+        public Result<string> GetCBODashboard(string authToken)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, ""));
+            //param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbodashboard", param);
+            
+            return resultList;
+        }
+
+
         string GetActiveUserRoles(string authToken)
         {
             var userRoles = new List<string>();
