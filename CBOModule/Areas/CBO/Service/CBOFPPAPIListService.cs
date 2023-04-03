@@ -1086,5 +1086,34 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        #region Legal Compliance
+        public Result<string> GetLegalCompliaceMasterData(LegalComplianceModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnleagalcompliancecrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveLegalComplianceDetail(LegalComplianceModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@datajson_legalcompliancedetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.LegalComplianceDetail)));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fnleagalcompliancecrud", param);
+            return resultList;
+        }
+        #endregion
+
     }
 }
