@@ -25,6 +25,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public bool isResidenceMH { get; set; }
             public string GrievanceNature { get; set; }
             public string Attachement { get; set; }
+            public string Gender { get; set; }
         }
 
         public class UserMenuModelIDAM
