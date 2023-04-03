@@ -13,6 +13,7 @@ namespace CBOModule.Areas.CBO
         public string userId { get; set; }
         public List<ParticularMaster> particularmasterjson { get; set; }
         public string createdon { get; set; }
+        public int? particulartableno { get; set; }
     }
 
     public class ParticularMaster
@@ -23,5 +24,7 @@ namespace CBOModule.Areas.CBO
         public bool isavailable { get; set; }
         public string reason { get; set; }
         public bool isactive { get; set; }
+        public double? currentstatusofcbo { get; set; }
+        public double? proposedtargetsubproject { get; set; }
     }
 }

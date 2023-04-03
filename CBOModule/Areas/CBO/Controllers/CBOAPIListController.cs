@@ -1432,10 +1432,33 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("getFPPSectionThreeAgriProduceAggregationsDetails")]
+        public IActionResult getFPPSectionThreeAgriProduceAggregationsDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeAgriProduceAggregationsDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
         #endregion
 
         #region CBO log Detail
-        
+
         [HttpGet, Route("GetScrutinyFormList")]
         public IActionResult GetScrutinyFormList()
         {
@@ -1478,6 +1501,141 @@ namespace CBOModule.Areas.CBO.Controllers
             {
                 // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+
+        #region FPP Section 5
+        [HttpPost, Route("InsertFPPSectionFiveBudgetDetails")]
+        public IActionResult InsertFPPSectionFiveBudgetDetails(CommonBudgetModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionFiveBudgetDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("getFPPSectionFiveBudgetDetails")]
+        public IActionResult getFPPSectionFiveBudgetDetails(CommonBudgetModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionFiveBudgetDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("InsertFPPSectionFiveFinanceDetails")]
+        public IActionResult InsertFPPSectionFiveFinanceDetails(CommonFinanceModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionFiveFinanceDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("getFPPSectionFiveFinanceDetails")]
+        public IActionResult getFPPSectionFiveFinanceDetails(CommonFinanceModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionFiveFinanceDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("InsertFPPSectionFiveFinanceIndicatorDetails")]
+        public IActionResult InsertFPPSectionFiveFinanceIndicatorDetails(SubProjectFinanceIndocatorModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionFiveFinanceIndicatorDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("getFPPSectionFiveFinanceInicatorDetails")]
+        public IActionResult getFPPSectionFiveFinanceInicatorDetails(SubProjectFinanceIndocatorModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionFiveFinanceInicatorDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
             }
         }
         #endregion

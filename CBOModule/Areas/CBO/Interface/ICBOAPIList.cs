@@ -94,6 +94,16 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> getFPPSectionThreeBuyerDetails(FPPSectionThree obj);
         Result<string> getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj);
         Result<DataTable> GetBuyerOrganizationTypeList();
+        Result<string> getFPPSectionThreeAgriProduceAggregationsDetails(FPPSectionThree obj);
+        #endregion
+
+        #region FPP Section 5
+        Result<DataTable> InsertFPPSectionFiveBudgetDetails(CommonBudgetModel obj);
+        Result<string> getFPPSectionFiveBudgetDetails(CommonBudgetModel obj);
+        Result<DataTable> InsertFPPSectionFiveFinanceDetails(CommonFinanceModel obj);
+        Result<string> getFPPSectionFiveFinanceDetails(CommonFinanceModel obj);
+        Result<DataTable> InsertFPPSectionFiveFinanceIndicatorDetails(SubProjectFinanceIndocatorModel obj);
+        Result<string> getFPPSectionFiveFinanceInicatorDetails(SubProjectFinanceIndocatorModel obj);
         #endregion
     }
 }
