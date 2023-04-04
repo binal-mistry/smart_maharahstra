@@ -105,5 +105,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertFPPSectionFiveFinanceIndicatorDetails(SubProjectFinanceIndocatorModel obj);
         Result<string> getFPPSectionFiveFinanceInicatorDetails(SubProjectFinanceIndocatorModel obj);
         #endregion
+        Result<string> getFPPSectionThreeProposedObjectivesDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeQualityofAgriProduceDetails(FPPSectionThree obj);
     }
 }
