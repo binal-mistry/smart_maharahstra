@@ -128,6 +128,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 
                             if (!string.IsNullOrEmpty(obj.Attachement))
                                 param.Add(_baseRepository.PrepareCommand("@p_attachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachement));
+                            
+                            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Gender));
 
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
 
