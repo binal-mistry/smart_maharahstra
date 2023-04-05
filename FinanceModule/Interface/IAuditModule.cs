@@ -18,6 +18,9 @@ namespace FinanceModule.Interface
         Result<DataTable> AddOfficeMasterData(OfficeMaster obj);
         Result<DataTable> UpdateOfficeMasterData(OfficeMaster obj);
         Result<DataTable> DeleteOfficeMasterData(OfficeMaster obj);
-
+        Result<string> GetAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> AddAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> UpdateAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> DeleteAccountCenterMasterData(AccountCenterMaster obj);
     }
 }

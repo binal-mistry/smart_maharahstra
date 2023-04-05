@@ -28,4 +28,17 @@ namespace FinanceModule.Models
         public string OfficeName { get; set; }
         public string Description { get; set; }
     }
+
+    public class AccountCenterMaster
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int id { get; set; }
+        public int OfficeId { get; set; }
+        public string OfficeName { get; set; }
+        public string AccountCode { get; set; }
+        public string AccountCenterCode { get; set; }
+        public int DistrictId { get; set; }
+        public string DistrictName { get; set; }
+    }
 }
