@@ -228,6 +228,69 @@ namespace FinanceModule.Service
             return resultList;
         }
         #endregion
+
+
+        #region Office Section Master
+        public Result<DataTable> AddOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+                param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));              
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fnofficesectionmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<string> GetOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+            param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));          
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        #endregion
     }
 
 }

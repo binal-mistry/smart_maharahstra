@@ -41,4 +41,13 @@ namespace FinanceModule.Models
         public int DistrictId { get; set; }
         public string DistrictName { get; set; }
     }
+
+    public class OfficeSectionMaster
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int id { get; set; }
+        public int OfficeId { get; set; }
+        public string SectionName { get; set; }
+    }
 }
