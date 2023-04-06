@@ -82,5 +82,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetScrutinyFormList();
         Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj,string authToken);
         #endregion
+
+        #region Primary Saction Reject List
+        Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
+        Result<string> GetRejectChecklist(RejectChecklistModel obj);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
+
+        
+        #endregion
     }
 }

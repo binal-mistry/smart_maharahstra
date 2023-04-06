@@ -487,4 +487,26 @@ namespace CBOModule.Areas.CBO.Models
         public bool isactive { get; set; }
         public string detail { get; set; }
     }
+
+    public class RejectChecklistMasterModel
+    {
+        public int id { get; set; }
+        public string checklistSectionName { get; set; }
+        public string checklistName { get; set; }
+        public int checklistParentId { get; set; }
+        public bool isparent { get; set; }
+        public string userId { get; set; }
+    }
+
+    public class RejectChecklistModel
+    {
+        public int id { get; set; }
+        public bool ischecklistselected { get; set; }
+        public int rejectChecklistMasterId { get; set; }
+        public string userId { get; set; }
+        public string createdBy { get; set; }
+        public string createdOn { get; set; }
+        public string selectedchecklistids { get; set; }
+
+    }
 }
