@@ -107,5 +107,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         Result<string> getFPPSectionThreeProposedObjectivesDetails(FPPSectionThree obj);
         Result<string> getFPPSectionThreeQualityofAgriProduceDetails(FPPSectionThree obj);
+        Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
     }
 }

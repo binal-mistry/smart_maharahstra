@@ -127,4 +127,19 @@ namespace CBOModule.Areas.CBO.Models
         public int? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
     }
+    public class FPPSectionThreeKeyComponentView
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public List<ProposedSubprojectKeyComponentactivity> ProposedSubprojectKeyComponentactivity { get; set; }
+    }
+    public class ProposedSubprojectKeyComponentactivity
+    {
+        public int? Id { get; set; }
+        public int? approval { get; set; }
+        public Double? approvalcost { get; set; }
+        public int? worktype { get; set; }
+        public int? subbusinessactivityid { get; set; }
+    }
 }
