@@ -1,0 +1,130 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class FPPSectionThree
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public string ProposedSubProjectName { get; set; }
+        public string DecidedPriceofCommodity { get; set; }
+        public InfrastructureDetails InfrastructureDetails { get; set; }
+        public BuyersDetails BuyersDetails { get; set; }
+        public List<QualityofAgriProduceModel> QualityofAgriProduceModel { get; set; }
+        public List<ProposedobjectiveModel> ProposedobjectiveModel { get; set; }
+        public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
+        public FPPSectionThreeCommonDetails FPPSectionThreeCommonDetails { get; set; }
+        public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
+    }
+    public class InfrastructureDetails
+    {
+        public int Id { get; set; }
+        public string CBONumber { get; set; }
+        public string Village { get; set; }
+        public string Grampanchayat { get; set; }
+        public string Block { get; set; }
+        public string District { get; set; }
+        public string State { get; set; }
+        public string Villagelatitude { get; set; }
+        public string Villagelongitude { get; set; }
+        public int? Totalrequiredland { get; set; }
+        public bool? Islandownedbyorganization { get; set; }
+        public string Surveyno { get; set; }
+        public string Landlatitude { get; set; }
+        public string Landlongitude { get; set; }
+        public bool? Isleaseland { get; set; }
+        public string Leaselandsurveyno { get; set; }
+        public int? Tenureofagreement { get; set; }
+        //public DateTime? Dateofagreement { get; set; }
+        public string Dateofagreement { get; set; }
+        public string Leaselandlatitude { get; set; }
+        public string Leaselandlongitude { get; set; }
+        public int? Socialcategoryid { get; set; }
+        public bool? Isencroachment { get; set; }
+        public string Proposedlanduse { get; set; }
+        public bool? Iselectriccitysupply { get; set; }
+        public string Electriccityconnectionholdername { get; set; }
+        public int? Powerconnectiontypeid { get; set; }
+        public string Capacity { get; set; }
+        public bool? Iswaterrequired { get; set; }
+        public string Waterdetailsoffacilities { get; set; }
+        public int? Wateravailablemonth { get; set; }
+        public bool? Isroadconnectivity { get; set; }
+    }
+
+    public class BuyersDetails
+    {
+        public int Id { get; set; }
+        public string CBONumber { get; set; }
+        public string Buyername { get; set; }
+        public string Address { get; set; }
+        public string Contactnumber { get; set; }
+        public string Authorizedpersonname { get; set; }
+        public string Designation { get; set; }
+        public string Authorizedpersoncontactnumber { get; set; }
+        public string Authorizedpersonemail { get; set; }
+        public int? Buyerorganizationid { get; set; }
+        public int? Buyerannualproduce { get; set; }
+    }
+
+    public class QualityofAgriProduceModel
+    {
+        public int? Id { get; set; }
+        public int? Srno { get; set; }
+        public string CBONumber { get; set; }
+        public string Commodity { get; set; }
+        public string Qualityparameterofproduce { get; set; }
+        public string Tearmsandconditions { get; set; }
+    }
+
+    public class ProposedobjectiveModel
+    {
+        public int? Id { get; set; }
+        public int? Srno { get; set; }
+        public string CBONumber { get; set; }
+        public string ProposedobjectiveName { get; set; }
+    }
+
+    public class BusinessActivitiesComponenetsModel
+    {
+        public int Id { get; set; }
+        public string CBONumber { get; set; }
+        public int? Subbusinessactivityid { get; set; }
+        //public int? Srno { get; set; }
+        public string Srno { get; set; }
+        public string Capacity { get; set; }
+        public decimal? Rate { get; set; }
+        public int? Unit { get; set; }
+        public int? TotalUnit { get; set; }
+        public decimal? TotalAmount { get; set; }
+
+    }
+    public class FPPSectionThreeCommonDetails
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public string ProposedSubProjectName { get; set; }
+        public string DecidedPriceofCommodity { get; set; }
+    }
+    public class AgriProduceAggregationModel
+    {
+        public int Id { get; set; }
+        public int? Srno { get; set; }
+        public string Commodity { get; set; }
+        public int? Quantity1 { get; set; }
+        public double? Percentage1 { get; set; }
+        public int? Quantity2 { get; set; }
+        public double? Percentage2 { get; set; }
+        public int? Quantity3 { get; set; }
+        public double? Percentage3 { get; set; }
+        public int? Quantity4 { get; set; }
+        public double? Percentage4 { get; set; }
+        public int? Quantity5 { get; set; }
+        public double? Percentage5 { get; set; }
+    }
+}

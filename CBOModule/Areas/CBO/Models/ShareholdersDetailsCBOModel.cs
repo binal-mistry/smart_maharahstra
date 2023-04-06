@@ -9,6 +9,16 @@ namespace CBOModule.Areas.CBO
     {
         public int id { get; set; }
         public string cbonumber { get; set; }
+        public List<shareholdersdetailscbomaster> shareholdersdetailscbomasters { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+        public string createdon { get; set; }
+    }
+
+    public class shareholdersdetailscbomaster
+    {
+
+        public int shareholdersdetailscbomasterid { get; set; }
         public int totalnoshareholders { get; set; }
         public bool male { get; set; }
         public bool female { get; set; }
@@ -21,7 +31,6 @@ namespace CBOModule.Areas.CBO
         public string tenants { get; set; }
         public string landless { get; set; }
         public bool isactive { get; set; }
-        public string userId { get; set; }
-        public string createdon { get; set; }
+
     }
 }

@@ -16,10 +16,10 @@ namespace CBOModule.Areas.CBO
         public string registrationnumber { get; set; }
         public string pannumber { get; set; }
         public string aadharnumber { get; set; }
-        public int capitaloforganization { get; set; }
-        public int paidupcapitalorganization { get; set; }        
+        public decimal capitaloforganization { get; set; }
+        public decimal paidupcapitalorganization { get; set; }
         public bool isactive { get; set; }
-        public string userId { get; set; }
+        public string userid { get; set; }
         public string createdon { get; set; }
     }
 }

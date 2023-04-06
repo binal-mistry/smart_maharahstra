@@ -1,4 +1,5 @@
-﻿using SmartMaharashtra.Database.Domain.Common;
+﻿using CBOModule.Areas.CBO.Models;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -18,6 +19,8 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region About Registration Organization Master Data
+
+        Result<string> GetOrganizationtypeMaster();
         Result<string> GetAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
         Result<DataTable> AddAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
         Result<DataTable> UpdateAboutRegistrationOrganizationMasterData(AboutRegistrationOrganizationModel obj);
@@ -25,6 +28,8 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Details Board Memebers Master Data
+
+        Result<string> GetSocialcategoryMaster();
         Result<string> GetDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> AddDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> UpdateDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
@@ -119,6 +124,15 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSocialActionPlanMasterData(SocialActionPlanModel obj);
         Result<DataTable> AddSocialActionPlanMasterData(SocialActionPlanModel obj);
         #endregion
+        #endregion
+        #region section 8
+        Result<string> GetAgricultureSubprojectMasterData(AgricultureSubProjectPracticeModel obj);
+        Result<DataTable> SaveAgricultureSubprojectDetail(AgricultureSubProjectPracticeModel obj);
+        #endregion
+
+        #region legal compliance
+        Result<string> GetLegalCompliaceMasterData(LegalComplianceModel obj);
+        Result<DataTable> SaveLegalComplianceDetail(LegalComplianceModel obj);
         #endregion
     }
 }
