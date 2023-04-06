@@ -190,16 +190,16 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
 
                                 if(resultList2.Data.Rows.Count > 0)
                                 {
-                                    for (var i = 0; i < resultList2.Data.Rows.Count; i++)
-                                    {
-                                        var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                    }
+                                    //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                    //{
+                                    //    var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                    //}
 
                                     var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                     var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
-                                    resultList.Data.Rows[0]["username"] = usernames;
-                                    var email = SendEmailNotification(resultList.Data, emailids);
+                                    //resultList.Data.Rows[0]["username"] = usernames;
+                                    //var email = SendEmailNotification(resultList.Data, emailids);
                                 }
                             }
                         }
