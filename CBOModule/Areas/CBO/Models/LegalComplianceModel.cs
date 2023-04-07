@@ -19,5 +19,7 @@ namespace CBOModule.Areas.CBO.Models
         public string notapplicableremark { get; set; }
         public bool authority { get; set; }
         public string formupload { get; set; }
+        public int legalcompliancedetailid { get; set; }
+        
     }
 }
