@@ -114,7 +114,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      currentdigoffcername = gauResult?.name ?? "",
                                      processflow = dr.processflow,
                                      lastaddedremarks = dr.lastaddedremarks,
-                                     rolename = gauResult?.rolename ?? ""
+                                     rolename = gauResult?.rolename ?? "",
+                                     showrevertbtn = dr.showrevertbtn,
+                                     reopenlevelid = dr.reopenlevelid
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
