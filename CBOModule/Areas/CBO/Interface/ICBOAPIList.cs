@@ -109,5 +109,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> getFPPSectionThreeQualityofAgriProduceDetails(FPPSectionThree obj);
         Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
         Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProcurementSubProjectListCBOWise(FPPSectionThreeKeyComponentView obj);
+        Result<DataTable> GetProcurementStageList();
+        Result<DataTable> InsertProcurementStagesDetails(ProcurementStagesModel obj);
     }
 }
