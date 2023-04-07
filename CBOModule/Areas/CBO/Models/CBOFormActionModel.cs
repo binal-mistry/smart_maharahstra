@@ -95,4 +95,16 @@ namespace CBOModule.Areas.CBO.Models
         public string RejectedDesignatedOfficerName { get; set; }
         public string Status { get; set; }
     }
+
+    public class CBUUserFormMaster
+    {
+        public int Id { get; set; }
+        public int CboFormId { get; set; }
+        public Int16 StatusId { get; set; }
+        public string UserId { get; set; }
+        public Int16 LevelId { get; set; }
+        public string AssignedUserId { get; set; }
+        public bool IsFormLocked { get; set; }
+
+    }
 }
