@@ -44,18 +44,67 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class CBOUserSectionDetail
     {
-        public int count { get; set; }
-        public DateTime createdon { get; set; }
-        public string action_taken { get; set; }
-        public string deskname { get; set; }
-        public string level { get; set; }
-        public DateTime action_taken_date { get; set; }
-        public string registrationid{ get; set; }
-        public string responsible_officer { get; set; }
-        public string userid { get; set; }
-        public string districtname { get; set; }
-        public int? district { get; set; }
-        public string userName { get; set; }
-        public string id { get; set; }
+        public int Count { get; set; }
+        public DateTime Createdon { get; set; }
+        public string ActionTaken { get; set; }
+        public string DeskName { get; set; }
+        public string Level { get; set; }
+        public DateTime ActionTakenDate { get; set; }
+        public string RegistrationId{ get; set; }
+        public string ResponsibleDesignatedOfficer { get; set; }
+        public string ResponsibleDesignatedOfficerName { get; set; }
+        public string Userid { get; set; }
+        public string DistrictName { get; set; }
+        public int? District { get; set; }
+        public string UserName { get; set; }
+        public int Id { get; set; }
+        public string ImplementingAgency { get; set; }
+        public string AssignedUserId { get; set; }
+    }
+    public class CBOUserModel
+    {
+        public string Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string ClientRoles { get; set; }
+    }
+
+    public class CBOFormLog
+    {
+        public int Id { get; set; }
+        public string RegistrationId { get; set; }
+        public DateTime CreatedOn { get; set; }
+        public string DistrictName { get; set; }
+        public string Level { get; set; }
+        public string DeskName { get; set; }
+        public string ResponsibleDesignatedOfficer { get; set; }
+        public string ResponsibleDesignatedOfficerName { get; set; }
+        public string ForwardedToNextLevelDesk { get; set; }
+        public string ForwardedDesignatedOfficer { get; set; }
+        public string ForwardedDesignatedOfficerName { get; set; }
+        public string ForwardRemark { get; set; }
+        public string ForwardDocument { get; set; }
+        public string RevertedToPreviousLevelDesk { get; set; }
+        public string RevertedDesignatedOfficer { get; set; }
+        public string RevertedDesignatedOfficerName { get; set; }
+        public string RevertRemark { get; set; }
+        public string RevertCorrectionAt { get; set; }
+        public string RevertDocument { get; set; }
+        public string RejectedFromLevelDesk { get; set; }
+        public string RejectedDesignatedOfficer { get; set; }
+        public string RejectedDesignatedOfficerName { get; set; }
+        public string Status { get; set; }
+    }
+
+    public class CBUUserFormMaster
+    {
+        public int Id { get; set; }
+        public int CboFormId { get; set; }
+        public Int16 StatusId { get; set; }
+        public string UserId { get; set; }
+        public Int16 LevelId { get; set; }
+        public string AssignedUserId { get; set; }
+        public bool IsFormLocked { get; set; }
+
     }
 }

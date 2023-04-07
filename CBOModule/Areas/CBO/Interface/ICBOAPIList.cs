@@ -81,6 +81,8 @@ namespace CBOModule.Areas.CBO.Interface
         #region CBO logs Detail
         Result<string> GetScrutinyFormList();
         Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj,string authToken);
+        Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken);
+        Result<string> GetCBODashboard(string authToken);
         #endregion
 
         #region FPP Section 3
