@@ -251,8 +251,10 @@ namespace GrievanceMS.Areas.Shared
                 List<ExpertListModel> ResultData2 = new List<ExpertListModel>();
                 dynamic lstVehicles = "";
                 var authToken = funobj.GenerateProductAdminToken();
+                var ExpertRoleName = "Expert";
 
-                requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + obj.naturename + "&RealmID=" + RealmID;
+                //requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + obj.naturename + "&RealmID=" + RealmID;
+                requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + ExpertRoleName + "&RealmID=" + RealmID;
 
                 var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
 
@@ -276,46 +278,63 @@ namespace GrievanceMS.Areas.Shared
                             var AllData = new List<string>();
                             for (int i = 0; i < menus.Count; i++)
                             {
+                                var FullName = menus[i].firstName + " " + menus[i].last_name;
                                 properties.Add(menus[i].id);
-                                Names.Add(menus[i].firstName);
+                                Names.Add(FullName);
                             }
                             var d = properties.Concat(Names);
                             v_AssignUsers = string.Join(",", properties);
                             //v_AssignUsersName = string.Join(",", properties, Names);
 
-                            if (!string.IsNullOrEmpty(v_AssignUsers))
+                            if(menus.Count > 0)
                             {
-                                param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                                param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                                param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                                var finalresult = (from m in menus
+                                                       //from rp in ResultData.Where(rp => m.id == rp.expertid).DefaultIfEmpty()
+                                                   select new ExpertListModel
+                                                   {
+                                                       expertid = m.id, //rp.expertid,
+                                                       expertname = m.firstName + " " + m.last_name
+                                                   });
 
-                                if (obj.grievanceid != null)
-                                    param.Add(baseRepository.PrepareCommand("@p_grievanceid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.grievanceid));
+                                resultList.Data = JsonConvert.SerializeObject(finalresult);
 
-                                param.Add(baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
-                                //param.Add(baseRepository.PrepareCommand("@v_assignusersname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsersName));
-
-                                resultList = ResultList.SelectResult("Grievance.FnGetAllDropdownList", param);
-                                if (resultList.IsSuccess && resultList.Data != null)
-                                {
-                                    ResultData = JsonConvert.DeserializeObject<List<ExpertListModel>>(resultList.Data);
-
-                                    if (ResultData.Count > 0) //&& ds.Tables[1] != null && ds.Tables[2] != null && ds.Tables[3] != null
-                                    {
-                                        var finalresult = (from m in menus
-                                                           from rp in ResultData.Where(rp => m.id == rp.expertid).DefaultIfEmpty()
-                                                           select new ExpertListModel
-                                                           {
-                                                               expertid = rp.expertid,
-                                                               expertname = m.firstName
-                                                           });
-
-                                        resultList.Data = JsonConvert.SerializeObject(finalresult);
-                                    }
-                                    return Ok(JsonConvert.SerializeObject(resultList));
-                                }
-                                return BadRequest(JsonConvert.SerializeObject(resultList));
+                                return Ok(JsonConvert.SerializeObject(resultList));
                             }
+                            
+
+                            //if (!string.IsNullOrEmpty(v_AssignUsers))
+                            //{
+                            //    param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                            //    param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                            //    param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                            //    if (obj.grievanceid != null)
+                            //        param.Add(baseRepository.PrepareCommand("@p_grievanceid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.grievanceid));
+
+                            //    param.Add(baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
+                            //    //param.Add(baseRepository.PrepareCommand("@v_assignusersname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsersName));
+
+                            //    resultList = ResultList.SelectResult("Grievance.FnGetAllDropdownList", param);
+                            //    if (resultList.IsSuccess && resultList.Data != null)
+                            //    {
+                            //        ResultData = JsonConvert.DeserializeObject<List<ExpertListModel>>(resultList.Data);
+
+                            //        if (ResultData.Count > 0) //&& ds.Tables[1] != null && ds.Tables[2] != null && ds.Tables[3] != null
+                            //        {
+                            //            var finalresult = (from m in menus
+                            //                               from rp in ResultData.Where(rp => m.id == rp.expertid).DefaultIfEmpty()
+                            //                               select new ExpertListModel
+                            //                               {
+                            //                                   expertid = rp.expertid,
+                            //                                   expertname = m.firstName + " " + m.last_name
+                            //                               });
+
+                            //            resultList.Data = JsonConvert.SerializeObject(finalresult);
+                            //        }
+                            //        return Ok(JsonConvert.SerializeObject(resultList));
+                            //    }
+                            //    return BadRequest(JsonConvert.SerializeObject(resultList));
+                            //}
                         }
                     }
                 }

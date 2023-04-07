@@ -153,7 +153,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                                     var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
                                     resultList.Data.Rows[0]["username"] = usernames;
 
-                                    //for (var i = 0;i < resultList2.Data.Rows.Count; i++)
+                                    //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
                                     //{
                                     //    var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
                                     //}

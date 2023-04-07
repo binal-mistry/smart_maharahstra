@@ -375,7 +375,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
 
                         //var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
-                        resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
+                        //resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
                         //email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
                     else if (obj.StatusId == 6)
@@ -391,7 +391,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
 
-                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
+                        //resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
                         //var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
 
