@@ -36,7 +36,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
         string refresh_token = string.Empty;
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
 
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
         public GrievanceServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, 
             IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings)
@@ -152,11 +153,11 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                                     var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
                                     resultList.Data.Rows[0]["username"] = usernames;
 
-                                    for (var i = 0;i < resultList2.Data.Rows.Count; i++)
-                                    {
-                                        var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                    }
-                                    email = SendEmailNotification(resultList.Data, emailids);
+                                    //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                    //{
+                                    //    var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                    //}
+                                    //email = SendEmailNotification(resultList.Data, emailids);
                                 }
                                 
                             }
