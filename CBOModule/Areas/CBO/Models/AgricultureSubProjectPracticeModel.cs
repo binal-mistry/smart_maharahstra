@@ -18,5 +18,6 @@ namespace CBOModule.Areas.CBO.Models
         public int subprojectpracticeid { get; set; }
         public string subprojectcondition { get; set; }
         public string achievedtarget { get; set; }
+        public int subprojectactivitiesid { get; set; }
     }
 }

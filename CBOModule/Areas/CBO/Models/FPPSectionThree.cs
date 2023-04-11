@@ -12,6 +12,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CBONumber { get; set; }
         public string ProposedSubProjectName { get; set; }
         public string DecidedPriceofCommodity { get; set; }
+        public int? proposedsubjecttypeid { get; set; }
         public InfrastructureDetails InfrastructureDetails { get; set; }
         public BuyersDetails BuyersDetails { get; set; }
         public List<QualityofAgriProduceModel> QualityofAgriProduceModel { get; set; }
@@ -126,5 +127,42 @@ namespace CBOModule.Areas.CBO.Models
         public double? Percentage4 { get; set; }
         public int? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
+    }
+    public class FPPSectionThreeKeyComponentView
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public List<ProposedSubprojectKeyComponentactivity> ProposedSubprojectKeyComponentactivity { get; set; }
+    }
+    public class ProposedSubprojectKeyComponentactivity
+    {
+        public int? Id { get; set; }
+        public int? approval { get; set; }
+        public Double? approvalcost { get; set; }
+        public int? worktype { get; set; }
+        public int? subbusinessactivityid { get; set; }
+    }
+    public class ProcurementStagesModel
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public int? procurementstageid { get; set; }
+        public int? subbusinessactivityid { get; set; }
+        public List<ProcurementStages> ProcurementStages { get; set; }
+    }
+    public class ProcurementStages
+    {
+        public int? id { get; set; }
+        public int? subbusinessactivityid { get; set; }
+        public int? procurementstageid { get; set; }
+        public string uptotwentythousands { get; set; }
+        public string uptothreelakhs { get; set; }
+        public string uptotenlakhs { get; set; }
+        public string uptofourtylakhs { get; set; }
+        public string uptoseventylakhs { get; set; }
+        public string aboveseventylakhs { get; set; }
+        public string actualdate { get; set; }
+        public int? procurementstagescbomasterid { get; set; }
     }
 }

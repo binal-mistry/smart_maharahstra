@@ -81,6 +81,8 @@ namespace CBOModule.Areas.CBO.Interface
         #region CBO logs Detail
         Result<string> GetScrutinyFormList();
         Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj,string authToken);
+        Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken);
+        Result<string> GetCBODashboard(string authToken);
         #endregion
 
         #region FPP Section 3
@@ -107,5 +109,18 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         Result<string> getFPPSectionThreeProposedObjectivesDetails(FPPSectionThree obj);
         Result<string> getFPPSectionThreeQualityofAgriProduceDetails(FPPSectionThree obj);
+        Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProcurementSubProjectListCBOWise(FPPSectionThreeKeyComponentView obj);
+        Result<DataTable> GetProcurementStageList(ProcurementStagesModel obj);
+        Result<DataTable> InsertProcurementStagesDetails(ProcurementStagesModel obj);
+
+        #region Primary Saction Reject List
+        Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
+        Result<string> GetRejectChecklist(RejectChecklistModel obj);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
+
+        
+        #endregion
     }
 }

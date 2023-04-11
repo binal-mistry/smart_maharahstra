@@ -35,6 +35,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public string emailID { get; set; }
             public string mobileNo { get; set; }
             public string firstName { get; set; }
+            public string last_name { get; set; }
         }
     }
 }

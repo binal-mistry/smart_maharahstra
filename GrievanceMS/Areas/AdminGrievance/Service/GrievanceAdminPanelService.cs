@@ -32,8 +32,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
         ICustomLogger _customLogger;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
-        //private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
@@ -114,7 +114,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      currentdigoffcername = gauResult?.name ?? "",
                                      processflow = dr.processflow,
                                      lastaddedremarks = dr.lastaddedremarks,
-                                     rolename = gauResult?.rolename ?? ""
+                                     rolename = gauResult?.rolename ?? "",
+                                     showrevertbtn = dr.showrevertbtn,
+                                     reopenlevelid = dr.reopenlevelid
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
@@ -202,40 +204,40 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  join EUM in Userdata on dr.escalatedlevelofficer equals EUM.id into eum
                                  from escResult in eum.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
-                                 {
-                                     grievancedetailid = dr.grievancedetailid,
-                                     grievanceid = dr.grievanceid,
-                                     grievancecode = dr.grievancecode,
-                                     name = dr.name,
-                                     address = dr.address,
-                                     districtname = dr.districtname,
-                                     talukaname = dr.talukaname,
-                                     villagename = dr.villagename,
-                                     pincode = dr.pincode,
-                                     correspondenceaddress = dr.correspondenceaddress,
-                                     emailid = dr.emailid,
-                                     mobileno = dr.mobileno,
-                                     raiseduserattachment = dr.raiseduserattachment,
-                                     naturename = dr.naturename,
-                                     mode = dr.mode,
-                                     grievancedescription = dr.grievancedescription,
-                                     createdon = dr.createdon,
-                                     levelid = dr.levelid,
-                                     levelname = dr.levelname,
-                                     escalatedlevel = dr.escalatedlevel,
-                                     statusname = dr.statusname,
-                                     remarks = dr.remarks,
-                                     attachment = dr.attachment,
-                                     designatedofficer = gauResult?.name ?? cbResult?.name,
-                                     forwardedtolevel = dr.forwardedtolevel,
-                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
-                                     revertedtolevel = dr.revertedtolevel,
-                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
-                                     transferredtodistrict = dr.transferredtodistrict,
-                                     transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
-                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
-                                     escalatedlevelofficer = escResult?.name ?? "N/A",
-                                     escalatedoffname = dr.escalatedlevelofficer,
+                                {
+                                    grievancedetailid = dr.grievancedetailid,
+                                    grievanceid = dr.grievanceid,
+                                    grievancecode = dr.grievancecode,
+                                    name = dr.name,
+                                    address = dr.address,
+                                    districtname = dr.districtname,
+                                    talukaname = dr.talukaname,
+                                    villagename = dr.villagename,
+                                    pincode = dr.pincode,
+                                    correspondenceaddress = dr.correspondenceaddress,
+                                    emailid = dr.emailid,
+                                    mobileno = dr.mobileno,
+                                    raiseduserattachment = dr.raiseduserattachment,
+                                    naturename = dr.naturename,
+                                    mode = dr.mode,
+                                    grievancedescription = dr.grievancedescription,
+                                    createdon = dr.createdon,
+                                    levelid = dr.levelid,
+                                    levelname = dr.levelname,
+                                    escalatedlevel = dr.escalatedlevel,
+                                    statusname = dr.statusname,
+                                    remarks = dr.remarks,
+                                    attachment = dr.attachment,
+                                    designatedofficer = gauResult?.name ?? cbResult?.name,
+                                    forwardedtolevel = dr.forwardedtolevel,
+                                    forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
+                                    revertedtolevel = dr.revertedtolevel,
+                                    revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
+                                    transferredtodistrict = dr.transferredtodistrict,
+                                    transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
+                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
+                                    escalatedlevelofficer = escResult?.name ?? "N/A",
+                                    escalatedoffname = dr.escalatedlevelofficer,
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
@@ -372,9 +374,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
 
-                        var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
-                        resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
-                        email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        //var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
+                        //resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
+                        //email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
                     else if (obj.StatusId == 6)
                     {
@@ -389,8 +391,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
 
-                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
-                        var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        //resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
+                        //var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
 
                 }
@@ -477,16 +479,16 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                     if (resultList2.Data.Rows.Count > 0)
                                     {
-                                        for (var i = 0; i < resultList2.Data.Rows.Count; i++)
-                                        {
-                                            var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                        }
+                                        //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                        //{
+                                        //    var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                        //}
 
                                         var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                         var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                         resultList.Data.Rows[0]["username"] = usernames;
-                                        var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
+                                        //var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
                                 }
                             }

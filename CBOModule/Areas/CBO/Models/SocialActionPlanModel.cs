@@ -21,7 +21,7 @@ namespace CBOModule.Areas.CBO
         public int socialactionplanmasterid { get; set; }
         public int particularmasterid { get; set; }
         public string cbonumber { get; set; }
-        public bool isavailable { get; set; }
+        public bool? isavailable { get; set; }
         public string reason { get; set; }
         public bool isactive { get; set; }
         public double? currentstatusofcbo { get; set; }
