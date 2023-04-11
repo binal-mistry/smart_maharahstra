@@ -26,5 +26,9 @@ namespace FinanceModule.Interface
         Result<DataTable> AddOfficeSectionMasterData(OfficeSectionMaster obj);
         Result<DataTable> UpdateOfficeSectionMasterData(OfficeSectionMaster obj);
         Result<DataTable> DeleteOfficeSectionMasterData(OfficeSectionMaster obj);
+        Result<string> GetAuditScheduleData(AuditSchedule obj);
+        Result<DataTable> InsertAuditScheduleData(AuditSchedule obj);
+        Result<DataTable> UpdateAuditScheduleData(AuditSchedule obj);
+        Result<string> GetAuditParaData(AuditSchedule obj);
     }
 }

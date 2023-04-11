@@ -36,7 +36,7 @@ namespace FinanceModule.Models
         public int id { get; set; }
         public int OfficeId { get; set; }
         public string OfficeName { get; set; }
-        public string AccountCode { get; set; }
+        public string AccountCenterName { get; set; }
         public string AccountCenterCode { get; set; }
         public int DistrictId { get; set; }
         public string DistrictName { get; set; }
@@ -49,5 +49,25 @@ namespace FinanceModule.Models
         public int id { get; set; }
         public int OfficeId { get; set; }
         public string SectionName { get; set; }
+    }
+
+    public class AuditSchedule
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int id { get; set; }
+        public string AuditYear { get; set; }
+        public int AuditCenterId { get; set; }
+        public string AuditCenterName { get; set; }
+        public string AuditStatus { get; set; }
+        public int AuditTypeId { get; set; }
+        public string AuditType { get; set; }
+        public int AuditQuarterId { get; set; }
+        public string AuditQuarter { get; set; }
+        public DateTime? AuditPlanDate { get; set; }
+        public DateTime? AuditStartDate { get; set; }
+        public string AuditRefNo { get; set; }
+        public DateTime? AuditCompletedDate { get; set; }
+        public string AuditOfficeName { get; set; }
     }
 }
