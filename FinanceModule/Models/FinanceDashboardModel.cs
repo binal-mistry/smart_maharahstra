@@ -11,5 +11,6 @@ namespace FinanceModule.Models
         public string UserId { get; set; }
         public string ImplementingUnit { get; set; }
         public int? OrgId { get; set; }
+        public string OrgId_New { get; set; }
     }
 }

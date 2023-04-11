@@ -29,10 +29,9 @@ namespace GrievanceMS.Areas.GrievanceEscalation
         System.Timers.Timer lowTimer;
         double lowProcessTime = 1;
         public int startPoint = 0;
-        private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
-        //int lowId, criticalId, securityId, majorId, minorId = 0;
 
-        //EscalationService objProcessing = new EscalationService();
+        //private string KeycloakConnectionString = "Server=10.195.202.62;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
         private readonly EscalationService _EscalationService;
         private readonly INpgRepository _baseRepository;
@@ -191,17 +190,17 @@ namespace GrievanceMS.Areas.GrievanceEscalation
                                         string strMessage = "Grievance Id- " + GrievanceCode + " Forwarded to Next " + resultList2.Data.Rows[0]["levelname"].ToString() + " level.SMART_AMNEX";
                                         if(resultList3.RowCount > 0)
                                         {
-                                            for(var k = 0; k < resultList3.RowCount; k++)
-                                            {
-                                                var d = Constant.smsSettings.SendSMS(strMessage, resultList3.Data.Rows[k]["value"].ToString());
-                                            }
+                                            //for (var k = 0; k < resultList3.RowCount; k++)
+                                            //{
+                                            //    var d = Constant.smsSettings.SendSMS(strMessage, resultList3.Data.Rows[k]["value"].ToString());
+                                            //}
                                         }                                        
 
                                         var emailids = string.Join(",", resultList3.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                         var usernames = string.Join(",", resultList3.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
                                         
                                         resultList2.Data.Rows[0]["nextlevelusername"] = usernames;
-                                        var email = SendEmailNotification(resultList2.Data, emailids.ToString());
+                                        //var email = SendEmailNotification(resultList2.Data, emailids.ToString());
                                     }
                                 }
                             }
@@ -285,7 +284,7 @@ namespace GrievanceMS.Areas.GrievanceEscalation
 
             try
             {
-                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "maharshi@amnex.com", EmailContent, EmailSubject);
+                isSent = Constant.EmailSettings.SendEmail("shubham8@amnex.com", "", "maharshi@amnex.com", EmailContent, EmailSubject);
             }
             catch (Exception ex)
             {

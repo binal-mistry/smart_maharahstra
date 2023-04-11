@@ -35,6 +35,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string currentdigoffcer { get; set; }
         public string processflow { get; set; }
         public string lastaddedremarks { get; set; }
+        public bool? showrevertbtn { get; set; }
+        public int? reopenlevelid { get; set; }
     }
 
     public class GrievanceHistoryModel

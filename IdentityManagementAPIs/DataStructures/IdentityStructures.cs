@@ -127,6 +127,7 @@ namespace IdentityManagementAPIs.DataStructures
         public string EmailID { get; set; }
         public string MobileNo { get; set; }
         public string FirstName { get; set; }
+        public string last_name { get; set; }
     }
 
     public class ResetCredentials
