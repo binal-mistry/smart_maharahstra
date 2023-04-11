@@ -112,7 +112,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
         Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
         Result<string> getProcurementSubProjectListCBOWise(FPPSectionThreeKeyComponentView obj);
-        Result<DataTable> GetProcurementStageList();
+        Result<DataTable> GetProcurementStageList(ProcurementStagesModel obj);
         Result<DataTable> InsertProcurementStagesDetails(ProcurementStagesModel obj);
 
         #region Primary Saction Reject List
