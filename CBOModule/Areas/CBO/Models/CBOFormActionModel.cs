@@ -8,6 +8,7 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOFormActionModel
     {
         public int? desk_id { get; set; }
+        public string deskname { get; set; }
         public int? level_id { get; set; }
         public string role_id { get; set; }
         public string assigned_userid { get; set; }
@@ -22,6 +23,26 @@ namespace CBOModule.Areas.CBO.Models
         public int? reverted_level_id { get; set; }
         public string correctionat { get; set; }
         public string document { get; set; }
+        public string username { get; set; }
+    }
+    public class ForwardEmailDetail
+    {
+        public string email { get; set; }
+        public string mobileNo { get; set; }
+        public string deskname { get; set; }
+        public string cboname { get; set; }
+        public int cbonumber { get; set; }
+        public string districtname { get; set; }
+        public string cbo_number { get; set; }
+        public string application_name { get; set; }
+        public string responsibledesignatedofficer { get; set; }
+        public string responsible_designate_officer_name { get; set; }
+        public string username { get; set; }
+        public string level { get; set; }
+        public string userid { get; set; }
+        public string registrationid { get; set; }
+        public string actiontaken { get; set; }
+
     }
     public class UserIDAMModel
     {
@@ -57,5 +78,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? district { get; set; }
         public string userName { get; set; }
         public string id { get; set; }
+        public string clientRoles { get; set; }
+        public string email { get; set; }
+        public string mobileNo { get; set; }
     }
 }
