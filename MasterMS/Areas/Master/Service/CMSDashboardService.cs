@@ -2388,5 +2388,58 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
 
+        #region Infomative Master Data
+        public Result<string> FetchInfomativeMasterData(InfomativeMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.lang != null)
+            param.Add(_baseRepository.PrepareCommand("@p_lang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.lang));
+
+            var resultList = _resultListDI.SelectResult("masterms.fninfomativemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddInfomativeMasterData(InfomativeMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_infotitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.infotitle));
+            param.Add(_baseRepository.PrepareCommand("@p_infotitlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.infotitlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fninfomativemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateInfomativeMasterData(InfomativeMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.infoId));
+            param.Add(_baseRepository.PrepareCommand("@p_infotitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.infotitle));
+            param.Add(_baseRepository.PrepareCommand("@p_infotitlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.infotitlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fninfomativemastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteInfomativeMasterData(InfomativeMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.infoId));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fninfomativemastercrud", param);
+            return resultList;
+        }
+        #endregion
+
     }
 }
