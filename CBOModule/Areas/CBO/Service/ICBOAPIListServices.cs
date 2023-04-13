@@ -2015,7 +2015,7 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetprocurementsubprojectlist", param);
             return resultList;
         }
-        public Result<DataTable> GetProcurementStageList()
+        public Result<DataTable> GetProcurementStageList(ProcurementStagesModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -2025,6 +2025,10 @@ namespace CBOModule.Areas.CBO.Service
             {
 
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                param.Add(_baseRepository.PrepareCommand("@p_procurementstageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.procurementstageid));
+                param.Add(_baseRepository.PrepareCommand("@p_subbusinessactivityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.subbusinessactivityid));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementstagelabelsdata", param);
             }

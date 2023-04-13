@@ -1935,13 +1935,13 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
-        [HttpGet, Route("GetProcurementStageList")]
-        public IActionResult GetProcurementStageList()
+        [HttpPost, Route("GetProcurementStageList")]
+        public IActionResult GetProcurementStageList(ProcurementStagesModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetProcurementStageList();
+                var resultList = _ICBOAPIList.GetProcurementStageList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
