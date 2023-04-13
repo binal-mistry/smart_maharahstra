@@ -1081,7 +1081,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         #region Get CBO User Form Master Data
-        
+
         [HttpPost, Route("GetCBOUserFormMasterData")]
         public IActionResult GetCBOUserFormMasterData(CBOAPIModel obj)
         {
@@ -1416,6 +1416,29 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetCBOFormDetail")]
+        public IActionResult GetCBOFormDetail(CBOFormActionModel model)
+        {
+
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOFormDetail(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("RevertedCBOFormDetail")]
         public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
         {
@@ -1560,7 +1583,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model,authToken);
+                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1935,13 +1958,13 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
-        [HttpGet, Route("GetProcurementStageList")]
-        public IActionResult GetProcurementStageList()
+        [HttpPost, Route("GetProcurementStageList")]
+        public IActionResult GetProcurementStageList(ProcurementStagesModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetProcurementStageList();
+                var resultList = _ICBOAPIList.GetProcurementStageList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1971,6 +1994,25 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetProcurementCommonDetails")]
+        public IActionResult GetProcurementCommonDetails(ProcurementStagesModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementCommonDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }

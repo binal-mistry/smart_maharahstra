@@ -73,6 +73,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOStatusData(CBOAPIModel obj);
 
         #region CBO Forward, Revert and Reject
+
+        Result<string> GetCBOFormDetail(CBOFormActionModel obj);
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj,string authToken);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken);
@@ -112,7 +114,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
         Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
         Result<string> getProcurementSubProjectListCBOWise(FPPSectionThreeKeyComponentView obj);
-        Result<DataTable> GetProcurementStageList();
+        Result<DataTable> GetProcurementStageList(ProcurementStagesModel obj);
         Result<DataTable> InsertProcurementStagesDetails(ProcurementStagesModel obj);
 
         #region Primary Saction Reject List
@@ -124,5 +126,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         Result<DataTable> UpdateCBOCodeCBORegistrationUserDetails(CBOAPIModel obj);
+
+        Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
     }
 }

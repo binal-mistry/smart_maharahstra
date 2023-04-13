@@ -99,7 +99,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Srno { get; set; }
         public string Capacity { get; set; }
         public decimal? Rate { get; set; }
-        public int? Unit { get; set; }
+        public string Unit { get; set; }
         public int? TotalUnit { get; set; }
         public decimal? TotalAmount { get; set; }
 
@@ -147,12 +147,15 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string UserId { get; set; }
         public string CBONumber { get; set; }
+        public int? procurementstageid { get; set; }
+        public int? subbusinessactivityid { get; set; }
+        public DateTime? planneddate { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
     }
     public class ProcurementStages
     {
         public int? id { get; set; }
-        public int? subacivityid { get; set; }
+        public int? subbusinessactivityid { get; set; }
         public int? procurementstageid { get; set; }
         public string uptotwentythousands { get; set; }
         public string uptothreelakhs { get; set; }
@@ -160,5 +163,7 @@ namespace CBOModule.Areas.CBO.Models
         public string uptofourtylakhs { get; set; }
         public string uptoseventylakhs { get; set; }
         public string aboveseventylakhs { get; set; }
+        public string actualdate { get; set; }
+        public int? procurementstagescbomasterid { get; set; }
     }
 }
