@@ -68,6 +68,8 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class CBOUserSectionDetail
     {
+        public string id { get; set; }
+        public string userName { get; set; }
         public int Id { get; set; }
         public Int16 FormId { get; set; }
         public int Count { get; set; }
@@ -87,6 +89,8 @@ namespace CBOModule.Areas.CBO.Models
         public string UserName { get; set; }
         public string ImplementingAgency { get; set; }
         public string AssignedUserId { get; set; }
+        public string email { get; set; }
+        public string mobileNo { get; set; }
     }
     public class CBOUserModel
     {
