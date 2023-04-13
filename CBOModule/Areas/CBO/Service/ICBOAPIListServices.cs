@@ -1122,13 +1122,13 @@ namespace CBOModule.Areas.CBO.Service
 
             if (!string.IsNullOrEmpty(obj.role_name))
             {
-                var userDetail = GetUserList(obj.role_name, authToken);
+                var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
 
                 v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
             }
             else
             {
-                var userDetail = GetDistrictWiseUserDetail(obj.user_id).Data;
+                var userDetail = GetDistrictWiseUserDetail(obj.user_id, obj.district_id).Data;
                 v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
             }
 
@@ -1153,7 +1153,7 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
             return resultList;
         }
-        string GetUserList(string RoleName, string authToken)
+        string GetUserList(string RoleName, string authToken, int districtdId)
         {
             string v_AssignUsers = "";
 
@@ -1183,18 +1183,18 @@ namespace CBOModule.Areas.CBO.Service
                             properties.Add(menus[i].id);
                         }
                         v_AssignUsers = string.Join(",", properties);
-                        userData = GetDistrictWiseUserDetail(v_AssignUsers).Data;
+                        userData = GetDistrictWiseUserDetail(v_AssignUsers, districtdId).Data;
                     }
                 }
             }
             return userData;
         }
-        public Result<string> GetDistrictWiseUserDetail(string user)
+        public Result<string> GetDistrictWiseUserDetail(string user, int districtId)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
-            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
 
             var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
             return response;
@@ -1223,7 +1223,7 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 else
                 {
-                    var userDetail = GetUserList(obj.role_name, authToken);
+                    var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
             }
