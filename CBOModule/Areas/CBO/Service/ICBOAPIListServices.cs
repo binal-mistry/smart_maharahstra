@@ -1194,7 +1194,7 @@ namespace CBOModule.Areas.CBO.Service
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
-            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
+            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
 
             var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
             return response;
