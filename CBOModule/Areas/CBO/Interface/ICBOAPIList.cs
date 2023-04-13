@@ -120,7 +120,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetRejectChecklist(RejectChecklistModel obj);
         Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
 
-        
+
         #endregion
+
+        Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
     }
 }
