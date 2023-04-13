@@ -13,6 +13,7 @@ namespace CBOModule.Areas.CBO.Models
         public string assigned_userid { get; set; }
         public int? flag { get; set; }
         public int? form_id { get; set; }
+        public int? cboformid { get; set; }
         public int district_id { get; set; }
         public int? p_status { get; set; }
         public string role_name { get; set; }
@@ -32,12 +33,13 @@ namespace CBOModule.Areas.CBO.Models
         public string mobileNo { get; set; }
         public string firstName { get; set; }
     }
-    public class OrgatizationWiseUserModel{
-        public int userorgstructuremappingid { get;set; }
-        public string userid { get;set; }
-        public int orgid { get;set; }
+    public class OrgatizationWiseUserModel
+    {
+        public int userorgstructuremappingid { get; set; }
+        public string userid { get; set; }
+        public int orgid { get; set; }
         public int? createdby { get; set; }
-       public DateTime createdon { get; set; }
+        public DateTime createdon { get; set; }
         public bool status { get; set; }
         public bool isdeleted { get; set; }
         public bool isactive { get; set; }
@@ -54,7 +56,7 @@ namespace CBOModule.Areas.CBO.Models
         public int LevelId { get; set; }
         public string Level { get; set; }
         public DateTime ActionTakenDate { get; set; }
-        public string RegistrationId{ get; set; }
+        public string RegistrationId { get; set; }
         public string ResponsibleDesignatedOfficer { get; set; }
         public string ResponsibleDesignatedOfficerName { get; set; }
         public string Userid { get; set; }

@@ -1081,7 +1081,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         #region Get CBO User Form Master Data
-        
+
         [HttpPost, Route("GetCBOUserFormMasterData")]
         public IActionResult GetCBOUserFormMasterData(CBOAPIModel obj)
         {
@@ -1416,6 +1416,29 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetCBOFormDetail")]
+        public IActionResult GetCBOFormDetail(CBOFormActionModel model)
+        {
+
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOFormDetail(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("RevertedCBOFormDetail")]
         public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
         {
@@ -1560,7 +1583,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model,authToken);
+                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
