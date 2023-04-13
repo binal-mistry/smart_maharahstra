@@ -1829,11 +1829,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("InsertRejectChecklist")]
         public IActionResult InsertRejectChecklist(RejectChecklistModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.InsertRejectChecklist(obj);
+                var resultList = _ICBOAPIList.InsertRejectChecklist(obj, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {

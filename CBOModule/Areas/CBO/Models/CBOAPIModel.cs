@@ -508,6 +508,8 @@ namespace CBOModule.Areas.CBO.Models
         public string createdBy { get; set; }
         public string createdOn { get; set; }
         public string selectedchecklistids { get; set; }
-
+        public int? formid { get; set; }
+        public string role_name { get; set; }
+        public string roleid { get; set; }
     }
 }
