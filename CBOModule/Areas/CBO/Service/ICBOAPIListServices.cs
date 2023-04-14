@@ -2104,5 +2104,55 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+        public Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
+            try
+            {
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+                param1.Add(_baseRepository.PrepareCommand("@p_attachedfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attachedfilename));
+                //param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                resultList1 = _resultListDI.InsertUpdateResult("cbo.fnbusinesscalculatorfilecbocrud", param1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, cbonumber));
+                //param.Add(_baseRepository.PrepareCommand("@p_attachedfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attachedfilename));
+                //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                //resultList = _resultListDI.SelectResult("cbo.fnbusinesscalculatorfilecbocrud", param);
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnbusinesscalculatorfilecbocrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

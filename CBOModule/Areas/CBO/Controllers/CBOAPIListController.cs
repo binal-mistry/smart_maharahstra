@@ -14,12 +14,14 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
+using Telerik.Web.Spreadsheet;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
@@ -1081,7 +1083,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         #region Get CBO User Form Master Data
-        
+
         [HttpPost, Route("GetCBOUserFormMasterData")]
         public IActionResult GetCBOUserFormMasterData(CBOAPIModel obj)
         {
@@ -1560,7 +1562,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model,authToken);
+                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1994,6 +1996,111 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        //[HttpPost]
+        [HttpPost, Route("Upload")]
+        public ActionResult Upload(IFormFile file, string cbonumber)
+        {
+            string path = "";
+            string filename = "";
+            //foreach (var file in data.Files)
+            //{
+                if (file.Length > 0)
+                {
+                    using (var ms = new MemoryStream())
+                    {
+                        file.CopyTo(ms);
+                        var fileBytes = ms.ToArray();
+
+                        string fileExtension = Path.GetExtension(file.FileName);
+                        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+
+                        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                        var FullFileName = fileName + fileExtension;
+
+                        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                        filename = FullFileName;
+
+                        BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                        obj.cbonumber = cbonumber;
+                        obj.attachedfilename = filename;
+                        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+
+                    }
+                }
+            //}
+
+            var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+            return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+        }
+
+        [HttpPost, Route("GetCBOBusinessCalculatorFile")]
+        public IActionResult GetCBOBusinessCalculatorFile(string cbonumber)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOBusinessCalculatorFile(cbonumber);
+                var result = JsonConvert.SerializeObject(resultList);
+                //var resultdata = result[0];
+                dynamic data = JObject.Parse(result);
+                //var userObj = data.Data;
+                //var userObj = JObject.Parse(result);
+                var attachedfile = Convert.ToString(data["Data"][0]["attachedfilename"]);
+
+                string checkPath = "";
+                checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+                var destinationPath = Path.Combine(checkPath, attachedfile);
+
+                if (System.IO.File.Exists(destinationPath))
+                {
+                    var realfile = ReadFile(destinationPath);
+
+                    //byte[] file = File.ReadAllBytes("{FilePath}");
+
+                    Stream stream = new MemoryStream(realfile);
+
+                    var workbook = Workbook.Load(stream, Path.GetExtension(destinationPath));
+                    return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        public static byte[] ReadFile(string filePath)
+        {
+            byte[] buffer;
+            FileStream fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+            try
+            {
+                int length = (int)fileStream.Length;  // get file length
+                buffer = new byte[length];            // create buffer
+                int count;                            // actual number of bytes read
+                int sum = 0;                          // total number of bytes read
+
+                // read until Read method returns 0 (end of the stream has been reached)
+                while ((count = fileStream.Read(buffer, sum, length - sum)) > 0)
+                    sum += count;  // sum is a buffer offset for next reading
+            }
+            finally
+            {
+                fileStream.Close();
+            }
+            return buffer;
+        }
     }
 
 }

@@ -124,5 +124,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
+        Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
+        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
     }
 }
