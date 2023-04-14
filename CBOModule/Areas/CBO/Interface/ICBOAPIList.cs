@@ -128,5 +128,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateCBOCodeCBORegistrationUserDetails(CBOAPIModel obj);
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
+        Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
+        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
     }
 }
