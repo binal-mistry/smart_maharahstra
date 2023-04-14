@@ -17,7 +17,7 @@ namespace CBOModule.Areas.CBO.Models
         public string grantagreementdoc { get; set; }
         public string sanctionbankloan { get; set; }
         public bool? isspecialaccountforsmart { get; set; }
-        public bool ismoneydepositedincurrac { get; set; }
+        public string ismoneydepositedincurrac { get; set; }
         public bool istechnicalapproval { get; set; }
         public bool ishiretallypersonbycbo { get; set; }
         public bool ispurchaseoftallyacbycbo { get; set; }
@@ -28,7 +28,11 @@ namespace CBOModule.Areas.CBO.Models
         //public List<Tranche1details> tranchedetail { get; set; }
         public bool isactive { get; set; }
         public string userid { get; set; }
-        public string createdon { get; set; }
+        public string createdon { get; set; }        
+        public string latestbankstatement { get; set; }
+        public string landingbankname { get; set; }
+        public string branchname { get; set; }
+
     }
 
     public class Tranche1details

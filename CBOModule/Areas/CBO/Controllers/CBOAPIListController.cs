@@ -53,7 +53,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         [HttpPost, Route("GenerateUniqueCBOCOde")]
         public IActionResult GenerateUniqueCBOCOde(CBOAPIModel obj)
-        {
+         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
