@@ -1163,7 +1163,7 @@ namespace CBOModule.Areas.CBO.Service
             foreach (var item in senEmailDetailObj)
             {
                 var userDetail = GetActiveUserRoles(authToken);
-                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(userDetail);
+                var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);
                 item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x =>x.userName).FirstOrDefault();
                 item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                 item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
@@ -1309,7 +1309,7 @@ namespace CBOModule.Areas.CBO.Service
             foreach (var item in senEmailDetailObj)
             {
                 var userDetail = GetActiveUserRoles(authToken);
-                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+                var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
                 item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
                 item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                 item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
@@ -1601,7 +1601,7 @@ namespace CBOModule.Areas.CBO.Service
                 foreach (var item in senEmailDetailObj)
                 {
                     var userDetail = GetActiveUserRoles(authToken);
-                    var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+                    var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
                     item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.userId).Select(x => x.userName).FirstOrDefault();
                     item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                     item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();

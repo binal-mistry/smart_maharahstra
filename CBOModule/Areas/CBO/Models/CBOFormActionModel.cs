@@ -50,7 +50,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string id { get; set; }
         public string userName { get; set; }
-        public string emailID { get; set; }
+        public string email { get; set; }
         public string mobileNo { get; set; }
         public string firstName { get; set; }
     }
@@ -68,7 +68,7 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class CBOUserSectionDetail
     {
-        public string id { get; set; }
+        //public string id { get; set; }
         public string userName { get; set; }
         public int Id { get; set; }
         public Int16 FormId { get; set; }
