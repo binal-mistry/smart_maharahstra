@@ -120,10 +120,12 @@ namespace CBOModule.Areas.CBO.Interface
         #region Primary Saction Reject List
         Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
         Result<string> GetRejectChecklist(RejectChecklistModel obj);
-        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj,string authToken);
 
 
         #endregion
+
+        Result<DataTable> UpdateCBOCodeCBORegistrationUserDetails(CBOAPIModel obj);
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
     }
