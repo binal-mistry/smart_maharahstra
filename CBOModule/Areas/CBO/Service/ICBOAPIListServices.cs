@@ -1164,10 +1164,10 @@ namespace CBOModule.Areas.CBO.Service
             {
                 var userDetail = GetActiveUserRoles(authToken);
                 var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);
-                item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x =>x.userName).FirstOrDefault();
                 item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                 item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
                 item.username = activeUserRoleList.Where(x => x.id == v_AssignUsers).Select(x => x.userName).FirstOrDefault();
+                item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
             }
             SendEmailNotification(senEmailDetailObj[0],1,obj.role_name);
             string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " " + senEmailDetailObj[0].application_name + " Application Forwarded to Next " + obj.role_name + " level " + senEmailDetailObj[0].deskname;
@@ -1310,10 +1310,10 @@ namespace CBOModule.Areas.CBO.Service
             {
                 var userDetail = GetActiveUserRoles(authToken);
                 var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
                 item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                 item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
                 item.username = activeUserRoleList.Where(x => x.id == v_AssignUsers).Select(x => x.userName).FirstOrDefault();
+                item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
             }
             SendEmailNotification(senEmailDetailObj[0], 2, obj.role_name);
             string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " Application Reverted to Previous "+ obj.role_name +" level " + senEmailDetailObj[0].deskname;
@@ -1602,10 +1602,10 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     var userDetail = GetActiveUserRoles(authToken);
                     var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                    item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.userId).Select(x => x.userName).FirstOrDefault();
                     item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
                     item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
                     item.username = senEmailDetailObj[0].cboname;
+                    item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.userId).Select(x => x.userName).FirstOrDefault();
                 }
                 SendEmailNotification(senEmailDetailObj[0], 3,obj.role_name);
                 string strMessage = "CBO Number - "+ senEmailDetailObj[0].registrationid + " " + senEmailDetailObj[0].application_name + "  Application Rejected from "+ obj.role_name + " level " + senEmailDetailObj[0].deskname + " by " + senEmailDetailObj[0].responsible_designate_officer_name;
