@@ -245,8 +245,10 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? Id { get; set; }
         public string MasterId { get; set; }
-        public string InfraType { get; set; }
-        public string Capacity { get; set; }
+        public string cropsname { get; set; }
+        public string annualpurchase { get; set; }
+        public string qualitycriteria { get; set; }
+        public string rateanalysis { get; set; }
     }
 
     public class CBOFormat4Model
