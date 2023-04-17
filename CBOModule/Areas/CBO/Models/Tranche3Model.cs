@@ -25,5 +25,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
+        public string ispolicycompletedornot { get; set; }
+        public string reportdocument { get; set; }
     }
 }
