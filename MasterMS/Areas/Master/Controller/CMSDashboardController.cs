@@ -4945,5 +4945,156 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        #region Infomative Master Data
+        [HttpPost, Route("FetchInfomativeMasterData")]
+        public IActionResult FetchInfomativeMasterData(InfomativeMasterModel infoModel)
+        {
+            var jString = JsonConvert.SerializeObject(infoModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchInfomativeMasterData(infoModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddInfomativeMasterData")]
+        public IActionResult AddInfomativeMasterData(InfomativeMasterModel infoModel)
+        {
+            var jString = JsonConvert.SerializeObject(infoModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddInfomativeMasterData(infoModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Marquee Info added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Marquee Info already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Marquee Info";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Marquee Info";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Marquee Info";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateInfomativeMasterData")]
+        public IActionResult UpdateInfomativeMasterData(InfomativeMasterModel infoModel)
+        {
+            var jString = JsonConvert.SerializeObject(infoModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateInfomativeMasterData(infoModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Marquee Info updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Marquee Info already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Marquee Info already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Marquee Info";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Marquee Info";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteInfomativeMasterData")]
+        public IActionResult DeleteInfomativeMasterData(InfomativeMasterModel infoModel)
+        {
+            var jString = JsonConvert.SerializeObject(infoModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteInfomativeMasterData(infoModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Marquee Info deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while deleting Marquee Info";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while deleting Marquee Info";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                if (resultList.Message == null)
+                {
+                    resultList.Message = "Error while deleting Marquee Info";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                resultList.Message = "Error while deleting Marquee Info";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

@@ -2067,6 +2067,92 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("GetEnvironmentalComplianceMasterData")]
+        public IActionResult GetEnvironmentalComplianceMasterData(EnvironmentalComplianceMasterDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.GetEnvironmentalComplianceMasterData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("SaveEnvironmentalComplianceDetail")]
+        public IActionResult SaveEnvironmentalComplianceDetail(EnvironmentalComplianceMasterDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.SaveEnvironmentalComplianceDetail(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetEnvironmentalSafeguardMasterData")]
+        public IActionResult GetEnvironmentalSafeguardMasterData(EnvironmentalSafeguardMasterDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.GetEnvironmentalSafeguardMasterData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("SaveEnvironmentalSafeguardDetail")]
+        public IActionResult SaveEnvironmentalSafeguardDetail(EnvironmentalSafeguardMasterDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.SaveEnvironmentalSafeguardDetail(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
         #endregion
 
         #region legal compliance
