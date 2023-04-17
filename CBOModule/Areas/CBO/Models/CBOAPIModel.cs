@@ -512,4 +512,11 @@ namespace CBOModule.Areas.CBO.Models
         public string role_name { get; set; }
         public string roleid { get; set; }
     }
+    public class DeskWiseSectionDetail
+    {
+        public string userid { get; set; }
+        public int formid { get; set; }
+        public int deskid { get; set; }
+        public int districtid { get; set; }
+    }
 }

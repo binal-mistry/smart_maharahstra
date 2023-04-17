@@ -2029,29 +2029,29 @@ namespace CBOModule.Areas.CBO.Controllers
             string filename = "";
             //foreach (var file in data.Files)
             //{
-                if (file.Length > 0)
+            if (file.Length > 0)
+            {
+                using (var ms = new MemoryStream())
                 {
-                    using (var ms = new MemoryStream())
-                    {
-                        file.CopyTo(ms);
-                        var fileBytes = ms.ToArray();
+                    file.CopyTo(ms);
+                    var fileBytes = ms.ToArray();
 
-                        string fileExtension = Path.GetExtension(file.FileName);
-                        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                    string fileExtension = Path.GetExtension(file.FileName);
+                    string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-                        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-                        var FullFileName = fileName + fileExtension;
+                    var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                    var FullFileName = fileName + fileExtension;
 
-                        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-                        filename = FullFileName;
+                    path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                    filename = FullFileName;
 
-                        BusinessCalculatorFile obj = new BusinessCalculatorFile();
-                        obj.cbonumber = cbonumber;
-                        obj.attachedfilename = filename;
-                        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+                    BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                    obj.cbonumber = cbonumber;
+                    obj.attachedfilename = filename;
+                    var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
 
-                    }
                 }
+            }
             //}
 
             var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
@@ -2146,6 +2146,49 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #region Desk wise section detail
+        [HttpPost, Route("GetSectionWiseDeskList")]
+        public IActionResult GetSectionWiseDeskList(DeskWiseSectionDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetSectionWiseDeskList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetDeskWiseSectionDetail")]
+        public IActionResult GetDeskWiseSectionDetail(DeskWiseSectionDetail obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetDeskWiseSectionDetail(obj,authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 
 }
