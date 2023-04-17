@@ -28,11 +28,10 @@ namespace CBOModule.Areas.CBO.Models
         //public List<Tranche1details> tranchedetail { get; set; }
         public bool isactive { get; set; }
         public string userid { get; set; }
-        public string createdon { get; set; }        
+        public string createdon { get; set; }
         public string latestbankstatement { get; set; }
         public string landingbankname { get; set; }
         public string branchname { get; set; }
-
     }
 
     public class Tranche1details

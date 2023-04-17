@@ -551,12 +551,9 @@ namespace CBOModule.Areas.CBO.Service
             //param.Add(_baseRepository.PrepareCommand("@p_tranchedetail_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.tranchedetail)));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-
-
             param.Add(_baseRepository.PrepareCommand("@p_latestbankstatement", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.latestbankstatement));
             param.Add(_baseRepository.PrepareCommand("@p_landingbankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landingbankname));
             param.Add(_baseRepository.PrepareCommand("@p_branchname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.branchname));
-
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
             return resultList;
@@ -586,6 +583,9 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_amountdisbursed", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursed));
             param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.date)));
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
+            param.Add(_baseRepository.PrepareCommand("@p_latestbankstatement", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.latestbankstatement));
+            param.Add(_baseRepository.PrepareCommand("@p_landingbankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.landingbankname));
+            param.Add(_baseRepository.PrepareCommand("@p_branchname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.branchname));
             //if (obj.tranchedetail != null)
             //{
             //    param.Add(_baseRepository.PrepareCommand("@p_tranchedetail_json", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.tranchedetail)));
@@ -808,6 +808,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
 
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
@@ -841,6 +843,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -2392,6 +2396,29 @@ namespace CBOModule.Areas.CBO.Service
             resultList.Data = gg;
             return resultList;
         }
-        #endregion
+        # endregion
+        public Result<string> GetCBOCode(CBOAPIModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("CBO.fngetcbonumberbyuserid", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
     }
 }

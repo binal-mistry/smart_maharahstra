@@ -135,5 +135,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         #endregion
+
+        Result<string> GetCBOCode(CBOAPIModel obj); 
     }
 }
