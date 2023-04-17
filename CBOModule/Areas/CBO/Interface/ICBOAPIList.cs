@@ -120,7 +120,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region Primary Saction Reject List
         Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
         Result<string> GetRejectChecklist(RejectChecklistModel obj);
-        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj,string authToken);
 
 
         #endregion
@@ -128,6 +128,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateCBOCodeCBORegistrationUserDetails(CBOAPIModel obj);
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
+        Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
+        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
+
+        #region Desk wise section detail
+        Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
+        Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
+        #endregion
 
         Result<string> GetCBOCode(CBOAPIModel obj); 
     }
