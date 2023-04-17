@@ -130,5 +130,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
         Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
         Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
+
+        #region Desk wise section detail
+        Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
+        Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
+        #endregion
     }
 }
