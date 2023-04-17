@@ -2396,7 +2396,7 @@ namespace CBOModule.Areas.CBO.Service
             resultList.Data = gg;
             return resultList;
         }
-
+        # endregion
         public Result<string> GetCBOCode(CBOAPIModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
