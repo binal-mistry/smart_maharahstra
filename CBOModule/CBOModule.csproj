@@ -13,7 +13,6 @@
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.4.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.4.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.4.0" />
-	  <PackageReference Include="Telerik.Web.Spreadsheet.Trial" Version="2023.1.314" />
   </ItemGroup>
 
   <ItemGroup>
