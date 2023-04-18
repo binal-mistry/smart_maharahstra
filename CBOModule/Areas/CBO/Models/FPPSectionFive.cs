@@ -25,7 +25,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Id { get; set; }
         public int? Proposedcomponentid { get; set; }
         public string Proposedcomponent { get; set; }
-        public int? Unit { get; set; }
+        public string Unit { get; set; }
         public Double? Unitrate { get; set; }
         public int? Totalunit { get; set; }
         public Double? Totalamount { get; set; }
