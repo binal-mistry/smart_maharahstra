@@ -129,7 +129,7 @@ namespace FinanceModule.Service
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            //string v_AssignUsers = "";
+            string SelectedRoleID = obj.ImplementingUnit;
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
@@ -148,6 +148,8 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_selectedroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, SelectedRoleID));
+
                 if (!string.IsNullOrEmpty(obj.ImplementingUnit))
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
                 if (obj.OrgId != null)
