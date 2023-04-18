@@ -2225,6 +2225,7 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_subbusinessactivityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.procurementstageid));
                 param1.Add(_baseRepository.PrepareCommand("@p_subprojectactivityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.subbusinessactivityid));
                 param1.Add(_baseRepository.PrepareCommand("@p_planneddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.planneddate));
+                param1.Add(_baseRepository.PrepareCommand("@p_approvedcost", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.approvedcost));
                 param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param1);
                 if (obj.ProcurementStages != null)
