@@ -57,6 +57,8 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationCertificate { get; set; }
         public int ShareCapital { get; set; }
 
+        public int NoofShareholders { get; set; }
+
         public string Commodity1 { get; set; }
         public string Commodity2 { get; set; }
         public string Commodity3 { get; set; }
@@ -131,7 +133,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? MasterId { get; set; }
         public string CBONumber { get; set; }
         public string FinancialYear { get; set; }
-        public int? TurnoverInLakh { get; set; }
+        public decimal? TurnoverInLakh { get; set; }
         public string AuditReportBalanceSheet { get; set; }
     }
 
@@ -170,15 +172,17 @@ namespace CBOModule.Areas.CBO.Models
         public string Productivity1 { get; set; }
         public string Production1 { get; set; }
 
-        public string Year2 { get; set; }
-        public string Area2 { get; set; }
-        public string Productivity2 { get; set; }
-        public string Production2 { get; set; }
+        public bool isActive { get; set; }
 
-        public string Year3 { get; set; }
-        public string Area3 { get; set; }
-        public string Productivity3 { get; set; }
-        public string Production3 { get; set; }
+        //public string Year2 { get; set; }
+        //public string Area2 { get; set; }
+        //public string Productivity2 { get; set; }
+        //public string Production2 { get; set; }
+
+        //public string Year3 { get; set; }
+        //public string Area3 { get; set; }
+        //public string Productivity3 { get; set; }
+        //public string Production3 { get; set; }
     }
 
     public class ShareholdersMarketableSurplusAggregationModel
