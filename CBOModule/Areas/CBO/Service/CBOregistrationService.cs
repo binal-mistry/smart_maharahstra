@@ -135,14 +135,32 @@ namespace CBOModule.Areas.CBO.Service
                         param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
 
                         resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
-
-
                     }
                     catch (Exception ex)
                     {
                         _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                         resultList.Message = ex.Message;
                         return resultList;
+                    }
+
+                    var jStrings = JsonConvert.SerializeObject(obj);
+                    string operations = System.Reflection.MethodBase.GetCurrentMethod().Name;
+                    var param1 = new List<NpgsqlParameter>();
+                    var resultList1 = new Result<DataTable>();
+                    try
+                    {
+                        param1.Add(_baseRepository.PrepareCommand("@rco1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "rco1"));
+                        param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userId));
+                        param1.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOAutoCode));
+
+                        resultList1 = _resultListDI.InsertUpdateResult("CBO.fnupdatecbocodeincboregistrationuserdetails", param1);
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operations, jStrings.ToString());
+                        resultList.Message = ex.Message;
+                        return resultList1;
                     }
                 }
                 else

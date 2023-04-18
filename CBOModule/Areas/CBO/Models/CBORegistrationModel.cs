@@ -20,6 +20,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cboemail { get; set; }
         public string cbousername { get; set; }
         public string password { get; set; }
+        public string CBOAutoCode { get; set; }
 
     }
 
