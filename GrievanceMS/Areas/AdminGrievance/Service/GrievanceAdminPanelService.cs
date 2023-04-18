@@ -113,7 +113,10 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      currentdigoffcer = dr.currentdigoffcer,
                                      currentdigoffcername = gauResult?.name ?? "",
                                      processflow = dr.processflow,
-                                     lastaddedremarks = dr.lastaddedremarks
+                                     lastaddedremarks = dr.lastaddedremarks,
+                                     rolename = gauResult?.rolename ?? "",
+                                     showrevertbtn = dr.showrevertbtn,
+                                     reopenlevelid = dr.reopenlevelid
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
@@ -371,9 +374,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
 
-                        var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
-                        resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
-                        email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        //var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
+                        //resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
+                        //email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
                     else if (obj.StatusId == 6)
                     {
@@ -388,8 +391,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
 
-                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
-                        var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        //resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
+                        //var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
 
                 }
@@ -438,6 +441,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                 if (!string.IsNullOrEmpty(obj.Attachment))
                                     param.Add(_baseRepository.PrepareCommand("@p_attachments", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachment));
 
+                                param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.LevelId));
+
                                 param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
@@ -474,22 +479,45 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                     if (resultList2.Data.Rows.Count > 0)
                                     {
-                                        for (var i = 0; i < resultList2.Data.Rows.Count; i++)
-                                        {
-                                            var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                        }
+                                        //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                        //{
+                                        //    var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                        //}
 
                                         var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                         var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                         resultList.Data.Rows[0]["username"] = usernames;
-                                        var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
+                                        //var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
                                 }
                             }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetPopupNotificationData(CommonGetListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.SelectResult("Grievance.FnGetGetPopupNotificationData", param);
             }
             catch (Exception ex)
             {

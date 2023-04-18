@@ -95,7 +95,8 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                                      designatedofficer = dumResult?.name ?? "",
                                      attachement = dr.attachement,
                                      attachementname = dr.attachementname,
-                                     remarksbyauthority = dr.remarksbyauthority
+                                     remarksbyauthority = dr.remarksbyauthority,
+                                     isreopen = dr.isreopen
                                  }).ToList();
 
                     var fd = Conversion.ToDataTable(query);
@@ -185,20 +186,20 @@ namespace GrievanceMS.Areas.GrievanceLodgeAppeal.Service
                                 resultList2 = _resultListDI.InsertUpdateResultCustom("Public.FnGetUserAttribute", param2, KeycloakConnectionString);
 
                                 string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " submitted for Appeal. SMART_AMNEX";
-                                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
+                                //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["v_mobileno"].ToString());
 
                                 if(resultList2.Data.Rows.Count > 0)
                                 {
-                                    for (var i = 0; i < resultList2.Data.Rows.Count; i++)
-                                    {
-                                        var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                    }
+                                    //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                    //{
+                                    //    var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                    //}
 
                                     var emailids = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[2].ToString()));
                                     var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                     resultList.Data.Rows[0]["username"] = usernames;
-                                    var email = SendEmailNotification(resultList.Data, emailids);
+                                    //var email = SendEmailNotification(resultList.Data, emailids);
                                 }
                             }
                         }

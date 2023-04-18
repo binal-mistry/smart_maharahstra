@@ -128,6 +128,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
 
                             if (!string.IsNullOrEmpty(obj.Attachement))
                                 param.Add(_baseRepository.PrepareCommand("@p_attachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachement));
+                            
+                            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Gender));
 
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
 
@@ -151,11 +153,11 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                                     var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
                                     resultList.Data.Rows[0]["username"] = usernames;
 
-                                    for (var i = 0;i < resultList2.Data.Rows.Count; i++)
-                                    {
-                                        var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
-                                    }
-                                    email = SendEmailNotification(resultList.Data, emailids);
+                                    //for (var i = 0; i < resultList2.Data.Rows.Count; i++)
+                                    //{
+                                    //    var d1 = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[i]["value"].ToString());
+                                    //}
+                                    //email = SendEmailNotification(resultList.Data, emailids);
                                 }
                                 
                             }

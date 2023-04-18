@@ -71,5 +71,56 @@ namespace CBOModule.Areas.CBO.Interface
 
         #endregion
         Result<string> GetCBOStatusData(CBOAPIModel obj);
+
+        #region CBO Forward, Revert and Reject
+        Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
+        Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj,string authToken);
+        Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken);
+        #endregion
+
+        #region CBO logs Detail
+        Result<string> GetScrutinyFormList();
+        Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj,string authToken);
+        Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken);
+        Result<string> GetCBODashboard(string authToken);
+        #endregion
+
+        #region FPP Section 3
+        Result<DataTable> GetProposedSubjectTypeList();
+        Result<DataTable> GetProposedSubjectSocialCategoryList();
+        Result<DataTable> GetElectricCityPowerConnectionList();
+        Result<DataTable> GetBusinessActivityLabelList();
+        Result<DataTable> InsertFPPSectionThreeDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeInfraStrtuctureDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeBuyerDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj);
+        Result<DataTable> GetBuyerOrganizationTypeList();
+        Result<string> getFPPSectionThreeAgriProduceAggregationsDetails(FPPSectionThree obj);
+        #endregion
+
+        #region FPP Section 5
+        Result<DataTable> InsertFPPSectionFiveBudgetDetails(CommonBudgetModel obj);
+        Result<string> getFPPSectionFiveBudgetDetails(CommonBudgetModel obj);
+        Result<DataTable> InsertFPPSectionFiveFinanceDetails(CommonFinanceModel obj);
+        Result<string> getFPPSectionFiveFinanceDetails(CommonFinanceModel obj);
+        Result<DataTable> InsertFPPSectionFiveFinanceIndicatorDetails(SubProjectFinanceIndocatorModel obj);
+        Result<string> getFPPSectionFiveFinanceInicatorDetails(SubProjectFinanceIndocatorModel obj);
+        #endregion
+        Result<string> getFPPSectionThreeProposedObjectivesDetails(FPPSectionThree obj);
+        Result<string> getFPPSectionThreeQualityofAgriProduceDetails(FPPSectionThree obj);
+        Result<DataTable> InsertProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProposedSubprojectKeycomponentactivityDetails(FPPSectionThreeKeyComponentView obj);
+        Result<string> getProcurementSubProjectListCBOWise(FPPSectionThreeKeyComponentView obj);
+        Result<DataTable> GetProcurementStageList(ProcurementStagesModel obj);
+        Result<DataTable> InsertProcurementStagesDetails(ProcurementStagesModel obj);
+
+        #region Primary Saction Reject List
+        Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
+        Result<string> GetRejectChecklist(RejectChecklistModel obj);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj);
+
+        
+        #endregion
     }
 }
