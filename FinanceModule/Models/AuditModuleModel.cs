@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -70,4 +71,19 @@ namespace FinanceModule.Models
         public DateTime? AuditCompletedDate { get; set; }
         public string AuditOfficeName { get; set; }
     }
+
+    public class AuditPara
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int AccountingCenterId { get; set; }       
+        public string filename { get; set; }
+        public string filegroup { get; set; }
+        public int randomtempno { get; set; }
+        public string BillNo { get; set; }
+        public string ParaNo { get; set; }
+    }
+
+   
+   
 }
