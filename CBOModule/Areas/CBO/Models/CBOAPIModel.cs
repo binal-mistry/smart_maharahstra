@@ -57,6 +57,8 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationCertificate { get; set; }
         public int ShareCapital { get; set; }
 
+        public int NoofShareholders { get; set; }
+
         public string Commodity1 { get; set; }
         public string Commodity2 { get; set; }
         public string Commodity3 { get; set; }
@@ -93,6 +95,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm2 { get; set; }
         public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm3 { get; set; }
         // All Format 1 Forms
+        public string CBOAutoCode { get; set; }
     }
 
     public class SharholderModel
@@ -130,7 +133,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? MasterId { get; set; }
         public string CBONumber { get; set; }
         public string FinancialYear { get; set; }
-        public int? TurnoverInLakh { get; set; }
+        public decimal? TurnoverInLakh { get; set; }
         public string AuditReportBalanceSheet { get; set; }
     }
 
@@ -169,15 +172,17 @@ namespace CBOModule.Areas.CBO.Models
         public string Productivity1 { get; set; }
         public string Production1 { get; set; }
 
-        public string Year2 { get; set; }
-        public string Area2 { get; set; }
-        public string Productivity2 { get; set; }
-        public string Production2 { get; set; }
+        public bool isActive { get; set; }
 
-        public string Year3 { get; set; }
-        public string Area3 { get; set; }
-        public string Productivity3 { get; set; }
-        public string Production3 { get; set; }
+        //public string Year2 { get; set; }
+        //public string Area2 { get; set; }
+        //public string Productivity2 { get; set; }
+        //public string Production2 { get; set; }
+
+        //public string Year3 { get; set; }
+        //public string Area3 { get; set; }
+        //public string Productivity3 { get; set; }
+        //public string Production3 { get; set; }
     }
 
     public class ShareholdersMarketableSurplusAggregationModel
@@ -245,8 +250,10 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? Id { get; set; }
         public string MasterId { get; set; }
-        public string InfraType { get; set; }
-        public string Capacity { get; set; }
+        public string cropsname { get; set; }
+        public string annualpurchase { get; set; }
+        public string qualitycriteria { get; set; }
+        public string rateanalysis { get; set; }
     }
 
     public class CBOFormat4Model
@@ -507,6 +514,15 @@ namespace CBOModule.Areas.CBO.Models
         public string createdBy { get; set; }
         public string createdOn { get; set; }
         public string selectedchecklistids { get; set; }
-
+        public int? formid { get; set; }
+        public string role_name { get; set; }
+        public string roleid { get; set; }
+    }
+    public class DeskWiseSectionDetail
+    {
+        public string userid { get; set; }
+        public int formid { get; set; }
+        public int deskid { get; set; }
+        public int districtid { get; set; }
     }
 }

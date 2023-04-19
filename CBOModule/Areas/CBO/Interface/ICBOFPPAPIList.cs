@@ -128,6 +128,10 @@ namespace CBOModule.Areas.CBO.Interface
         #region section 8
         Result<string> GetAgricultureSubprojectMasterData(AgricultureSubProjectPracticeModel obj);
         Result<DataTable> SaveAgricultureSubprojectDetail(AgricultureSubProjectPracticeModel obj);
+        Result<string> GetEnvironmentalComplianceMasterData(EnvironmentalComplianceMasterDetail obj);
+        Result<DataTable> SaveEnvironmentalComplianceDetail(EnvironmentalComplianceMasterDetail obj);
+        Result<string> GetEnvironmentalSafeguardMasterData(EnvironmentalSafeguardMasterDetail obj);
+        Result<DataTable> SaveEnvironmentalSafeguardDetail(EnvironmentalSafeguardMasterDetail obj);
         #endregion
 
         #region legal compliance
