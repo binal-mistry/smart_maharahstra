@@ -837,9 +837,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
-            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
-
-
+            if (obj.reportdocument != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            }
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
         }
@@ -872,7 +873,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
-            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            if (obj.reportdocument != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
