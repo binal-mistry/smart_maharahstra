@@ -102,6 +102,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Unit { get; set; }
         public int? TotalUnit { get; set; }
         public decimal? TotalAmount { get; set; }
+        public string attachmentdetails { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
