@@ -785,7 +785,7 @@ namespace FinanceModule.Service
                 //if (obj.OrgId != null)
                 //    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetUnitWiseReport", param);
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetUnitWiseReport_V1", param);
             }
             catch (Exception ex)
             {
