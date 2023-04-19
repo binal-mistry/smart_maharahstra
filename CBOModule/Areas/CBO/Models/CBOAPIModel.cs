@@ -93,6 +93,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm2 { get; set; }
         public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm3 { get; set; }
         // All Format 1 Forms
+        public string CBOAutoCode { get; set; }
     }
 
     public class SharholderModel
@@ -245,8 +246,10 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? Id { get; set; }
         public string MasterId { get; set; }
-        public string InfraType { get; set; }
-        public string Capacity { get; set; }
+        public string cropsname { get; set; }
+        public string annualpurchase { get; set; }
+        public string qualitycriteria { get; set; }
+        public string rateanalysis { get; set; }
     }
 
     public class CBOFormat4Model
@@ -507,6 +510,15 @@ namespace CBOModule.Areas.CBO.Models
         public string createdBy { get; set; }
         public string createdOn { get; set; }
         public string selectedchecklistids { get; set; }
-
+        public int? formid { get; set; }
+        public string role_name { get; set; }
+        public string roleid { get; set; }
+    }
+    public class DeskWiseSectionDetail
+    {
+        public string userid { get; set; }
+        public int formid { get; set; }
+        public int deskid { get; set; }
+        public int districtid { get; set; }
     }
 }

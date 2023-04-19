@@ -230,5 +230,12 @@ namespace MasterMS.Areas.Master.Interface
         Result<string> FetchSiteVisitCountData(SiteVisitModel obj);
         Result<DataTable> AddSiteVisitCountData(SiteVisitModel obj);
         Result<DataTable> AddLoggedInUserCountData(SiteVisitModel obj);
+
+        #region Infomative Master Data
+        Result<string> FetchInfomativeMasterData(InfomativeMasterModel infoModel);
+        Result<DataTable> AddInfomativeMasterData(InfomativeMasterModel infoModel);
+        Result<DataTable> UpdateInfomativeMasterData(InfomativeMasterModel infoModel);
+        Result<DataTable> DeleteInfomativeMasterData(InfomativeMasterModel infoModel);
+        #endregion
     }
 }
