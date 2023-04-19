@@ -69,6 +69,7 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOUserSectionDetail
     {
         //public string id { get; set; }
+        public string CBONumber { get; set; }
         public string userName { get; set; }
         public int Id { get; set; }
         public Int16 FormId { get; set; }
