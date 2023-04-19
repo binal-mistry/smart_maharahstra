@@ -150,6 +150,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? procurementstageid { get; set; }
         public int? subbusinessactivityid { get; set; }
         public DateTime? planneddate { get; set; }
+        public Double? approvedcost { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
     }
     public class ProcurementStages
