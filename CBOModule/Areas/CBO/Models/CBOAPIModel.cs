@@ -55,10 +55,8 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationDate { get; set; }
         public string RegistrationNo { get; set; }
         public string RegistrationCertificate { get; set; }
-        public int ShareCapital { get; set; }
-
-        public int NoofShareholders { get; set; }
-
+        public decimal ShareCapital { get; set; }
+        public decimal NoofShareholders { get; set; }
         public string Commodity1 { get; set; }
         public string Commodity2 { get; set; }
         public string Commodity3 { get; set; }
