@@ -811,14 +811,9 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             #region Variable Declaration
-            string message = "";
-            HttpResponseMessage ResponseMessage = null;
-            //  var httpRequest = HttpContext.Current.Request;
+            string message = "";      
             DataSet dsexcelRecords = new DataSet();
-            IExcelDataReader reader = null;
-            //  HttpPostedFile Inputfile = null;
-            Stream FileStream1 = null;
-            var length = 0;
+            IExcelDataReader reader = null;  
             #endregion
 
             try
@@ -830,6 +825,18 @@ namespace FinanceModule.Controllers
                 var file = formCollection.Files.First();
                 var folderName = Path.Combine("Resources\\AuditParaUpload");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                #region Get File Size
+                //long fileSizeInBytes = file.Length;
+                // Convert the bytes to Kilobytes (1 KB = 1024 Bytes)
+                //long fileSizeInKB = fileSizeInBytes / 1024;
+                //string fileSizeInKB_New = string.Concat(fileSizeInKB + " " + "KB");
+               
+                // Convert the KB to MegaBytes (1 MB = 1024 KBytes)
+                //long fileSizeInMB = fileSizeInKB / 1024;
+                //string fileSizeInMB_New = string.Concat(fileSizeInMB + " " + "MB");
+                #endregion
+
                 if (file.Length > 0)
                 {
                     var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
@@ -842,23 +849,19 @@ namespace FinanceModule.Controllers
                     }
 
                     if (formCollection.Files.Count > 0)
-                    {
-                        var filepath1 = @"D:\Projects\Smart_Maharashtra\BulkUpload1.xlsx";
+                    {                       
                         var Inputfile = formCollection.Files[0];
-
                         System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
                         FileStream FileStream = System.IO.File.Open(fullPath, FileMode.Open, FileAccess.Read);
-                        //using var fileStream = Inputfile.OpenReadStream();
-                        //FileStream1 = FileStream.OpenReadStream();
-                        //byte[] bytes = new byte[length];
+                       
                         if (Inputfile != null && FileStream != null)
                         {
                             if (Inputfile.FileName.EndsWith(".xls"))
                                 reader = ExcelReaderFactory.CreateBinaryReader(FileStream);
                             else if (Inputfile.FileName.EndsWith(".xlsx"))
                                 reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
-                            //  fileStream.Read(bytes, 0, (int)file.Length);
+                          
                             else if (Inputfile.FileName.EndsWith(".csv"))
                                 reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
                             else
@@ -871,16 +874,19 @@ namespace FinanceModule.Controllers
                             {
                                 DataTable dtAuditParaRecords = dsexcelRecords.Tables[0];
                                 DataRow row = dtAuditParaRecords.Rows[0];
+                                DataRow row1 = dtAuditParaRecords.Rows[2];
                                 dtAuditParaRecords.Rows.Remove(row);
-                                DataRow row1 = dtAuditParaRecords.Rows[0];
-                                dtAuditParaRecords.Rows.Remove(row);
-                                int cntr = 0;
+                                dtAuditParaRecords.Rows.Remove(row1);
+
                                 for (var i = 1; i < dtAuditParaRecords.Rows.Count; i++)
                                 {
                                     try
                                     {
-                                        var param = new List<NpgsqlParameter>();
+                                        int cntr = 0;                                        
                                         List<string> errors = new List<string>();
+                                        string concat = null;
+                                        var param = new List<NpgsqlParameter>();
+
                                         param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                                         param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                                         param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, auditpara.AccountingCenterId));
@@ -888,8 +894,17 @@ namespace FinanceModule.Controllers
                                         param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                                         param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
 
+                                        //if(fileSizeInMB < 1)
+                                        //{
+                                        //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInKB_New));
+                                        //}
+                                        //else
+                                        //{
+                                        //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInMB_New));
+                                        //}
+
                                         //  if (!(dtAuditParaRecords.Rows[0].ItemArray[1] is DBNull) && dtAuditParaRecords.Rows[0].ItemArray[1] != null)
-                                        if (dtAuditParaRecords.Rows[0].ItemArray[1] == null)
+                                        if (dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Enter Valid Audit Reference No");
@@ -899,10 +914,11 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[0].GetType() != typeof(string))
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))
                                         {
                                             cntr += 1;
                                             errors.Add("Enter Valid Bill No");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
@@ -911,108 +927,134 @@ namespace FinanceModule.Controllers
 
                                         param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[2].GetType() != typeof(string))
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
                                         {
                                             cntr += 1;
                                             errors.Add("Enter Valid Audit PFMS No");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_pfmsno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[2]));
                                         }   
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[3] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[3].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Para No is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[3]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[4] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[4].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Audit Category is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[4]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[5] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Audit Section is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_auditsection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[5]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[6] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[6].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Audit Title is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_auditparatitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[6]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[7] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[7].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Audit Description is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[7]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[8] == null)
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[8].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Severity is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[9] == null || dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
                                         {
                                             cntr += 1;
                                             errors.Add("Para Amount is Mendatory");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
                                             param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
-                                        }                                                                                
+                                        }
+
+                                        if (cntr == 0)
+                                        {
+                                            var status = "success";
+                                            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status));
+                                        }
+                                        else
+                                        {
+                                            var status1 = "fail";
+                                            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status1));
+                                        }
+
+                                        if (errors.Count != 0)
+                                        {
+                                            param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, concat));
+                                        }                                      
 
                                         var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                                        // return null;
-                                        //if(output.Data.Rows[0][0].ToString() == "1") 
-                                        //{
-                                        //    message = "Audit Para Uploaded Successfully";
-                                        //    return Created("", UtilityHelper.SerializeObject(message));
-                                        //}
-                                        //else
-                                        //{
-                                        //    message = "Something Went Wrong!, The Excel file uploaded has failed.";
-                                        //    return BadRequest(JsonConvert.SerializeObject(message));                                            
-                                        //}                                        
+                                     
+                                        if (output.Data.Rows[0][0].ToString() == "1")
+                                        {
+                                            message = "Audit Para Uploaded Successfully";
+                                            //return Created("", UtilityHelper.SerializeObject(message));
+                                        }
+                                        else
+                                        {
+                                            message = "Something Went Wrong!, The Excel file uploaded has failed.";
+                                            //return BadRequest(JsonConvert.SerializeObject(message));
+                                        }
                                     }
                                     catch (Exception ex)
                                     {
                                         _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
-                                        return BadRequest(new { message = ex.Message });
+                                        //return BadRequest(new { message = ex.Message });
                                     }
                                 }
+                                message = "Success";
+                                return Ok(JsonConvert.SerializeObject(message));
                             }
                             else
-                                message = "Selected file is empty.";
+                            message = "Selected file is empty.";
                             return Ok(JsonConvert.SerializeObject(message));
                         }
                         else
@@ -1027,6 +1069,110 @@ namespace FinanceModule.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 // return BadRequest(new { message = ex.Message });
                 return null;
+            }
+        }
+
+        [HttpPost, Route("GetAuditParaTempData")]
+        public IActionResult GetAuditParaTempData(AuditParaTemp obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditParaTempData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("ProcessAuditParaData")]
+        public IActionResult ProcessAuditParaData(AuditParaTemp obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.ProcessAuditParaData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetUploadFailedData")]
+        public IActionResult GetUploadFailedData(AuditParaTemp obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetUploadFailedData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddReassignData")]
+        public IActionResult AddReassignData(AuditParaReassign obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.AddReassignData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Office section saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
         #endregion

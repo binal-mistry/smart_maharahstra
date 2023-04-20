@@ -30,5 +30,9 @@ namespace FinanceModule.Interface
         Result<DataTable> InsertAuditScheduleData(AuditSchedule obj);
         Result<DataTable> UpdateAuditScheduleData(AuditSchedule obj);
         Result<string> GetAuditParaData(AuditSchedule obj);
+        Result<string> GetAuditParaTempData(AuditParaTemp obj);
+        Result<string> ProcessAuditParaData(AuditParaTemp obj);
+        Result<string> GetUploadFailedData(AuditParaTemp obj);
+        Result<DataTable> AddReassignData(AuditParaReassign obj);
     }
 }

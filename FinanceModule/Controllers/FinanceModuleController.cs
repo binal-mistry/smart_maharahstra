@@ -228,7 +228,7 @@ namespace FinanceModule.Controllers
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
 
@@ -499,5 +499,25 @@ namespace FinanceModule.Controllers
             }
         }
         #endregion
+
+        [HttpGet, Route("GetOfficeSectionList")]
+        public IActionResult GetOfficeSectionList()
+        {          
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IFinanceModule.GetOfficeSectionList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office section list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

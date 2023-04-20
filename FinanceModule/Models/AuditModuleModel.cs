@@ -84,6 +84,34 @@ namespace FinanceModule.Models
         public string ParaNo { get; set; }
     }
 
-   
-   
+    public class AuditParaTemp
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public string auditrefno { get; set; }
+        public string filename { get; set; }
+        public string filesize { get; set; }
+        public string uploaddate { get; set; }
+        public int totalrecord { get; set; }
+        public int  uploadedsuccessfully { get; set; }
+        public int uploadfailed { get; set; }
+        public string billno { get; set; }
+        public int parano { get; set; }
+    }
+
+    public class AuditParaReassign
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string audittitle { get; set; }
+        public string auditdescription { get; set; }
+        public string currentassignment { get; set; }
+        public string severity { get; set; }
+        public int amount { get; set; }
+        public int reassignsectionid { get; set; }
+        public string reasonforreassign { get; set; }       
+    }
+
 }

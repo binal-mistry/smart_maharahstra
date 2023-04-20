@@ -26,6 +26,7 @@ namespace FinanceModule.Interface
         Result<DataTable> GetActivityTrailDetail(ActivityTrailReportModel obj);
         Result<DataTable> GetAccountCenterList();
         Result<DataTable> GetOfficeList();
+        Result<DataTable> GetOfficeSectionList();
         #region Reports APIs
         Result<DataTable> GetCommulativeReportData(ViewPFAchievementModel obj);
         Result<DataTable> GetFinancialDataof31And33(ViewPFAchievementModel obj);
