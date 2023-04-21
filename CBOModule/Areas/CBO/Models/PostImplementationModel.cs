@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class PostImplementationModel
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
+        public List<MarketLinkageMapDetail> MarketLinkageMapDetail { get; set; }
+        public List<FinanceDetail> FinanceDetail { get; set; }
+        public List<FarmerReachDetail> FarmerReachDetails { get; set; }
+        public List<MarketLinkageCMADetail> MarketLinkageCMADetail { get; set; }
+        public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
+    }
+    public class MarketLinkageMapDetail
+    {
+        public int marketlinkagemasterid { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public string monthremark { get; set; }
+        public int marketlinkagedetailid { get; set; }
+    }
+    public class FinanceDetail
+    {
+        public int financemasterid { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public string monthremark { get; set; }
+        public int financedetailid { get; set; }
+    }
+    public class FarmerReachDetail
+    {
+        public int farmerreachmasterid { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public string monthremark { get; set; }
+        public int farmerreachdetailid { get; set; }
+    }
+    public class MarketLinkageCMADetail
+    {
+        public int marketlinkagecmamasterid { get; set; }
+        public int? month { get; set; }
+        public int year { get; set; }
+        public string monthremark { get; set; }
+        public int marketlinkagecmadetailid { get; set; }
+    }
+    public class EmploymentGenerationDetail
+    {
+        public int empgenerationmasterid { get; set; }
+        public int? month { get; set; }
+        public int year { get; set; }
+        public bool? isparent { get; set; }
+        public string monthremark { get; set; }
+        public int empgenerationdetailid { get; set; }
+        public List<categoryModel> categoryData { get; set; }
+    }
+    public class categoryModel{
+        public int empgenerationmasterid { get; set; }
+        public int? month { get; set; }
+        public int year { get; set; }
+
+        public string monthremark { get; set; }
+        public int empgenerationdetailid { get; set; }
+        public int categoryid { get; set; }
+        }
+
+}
