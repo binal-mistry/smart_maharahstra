@@ -99,6 +99,14 @@ namespace CBOModule.Areas.CBO.Service
                         if (roleMasterResponse.IsSuccessStatusCode)
                         {
                             userId = Convert.ToString(JsonConvert.DeserializeObject(roleMasterResponse.Content.ReadAsStringAsync().Result)).Replace("\"", "");
+                            if (userId == "Failure") {
+                                resultList.Data = null;
+                                resultList.Exception = new Exception(userId);
+                                resultList.IsSuccess = false;
+                                resultList.RowCount = 0;
+                                resultList.Message = "User already exists";
+                                return resultList;
+                            }
 
                         }
                         else

@@ -31,22 +31,22 @@ namespace CBOModule.Areas.CBO.Models
 
         public string RDFirstName { get; set; }
         public string RDMiddleName { get; set; }
-        public string RDLastName{ get; set; }
+        public string RDLastName { get; set; }
         public string RDAddress { get; set; }
-        public int RDDistrictId{ get; set; }
-        public int RDTalukaId{ get; set; }
-        public int RDVillageId{ get; set; }
+        public int RDDistrictId { get; set; }
+        public int RDTalukaId { get; set; }
+        public int RDVillageId { get; set; }
         public string RDPincode { get; set; }
         public string RDMobileNo { get; set; }
         public string RDEmailId { get; set; }
-    
+
         public string CEOFirstName { get; set; }
         public string CEOMiddleName { get; set; }
         public string CEOLastName { get; set; }
         public string CEOAddress { get; set; }
-        public int CEODistrictId{ get; set; }
-        public int CEOTalukaId{ get; set; }
-        public int CEOVillageId{ get; set; }
+        public int CEODistrictId { get; set; }
+        public int CEOTalukaId { get; set; }
+        public int CEOVillageId { get; set; }
         public string CEOPincode { get; set; }
         public string CEOMobileNo { get; set; }
         public string CEOEmailId { get; set; }
@@ -55,10 +55,8 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationDate { get; set; }
         public string RegistrationNo { get; set; }
         public string RegistrationCertificate { get; set; }
-        public int ShareCapital { get; set; }
-
-        public int NoofShareholders { get; set; }
-
+        public decimal ShareCapital { get; set; }
+        public decimal NoofShareholders { get; set; }
         public string Commodity1 { get; set; }
         public string Commodity2 { get; set; }
         public string Commodity3 { get; set; }
@@ -72,7 +70,7 @@ namespace CBOModule.Areas.CBO.Models
         public string MarketChallengeProblem { get; set; }
         public string FinanceChallengeProblem { get; set; }
         public bool? F1ProvidedInfoStatus { get; set; }
-    
+
         // All Format 1 Forms
         public List<SharholderModel> ShareholderForm { get; set; }
 
@@ -101,10 +99,10 @@ namespace CBOModule.Areas.CBO.Models
     public class SharholderModel
     {
         public int? Id { get; set; }
-        public int? Srno {get; set;}
-        public string Year {get; set;}
-        public double? TotalShareholders {get; set;}
-        public double? TotalNonShareholders {get; set;}
+        public int? Srno { get; set; }
+        public string Year { get; set; }
+        public double? TotalShareholders { get; set; }
+        public double? TotalNonShareholders { get; set; }
     }
 
     public class SharholderDetailModel
@@ -254,6 +252,7 @@ namespace CBOModule.Areas.CBO.Models
         public string annualpurchase { get; set; }
         public string qualitycriteria { get; set; }
         public string rateanalysis { get; set; }
+        public bool isactive { get; set; }
     }
 
     public class CBOFormat4Model
@@ -296,7 +295,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? districtid { get; set; }
         public int? talukaid { get; set; }
         public int? villageid { get; set; }
-        
+
     }
     public class UserModel
     {
@@ -363,7 +362,7 @@ namespace CBOModule.Areas.CBO.Models
         public string icon { get; set; }
         public List<MenuModel> items { get; set; }
     }
-      
+
     public class CBORegistrationDataModel
     {
         public string registrationid { get; set; }
