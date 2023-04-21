@@ -33,6 +33,6 @@ namespace FinanceModule.Interface
         Result<string> GetAuditParaTempData(AuditParaTemp obj);
         Result<string> ProcessAuditParaData(AuditParaTemp obj);
         Result<string> GetUploadFailedData(AuditParaTemp obj);
-        Result<DataTable> AddReassignData(AuditParaReassign obj);
+        Result<DataTable> AddReassignData(AuditParaReassign obj);  
     }
 }

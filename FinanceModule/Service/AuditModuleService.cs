@@ -395,16 +395,16 @@ namespace FinanceModule.Service
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
-            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.parano));
-            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.auditrefno));
-            param.Add(_baseRepository.PrepareCommand("@p_auditparatitle", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.audittitle));
-            param.Add(_baseRepository.PrepareCommand("@p_reassignamount", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.amount));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));         
+            param.Add(_baseRepository.PrepareCommand("@p_reassignamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.reassignamount));
             param.Add(_baseRepository.PrepareCommand("@p_reassignsectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reassignsectionid));
-            param.Add(_baseRepository.PrepareCommand("@p_reasonforreassign", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.reasonforreassign));
+            param.Add(_baseRepository.PrepareCommand("@p_reasonforreassign", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reasonforreassign));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));          
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
             return resultList;
         }
+        
         #endregion
 
     }

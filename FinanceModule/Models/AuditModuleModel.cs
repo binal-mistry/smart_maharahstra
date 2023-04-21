@@ -109,9 +109,25 @@ namespace FinanceModule.Models
         public string auditdescription { get; set; }
         public string currentassignment { get; set; }
         public string severity { get; set; }
-        public int amount { get; set; }
+        public double reassignamount { get; set; }
         public int reassignsectionid { get; set; }
         public string reasonforreassign { get; set; }       
+    }
+
+    public class AuditParaCompliance
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string audittitle { get; set; }
+        public string auditdescription { get; set; } 
+        public double complianceamount { get; set; }
+        public string complianceremarks { get; set; }
+        public string compliancedocument { get; set; }
+        public string auditoraction { get; set; }
+        public string compliancedetails { get; set; }
+        public string compliancedocauditor{ get; set; }
     }
 
 }
