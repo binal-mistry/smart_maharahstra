@@ -132,15 +132,15 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_ceofirstname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CEOFirstName));
                 if (obj.CEOMiddleName != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceomiddlename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CEOMiddleName));
-                if (obj.CEOLastName != null) 
+                if (obj.CEOLastName != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceolastname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CEOLastName));
-                if (obj.CEOAddress != null) 
+                if (obj.CEOAddress != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceoaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CEOAddress));
-                if (obj.CEODistrictId != null) 
+                if (obj.CEODistrictId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceodistrictid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CEODistrictId));
-                if (obj.CEOTalukaId != null) 
+                if (obj.CEOTalukaId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceotalukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CEOTalukaId));
-                if (obj.CEOVillageId != null) 
+                if (obj.CEOVillageId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceovillageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CEOVillageId));
                 if (obj.CEOPincode != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ceopincode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CEOPincode));
@@ -159,9 +159,9 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.RegistrationCertificate != null)
                     param.Add(_baseRepository.PrepareCommand("@p_registrationcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RegistrationCertificate));
                 if (obj.ShareCapital != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_sharecapital", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ShareCapital));
+                    param.Add(_baseRepository.PrepareCommand("@p_sharecapital", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.ShareCapital));
                 if (obj.NoofShareholders != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_noofshareholders", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoofShareholders));
+                    param.Add(_baseRepository.PrepareCommand("@p_noofshareholders", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoofShareholders));
                 if (obj.ProductionChallengeProblem != null)
                     param.Add(_baseRepository.PrepareCommand("@p_productionchallengeproblem", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ProductionChallengeProblem));
                 if (obj.PostProductionChallengeProblem != null)
@@ -837,9 +837,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
-            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
-
-
+            if (obj.reportdocument != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            }
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
         }
@@ -872,7 +873,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
-            param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            if (obj.reportdocument != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -2406,8 +2410,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
             param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                
-                resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
+
+            resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
             var userDetail = GetActiveUserRoles(authToken);
