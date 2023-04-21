@@ -163,6 +163,11 @@ namespace CBOModule.Areas.CBO.Service
                         param1.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOAutoCode));
 
                         resultList1 = _resultListDI.InsertUpdateResult("CBO.fnupdatecbocodeincboregistrationuserdetails", param1);
+
+                        System.Data.DataColumn newColumn = new System.Data.DataColumn("cbocode", typeof(System.String));
+                        newColumn.DefaultValue = resultList1.Data.Rows[0][1];
+                        resultList.Data.Columns.Add(newColumn);
+                        
                     }
                     catch (Exception ex)
                     {
