@@ -17,5 +17,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
+        public string tranchdemandcertificate { get; set; }
+        public string projectcompletionreport { get; set; }
     }
 }
