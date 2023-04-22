@@ -141,6 +141,7 @@ namespace CBOModule.Areas.CBO.Service
                         param.Add(_baseRepository.PrepareCommand("@p_responsiblemanagermobile", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanagermobile));
                         param.Add(_baseRepository.PrepareCommand("@p_cbomobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbomobile));
                         param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                        param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
 
                         resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
                     }

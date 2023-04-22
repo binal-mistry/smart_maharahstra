@@ -21,6 +21,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbousername { get; set; }
         public string password { get; set; }
         public string CBOAutoCode { get; set; }
+        public int agencyid { get; set; }
 
     }
 
