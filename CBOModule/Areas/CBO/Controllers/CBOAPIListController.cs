@@ -1199,11 +1199,36 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.InsertFPPSectionThreeDetails(obj);
+                //if (resultList.IsSuccess && resultList.Data != null)
+                //{
+                //    return Ok(JsonConvert.SerializeObject(resultList));
+                //}
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "FPP Section 3 saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "FPP Section 3 updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "FPP Section 3 updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating General Information";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
+                resultList.Message = "Error while updating General Information";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
             {
@@ -1660,8 +1685,30 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.InsertFPPSectionFiveBudgetDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Sub project budget Data added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Sub project budget Data already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Sub project budget Data";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Sub project budget Data";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
+                resultList.Message = "Error while creating Sub project budget Data";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -1704,7 +1751,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.InsertFPPSectionFiveFinanceDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Means of finance Data added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Means of finance Data already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Means of finance Data";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Means of finance Data";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
