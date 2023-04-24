@@ -25,5 +25,6 @@ namespace CBOModule.Areas.CBO
         public string dateofissuing { get; set; }
         public string validity { get; set; }
         public bool isactive { get; set; }
+        public string attachmentdetails { get; set; }
     }
 }

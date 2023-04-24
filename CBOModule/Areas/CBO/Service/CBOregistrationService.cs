@@ -2,6 +2,7 @@
 using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
@@ -32,12 +33,14 @@ namespace CBOModule.Areas.CBO.Service
         private string token = string.Empty;
         private string refresh_token = string.Empty;
 
-        public CBOregistrationService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory)
+        public CBOregistrationService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory, IOptions<EmailSettings> emailsettings, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             _httpClientFactory = factory;
+            Constant.EmailSettings = emailsettings.Value;
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public List<UserMenuModelUI> userMenuModellist = new List<UserMenuModelUI>();
@@ -99,6 +102,15 @@ namespace CBOModule.Areas.CBO.Service
                         if (roleMasterResponse.IsSuccessStatusCode)
                         {
                             userId = Convert.ToString(JsonConvert.DeserializeObject(roleMasterResponse.Content.ReadAsStringAsync().Result)).Replace("\"", "");
+                            if (userId == "Failure")
+                            {
+                                resultList.Data = null;
+                                resultList.Exception = new Exception(userId);
+                                resultList.IsSuccess = false;
+                                resultList.RowCount = 0;
+                                resultList.Message = "User already exists";
+                                return resultList;
+                            }
 
                         }
                         else
@@ -133,10 +145,9 @@ namespace CBOModule.Areas.CBO.Service
                         param.Add(_baseRepository.PrepareCommand("@p_responsiblemanagermobile", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanagermobile));
                         param.Add(_baseRepository.PrepareCommand("@p_cbomobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbomobile));
                         param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                        param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
 
                         resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
-
-
                     }
                     catch (Exception ex)
                     {
@@ -144,12 +155,49 @@ namespace CBOModule.Areas.CBO.Service
                         resultList.Message = ex.Message;
                         return resultList;
                     }
+
+                    var jStrings = JsonConvert.SerializeObject(obj);
+                    string operations = System.Reflection.MethodBase.GetCurrentMethod().Name;
+                    var param1 = new List<NpgsqlParameter>();
+                    var resultList1 = new Result<DataTable>();
+                    try
+                    {
+                        param1.Add(_baseRepository.PrepareCommand("@rco1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "rco1"));
+                        param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userId));
+                        param1.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOAutoCode));
+
+                        resultList1 = _resultListDI.InsertUpdateResult("CBO.fnupdatecbocodeincboregistrationuserdetails", param1);
+
+                        System.Data.DataColumn newColumn = new System.Data.DataColumn("cbocode", typeof(System.String));
+                        newColumn.DefaultValue = resultList1.Data.Rows[0][1];
+                        resultList.Data.Columns.Add(newColumn);
+                        ForwardEmailDetail forwardEmailDetail = new ForwardEmailDetail()
+                        {
+                            cboname = obj.cboname,
+                            registrationid = Convert.ToString(resultList1.Data.Rows[0][1]),
+                            districtname = obj.districtname,
+                            numberoffarmerdetails = obj.farmerdetail,
+                            username = obj.cboname,
+                            email = obj.cboemail
+                        };
+
+                        int issent = SendEmailNotification(forwardEmailDetail, 1, "");
+                        //string strMessage = "<p>CBO Registration completed successfuly with below Details:</ p>" + "<p><b>CBO Registration ID:</b>" + forwardEmailDetail.registrationid + " </p>" + "<p><b>District:</b>" + forwardEmailDetail.districtname + " </p>" + "<p><b>Number of farmers Details:</b>" + forwardEmailDetail.numberoffarmerdetails + " </p>" + "<p><b>CBO Name:</b>" + forwardEmailDetail.cboname + " </p>";
+                        //var d = Constant.smsSettings.SendSMS(strMessage, obj.cbomobile);
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operations, jStrings.ToString());
+                        resultList.Message = ex.Message;
+                        return resultList1;
+                    }
                 }
                 else
                 {
                     return existresilt;
                 }
-                
+
             }
 
             return resultList;
@@ -275,5 +323,47 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        private int SendEmailNotification(ForwardEmailDetail obj, int StatusId, string level)
+        {
+            int isSent = 0;
+
+            var ToEmailIds = "";
+            var EmailSubject = "";
+            var EmailContent = "";
+
+            if (!string.IsNullOrEmpty(obj.email))
+                ToEmailIds = obj.email;
+            else
+                ToEmailIds = "binal@amnex.com";
+
+            EmailContent = "<HTML><BODY>Dear " + obj.username
+                + ",</b>";
+            if (StatusId == 1)
+            {
+                //When CBO Register
+                EmailSubject = "CBO Registration Sucessfully";
+                //"CBO Autocode" Application Rejected from "Level Name" level "Desk name" by "Respective Designated officer" with Below  Details
+                EmailContent = EmailContent + "<p>CBO Registration completed successfuly with below Details</ p>";
+                EmailContent = EmailContent + "<p><b>CBO Details :</b></p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + "><tr><th>Sr.No</th><th>CBO Registration ID </th><th>CBO Name</th><th>District</th><th>Number of Farmers Detail</th></tr>" +
+                                              "<tr><td>" + 1 + "</td><td>" + obj.registrationid + "</td><td>" + obj.cboname + "</td><td>" + obj.districtname + "</td><td>" + obj.numberoffarmerdetails + "</td>" + "</tr></table>";
+            }
+
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+            return isSent;
+        }
     }
 }

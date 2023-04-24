@@ -65,7 +65,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while creating CBO Registation";
+                resultList.Message = "User already exists";
                 return Ok(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
