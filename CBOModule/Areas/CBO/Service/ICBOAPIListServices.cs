@@ -1415,6 +1415,16 @@ namespace CBOModule.Areas.CBO.Service
                 EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + "><tr><th>Sr.No</th><th>CBO Number </th><th>CBO Name</th><th>District</th><th>Level/Desk</th><th>Application Details</th><th>Responsibe Designate officer</th><th>Responsibe Designate officer name</th><th>Status</th></tr>" +
                                               "<tr><td>" + 1 + "</td><td>" + obj.registrationid + "</td><td>" + obj.cboname + "</td><td>" + obj.districtname + "</td><td>" + (obj.level + "/" + obj.deskname) + "</td><td>" + obj.application_name + "</td><td>" + obj.responsibledesignatedofficer + "</td><td>" + obj.responsible_designate_officer_name + "</td><td>" + obj.actiontaken + "</td></tr></table>";
             }
+            else if (StatusId == 4)
+            {
+                //When CBO Register
+                EmailSubject = "CBO Registration Sucessfully";
+                //"CBO Autocode" Application Rejected from "Level Name" level "Desk name" by "Respective Designated officer" with Below  Details
+                EmailContent = EmailContent + "<p>Dear " + obj.cboname + ",</p><p>CBO Registration completed successfuly with below Details</ p>";
+                EmailContent = EmailContent + "<p><b>CBO Details :</b>" + obj.registrationid + " Application Rejected from " + level + " level " + obj.deskname + " by " + obj.responsibledesignatedofficer + " with Below  Details</p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + "><tr><th>Sr.No</th><th>CBO Registration ID(ROC) </th><th>CBO Name</th><th>District</th><th>Number of Farmers Detail</th></tr>" +
+                                              "<tr><td>" + 1 + "</td><td>" + obj.registrationid + "</td><td>" + obj.cboname + "</td><td>" + obj.districtname + "</td><td>" + obj.numberoffarmerdetails + "</td>" + "</tr></table>";
+            }
 
             EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
             EmailContent = EmailContent + "<p>Administrator.</p>";
@@ -2445,12 +2455,12 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.month != null)
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
             if (obj.year != null)
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
             var resultList = _resultListDI.SelectResult("cbo.fnmarketlinkagemapcrud", param);
             return resultList;
         }
-        
+
         public Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -2471,9 +2481,9 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-            if(obj.month != null)
+            if (obj.month != null)
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-            if(obj.year != null)
+            if (obj.year != null)
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
             var resultList = _resultListDI.SelectResult("cbo.fnfinancecrud", param);
@@ -2501,7 +2511,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.month != null)
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
             if (obj.year != null)
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
             var resultList = _resultListDI.SelectResult("cbo.fnfarmerreachcrud", param);
             return resultList;
@@ -2525,8 +2535,8 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-           // param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-           // param.Add(_baseRepository.PrepareCommand("@datajson_farmaerreachdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.FarmerReachDetails)));
+            // param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            // param.Add(_baseRepository.PrepareCommand("@datajson_farmaerreachdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.FarmerReachDetails)));
 
             var resultList = _resultListDI.SelectResult("cbo.fnfarmerreachcrud", param);
             return resultList;
@@ -2590,14 +2600,15 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj)
         {
             List<categoryModel> categoryObj = new List<categoryModel>();
-            foreach(var data in obj.EmploymentGenerationDetails){
-                if(data.categoryData != null && data.categoryData.Count > 0)
+            foreach (var data in obj.EmploymentGenerationDetails)
+            {
+                if (data.categoryData != null && data.categoryData.Count > 0)
                 {
-                    foreach(var category in data.categoryData)
+                    foreach (var category in data.categoryData)
                     {
                         categoryObj.Add(category);
                     }
-                    
+
                 }
             }
             obj.EmploymentGenerationDetails = obj.EmploymentGenerationDetails.Where(x => x.isparent == false).ToList();
