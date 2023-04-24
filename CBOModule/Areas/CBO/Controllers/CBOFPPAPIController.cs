@@ -251,7 +251,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information added successfully";
+                        resultList.Message = "About Registration Organization added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -727,12 +727,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information added successfully";
+                        resultList.Message = "Share Holders Details added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists.";
+                        resultList.Message = "Share Holders Details already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
@@ -945,12 +945,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information added successfully";
+                        resultList.Message = "Details of licenses added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "General Information already exists.";
+                        resultList.Message = "Details of licenses already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
@@ -1384,7 +1384,8 @@ namespace CBOModule.Areas.CBO.Controllers
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
                         resultList.Message = "Details of major crops selected for sub-project and its marketing status added successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
+                        //return Created("", UtilityHelper.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {

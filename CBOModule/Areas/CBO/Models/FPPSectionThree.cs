@@ -32,7 +32,7 @@ namespace CBOModule.Areas.CBO.Models
         public string State { get; set; }
         public string Villagelatitude { get; set; }
         public string Villagelongitude { get; set; }
-        public int? Totalrequiredland { get; set; }
+        public Double? Totalrequiredland { get; set; }
         public bool? Islandownedbyorganization { get; set; }
         public string Surveyno { get; set; }
         public string Landlatitude { get; set; }
