@@ -130,4 +130,24 @@ namespace FinanceModule.Models
         public string compliancedocauditor{ get; set; }
     }
 
+    public class AuditParaClarification
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string audittitle { get; set; }
+        public string auditdescription { get; set; }
+        public double? clarificationamount { get; set; }
+        public string clarificationreason { get; set; }
+        public string clarificationdetails { get; set; }   
+        public string clarificationdocauditee { get; set; }
+        public string clarificationnodaction { get; set; }
+        public string clarificationnodremarks { get; set; }
+        public string clarificationdocnod { get; set; }
+        public string clarificationdoc1auditor { get; set; }
+        public string clarification1auditor { get; set; }
+        public int clarificationcount { get; set; }
+    }
+
 }
