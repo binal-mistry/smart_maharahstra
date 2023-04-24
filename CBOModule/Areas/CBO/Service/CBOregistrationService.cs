@@ -141,6 +141,7 @@ namespace CBOModule.Areas.CBO.Service
                         param.Add(_baseRepository.PrepareCommand("@p_responsiblemanagermobile", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.responsiblemanagermobile));
                         param.Add(_baseRepository.PrepareCommand("@p_cbomobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbomobile));
                         param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                        param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
 
                         resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);
                     }
@@ -163,6 +164,11 @@ namespace CBOModule.Areas.CBO.Service
                         param1.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOAutoCode));
 
                         resultList1 = _resultListDI.InsertUpdateResult("CBO.fnupdatecbocodeincboregistrationuserdetails", param1);
+
+                        System.Data.DataColumn newColumn = new System.Data.DataColumn("cbocode", typeof(System.String));
+                        newColumn.DefaultValue = resultList1.Data.Rows[0][1];
+                        resultList.Data.Columns.Add(newColumn);
+                        
                     }
                     catch (Exception ex)
                     {

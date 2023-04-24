@@ -136,6 +136,7 @@ namespace FinanceModule
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
+            Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["AppSettings:UserManagementAPIUrl"];
             ///IDAMConfiguration
 
             Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
