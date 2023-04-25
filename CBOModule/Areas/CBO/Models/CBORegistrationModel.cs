@@ -10,6 +10,8 @@ namespace CBOModule.Areas.CBO.Models
         public int id { get; set; }
         public string registrationid { get; set; }
         public int district { get; set; }
+
+        public string districtname { get; set; }
         public int taluka { get; set; }
         public int village { get; set; }
         public int farmerdetail { get; set; }
@@ -21,6 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbousername { get; set; }
         public string password { get; set; }
         public string CBOAutoCode { get; set; }
+        public int agencyid { get; set; }
 
     }
 

@@ -44,6 +44,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string registrationid { get; set; }
         public string actiontaken { get; set; }
+        public int numberoffarmerdetails { get; set; }
 
     }
     public class UserIDAMModel
@@ -92,6 +93,7 @@ namespace CBOModule.Areas.CBO.Models
         public string AssignedUserId { get; set; }
         public string email { get; set; }
         public string mobileNo { get; set; }
+        public string AgencyName { get; set; }
     }
     public class CBOUserModel
     {
@@ -105,6 +107,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int Id { get; set; }
         public string RegistrationId { get; set; }
+        public string CboCode { get; set; }
         public DateTime CreatedOn { get; set; }
         public string DistrictName { get; set; }
         public string Level { get; set; }

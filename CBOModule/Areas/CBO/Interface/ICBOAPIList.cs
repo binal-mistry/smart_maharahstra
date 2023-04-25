@@ -136,6 +136,22 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         #endregion
 
+        #region Post Implementation Api
+        Result<string> GetMarketLinkageMapDetail (PostImplementationModel obj);
+        Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<string> GetFinanceDetail(PostImplementationModel obj);
+        Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
+        Result<string> GetFarmerReachDetail(PostImplementationModel obj);
+        Result<string> GetComponentDetail();
+        Result<DataTable> SaveFarmerReachDetail(PostImplementationModel obj);
+        Result<string> GetMarketLinkageCMADetail(PostImplementationModel obj);
+        Result<DataTable> SaveMarketLinkageCMADetail(PostImplementationModel obj);
+        Result<string> GetEmploymentcategoryList();
+        Result<string> GetEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
+
+        #endregion
+
         Result<string> GetCBOCode(CBOAPIModel obj); 
     }
 }

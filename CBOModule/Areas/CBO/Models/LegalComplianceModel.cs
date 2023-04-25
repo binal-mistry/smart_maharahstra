@@ -9,6 +9,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int id { get; set; }
         public string userid { get; set; }
+        public int sourceid { get; set; }
         public List<LegalComplianceDetail> LegalComplianceDetail { get; set; }
     }
     public class LegalComplianceDetail
