@@ -44,6 +44,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string registrationid { get; set; }
         public string actiontaken { get; set; }
+        public int numberoffarmerdetails { get; set; }
 
     }
     public class UserIDAMModel
