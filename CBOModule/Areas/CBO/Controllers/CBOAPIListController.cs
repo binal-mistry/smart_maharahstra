@@ -1223,11 +1223,11 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else
                     {
-                        resultList.Message = "Error while updating General Information";
+                        resultList.Message = "Error while updating FPP Section 3";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating General Information";
+                resultList.Message = "Error while updating FPP Section 3";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
