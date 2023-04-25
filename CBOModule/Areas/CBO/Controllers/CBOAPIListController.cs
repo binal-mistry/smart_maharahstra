@@ -1409,6 +1409,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }
+                else if (!resultList.IsSuccess && resultList.Message != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
