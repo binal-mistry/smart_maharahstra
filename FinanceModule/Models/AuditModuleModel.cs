@@ -147,7 +147,26 @@ namespace FinanceModule.Models
         public string clarificationdocnod { get; set; }
         public string clarificationdoc1auditor { get; set; }
         public string clarification1auditor { get; set; }
-        public int clarificationcount { get; set; }
+        public int? clarificationcount { get; set; }
+        public string clarificationdoc2auditor { get; set; }
+        public string clarification2auditor { get; set; }
+        public string clarificationdoc3auditor { get; set; }
+        public string clarification3auditor { get; set; }
+    }
+
+    public class AuditParaClarificationData
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string clarificationdoc1auditor { get; set; }
+        public string clarification1auditor { get; set; }
+        public int? clarificationcount { get; set; }
+        public string clarificationdoc2auditor { get; set; }
+        public string clarification2auditor { get; set; }
+        public string clarificationdoc3auditor { get; set; }
+        public string clarification3auditor { get; set; }
     }
 
 }
