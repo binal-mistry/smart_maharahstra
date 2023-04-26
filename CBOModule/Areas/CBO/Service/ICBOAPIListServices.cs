@@ -2157,7 +2157,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
 
                     param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
-                    param.Add(_baseRepository.PrepareCommand("@p_returnoncapital", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Returnoncapital));
+                    param.Add(_baseRepository.PrepareCommand("@p_returnoncapital", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.Returnoncapital));
                     param.Add(_baseRepository.PrepareCommand("@p_netpresentvalue", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Netpresentvalue));
                     param.Add(_baseRepository.PrepareCommand("@p_internalrateofreturn", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.Internalrateofreturn));
                     param.Add(_baseRepository.PrepareCommand("@p_paybackperiod", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Paybackperiod));
