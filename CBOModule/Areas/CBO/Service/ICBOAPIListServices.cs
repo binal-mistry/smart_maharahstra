@@ -1303,6 +1303,18 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
             return resultList;
         }
+
+        public Result<string> GetCBOAllFormDetail(CBOFormActionModel obj)
+        {
+            var cboUserFormMasterParam = new List<NpgsqlParameter>();
+
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
+            return resultList;
+        }
         public Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken)
         {
             var funobj = new CommonFunctions();

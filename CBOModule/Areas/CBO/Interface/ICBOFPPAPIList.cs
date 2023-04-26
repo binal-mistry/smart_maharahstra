@@ -138,5 +138,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLegalCompliaceMasterData(LegalComplianceModel obj);
         Result<DataTable> SaveLegalComplianceDetail(LegalComplianceModel obj);
         #endregion
+        public Result<string> Getcheckfppsectiondetails(string userid);
+        public Result<string> GetcheckProcurementdetails(string userid);
     }
 }
