@@ -1223,11 +1223,11 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else
                     {
-                        resultList.Message = "Error while updating General Information";
+                        resultList.Message = "Error while updating FPP Section 3";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating General Information";
+                resultList.Message = "Error while updating FPP Section 3";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -1431,6 +1431,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                else if (!resultList.IsSuccess && resultList.Message != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }

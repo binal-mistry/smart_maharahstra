@@ -18,7 +18,8 @@ namespace CBOModule.Areas.CBO
 
     public class LicensesObtainedCBODetailslist
     {
-        public int licensesobtainedcbodetailslid { get; set; }
+        //public int licensesobtainedcbodetailslid { get; set; }
+        public int licensesobtainedcbodetailsmasterid { get; set; }
         public string licensename { get; set; }
         public string issuingagencydepartment { get; set; }
         public string licenseno { get; set; }
