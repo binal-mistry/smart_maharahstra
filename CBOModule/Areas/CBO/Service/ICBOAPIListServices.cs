@@ -1908,6 +1908,7 @@ namespace CBOModule.Areas.CBO.Service
                 param2.Add(_baseRepository.PrepareCommand("@p_authorizedpersonemail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Authorizedpersonemail));
                 param2.Add(_baseRepository.PrepareCommand("@p_buyerorganizationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerorganizationid));
                 param2.Add(_baseRepository.PrepareCommand("@p_buyerannualproduce", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerannualproduce));
+                param2.Add(_baseRepository.PrepareCommand("@p_registrationno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Registrationno));
                 resultList2 = _resultListDI.InsertUpdateResult("cbo.fnproposedsubjectselectedbuyerdetailsscrud", param2);
                 if (obj.ProposedobjectiveModel != null)
                 {

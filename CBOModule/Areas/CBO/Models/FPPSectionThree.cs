@@ -70,6 +70,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Authorizedpersonemail { get; set; }
         public int? Buyerorganizationid { get; set; }
         public int? Buyerannualproduce { get; set; }
+        public string Registrationno { get; set; }
     }
 
     public class QualityofAgriProduceModel
@@ -80,6 +81,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Commodity { get; set; }
         public string Qualityparameterofproduce { get; set; }
         public string Tearmsandconditions { get; set; }
+        public bool? isactive { get; set; }
     }
 
     public class ProposedobjectiveModel
@@ -88,6 +90,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Srno { get; set; }
         public string CBONumber { get; set; }
         public string ProposedobjectiveName { get; set; }
+        public bool? isactive { get; set; }
     }
 
     public class BusinessActivitiesComponenetsModel
