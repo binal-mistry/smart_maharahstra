@@ -21,10 +21,11 @@ namespace CBOModule.Areas.CBO
         public int socialactionplanmasterid { get; set; }
         public int particularmasterid { get; set; }
         public string cbonumber { get; set; }
-        public bool? isavailable { get; set; }
+        public bool? isavailable { get; set; } = false;
         public string reason { get; set; }
         public bool isactive { get; set; }
         public double? currentstatusofcbo { get; set; }
         public double? proposedtargetsubproject { get; set; }
+        public int? isyesno { get; set; } = 3;
     }
 }
