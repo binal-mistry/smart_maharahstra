@@ -23,6 +23,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IMasterTable, MasterTableService>();
             services.AddTransient<IFinanceDashboard, FinanceDashboardService>();
             services.AddTransient<IAuditModule, AuditModuleService>();
+            services.AddTransient<IBudgetModule, BudgetModuleService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();
