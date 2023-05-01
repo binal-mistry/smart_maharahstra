@@ -526,4 +526,11 @@ namespace CBOModule.Areas.CBO.Models
         public int deskid { get; set; }
         public int districtid { get; set; }
     }
+    public class CBOReportFilterDetail
+    {
+        public string userid { get; set; }
+        public int? agencyid { get; set; }
+        public string year { get; set; }
+        public int? districtid { get; set; }
+    }
 }

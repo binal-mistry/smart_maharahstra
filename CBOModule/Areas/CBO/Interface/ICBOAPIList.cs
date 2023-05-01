@@ -154,6 +154,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         #endregion
 
-        Result<string> GetCBOCode(CBOAPIModel obj); 
+        Result<string> GetCBOCode(CBOAPIModel obj);
+        #region report
+        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
+        #endregion
     }
 }
