@@ -25,7 +25,7 @@ namespace FinanceModule.Service
 {
     public class FinanceModuleService : IFinanceModule
     {
-        string page = "Grievance Services";
+        string page = "Finance Module Services";
         ICustomLogger _customLogger;
 
         private readonly INpgRepository _baseRepository;
