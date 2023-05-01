@@ -910,8 +910,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-            //param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
-            //param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
+            param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
@@ -931,8 +931,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-            //param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
-            //param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
+            param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
+            param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
@@ -1152,6 +1152,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboformId));
+            param.Add(_baseRepository.PrepareCommand("@p_formlevel", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboformlevel));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbostatusdata", param);
             return resultList;
@@ -1319,6 +1321,18 @@ namespace CBOModule.Areas.CBO.Service
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
             //cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cbouserformmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cboformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboformid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
+            return resultList;
+        }
+
+        public Result<string> GetCBOAllFormDetail(CBOFormActionModel obj)
+        {
+            var cboUserFormMasterParam = new List<NpgsqlParameter>();
+
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
             return resultList;
@@ -1908,6 +1922,7 @@ namespace CBOModule.Areas.CBO.Service
                 param2.Add(_baseRepository.PrepareCommand("@p_authorizedpersonemail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Authorizedpersonemail));
                 param2.Add(_baseRepository.PrepareCommand("@p_buyerorganizationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerorganizationid));
                 param2.Add(_baseRepository.PrepareCommand("@p_buyerannualproduce", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerannualproduce));
+                param2.Add(_baseRepository.PrepareCommand("@p_registrationno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Registrationno));
                 resultList2 = _resultListDI.InsertUpdateResult("cbo.fnproposedsubjectselectedbuyerdetailsscrud", param2);
                 if (obj.ProposedobjectiveModel != null)
                 {
@@ -2157,7 +2172,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
 
                     param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
-                    param.Add(_baseRepository.PrepareCommand("@p_returnoncapital", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Returnoncapital));
+                    param.Add(_baseRepository.PrepareCommand("@p_returnoncapital", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.Returnoncapital));
                     param.Add(_baseRepository.PrepareCommand("@p_netpresentvalue", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Netpresentvalue));
                     param.Add(_baseRepository.PrepareCommand("@p_internalrateofreturn", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.Internalrateofreturn));
                     param.Add(_baseRepository.PrepareCommand("@p_paybackperiod", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Paybackperiod));

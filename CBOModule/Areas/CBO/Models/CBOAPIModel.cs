@@ -94,6 +94,8 @@ namespace CBOModule.Areas.CBO.Models
         public List<MajorCommoditiesDetail_CommodityModel> MajorCommoditiesForm3 { get; set; }
         // All Format 1 Forms
         public string CBOAutoCode { get; set; }
+        public int? cboformId { get; set; }
+        public string cboformlevel { get; set; }
     }
 
     public class SharholderModel
