@@ -1358,7 +1358,7 @@ namespace FinanceModule.Controllers
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
                     param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
                     param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.clarificationamount));
+                //    param.Add(_baseRepository.PrepareCommand("@p_clarificationamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.clarificationamount));
                     param.Add(_baseRepository.PrepareCommand("@p_clarificationreason", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationreason));
                     param.Add(_baseRepository.PrepareCommand("@p_clarificationdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationdetails));
                     param.Add(_baseRepository.PrepareCommand("@p_clarificationdocauditee", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));

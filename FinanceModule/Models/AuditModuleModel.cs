@@ -63,7 +63,7 @@ namespace FinanceModule.Models
         public string AuditStatus { get; set; }
         public int AuditTypeId { get; set; }
         public string AuditType { get; set; }
-        public int AuditQuarterId { get; set; }
+        public int? AuditQuarterId { get; set; }
         public string AuditQuarter { get; set; }
         public DateTime? AuditPlanDate { get; set; }
         public DateTime? AuditStartDate { get; set; }
