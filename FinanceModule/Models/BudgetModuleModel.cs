@@ -24,10 +24,12 @@ namespace FinanceModule.Models
         public int? financialbudget { get; set; }
         public bool isHeader { get; set; }
         public string financeyear { get; set; }
+        public string CurrentFinancalYear { get; set; }
         public string month { get; set; }
         public int? CostDataId { get; set; }
         public string RoleId { get; set; }
-        public int? OrgId { get; set; }
+        public string SelectedRoleId { get; set; }
+        public string OrgId { get; set; }
         public int? a1 { get; set; }
         public int? a2 { get; set; }
         public int? a3 { get; set; }
@@ -69,5 +71,6 @@ namespace FinanceModule.Models
         public int SelectedMonth { get; set; }
         public string MonthArr { get; set; }
         public int OrgId { get; set; }
+        public bool EditByOtherUser { get; set; }
     }
 }
