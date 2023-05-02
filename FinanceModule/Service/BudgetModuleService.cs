@@ -176,6 +176,18 @@ namespace FinanceModule.Service
 
         public Result<string> SendToNextLevel(BudgetModuleModel obj)
         {
+            var SPName = "";
+            if (obj.check == 3)
+                SPName = "MasterMs.FnInsertPhyFinEstimateBudgetData";
+            else if (obj.check == 6)
+                SPName = "MasterMs.FnInsertPhyFinFourMonthBudgetDemandData";
+            else if (obj.check == 9)
+                SPName = "MasterMs.FnInsertPhyFinEightMonthBudgetDemandData";
+            else if (obj.check == 12)
+                SPName = "MasterMs.FnInsertPhyFinElevenMonthBudgetDemandData";
+            else if (obj.check == 15)
+                SPName = "MasterMs.FnInsertPhyFinSupplementaryMonthBudgetDemandData";
+
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -189,8 +201,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (obj.OrgId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                resultList = _resultListDI.SelectResult("MasterMs.FnInsertPhyFinEstimateBudgetData", param);
+                resultList = _resultListDI.SelectResult(SPName, param);
             }
             catch (Exception ex)
             {
