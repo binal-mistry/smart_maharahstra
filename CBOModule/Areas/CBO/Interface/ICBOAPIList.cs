@@ -136,6 +136,9 @@ namespace CBOModule.Areas.CBO.Interface
         #region Desk wise section detail
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
+        Result<string> GetLevelByDesk(int deskId);
+        
+
         #endregion
 
         #region Post Implementation Api
@@ -154,6 +157,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         #endregion
 
-        Result<string> GetCBOCode(CBOAPIModel obj); 
+        Result<string> GetCBOCode(CBOAPIModel obj);
+        #region report
+        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
+        #endregion
     }
 }
