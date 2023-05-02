@@ -525,6 +525,7 @@ namespace CBOModule.Areas.CBO.Models
         public int formid { get; set; }
         public int deskid { get; set; }
         public int districtid { get; set; }
+        public int levelid { get; set; }
     }
     public class CBOReportFilterDetail
     {
