@@ -20,6 +20,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
         public FPPSectionThreeCommonDetails FPPSectionThreeCommonDetails { get; set; }
         public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
+        public int? fincancialyearid { get; set; }
     }
     public class InfrastructureDetails
     {
