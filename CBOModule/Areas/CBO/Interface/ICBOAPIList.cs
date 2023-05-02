@@ -158,5 +158,6 @@ namespace CBOModule.Areas.CBO.Interface
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
         #endregion
+        Result<DataTable> GetFinancialYearList();
     }
 }
