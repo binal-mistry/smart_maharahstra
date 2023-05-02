@@ -168,7 +168,7 @@ namespace CBOModule.Areas.CBO.Models
         public int ShareholderType { get; set; }
         public string CropName { get; set; }
         public string Year1 { get; set; }
-        public string Area1 { get; set; }
+        public decimal Area1 { get; set; }
         public string Productivity1 { get; set; }
         public string Production1 { get; set; }
 
@@ -251,7 +251,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Id { get; set; }
         public string MasterId { get; set; }
         public string cropsname { get; set; }
-        public string annualpurchase { get; set; }
+        public decimal annualpurchase { get; set; }
         public string qualitycriteria { get; set; }
         public string rateanalysis { get; set; }
         public bool isactive { get; set; }
@@ -280,6 +280,7 @@ namespace CBOModule.Areas.CBO.Models
         public double? Unit { get; set; }
         public double? UnitCost { get; set; }
         public double? TotalEstimatedCost { get; set; }
+        public bool isActive { get; set; }
     }
 
     public class ProposedMeansFinanceModel
