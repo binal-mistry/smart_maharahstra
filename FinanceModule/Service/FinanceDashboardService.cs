@@ -61,6 +61,9 @@ namespace FinanceModule.Service
                 if (!string.IsNullOrEmpty(obj.OrgId_New))
                     param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
 
+                if (!string.IsNullOrEmpty(obj.FinancialYear))
+                    param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYear));
+
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetCategoryWiseData_Chart_V1", param);
             }
             catch (Exception ex)
@@ -114,6 +117,8 @@ namespace FinanceModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
                 if (!string.IsNullOrEmpty(obj.OrgId_New))
                     param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId_New));
+                if (!string.IsNullOrEmpty(obj.FinancialYear))
+                    param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYear));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseData_BarChart_V1", param);
             }
