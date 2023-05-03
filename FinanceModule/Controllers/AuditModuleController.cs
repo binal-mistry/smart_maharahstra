@@ -1683,5 +1683,215 @@ namespace FinanceModule.Controllers
         }
         #endregion
 
+        [HttpPost, Route("GetAuditorAuthorizationData")]
+        public IActionResult GetAuditorAuthorizationData(AuditAuthorization obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditorAuthorizationData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("UpdateAuditorAuthorization")]
+        public IActionResult UpdateAuditorAuthorization(AuditAuthorization obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.UpdateAuditorAuthorization(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Auditor Aprroved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Auditor already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Auditor already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Banner";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("SaveComplianceCertificateData")]
+        public async Task<IActionResult> SaveComplianceCertificateData()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var formCollection = await Request.ReadFormAsync();
+                ComplianceCertificate obj = JsonConvert.DeserializeObject<ComplianceCertificate>(formCollection["attachment"]);
+                var file = formCollection.Files.First();
+                var folderName = Path.Combine("Resources\\ComplianceCertificate");
+                var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                if (file.Length > 0)
+                {
+                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    var fullPath = Path.Combine(originalDirectory, fileName);
+                    var dbPath = Path.Combine(folderName, fileName);
+
+                    using (var stream = new FileStream(fullPath, FileMode.Create))
+                    {
+                        file.CopyTo(stream);
+                    }
+
+                    var param = new List<NpgsqlParameter>();
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                    param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audityear));
+                    param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+                    param.Add(_baseRepository.PrepareCommand("@p_compliancecertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                    param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        //return Ok(JsonConvert.SerializeObject(resultList));
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "Compliance Certificate Uploaded successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "Compliance Certificate already exists";
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Compliance Certificate already exists";
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while updating Banner";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "compliance data");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetComplianceCertificateData")]
+        public IActionResult GetComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetComplianceCertificateData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("DeleteComplianceCertificateData")]
+        public IActionResult DeleteComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.DeleteComplianceCertificateData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Compliance Certificate deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while deleting Certificate";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while deleting Certificate";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                if (resultList.Message == null)
+                {
+                    resultList.Message = "Error while deleting Certificate";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                resultList.Message = "Error while deleting Certificate";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet]
+        [Route("DownloadComplianceCertificate")]
+        public async Task<IActionResult> DownloadComplianceCertificate([FromQuery] string file)
+        {
+            var folderName = Path.Combine("Resources\\ComplianceCertificate");
+            var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+            var filePath = Path.Combine(OriginalDirectory, file);
+            if (!System.IO.File.Exists(filePath))
+                return NotFound();
+            var memory = new MemoryStream();
+            using (var stream = new FileStream(filePath, FileMode.Open))
+            {
+                await stream.CopyToAsync(memory);
+            }
+            memory.Position = 0;
+            return File(memory, GetContentType(filePath), file);
+        }
+
     }
 }

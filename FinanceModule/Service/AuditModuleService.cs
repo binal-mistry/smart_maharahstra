@@ -418,5 +418,46 @@ namespace FinanceModule.Service
         }
         #endregion
 
+        public Result<string> GetAuditorAuthorizationData(AuditAuthorization obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditorregistrationcrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateAuditorAuthorization(AuditAuthorization obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_isapprove", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isapprove));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditorregistrationcrud", param);
+            return resultList;
+        }
+        public Result<string> GetComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResult("masterms.fncompliancecertificatecrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
+            return resultList;
+        }
+
+
     }
 }

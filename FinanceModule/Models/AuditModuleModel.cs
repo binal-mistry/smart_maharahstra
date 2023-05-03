@@ -169,4 +169,29 @@ namespace FinanceModule.Models
         public string clarification3auditor { get; set; }
     }
 
+    public class AuditAuthorization
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int id { get; set; }
+        public string registeras { get; set; }
+        public string auditortype { get; set; }
+        public string organizationname { get; set; }
+        public string contactpersonname { get; set; }
+        public string designation { get; set; }
+        public string emailid { get; set; }
+        public string mobilenumber { get; set; }         
+        public string isapprove { get; set; }
+    }
+
+    public class ComplianceCertificate
+    {
+        public int chk { get; set; }
+        public int id { get; set; }
+        public string UserId { get; set; }      
+        public string audityear { get; set; }
+        public string uploadreport { get; set; }   
+        public string description { get; set; }       
+    }
+
 }

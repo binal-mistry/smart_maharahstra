@@ -35,5 +35,9 @@ namespace FinanceModule.Interface
         Result<string> GetUploadFailedData(AuditParaTemp obj);
         Result<DataTable> AddReassignData(AuditParaReassign obj);
         Result<string> GetClarificationDetailsData(AuditParaClarificationData obj);
+        Result<string> GetAuditorAuthorizationData(AuditAuthorization obj);
+        Result<DataTable> UpdateAuditorAuthorization(AuditAuthorization obj);
+        Result<string> GetComplianceCertificateData(ComplianceCertificate obj);
+        Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj);
     }
 }
