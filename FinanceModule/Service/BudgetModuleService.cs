@@ -48,10 +48,16 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
+                param.Add(_baseRepository.PrepareCommand("@p_currfinancialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CurrentFinancalYear));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                
+                if (!string.IsNullOrEmpty(obj.SelectedRoleId))
+                    param.Add(_baseRepository.PrepareCommand("@p_selectedroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SelectedRoleId));
+                if(!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
-                if(!string.IsNullOrEmpty(obj.AllOrgIds))
+                if (!string.IsNullOrEmpty(obj.AllOrgIds))
                     param.Add(_baseRepository.PrepareCommand("@p_allorgids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AllOrgIds));
                 if (!string.IsNullOrEmpty(obj.AllRoles))
                     param.Add(_baseRepository.PrepareCommand("@p_allroleids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AllRoles));
@@ -108,6 +114,8 @@ namespace FinanceModule.Service
                 //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if(!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetEstimateBudgetDetails", param);
             }
@@ -150,8 +158,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_achievementdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, data));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (obj.OrgId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                if(!string.IsNullOrEmpty(obj.MonthArr))
+                if (!string.IsNullOrEmpty(obj.MonthArr))
                     param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MonthArr));
 
                 resultList = _resultListDI.InsertUpdateResult(SPName, param);
@@ -166,6 +176,18 @@ namespace FinanceModule.Service
 
         public Result<string> SendToNextLevel(BudgetModuleModel obj)
         {
+            var SPName = "";
+            if (obj.check == 3)
+                SPName = "MasterMs.FnInsertPhyFinEstimateBudgetData";
+            else if (obj.check == 6)
+                SPName = "MasterMs.FnInsertPhyFinFourMonthBudgetDemandData";
+            else if (obj.check == 9)
+                SPName = "MasterMs.FnInsertPhyFinEightMonthBudgetDemandData";
+            else if (obj.check == 12)
+                SPName = "MasterMs.FnInsertPhyFinElevenMonthBudgetDemandData";
+            else if (obj.check == 15)
+                SPName = "MasterMs.FnInsertPhyFinSupplementaryMonthBudgetDemandData";
+
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -179,8 +201,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (obj.OrgId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
 
-                resultList = _resultListDI.SelectResult("MasterMs.FnInsertPhyFinEstimateBudgetData", param);
+                resultList = _resultListDI.SelectResult(SPName, param);
             }
             catch (Exception ex)
             {
@@ -203,9 +227,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
-                //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetMonthlyBudgetDemandDetails", param);
             }
@@ -230,9 +255,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
-                //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetMonthlyBudgetDemandDetails", param);
             }
@@ -257,9 +283,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
-                //param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetMonthlyBudgetDemandDetails", param);
             }
@@ -287,6 +314,8 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_selectedmonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.month));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                if (!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetMonthlyBudgetDemandDetails", param);
             }
