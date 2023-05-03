@@ -1233,7 +1233,8 @@ namespace CBOModule.Areas.CBO.Service
                     }
                     //SendEmailNotification(senEmailDetailObj[0], 1, obj.role_name);
                 }
-                catch(Exception ex) {
+                catch (Exception ex)
+                {
                     _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                     resultList.Message = ex.Message;
                     return resultList;
@@ -1720,7 +1721,7 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     SendEmailNotification(senEmailDetailObj[0], 3, obj.role_name);
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                     resultList.Message = ex.Message;
@@ -1870,6 +1871,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_proposedsubjecttypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.proposedsubjecttypeid));
                 param.Add(_baseRepository.PrepareCommand("@p_decidedpriceofcommodity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DecidedPriceofCommodity));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.fincancialyearid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fincancialyearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fincancialyearid));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fnproposedsubprojectmastercrud", param);
 
                 ////infrastructure details
@@ -2478,7 +2481,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_deskid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.deskid));
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
-            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,district));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
             param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.levelid));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
@@ -2513,7 +2516,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_deskid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, deskId));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
-            
+
             return resultList;
         }
         #endregion
@@ -2730,12 +2733,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                if(obj.agencyid != null)
+                if (obj.agencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.agencyid)));
                 if (obj.districtid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.districtid)));
-                if(obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.year));
+                if (obj.year != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
                 resultList = _resultListDI.SelectResult("CBO.fngetcbouserregisteredformdetail", param);
             }
@@ -2748,5 +2751,25 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+        public Result<DataTable> GetFinancialYearList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, 0));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetfinancialyeardetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get financial year list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

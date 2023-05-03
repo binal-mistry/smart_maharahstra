@@ -24,7 +24,7 @@ namespace GrievanceMS.Areas.GrievanceLodgeStatus.Service
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
 
-        //private string KeycloakConnectionString = "Server=10.195.202.51;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
+        //private string KeycloakConnectionString = "Server=10.195.202.66;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
         private string KeycloakConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=smart_ms_keycloak;ApplicationName=SmartMaharastra";
 
         public GrievanceStatusService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
