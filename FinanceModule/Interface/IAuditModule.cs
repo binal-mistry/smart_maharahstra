@@ -18,6 +18,27 @@ namespace FinanceModule.Interface
         Result<DataTable> AddOfficeMasterData(OfficeMaster obj);
         Result<DataTable> UpdateOfficeMasterData(OfficeMaster obj);
         Result<DataTable> DeleteOfficeMasterData(OfficeMaster obj);
-
+        Result<string> GetAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> AddAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> UpdateAccountCenterMasterData(AccountCenterMaster obj);
+        Result<DataTable> DeleteAccountCenterMasterData(AccountCenterMaster obj);
+        Result<string> GetOfficeSectionMasterData(OfficeSectionMaster obj);
+        Result<DataTable> AddOfficeSectionMasterData(OfficeSectionMaster obj);
+        Result<DataTable> UpdateOfficeSectionMasterData(OfficeSectionMaster obj);
+        Result<DataTable> DeleteOfficeSectionMasterData(OfficeSectionMaster obj);
+        Result<string> GetAuditScheduleData(AuditSchedule obj);
+        Result<DataTable> InsertAuditScheduleData(AuditSchedule obj);
+        Result<DataTable> UpdateAuditScheduleData(AuditSchedule obj);
+        Result<string> GetAuditParaData(AuditSchedule obj);
+        Result<string> GetAuditParaTempData(AuditParaTemp obj);
+        Result<string> ProcessAuditParaData(AuditParaTemp obj);
+        Result<string> GetUploadFailedData(AuditParaTemp obj);
+        Result<DataTable> AddReassignData(AuditParaReassign obj);
+        Result<string> GetClarificationDetailsData(AuditParaClarificationData obj);
+        Result<string> GetAuditorAuthorizationData(AuditAuthorization obj);
+        Result<DataTable> UpdateAuditorAuthorization(AuditAuthorization obj);
+        Result<string> GetComplianceCertificateData(ComplianceCertificate obj);
+        Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj);
+        Result<DataTable> UpdateAuditParaLock(AuditPara obj);
     }
 }

@@ -13,10 +13,11 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using SmartMaharashtra.Business.Common;
+using System.Globalization;
 
 namespace FinanceModule.Service
 {
-    public class AuditModuleService: IAuditModule
+    public class AuditModuleService : IAuditModule
     {
         string page = "Audit Module Services";
         ICustomLogger _customLogger;
@@ -53,7 +54,7 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_auditofficename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditOfficeName));
                 param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Description));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                
+
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fnauditofficemastercrud", param);
             }
             catch (Exception ex)
@@ -84,7 +85,7 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_auditofficename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditOfficeName));
             param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Description));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-            
+
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditofficemastercrud", param);
             return resultList;
         }
@@ -161,5 +162,318 @@ namespace FinanceModule.Service
             return resultList;
         }
         #endregion
+
+
+        #region Account Center Master
+        public Result<DataTable> AddAccountCenterMasterData(AccountCenterMaster obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+                param.Add(_baseRepository.PrepareCommand("@p_accountcentername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountCenterName));
+                param.Add(_baseRepository.PrepareCommand("@p_accountcentercode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountCenterCode));
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fnauditaccountcentermastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<string> GetAccountCenterMasterData(AccountCenterMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnauditaccountcentermastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateAccountCenterMasterData(AccountCenterMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+            param.Add(_baseRepository.PrepareCommand("@p_accountcentername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountCenterName));
+            param.Add(_baseRepository.PrepareCommand("@p_accountcentercode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountCenterCode));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditaccountcentermastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteAccountCenterMasterData(AccountCenterMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditaccountcentermastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+
+        #region Office Section Master
+        public Result<DataTable> AddOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+                param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fnofficesectionmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<string> GetOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
+            param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteOfficeSectionMasterData(OfficeSectionMaster obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnofficesectionmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Audit Schedule
+
+        public Result<string> GetAuditScheduleData(AuditSchedule obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditschedule", param);
+            return resultList;
+        }
+        public Result<DataTable> InsertAuditScheduleData(AuditSchedule obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
+            if(obj.AuditCenterId != 0)
+                param.Add(_baseRepository.PrepareCommand("@p_auditcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditCenterId));
+            if(obj.AuditTypeId != 0)
+                param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
+            if(obj.AuditQuarterId != 0)
+                param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditQuarterId));
+            param.Add(_baseRepository.PrepareCommand("@p_auditplandate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditPlanDate));
+            if(obj.AuditStartDate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate.Value.AddDays(1)));
+            if (obj.AuditCompletedDate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input,obj.AuditCompletedDate.Value.AddDays(1)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_auditoffice", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditOfficeName));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditschedule", param);
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateAuditScheduleData(AuditSchedule obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            if (obj.AuditStartDate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate.Value.AddDays(1)));
+            if (obj.AuditCompletedDate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditCompletedDate.Value.AddDays(1)));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditschedule", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Audit Para
+        public Result<string> GetAuditParaData(AuditSchedule obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> GetAuditParaTempData(AuditParaTemp obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> ProcessAuditParaData(AuditParaTemp obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> GetUploadFailedData(AuditParaTemp obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+        public Result<DataTable> AddReassignData(AuditParaReassign obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));         
+            param.Add(_baseRepository.PrepareCommand("@p_reassignamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.reassignamount));
+            param.Add(_baseRepository.PrepareCommand("@p_reassignsectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reassignsectionid));
+            param.Add(_baseRepository.PrepareCommand("@p_reasonforreassign", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reasonforreassign));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));          
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> GetClarificationDetailsData(AuditParaClarificationData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 11));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+        #endregion
+
+        public Result<string> GetAuditorAuthorizationData(AuditAuthorization obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditorregistrationcrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateAuditorAuthorization(AuditAuthorization obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_isapprove", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isapprove));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditorregistrationcrud", param);
+            return resultList;
+        }
+        public Result<string> GetComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResult("masterms.fncompliancecertificatecrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateAuditParaLock(AuditPara obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 12));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ParaNo));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditRefNo));
+            param.Add(_baseRepository.PrepareCommand("@p_islock", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.IsLock));
+            param.Add(_baseRepository.PrepareCommand("@p_lockedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LockedBy));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+
     }
 }
