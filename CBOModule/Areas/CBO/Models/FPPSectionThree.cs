@@ -122,15 +122,15 @@ namespace CBOModule.Areas.CBO.Models
         public int Id { get; set; }
         public int? Srno { get; set; }
         public string Commodity { get; set; }
-        public int? Quantity1 { get; set; }
+        public double? Quantity1 { get; set; }
         public double? Percentage1 { get; set; }
-        public int? Quantity2 { get; set; }
+        public double? Quantity2 { get; set; }
         public double? Percentage2 { get; set; }
-        public int? Quantity3 { get; set; }
+        public double? Quantity3 { get; set; }
         public double? Percentage3 { get; set; }
-        public int? Quantity4 { get; set; }
+        public double? Quantity4 { get; set; }
         public double? Percentage4 { get; set; }
-        public int? Quantity5 { get; set; }
+        public double? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
     }
     public class FPPSectionThreeKeyComponentView
