@@ -2285,13 +2285,13 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpGet, Route("GetLevelByDesk")]
-        public IActionResult GetLevelByDesk(int deskId)
+        public IActionResult GetLevelByDesk(int deskId, int formId)
         {
             var jString = JsonConvert.SerializeObject(deskId);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetLevelByDesk(deskId);
+                var resultList = _ICBOAPIList.GetLevelByDesk(deskId, formId);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
