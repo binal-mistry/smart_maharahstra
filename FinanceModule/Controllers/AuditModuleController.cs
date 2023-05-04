@@ -1893,5 +1893,47 @@ namespace FinanceModule.Controllers
             return File(memory, GetContentType(filePath), file);
         }
 
+        [HttpPost, Route("UpdateAuditParaLock")]
+        public IActionResult UpdateAuditParaLock(AuditPara obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.UpdateAuditParaLock(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Audit Para updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Banner";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 }

@@ -210,7 +210,7 @@ namespace FinanceModule.Service
                            }).ToList();
 
 
-                    var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.title == "CBO").FirstOrDefault();
+                    var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.title == "Audit").FirstOrDefault();
                     userMenuModellist.Add(parentMenus);
                     //foreach (var root in parentMenus)
                     var chiddata = BuildTreeIDAM(parentMenus, menuListUI);

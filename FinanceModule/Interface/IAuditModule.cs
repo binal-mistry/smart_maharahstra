@@ -39,5 +39,6 @@ namespace FinanceModule.Interface
         Result<DataTable> UpdateAuditorAuthorization(AuditAuthorization obj);
         Result<string> GetComplianceCertificateData(ComplianceCertificate obj);
         Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj);
+        Result<DataTable> UpdateAuditParaLock(AuditPara obj);
     }
 }

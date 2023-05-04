@@ -56,6 +56,7 @@ namespace FinanceModule.Models
     {
         public int chk { get; set; }
         public string UserId { get; set; }
+        public string RoleId { get; set; }
         public int id { get; set; }
         public string AuditYear { get; set; }
         public int AuditCenterId { get; set; }
@@ -81,7 +82,10 @@ namespace FinanceModule.Models
         public string filegroup { get; set; }
         public int randomtempno { get; set; }
         public string BillNo { get; set; }
-        public string ParaNo { get; set; }
+        public int ParaNo { get; set; }
+        public string AuditRefNo { get; set; }
+        public bool IsLock { get; set; }
+        public string LockedBy { get; set; }
     }
 
     public class AuditParaTemp

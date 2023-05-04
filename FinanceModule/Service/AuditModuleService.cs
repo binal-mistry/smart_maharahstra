@@ -351,6 +351,8 @@ namespace FinanceModule.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
             return resultList;
         }
@@ -455,6 +457,20 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateAuditParaLock(AuditPara obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 12));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ParaNo));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditRefNo));
+            param.Add(_baseRepository.PrepareCommand("@p_islock", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.IsLock));
+            param.Add(_baseRepository.PrepareCommand("@p_lockedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LockedBy));
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
             return resultList;
         }
 
