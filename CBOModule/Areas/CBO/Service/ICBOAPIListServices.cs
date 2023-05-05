@@ -1922,7 +1922,8 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.InfrastructureDetails.Tenureofagreement != null)
                     param1.Add(_baseRepository.PrepareCommand("@p_tenureofagreement", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.InfrastructureDetails.Tenureofagreement));
                 //param1.Add(_baseRepository.PrepareCommand("@p_dateofagreement", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.InfrastructureDetails.Dateofagreement));
-                if (obj.InfrastructureDetails.Dateofagreement != null)
+                //if (obj.InfrastructureDetails.Dateofagreement != null || !String.IsNullOrEmpty(obj.InfrastructureDetails.Dateofagreement))
+                if (!String.IsNullOrEmpty(obj.InfrastructureDetails.Dateofagreement))
                     param1.Add(_baseRepository.PrepareCommand("@p_dateofagreement", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, Convert.ToDateTime(obj.InfrastructureDetails.Dateofagreement)));
                 if (obj.InfrastructureDetails.Leaselandlatitude != null)
                     param1.Add(_baseRepository.PrepareCommand("@p_leaselandlatitude", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InfrastructureDetails.Leaselandlatitude));
