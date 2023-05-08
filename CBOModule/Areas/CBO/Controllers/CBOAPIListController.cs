@@ -53,7 +53,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         [HttpPost, Route("GenerateUniqueCBOCOde")]
         public IActionResult GenerateUniqueCBOCOde(CBOAPIModel obj)
-         {
+        {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -1420,6 +1420,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         [HttpPost, Route("FormwardCBOFormDetail")]
+        [CustomeAuthorization]
         public IActionResult FormwardCBOFormDetail(CBOFormActionModel model)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -1494,6 +1495,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("RevertedCBOFormDetail")]
+        [CustomeAuthorization]
         public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -2270,7 +2272,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetDeskWiseSectionDetail(obj,authToken);
+                var resultList = _ICBOAPIList.GetDeskWiseSectionDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2329,7 +2331,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("SaveMarketLinkageMapDetail")]
         public IActionResult SaveMarketLinkageMapDetail(PostImplementationModel obj)
         {
@@ -2413,7 +2415,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-               // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
