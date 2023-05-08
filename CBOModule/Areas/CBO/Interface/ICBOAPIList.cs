@@ -162,5 +162,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
         #endregion
         Result<DataTable> GetFinancialYearList();
+        Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
+        Result<DataTable> GetBusinessActivityLabelListDropDown();
+        Result<DataTable> ProcurementSubDropDownList(ProcurementSubDropDownList obj);
     }
 }
