@@ -565,7 +565,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
             param.Add(_baseRepository.PrepareCommand("@p_isopeningdedicatedbankac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isopeningdedicatedbankac));
             param.Add(_baseRepository.PrepareCommand("@p_bankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankname));
-            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress));
+            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress.Trim()));
             param.Add(_baseRepository.PrepareCommand("@p_bankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankaccountnumber));
             param.Add(_baseRepository.PrepareCommand("@p_ifcscode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ifcscode));
             param.Add(_baseRepository.PrepareCommand("@p_grantagreementdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grantagreementdoc));
@@ -600,7 +600,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_caseid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.caseid));
             param.Add(_baseRepository.PrepareCommand("@p_isopeningdedicatedbankac", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isopeningdedicatedbankac));
             param.Add(_baseRepository.PrepareCommand("@p_bankname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankname));
-            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress));
+            param.Add(_baseRepository.PrepareCommand("@p_bankbranchaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankbranchaddress.Trim()));
             param.Add(_baseRepository.PrepareCommand("@p_bankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.bankaccountnumber));
             param.Add(_baseRepository.PrepareCommand("@p_ifcscode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ifcscode));
             param.Add(_baseRepository.PrepareCommand("@p_grantagreementdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grantagreementdoc));
