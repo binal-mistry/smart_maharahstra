@@ -31,6 +31,8 @@ namespace CBOModule.Areas.CBO
         public string tenants { get; set; }
         public string landless { get; set; }
         public bool isactive { get; set; }
+        public int totalmale { get; set; }
+        public int totalfemale { get; set; }
 
     }
 }
