@@ -1103,7 +1103,26 @@ namespace FinanceModule.Controllers
                 var resultList = _IAuditModule.ProcessAuditParaData(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Data Processed Successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Data already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Data already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
@@ -1681,8 +1700,51 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("UpdateAuditParaLock")]
+        public IActionResult UpdateAuditParaLock(AuditPara obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.UpdateAuditParaLock(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Audit Para updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Banner";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
 
+        #region Auditor Authorization
         [HttpPost, Route("GetAuditorAuthorizationData")]
         public IActionResult GetAuditorAuthorizationData(AuditAuthorization obj)
         {
@@ -1745,7 +1807,9 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #endregion
 
+        #region Compliance Certificate
         [HttpPost, Route("SaveComplianceCertificateData")]
         public async Task<IActionResult> SaveComplianceCertificateData()
         {
@@ -1892,41 +1956,23 @@ namespace FinanceModule.Controllers
             memory.Position = 0;
             return File(memory, GetContentType(filePath), file);
         }
+        #endregion
 
-        [HttpPost, Route("UpdateAuditParaLock")]
-        public IActionResult UpdateAuditParaLock(AuditPara obj)
+
+        #region View Audit Schedule
+        [HttpPost, Route("GetViewAuditCount")]
+        public IActionResult GetViewAuditCount(CommonAuditModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IAuditModule.UpdateAuditParaLock(obj);
-
+                var resultList = _IAuditModule.GetViewAuditCount(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    if (resultList.Data.Rows[0][0].ToString() == "1")
-                    {
-                        resultList.Message = "Audit Para updated successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
-                    }
-                    else if (resultList.Data.Rows[0][0].ToString() == "2")
-                    {
-                        resultList.Message = "Audit Para already exists";
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }
-                    else if (resultList.Data.Rows[0][0].ToString() == "3")
-                    {
-                        resultList.Message = "Audit Para already exists";
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }
-                    else
-                    {
-                        resultList.Message = "Error while updating Banner";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
-                    }
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
-                resultList.Message = "Error while updating Banner";
-                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+                return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
@@ -1934,6 +1980,10 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #endregion
+
+
+
 
     }
 }

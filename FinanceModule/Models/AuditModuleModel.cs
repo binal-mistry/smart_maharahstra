@@ -198,4 +198,11 @@ namespace FinanceModule.Models
         public string description { get; set; }       
     }
 
+    public class CommonAuditModel
+    {
+        public int chk { get; set; }
+        public string userid { get; set; }
+        public string roleid { get; set; }       
+    }
+
 }

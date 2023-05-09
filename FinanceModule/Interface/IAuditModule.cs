@@ -31,7 +31,7 @@ namespace FinanceModule.Interface
         Result<DataTable> UpdateAuditScheduleData(AuditSchedule obj);
         Result<string> GetAuditParaData(AuditSchedule obj);
         Result<string> GetAuditParaTempData(AuditParaTemp obj);
-        Result<string> ProcessAuditParaData(AuditParaTemp obj);
+        Result<DataTable> ProcessAuditParaData(AuditParaTemp obj);
         Result<string> GetUploadFailedData(AuditParaTemp obj);
         Result<DataTable> AddReassignData(AuditParaReassign obj);
         Result<string> GetClarificationDetailsData(AuditParaClarificationData obj);
@@ -40,5 +40,6 @@ namespace FinanceModule.Interface
         Result<string> GetComplianceCertificateData(ComplianceCertificate obj);
         Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj);
         Result<DataTable> UpdateAuditParaLock(AuditPara obj);
+        Result<string> GetViewAuditCount(CommonAuditModel obj);
     }
 }

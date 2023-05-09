@@ -367,7 +367,7 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<string> ProcessAuditParaData(AuditParaTemp obj)
+        public Result<DataTable> ProcessAuditParaData(AuditParaTemp obj)
         {
             var param = new List<NpgsqlParameter>();
 
@@ -376,7 +376,7 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
             param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
             return resultList;
         }
 
@@ -471,6 +471,30 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_islock", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.IsLock));
             param.Add(_baseRepository.PrepareCommand("@p_lockedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LockedBy));
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> GetViewAuditCount(CommonAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+             //   param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            //    param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
+                resultList = _resultListDI.SelectResult("masterms.fnauditschedule", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
             return resultList;
         }
 
