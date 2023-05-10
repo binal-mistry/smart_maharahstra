@@ -162,6 +162,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? approvedcost { get; set; }
         public Double? estimatedcost { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
+        public int? businessactivitytableid { get; set; }
     }
     public class ProcurementStages
     {
@@ -176,6 +177,7 @@ namespace CBOModule.Areas.CBO.Models
         public string aboveseventylakhs { get; set; }
         public string actualdate { get; set; }
         public int? procurementstagescbomasterid { get; set; }
+        public int? businessactivitytableid { get; set; }
     }
     public class ProcurementSubDropDownList
     {
