@@ -41,5 +41,6 @@ namespace FinanceModule.Interface
         Result<DataTable> DeleteComplianceCertificateData(ComplianceCertificate obj);
         Result<DataTable> UpdateAuditParaLock(AuditPara obj);
         Result<string> GetViewAuditCount(CommonAuditModel obj);
+        Result<DataTable> GetAuditSectionList();
     }
 }

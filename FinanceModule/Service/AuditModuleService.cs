@@ -243,8 +243,9 @@ namespace FinanceModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
-                param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));
+                param.Add(_baseRepository.PrepareCommand("@p_parentroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ParentRoleId));
+                param.Add(_baseRepository.PrepareCommand("@p_childroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ChildRoleId));
+                param.Add(_baseRepository.PrepareCommand("@p_auditsectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditSectionId));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.fnofficesectionmastercrud", param);
@@ -273,8 +274,9 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_auditofficeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OfficeId));
-            param.Add(_baseRepository.PrepareCommand("@p_sectionname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SectionName));
+            param.Add(_baseRepository.PrepareCommand("@p_parentroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ParentRoleId));
+            param.Add(_baseRepository.PrepareCommand("@p_childroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ChildRoleId));
+            param.Add(_baseRepository.PrepareCommand("@p_auditsectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditSectionId));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnofficesectionmastercrud", param);
@@ -347,13 +349,45 @@ namespace FinanceModule.Service
         #region Audit Para
         public Result<string> GetAuditParaData(AuditSchedule obj)
         {
+            var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+
+            var districtList = new List<string>();
+            foreach (var r in userDistrictList)
+            {
+                districtList.Add(r.ItemArray[0].ToString());
+            }
+
+            string districts = string.Join(",", districtList);
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "3"));
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<DataTable> GetDistrictListByUserId(string userId)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, userId);
+                resultList.Message = ex.Message;
+            }
             return resultList;
         }
 
@@ -402,6 +436,7 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_reassignamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.reassignamount));
             param.Add(_baseRepository.PrepareCommand("@p_reassignsectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reassignsectionid));
             param.Add(_baseRepository.PrepareCommand("@p_reasonforreassign", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reasonforreassign));
+            param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));          
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
             return resultList;
@@ -494,6 +529,26 @@ namespace FinanceModule.Service
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetAuditSectionList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.fnofficesectionmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
             }
             return resultList;
         }

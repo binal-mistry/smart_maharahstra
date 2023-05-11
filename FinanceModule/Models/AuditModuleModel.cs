@@ -48,8 +48,9 @@ namespace FinanceModule.Models
         public int chk { get; set; }
         public string UserId { get; set; }
         public int id { get; set; }
-        public int OfficeId { get; set; }
-        public string SectionName { get; set; }
+        public string ParentRoleId { get; set; }
+        public string ChildRoleId { get; set; }
+        public int AuditSectionId { get; set; }       
     }
 
     public class AuditSchedule
@@ -115,7 +116,8 @@ namespace FinanceModule.Models
         public string severity { get; set; }
         public double reassignamount { get; set; }
         public int reassignsectionid { get; set; }
-        public string reasonforreassign { get; set; }       
+        public string reasonforreassign { get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaCompliance
@@ -132,6 +134,7 @@ namespace FinanceModule.Models
         public string auditoraction { get; set; }
         public string compliancedetails { get; set; }
         public string compliancedocauditor{ get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaClarification
@@ -156,6 +159,7 @@ namespace FinanceModule.Models
         public string clarification2auditor { get; set; }
         public string clarificationdoc3auditor { get; set; }
         public string clarification3auditor { get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaClarificationData
