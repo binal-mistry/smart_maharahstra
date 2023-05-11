@@ -473,8 +473,8 @@ namespace CBOModule.Areas.CBO.Models
     public class ProposedNewMarketPlan
     {
         public int? Id { get; set; }
-        public string SelectedCommodity { get; set; }
-        public string MarketableSurplus { get; set; }
+        public string CommodityName { get; set; }
+        public string Marketablesurplus { get; set; }
         public string MarketName { get; set; }
         public string Address { get; set; }
     }
