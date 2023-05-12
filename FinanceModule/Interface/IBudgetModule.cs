@@ -21,5 +21,6 @@ namespace FinanceModule.Interface
         Result<DataTable> GetElevenMonthBudgetDemandData(BudgetModuleModel obj);
 
         Result<DataTable> GetSupplementaryBudgetDetails(BudgetModuleModel obj);
+        Result<DataTable> GetAccountingCenterList_Budget(FinanceDashboardModel obj);
     }
 }

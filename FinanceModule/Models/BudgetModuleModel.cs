@@ -28,6 +28,7 @@ namespace FinanceModule.Models
         public string month { get; set; }
         public int? CostDataId { get; set; }
         public string RoleId { get; set; }
+        public string LoginUserRoleId { get; set; }
         public string SelectedRoleId { get; set; }
         public string OrgId { get; set; }
         public int? a1 { get; set; }
@@ -58,6 +59,11 @@ namespace FinanceModule.Models
 
         public string AllOrgIds { get; set; }
         public string AllRoles { get; set; }
+
+        public int? LevelId { get; set; }
+        public string LoginBy { get; set; }
+        public string RoleName { get; set; }
+        public bool isNodelOfficer { get; set; }
     }
 
     public class EstimateBudgetModelUpdate
@@ -65,6 +71,7 @@ namespace FinanceModule.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public string RoleId { get; set; }
+        public string SelectedRoleId { get; set; }
         public List<BudgetModuleModel> PhyFinEstBudgetModel { get; set; }
         public List<BudgetModuleModel> financeModuleModelsNew { get; set; }
         public string SelectedFinancialYear { get; set; }
@@ -72,5 +79,7 @@ namespace FinanceModule.Models
         public string MonthArr { get; set; }
         public int OrgId { get; set; }
         public bool EditByOtherUser { get; set; }
+        public string RoleName { get; set; }
+        public int? LevelId { get; set; }
     }
 }
