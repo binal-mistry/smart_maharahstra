@@ -185,4 +185,9 @@ namespace CBOModule.Areas.CBO.Models
         public string CBONumber { get; set; }
         public int? subbusinessactivityid { get; set; }
     }
+    public class CommonModelforFPP
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+    }
 }
