@@ -129,7 +129,7 @@ namespace FinanceModule.Service
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            //string v_AssignUsers = "";
+            string selectedRoleId = "";
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
@@ -139,9 +139,27 @@ namespace FinanceModule.Service
                 obj.ImplementingUnit == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.ImplementingUnit == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.ImplementingUnit == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
             {
                 obj.ImplementingUnit = "Other PIU";
-                //var RoleName = "DIU-Accountant";
-                //v_AssignUsers = GetUserList(RoleName, authToken);
             }
+
+            //Find OrgId From UserId for RIU Nodel Officer For Budget
+            if(obj.ImplementingUnit == "67e83e3e-6ee6-474e-a743-66ef2af6c168")
+            {
+                var param2 = new List<NpgsqlParameter>();
+                var resultList2 = new Result<DataTable>();
+
+                param2.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param2.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+                param2.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList2 = _resultListDI.InsertUpdateResult("MasterMs.FnFineOrgIdFromUserId", param2);
+
+                var orgid = Convert.ToInt32(resultList2.Data.Rows[0]["orgid"]);
+                if(orgid == 3)
+                {
+                    selectedRoleId = "dd29b42d-6c81-4f9a-bea1-daa00af850b3";
+                }
+            }
+            //Find OrgId From UserId for RIU Nodel Officer For Budget
 
             try
             {
@@ -152,6 +170,8 @@ namespace FinanceModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ImplementingUnit));
                 if (obj.OrgId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.OrgId));
+                if(!string.IsNullOrEmpty(selectedRoleId))
+                    param.Add(_baseRepository.PrepareCommand("@p_selectedroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, selectedRoleId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
             }
