@@ -2414,6 +2414,7 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_approvedcost", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.approvedcost));
                 param1.Add(_baseRepository.PrepareCommand("@p_estimatedcost", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.estimatedcost));
                 param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param1.Add(_baseRepository.PrepareCommand("@p_subsidystatus", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.subsidystatus));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param1);
                 if (obj.ProcurementStages != null)
                 {

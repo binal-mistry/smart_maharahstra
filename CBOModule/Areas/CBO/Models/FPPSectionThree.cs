@@ -163,6 +163,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? estimatedcost { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
         public int? businessactivitytableid { get; set; }
+        public bool? subsidystatus { get; set; }
     }
     public class ProcurementStages
     {
