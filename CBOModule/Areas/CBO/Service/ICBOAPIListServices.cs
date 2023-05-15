@@ -1216,28 +1216,28 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
 
-                
+
                 //try
                 //{
-                    //var senEmailDetail = GetSendEmailAndSMSDetail(obj, v_AssignUsers);
-                    //var senEmailDetailObj = Conversion.ConvertJSonToObject<List<ForwardEmailDetail>>(senEmailDetail.Data).ToList();
-                    //var userList = new List<string>();
-                    //foreach (var item in senEmailDetailObj)
-                    //{
-                    //    var userDetail = GetActiveUserRoles(authToken);
-                    //    var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);
-                    //    item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
-                    //    item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
-                    //    item.username = activeUserRoleList.Where(x => x.id == v_AssignUsers).Select(x => x.userName).FirstOrDefault();
-                    //    item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
-                    //}
-                    //SendEmailNotification(senEmailDetailObj[0], 1, obj.role_name);
+                //var senEmailDetail = GetSendEmailAndSMSDetail(obj, v_AssignUsers);
+                //var senEmailDetailObj = Conversion.ConvertJSonToObject<List<ForwardEmailDetail>>(senEmailDetail.Data).ToList();
+                //var userList = new List<string>();
+                //foreach (var item in senEmailDetailObj)
+                //{
+                //    var userDetail = GetActiveUserRoles(authToken);
+                //    var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);
+                //    item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
+                //    item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
+                //    item.username = activeUserRoleList.Where(x => x.id == v_AssignUsers).Select(x => x.userName).FirstOrDefault();
+                //    item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
+                //}
+                //SendEmailNotification(senEmailDetailObj[0], 1, obj.role_name);
                 //}
                 //catch (Exception ex)
                 //{
-                    //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                    //resultList.Message = ex.Message;
-                    //return resultList;
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //resultList.Message = ex.Message;
+                //return resultList;
                 //}
                 //string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " " + senEmailDetailObj[0].application_name + " Application Forwarded to Next " + obj.role_name + " level " + senEmailDetailObj[0].deskname;
                 return resultList;
@@ -1393,7 +1393,7 @@ namespace CBOModule.Areas.CBO.Service
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
 
-            
+
             //try
             //{
             //    var senEmailDetail = GetSendEmailAndSMSDetail(obj, v_AssignUsers);
@@ -2527,7 +2527,7 @@ namespace CBOModule.Areas.CBO.Service
             {
                 districtList.Add(r.ItemArray[0].ToString());
             }
-            
+
             string districts = string.Join(",", districtList);
 
             var param = new List<NpgsqlParameter>();
@@ -2926,6 +2926,42 @@ namespace CBOModule.Areas.CBO.Service
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
                 resultList.Message = ex.Message;
             }
+            return resultList;
+        }
+
+        public Result<DataTable> GetCbodashboarddata(CbodashboarddataModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
+            if (obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            if (obj.fromdate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.fromdate));
+            if (obj.todate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Time, ParameterDirection.Input, obj.todate));
+            if (obj.registrationid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.registrationid));
+            if (obj.district != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.district));
+            if (obj.taluka != null)
+                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
+            if (obj.village != null)
+                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
+            if (obj.isactive != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            if (obj.agencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
+            if (obj.formid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
+
+            resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
             return resultList;
         }
     }
