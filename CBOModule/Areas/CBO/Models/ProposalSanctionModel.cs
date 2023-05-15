@@ -16,6 +16,8 @@ namespace CBOModule
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
+        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
 
     }
 }

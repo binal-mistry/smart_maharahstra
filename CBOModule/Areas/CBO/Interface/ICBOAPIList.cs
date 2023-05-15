@@ -160,7 +160,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOCode(CBOAPIModel obj);
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
+        Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj);
         #endregion
         Result<DataTable> GetFinancialYearList();
+        Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
+        Result<DataTable> GetBusinessActivityLabelListDropDown();
+        Result<DataTable> ProcurementSubDropDownList(ProcurementSubDropDownList obj);
+        Result<string> GetFppsectionthreeviewverification(CommonModelforFPP obj);
+        Result<string> GetProcurementSubmitVerification(CommonModelforFPP obj);
     }
 }

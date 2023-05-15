@@ -100,13 +100,17 @@ namespace CBOModule.Areas.CBO.Models
         public string CBONumber { get; set; }
         public int? Subbusinessactivityid { get; set; }
         //public int? Srno { get; set; }
-        public string Srno { get; set; }
+        //public string Srno { get; set; }
         public string Capacity { get; set; }
         public decimal? Rate { get; set; }
         public string Unit { get; set; }
         public int? TotalUnit { get; set; }
         public decimal? TotalAmount { get; set; }
         public string attachmentdetails { get; set; }
+        public int? approval { get; set; }
+        public Double? approvalcost { get; set; }
+        public int? worktype { get; set; }
+        public int? businessactivityid { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
@@ -156,7 +160,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? subbusinessactivityid { get; set; }
         public DateTime? planneddate { get; set; }
         public Double? approvedcost { get; set; }
+        public Double? estimatedcost { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
+        public int? businessactivitytableid { get; set; }
+        public bool? subsidystatus { get; set; }
     }
     public class ProcurementStages
     {
@@ -171,5 +178,17 @@ namespace CBOModule.Areas.CBO.Models
         public string aboveseventylakhs { get; set; }
         public string actualdate { get; set; }
         public int? procurementstagescbomasterid { get; set; }
+        public int? businessactivitytableid { get; set; }
+    }
+    public class ProcurementSubDropDownList
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public int? subbusinessactivityid { get; set; }
+    }
+    public class CommonModelforFPP
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
     }
 }

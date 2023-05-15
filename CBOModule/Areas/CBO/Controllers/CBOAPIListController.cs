@@ -54,7 +54,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         [HttpPost, Route("GenerateUniqueCBOCOde")]
         public IActionResult GenerateUniqueCBOCOde(CBOAPIModel obj)
-         {
+        {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -1421,6 +1421,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         [HttpPost, Route("FormwardCBOFormDetail")]
+        [CustomeAuthorization]
         public IActionResult FormwardCBOFormDetail(CBOFormActionModel model)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -1495,6 +1496,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("RevertedCBOFormDetail")]
+        [CustomeAuthorization]
         public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -2271,7 +2273,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetDeskWiseSectionDetail(obj,authToken);
+                var resultList = _ICBOAPIList.GetDeskWiseSectionDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2330,7 +2332,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("SaveMarketLinkageMapDetail")]
         public IActionResult SaveMarketLinkageMapDetail(PostImplementationModel obj)
         {
@@ -2414,7 +2416,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-               // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
@@ -2612,6 +2614,27 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("GetCBOPendingDocumentReportDetail")]
+        public IActionResult GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOPendingDocumentReportDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
         #endregion
         [HttpGet, Route("GetFinancialYearList")]
         public IActionResult GetFinancialYearList()
@@ -2667,6 +2690,128 @@ namespace CBOModule.Areas.CBO.Controllers
                 contentType = "application/octet-stream";
             }
             return contentType;
+        }
+        [HttpPost, Route("InsertFPPSectionThreeKeyComponentsDetails")]
+        public IActionResult InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreeKeyComponentsDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "FPP Section 3 saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "FPP Section 3 updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "FPP Section 3 updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating FPP Section 3";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating FPP Section 3";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpGet, Route("GetBusinessActivityLabelListDropDown")]
+        public IActionResult GetBusinessActivityLabelListDropDown()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetBusinessActivityLabelListDropDown();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("ProcurementSubDropDownList")]
+        public IActionResult ProcurementSubDropDownList(ProcurementSubDropDownList obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.ProcurementSubDropDownList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetFppsectionthreeviewverification")]
+        public IActionResult GetFppsectionthreeviewverification(CommonModelforFPP model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetFppsectionthreeviewverification(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetProcurementSubmitVerification")]
+        public IActionResult GetProcurementSubmitVerification(CommonModelforFPP model)
+        {
+            //string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementSubmitVerification(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
         }
     }
 
