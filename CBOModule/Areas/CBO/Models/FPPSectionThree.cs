@@ -137,6 +137,7 @@ namespace CBOModule.Areas.CBO.Models
         public double? Percentage4 { get; set; }
         public double? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
+        public bool? isactive { get; set; }
     }
     public class FPPSectionThreeKeyComponentView
     {
