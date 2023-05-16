@@ -172,5 +172,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region
         Result<DataTable> GetCbodashboarddata(CbodashboarddataModel obj);
         #endregion
+
+        Result<DataTable> GetTotalCBO();
     }
 }

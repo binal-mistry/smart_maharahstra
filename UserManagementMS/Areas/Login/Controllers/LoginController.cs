@@ -338,7 +338,8 @@ namespace UserManagementMS.Areas.Login.Controllers
                             }).ToList();
 
 
-                            var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.parentMenuID == null);
+                            //var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.parentMenuID == null);
+                            var parentMenus = menuListUI.Where(x => x.isParentMenu == true && x.parentMenuID == null).GroupBy(x => x.menuID).Select(g => g.First()).ToList();
 
                             foreach (var root in parentMenus)
                                 BuildTreeIDAM(root, menuListUI);
@@ -360,7 +361,8 @@ namespace UserManagementMS.Areas.Login.Controllers
         //Build Tree for Menu Structure
         public static IEnumerable<UserMenuModelUI> BuildTreeIDAM(UserMenuModelUI current, List<UserMenuModelUI> allItems)
         {
-            var childs = allItems.Where(c => c.parentMenuID == current.menuID).OrderBy(x => x.displaySeqNo).ToArray();
+            //var childs = allItems.Where(c => c.parentMenuID == current.menuID).OrderBy(x => x.displaySeqNo).ToArray();
+            var childs = allItems.Where(c => c.parentMenuID == current.menuID).GroupBy(x => x.menuID).Select(g => g.First()).OrderBy(x => x.displaySeqNo).ToArray();
             foreach (var child in childs)
             {
                 child.children = BuildTreeIDAM(child, allItems);
