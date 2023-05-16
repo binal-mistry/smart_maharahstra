@@ -12,6 +12,5 @@ namespace FinanceModule.Models
         public string ImplementingUnit { get; set; }
         public int? OrgId { get; set; }
         public string OrgId_New { get; set; }
-        public string FinancialYear { get; set; }
     }
 }
