@@ -29,6 +29,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? Unitrate { get; set; }
         public int? Totalunit { get; set; }
         public Double? Totalamount { get; set; }
+        public bool? isactive { get; set; }
     }
     public class SubProjectFinanceModel
     {

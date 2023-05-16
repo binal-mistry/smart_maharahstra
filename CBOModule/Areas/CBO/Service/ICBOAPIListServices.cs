@@ -2002,7 +2002,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.BuyersDetails.Buyerorganizationid != null)
                     param2.Add(_baseRepository.PrepareCommand("@p_buyerorganizationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerorganizationid));
                 if (obj.BuyersDetails.Buyerannualproduce != null)
-                    param2.Add(_baseRepository.PrepareCommand("@p_buyerannualproduce", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.BuyersDetails.Buyerannualproduce));
+                    param2.Add(_baseRepository.PrepareCommand("@p_buyerannualproduce", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.BuyersDetails.Buyerannualproduce));
                 if (obj.BuyersDetails.Registrationno != null)
                     param2.Add(_baseRepository.PrepareCommand("@p_registrationno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BuyersDetails.Registrationno));
                 resultList2 = _resultListDI.InsertUpdateResult("cbo.fnproposedsubjectselectedbuyerdetailsscrud", param2);
