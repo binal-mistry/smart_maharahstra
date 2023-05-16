@@ -70,7 +70,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Authorizedpersoncontactnumber { get; set; }
         public string Authorizedpersonemail { get; set; }
         public int? Buyerorganizationid { get; set; }
-        public int? Buyerannualproduce { get; set; }
+        public Double? Buyerannualproduce { get; set; }
         public string Registrationno { get; set; }
     }
 
@@ -111,6 +111,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? approvalcost { get; set; }
         public int? worktype { get; set; }
         public int? businessactivityid { get; set; }
+        public bool? isactive { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
