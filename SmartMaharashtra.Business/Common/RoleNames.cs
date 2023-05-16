@@ -10,5 +10,7 @@
         public string PIUAppellate { get; set; }
         public string PCMURedressal { get; set; }
         public string PCMUAppellate { get; set; }
+
+        public string DIUAccountant { get; set; }
     }
 }

@@ -166,5 +166,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
         Result<DataTable> GetBusinessActivityLabelListDropDown();
         Result<DataTable> ProcurementSubDropDownList(ProcurementSubDropDownList obj);
+        Result<string> GetFppsectionthreeviewverification(CommonModelforFPP obj);
+        Result<string> GetProcurementSubmitVerification(CommonModelforFPP obj);
+
+        #region
+        Result<DataTable> GetCbodashboarddata(CbodashboarddataModel obj);
+        #endregion
     }
 }
