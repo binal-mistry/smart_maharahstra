@@ -154,10 +154,22 @@ namespace FinanceModule.Service
                 resultList2 = _resultListDI.InsertUpdateResult("MasterMs.FnFineOrgIdFromUserId", param2);
 
                 var orgid = Convert.ToInt32(resultList2.Data.Rows[0]["orgid"]);
-                if(orgid == 3)
-                {
+                if(orgid == 7)
+                    selectedRoleId = "565455f8-6a62-4863-9523-7fb8fc06527d";
+                else if(orgid == 8)
+                    selectedRoleId = "11354b88-3879-45a1-b316-6c49d4c5adbe";
+                else if(orgid == 19)
+                    selectedRoleId = "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99";
+                else if(orgid == 20)
+                    selectedRoleId = "64cc8894-4ce9-47e8-af1f-8ca25323dbe8";
+                else if(orgid == 22)
+                    selectedRoleId = "bfbca053-7626-4346-9b6c-b5246cd409c1";
+                else if (orgid == 25)
+                    selectedRoleId = "9f065a13-f9b8-46b1-ab7b-e33d189cf68c";
+                else if (orgid == 4)
+                    selectedRoleId = "0c2f8ad6-4826-4bf3-a926-ac85a88698ea";
+                else if(orgid == 3)
                     selectedRoleId = "dd29b42d-6c81-4f9a-bea1-daa00af850b3";
-                }
             }
             //Find OrgId From UserId for RIU Nodel Officer For Budget
 
