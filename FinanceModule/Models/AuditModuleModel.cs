@@ -50,7 +50,7 @@ namespace FinanceModule.Models
         public int id { get; set; }
         public string ParentRoleId { get; set; }
         public string ChildRoleId { get; set; }
-        public int AuditSectionId { get; set; }       
+        public string AuditSectionId { get; set; }       
     }
 
     public class AuditSchedule
@@ -81,7 +81,7 @@ namespace FinanceModule.Models
         public int AccountingCenterId { get; set; }       
         public string filename { get; set; }
         public string filegroup { get; set; }
-        public int randomtempno { get; set; }
+      //  public int randomtempno { get; set; }
         public string BillNo { get; set; }
         public int ParaNo { get; set; }
         public string AuditRefNo { get; set; }
@@ -114,7 +114,7 @@ namespace FinanceModule.Models
         public string auditdescription { get; set; }
         public string currentassignment { get; set; }
         public string severity { get; set; }
-        public double reassignamount { get; set; }
+      //  public double reassignamount { get; set; }
         public int reassignsectionid { get; set; }
         public string reasonforreassign { get; set; }
         public string auditstatus { get; set; }

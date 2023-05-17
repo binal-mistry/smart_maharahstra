@@ -1232,7 +1232,7 @@ namespace FinanceModule.Controllers
                 param.Add(_baseRepository.PrepareCommand("@p_complianceremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.complianceremarks));
                 param.Add(_baseRepository.PrepareCommand("@p_compliancedocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                 param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
-                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceraisedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1304,7 +1304,7 @@ namespace FinanceModule.Controllers
                 param.Add(_baseRepository.PrepareCommand("@p_auditoraction", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoraction));
                 param.Add(_baseRepository.PrepareCommand("@p_compliancedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.compliancedetails));
                 param.Add(_baseRepository.PrepareCommand("@p_compliancedocauditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceansweredby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1397,7 +1397,7 @@ namespace FinanceModule.Controllers
                 param.Add(_baseRepository.PrepareCommand("@p_clarificationdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationdetails));
                 param.Add(_baseRepository.PrepareCommand("@p_clarificationdocauditee", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                 param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
-                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationraisedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1559,7 +1559,7 @@ namespace FinanceModule.Controllers
                     param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
                     param.Add(_baseRepository.PrepareCommand("@p_clarification1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification1auditor));
                     param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                    param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarificationansweredby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                     if (resultList.IsSuccess && resultList.Data != null)
                     {
