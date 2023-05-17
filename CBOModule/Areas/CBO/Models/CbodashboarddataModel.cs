@@ -10,8 +10,8 @@ namespace CBOModule.Areas.CBO.Models
         public int checkid { get; set; }
         public string userid { get; set; }
         public int? year { get; set; }
-        public DateTime? fromdate { get; set; }
-        public DateTime? todate { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
         public string registrationid { get; set; }
         public int? district { get; set; }
         public int? taluka { get; set; }
