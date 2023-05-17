@@ -48,8 +48,9 @@ namespace FinanceModule.Models
         public int chk { get; set; }
         public string UserId { get; set; }
         public int id { get; set; }
-        public int OfficeId { get; set; }
-        public string SectionName { get; set; }
+        public string ParentRoleId { get; set; }
+        public string ChildRoleId { get; set; }
+        public string AuditSectionId { get; set; }       
     }
 
     public class AuditSchedule
@@ -80,7 +81,7 @@ namespace FinanceModule.Models
         public int AccountingCenterId { get; set; }       
         public string filename { get; set; }
         public string filegroup { get; set; }
-        public int randomtempno { get; set; }
+      //  public int randomtempno { get; set; }
         public string BillNo { get; set; }
         public int ParaNo { get; set; }
         public string AuditRefNo { get; set; }
@@ -113,9 +114,10 @@ namespace FinanceModule.Models
         public string auditdescription { get; set; }
         public string currentassignment { get; set; }
         public string severity { get; set; }
-        public double reassignamount { get; set; }
+      //  public double reassignamount { get; set; }
         public int reassignsectionid { get; set; }
-        public string reasonforreassign { get; set; }       
+        public string reasonforreassign { get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaCompliance
@@ -132,6 +134,7 @@ namespace FinanceModule.Models
         public string auditoraction { get; set; }
         public string compliancedetails { get; set; }
         public string compliancedocauditor{ get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaClarification
@@ -156,6 +159,7 @@ namespace FinanceModule.Models
         public string clarification2auditor { get; set; }
         public string clarificationdoc3auditor { get; set; }
         public string clarification3auditor { get; set; }
+        public string auditstatus { get; set; }
     }
 
     public class AuditParaClarificationData
@@ -196,6 +200,13 @@ namespace FinanceModule.Models
         public string audityear { get; set; }
         public string uploadreport { get; set; }   
         public string description { get; set; }       
+    }
+
+    public class CommonAuditModel
+    {
+        public int chk { get; set; }
+        public string userid { get; set; }
+        public string roleid { get; set; }       
     }
 
 }

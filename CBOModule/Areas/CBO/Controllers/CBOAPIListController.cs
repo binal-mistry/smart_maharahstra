@@ -2125,35 +2125,35 @@ namespace CBOModule.Areas.CBO.Controllers
         //{
         //    string path = "";
         //    string filename = "";
-        //    //foreach (var file in data.Files)
-        //    //{
-        //    if (file.Length > 0)
-        //    {
-        //        using (var ms = new MemoryStream())
-        //        {
-        //            file.CopyTo(ms);
-        //            var fileBytes = ms.ToArray();
+            //foreach (var file in data.Files)
+            //{
+            //if (file.Length > 0)
+            //{
+            //    using (var ms = new MemoryStream())
+            //    {
+            //        file.CopyTo(ms);
+            //        var fileBytes = ms.ToArray();
 
-        //            string fileExtension = Path.GetExtension(file.FileName);
-        //            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+            //        string fileExtension = Path.GetExtension(file.FileName);
+            //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-        //            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-        //            var FullFileName = fileName + fileExtension;
+            //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+            //        var FullFileName = fileName + fileExtension;
 
-        //            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-        //            filename = FullFileName;
+            //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+            //        filename = FullFileName;
 
-        //            BusinessCalculatorFile obj = new BusinessCalculatorFile();
-        //            obj.cbonumber = cbonumber;
-        //            obj.attachedfilename = filename;
-        //            var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+            //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
+            //        obj.cbonumber = cbonumber;
+            //        obj.attachedfilename = filename;
+            //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
 
-        //        }
-        //    }
-        //    //}
+            //    }
+            //}
+            ////}
 
-        //    var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
-        //    return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+            //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+            //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
         //}
 
         //[HttpPost, Route("GetCBOBusinessCalculatorFile")]

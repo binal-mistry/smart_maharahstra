@@ -531,7 +531,7 @@ namespace FinanceModule.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Office section already exists";
+                        resultList.Message = "Role and Section already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
@@ -572,7 +572,7 @@ namespace FinanceModule.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Office section already exists";
+                        resultList.Message = "Role and Section already exists";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
@@ -773,7 +773,7 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var folderName = Path.Combine("Resources");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditParaUpload");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
                 var filePath = Path.Combine(pathToSave, file);
                 if (!System.IO.File.Exists(filePath))
@@ -823,7 +823,7 @@ namespace FinanceModule.Controllers
                 var formCollection = Request.Form;
                 AuditPara auditpara = JsonConvert.DeserializeObject<AuditPara>(formCollection["attachment"]);
                 var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\AuditParaUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditParaUpload");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 #region Get File Size
@@ -890,7 +890,7 @@ namespace FinanceModule.Controllers
                                         param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                                         param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                                         param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, auditpara.AccountingCenterId));
-                                        param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
+                                       // param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
                                         param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                                         param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
 
@@ -1032,7 +1032,7 @@ namespace FinanceModule.Controllers
                                         }
 
                                         var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-
+                                        
                                         if (output.Data.Rows[0][0].ToString() == "1")
                                         {
                                             message = "Audit Para Uploaded Successfully";
@@ -1103,7 +1103,26 @@ namespace FinanceModule.Controllers
                 var resultList = _IAuditModule.ProcessAuditParaData(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Data Processed Successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Data already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Data already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
@@ -1182,15 +1201,20 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
+                IFormFile file = null;
+                var fileName = "";
                 var formCollection = await Request.ReadFormAsync();
                 AuditParaCompliance obj = JsonConvert.DeserializeObject<AuditParaCompliance>(formCollection["attachment"]);
-                var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\ComplianceUpload");
+                if (formCollection.Files.Count > 0)
+                {
+                    file = formCollection.Files.First();
+                }
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
-                if (file.Length > 0)
+                if (file != null && file.Length > 0)
                 {
-                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
                     var fullPath = Path.Combine(originalDirectory, fileName);
                     var dbPath = Path.Combine(folderName, fileName);
 
@@ -1198,44 +1222,43 @@ namespace FinanceModule.Controllers
                     {
                         file.CopyTo(stream);
                     }
-
-                    var param = new List<NpgsqlParameter>();
-                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
-                    param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
-                    param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                    param.Add(_baseRepository.PrepareCommand("@p_complianceamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.complianceamount));
-                    param.Add(_baseRepository.PrepareCommand("@p_complianceremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.complianceremarks));
-                    param.Add(_baseRepository.PrepareCommand("@p_compliancedocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                    param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                    var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                    if (resultList.IsSuccess && resultList.Data != null)
-                    {
-                        //return Ok(JsonConvert.SerializeObject(resultList));
-                        if (resultList.Data.Rows[0][0].ToString() == "1")
-                        {
-                            resultList.Message = "Compliance Added successfully";
-                            return Created("", UtilityHelper.SerializeObject(resultList));
-                        }
-                        else if (resultList.Data.Rows[0][0].ToString() == "2")
-                        {
-                            resultList.Message = "Office section already exists";
-                            return Ok(JsonConvert.SerializeObject(resultList));
-                        }
-                        else if (resultList.Data.Rows[0][0].ToString() == "3")
-                        {
-                            resultList.Message = "Office section already exists";
-                            return Ok(JsonConvert.SerializeObject(resultList));
-                        }
-                        else
-                        {
-                            resultList.Message = "Error while updating Banner";
-                            return Ok(UtilityHelper.SerializeObject(resultList));
-                        }
-                    }
-                    return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
-                return null;
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+                param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+                param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.complianceamount));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.complianceremarks));
+                param.Add(_baseRepository.PrepareCommand("@p_compliancedocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceraisedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Compliance Added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
@@ -1250,15 +1273,20 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
+                IFormFile file = null;
+                var fileName = "";
                 var formCollection = await Request.ReadFormAsync();
                 AuditParaCompliance obj = JsonConvert.DeserializeObject<AuditParaCompliance>(formCollection["attachment"]);
-                var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\ComplianceUpload");
+                if (formCollection.Files.Count > 0)
+                {
+                    file = formCollection.Files.First();
+                }
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
-                if (file.Length > 0)
+                if (file != null && file.Length > 0)
                 {
-                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
                     var fullPath = Path.Combine(originalDirectory, fileName);
                     var dbPath = Path.Combine(folderName, fileName);
 
@@ -1266,44 +1294,45 @@ namespace FinanceModule.Controllers
                     {
                         file.CopyTo(stream);
                     }
-
-                    var param = new List<NpgsqlParameter>();
-                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
-                    param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
-                    param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                    param.Add(_baseRepository.PrepareCommand("@p_auditoraction", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoraction));
-                    param.Add(_baseRepository.PrepareCommand("@p_compliancedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.compliancedetails));
-                    param.Add(_baseRepository.PrepareCommand("@p_compliancedocauditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                    param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                    var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                    if (resultList.IsSuccess && resultList.Data != null)
-                    {
-                        //return Ok(JsonConvert.SerializeObject(resultList));
-                        if (resultList.Data.Rows[0][0].ToString() == "1")
-                        {
-                            resultList.Message = "Compliance Added successfully";
-                            return Created("", UtilityHelper.SerializeObject(resultList));
-                        }
-                        else if (resultList.Data.Rows[0][0].ToString() == "2")
-                        {
-                            resultList.Message = "Office section already exists";
-                            return Ok(JsonConvert.SerializeObject(resultList));
-                        }
-                        else if (resultList.Data.Rows[0][0].ToString() == "3")
-                        {
-                            resultList.Message = "Office section already exists";
-                            return Ok(JsonConvert.SerializeObject(resultList));
-                        }
-                        else
-                        {
-                            resultList.Message = "Error while updating Banner";
-                            return Ok(UtilityHelper.SerializeObject(resultList));
-                        }
-                    }
-                    return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
-                return null;
+
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
+                param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+                param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+                param.Add(_baseRepository.PrepareCommand("@p_auditoraction", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoraction));
+                param.Add(_baseRepository.PrepareCommand("@p_compliancedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.compliancedetails));
+                param.Add(_baseRepository.PrepareCommand("@p_compliancedocauditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                param.Add(_baseRepository.PrepareCommand("@p_complianceansweredby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Compliance Added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Office section already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+
+
             }
             catch (Exception ex)
             {
@@ -1316,7 +1345,7 @@ namespace FinanceModule.Controllers
         [Route("DownloadComplianceFile")]
         public async Task<IActionResult> DownloadComplianceFile([FromQuery] string file)
         {
-            var folderName = Path.Combine("Resources\\ComplianceUpload");
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
             var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
             var filePath = Path.Combine(OriginalDirectory, file);
             if (!System.IO.File.Exists(filePath))
@@ -1336,15 +1365,20 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
+                IFormFile file = null;
+                var fileName = "";
                 var formCollection = await Request.ReadFormAsync();
                 AuditParaClarification obj = JsonConvert.DeserializeObject<AuditParaClarification>(formCollection["attachment"]);
-                var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\ClarificationUpload");
+                if (formCollection.Files.Count > 0)
+                {
+                    file = formCollection.Files.First();
+                }
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
-                if (file.Length > 0)
+                if (file != null && file.Length > 0)
                 {
-                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
                     var fullPath = Path.Combine(originalDirectory, fileName);
                     var dbPath = Path.Combine(folderName, fileName);
 
@@ -1352,24 +1386,187 @@ namespace FinanceModule.Controllers
                     {
                         file.CopyTo(stream);
                     }
+                }
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
+                param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+                param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+                //    param.Add(_baseRepository.PrepareCommand("@p_clarificationamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.clarificationamount));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationreason", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationreason));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationdetails));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationdocauditee", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationraisedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Clarification Added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Clarification already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Clarification already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "compliance data");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
 
+        [HttpPost, Route("AddClarificationDataNOD")]
+        public async Task<IActionResult> AddClarificationDataNOD()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                IFormFile file = null;
+                var fileName = "";
+                var formCollection = await Request.ReadFormAsync();
+                AuditParaClarification obj = JsonConvert.DeserializeObject<AuditParaClarification>(formCollection["attachment"]);
+                if (formCollection.Files.Count > 0)
+                {
+                    file = formCollection.Files.First();
+                }
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                if (file != null && file.Length > 0)
+                {
+                    fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    var fullPath = Path.Combine(originalDirectory, fileName);
+                    var dbPath = Path.Combine(folderName, fileName);
+
+                    using (var stream = new FileStream(fullPath, FileMode.Create))
+                    {
+                        file.CopyTo(stream);
+                    }
+                }
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
+                param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+                param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationnodaction", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationnodaction));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationnodremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationnodremarks));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationdocnod", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
+                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Clarification Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Clarification already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Clarification already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "compliance data");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet]
+        [Route("DownloadClarificationFile")]
+        public async Task<IActionResult> DownloadClarificationFile([FromQuery] string file)
+        {
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+            var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+            var filePath = Path.Combine(OriginalDirectory, file);
+            if (!System.IO.File.Exists(filePath))
+                return NotFound();
+            var memory = new MemoryStream();
+            using (var stream = new FileStream(filePath, FileMode.Open))
+            {
+                await stream.CopyToAsync(memory);
+            }
+            memory.Position = 0;
+            return File(memory, GetContentType(filePath), file);
+        }
+
+        [HttpPost, Route("AddClarificationDataAuditor")]
+        public async Task<IActionResult> AddClarificationDataAuditor()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                IFormFile file = null;
+                var fileName = "";
+                var formCollection = await Request.ReadFormAsync();
+                AuditParaClarification obj = JsonConvert.DeserializeObject<AuditParaClarification>(formCollection["attachment"]);
+                if (obj.clarificationcount == null || obj.clarificationcount == 0)   //First Clarification
+                {
+                    if (formCollection.Files.Count > 0)
+                    {
+                        file = formCollection.Files.First();
+                    }
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                    var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                    if (file != null && file.Length > 0)
+                    {
+                        fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                        var fullPath = Path.Combine(originalDirectory, fileName);
+                        var dbPath = Path.Combine(folderName, fileName);
+
+                        using (var stream = new FileStream(fullPath, FileMode.Create))
+                        {
+                            file.CopyTo(stream);
+                        }
+                    }
                     var param = new List<NpgsqlParameter>();
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
                     param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
                     param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                //    param.Add(_baseRepository.PrepareCommand("@p_clarificationamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.clarificationamount));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationreason", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationreason));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationdetails));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdocauditee", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                    param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarification1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification1auditor));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarificationansweredby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                     if (resultList.IsSuccess && resultList.Data != null)
                     {
                         //return Ok(JsonConvert.SerializeObject(resultList));
                         if (resultList.Data.Rows[0][0].ToString() == "1")
                         {
-                            resultList.Message = "Clarification Added successfully";
+                            resultList.Message = "Clarification Updated successfully";
                             return Created("", UtilityHelper.SerializeObject(resultList));
                         }
                         else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -1389,47 +1586,35 @@ namespace FinanceModule.Controllers
                         }
                     }
                     return BadRequest(JsonConvert.SerializeObject(resultList));
+
                 }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "compliance data");
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-
-        [HttpPost, Route("AddClarificationDataNOD")]
-        public async Task<IActionResult> AddClarificationDataNOD()
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var formCollection = await Request.ReadFormAsync();
-                AuditParaClarification obj = JsonConvert.DeserializeObject<AuditParaClarification>(formCollection["attachment"]);
-                var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\ClarificationUpload");
-                var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
-
-                if (file.Length > 0)
+                else if (obj.clarificationcount == 1)  //Second Clarification
                 {
-                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
-                    var fullPath = Path.Combine(originalDirectory, fileName);
-                    var dbPath = Path.Combine(folderName, fileName);
-
-                    using (var stream = new FileStream(fullPath, FileMode.Create))
+                    if (formCollection.Files.Count > 0)
                     {
-                        file.CopyTo(stream);
+                        file = formCollection.Files.First();
                     }
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                    var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
+                    if (file != null && file.Length > 0)
+                    {
+                        fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                        var fullPath = Path.Combine(originalDirectory, fileName);
+                        var dbPath = Path.Combine(folderName, fileName);
+
+                        using (var stream = new FileStream(fullPath, FileMode.Create))
+                        {
+                            file.CopyTo(stream);
+                        }
+                    }
                     var param = new List<NpgsqlParameter>();
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
                     param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
                     param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationnodaction", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationnodaction));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationnodremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationnodremarks));
-                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdocnod", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarification2auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification2auditor));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc2auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                     param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                     if (resultList.IsSuccess && resultList.Data != null)
@@ -1457,157 +1642,20 @@ namespace FinanceModule.Controllers
                         }
                     }
                     return BadRequest(JsonConvert.SerializeObject(resultList));
-                }
-                return null;
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "compliance data");
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
 
-        [HttpGet]
-        [Route("DownloadClarificationFile")]
-        public async Task<IActionResult> DownloadClarificationFile([FromQuery] string file)
-        {
-            var folderName = Path.Combine("Resources\\ClarificationUpload");
-            var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
-            var filePath = Path.Combine(OriginalDirectory, file);
-            if (!System.IO.File.Exists(filePath))
-                return NotFound();
-            var memory = new MemoryStream();
-            using (var stream = new FileStream(filePath, FileMode.Open))
-            {
-                await stream.CopyToAsync(memory);
-            }
-            memory.Position = 0;
-            return File(memory, GetContentType(filePath), file);
-        }
-
-        [HttpPost, Route("AddClarificationDataAuditor")]
-        public async Task<IActionResult> AddClarificationDataAuditor()
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var formCollection = await Request.ReadFormAsync();
-                AuditParaClarification obj = JsonConvert.DeserializeObject<AuditParaClarification>(formCollection["attachment"]);
-                if (obj.clarificationcount == null)   //First Clarification
-                {
-                    var file = formCollection.Files.First();
-                    var folderName = Path.Combine("Resources\\ClarificationUpload");
-                    var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
-
-                    if (file.Length > 0)
-                    {
-                        var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
-                        var fullPath = Path.Combine(originalDirectory, fileName);
-                        var dbPath = Path.Combine(folderName, fileName);
-
-                        using (var stream = new FileStream(fullPath, FileMode.Create))
-                        {
-                            file.CopyTo(stream);
-                        }
-
-                        var param = new List<NpgsqlParameter>();
-                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
-                        param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
-                        param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarification1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification1auditor));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc1auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                        param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                        var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                        if (resultList.IsSuccess && resultList.Data != null)
-                        {
-                            //return Ok(JsonConvert.SerializeObject(resultList));
-                            if (resultList.Data.Rows[0][0].ToString() == "1")
-                            {
-                                resultList.Message = "Clarification Updated successfully";
-                                return Created("", UtilityHelper.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "2")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "3")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else
-                            {
-                                resultList.Message = "Error while updating Banner";
-                                return Ok(UtilityHelper.SerializeObject(resultList));
-                            }
-                        }
-                        return BadRequest(JsonConvert.SerializeObject(resultList));
-                    }                   
-                }
-                else if(obj.clarificationcount == 1)  //Second Clarification
-                {
-                    var file = formCollection.Files.First();
-                    var folderName = Path.Combine("Resources\\ClarificationUpload");
-                    var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
-
-                    if (file.Length > 0)
-                    {
-                        var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
-                        var fullPath = Path.Combine(originalDirectory, fileName);
-                        var dbPath = Path.Combine(folderName, fileName);
-
-                        using (var stream = new FileStream(fullPath, FileMode.Create))
-                        {
-                            file.CopyTo(stream);
-                        }
-
-                        var param = new List<NpgsqlParameter>();
-                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
-                        param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
-                        param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarification2auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification2auditor));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc2auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                        param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                        var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                        if (resultList.IsSuccess && resultList.Data != null)
-                        {
-                            //return Ok(JsonConvert.SerializeObject(resultList));
-                            if (resultList.Data.Rows[0][0].ToString() == "1")
-                            {
-                                resultList.Message = "Clarification Updated successfully";
-                                return Created("", UtilityHelper.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "2")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "3")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else
-                            {
-                                resultList.Message = "Error while updating Banner";
-                                return Ok(UtilityHelper.SerializeObject(resultList));
-                            }
-                        }
-                        return BadRequest(JsonConvert.SerializeObject(resultList));
-                    }
                 }
                 else  //Third Clarification
                 {
-                    var file = formCollection.Files.First();
-                    var folderName = Path.Combine("Resources\\ClarificationUpload");
+                    if (formCollection.Files.Count > 0)
+                    {
+                        file = formCollection.Files.First();
+                    }
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
                     var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
-                    if (file.Length > 0)
+                    if (file != null && file.Length > 0)
                     {
-                        var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                        fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
                         var fullPath = Path.Combine(originalDirectory, fileName);
                         var dbPath = Path.Combine(folderName, fileName);
 
@@ -1615,42 +1663,41 @@ namespace FinanceModule.Controllers
                         {
                             file.CopyTo(stream);
                         }
-
-                        var param = new List<NpgsqlParameter>();
-                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
-                        param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
-                        param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarification3auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification3auditor));
-                        param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc3auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                        param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                        var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                        if (resultList.IsSuccess && resultList.Data != null)
-                        {
-                            //return Ok(JsonConvert.SerializeObject(resultList));
-                            if (resultList.Data.Rows[0][0].ToString() == "1")
-                            {
-                                resultList.Message = "Clarification Updated successfully";
-                                return Created("", UtilityHelper.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "2")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else if (resultList.Data.Rows[0][0].ToString() == "3")
-                            {
-                                resultList.Message = "Clarification already exists";
-                                return Ok(JsonConvert.SerializeObject(resultList));
-                            }
-                            else
-                            {
-                                resultList.Message = "Error while updating Banner";
-                                return Ok(UtilityHelper.SerializeObject(resultList));
-                            }
-                        }
-                        return BadRequest(JsonConvert.SerializeObject(resultList));
                     }
+                    var param = new List<NpgsqlParameter>();
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
+                    param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+                    param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarification3auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarification3auditor));
+                    param.Add(_baseRepository.PrepareCommand("@p_clarificationdoc3auditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                    param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        //return Ok(JsonConvert.SerializeObject(resultList));
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "Clarification Updated successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "Clarification already exists";
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Clarification already exists";
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while updating Banner";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
                 return Ok();
             }
@@ -1681,8 +1728,51 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("UpdateAuditParaLock")]
+        public IActionResult UpdateAuditParaLock(AuditPara obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.UpdateAuditParaLock(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Audit Para updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Audit Para already exists";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Banner";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Banner";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
 
+        #region Auditor Authorization
         [HttpPost, Route("GetAuditorAuthorizationData")]
         public IActionResult GetAuditorAuthorizationData(AuditAuthorization obj)
         {
@@ -1745,7 +1835,9 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #endregion
 
+        #region Compliance Certificate
         [HttpPost, Route("SaveComplianceCertificateData")]
         public async Task<IActionResult> SaveComplianceCertificateData()
         {
@@ -1755,7 +1847,7 @@ namespace FinanceModule.Controllers
                 var formCollection = await Request.ReadFormAsync();
                 ComplianceCertificate obj = JsonConvert.DeserializeObject<ComplianceCertificate>(formCollection["attachment"]);
                 var file = formCollection.Files.First();
-                var folderName = Path.Combine("Resources\\ComplianceCertificate");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceCertificate");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file.Length > 0)
@@ -1774,7 +1866,7 @@ namespace FinanceModule.Controllers
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audityear));
                     param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
-                    param.Add(_baseRepository.PrepareCommand("@p_compliancecertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                    param.Add(_baseRepository.PrepareCommand("@p_compliancecertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));                   
                     param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
                     if (resultList.IsSuccess && resultList.Data != null)
@@ -1879,7 +1971,7 @@ namespace FinanceModule.Controllers
         [Route("DownloadComplianceCertificate")]
         public async Task<IActionResult> DownloadComplianceCertificate([FromQuery] string file)
         {
-            var folderName = Path.Combine("Resources\\ComplianceCertificate");
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceCertificate");
             var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
             var filePath = Path.Combine(OriginalDirectory, file);
             if (!System.IO.File.Exists(filePath))
@@ -1892,41 +1984,23 @@ namespace FinanceModule.Controllers
             memory.Position = 0;
             return File(memory, GetContentType(filePath), file);
         }
+        #endregion
 
-        [HttpPost, Route("UpdateAuditParaLock")]
-        public IActionResult UpdateAuditParaLock(AuditPara obj)
+
+        #region View Audit Schedule
+        [HttpPost, Route("GetViewAuditCount")]
+        public IActionResult GetViewAuditCount(CommonAuditModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IAuditModule.UpdateAuditParaLock(obj);
-
+                var resultList = _IAuditModule.GetViewAuditCount(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    if (resultList.Data.Rows[0][0].ToString() == "1")
-                    {
-                        resultList.Message = "Audit Para updated successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
-                    }
-                    else if (resultList.Data.Rows[0][0].ToString() == "2")
-                    {
-                        resultList.Message = "Audit Para already exists";
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }
-                    else if (resultList.Data.Rows[0][0].ToString() == "3")
-                    {
-                        resultList.Message = "Audit Para already exists";
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }
-                    else
-                    {
-                        resultList.Message = "Error while updating Banner";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
-                    }
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
-                resultList.Message = "Error while updating Banner";
-                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+                return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
@@ -1934,6 +2008,30 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        #endregion
+
+        [HttpGet, Route("GetAuditSectionList")]
+        public IActionResult GetAuditSectionList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _IAuditModule.GetAuditSectionList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
 
     }
 }
