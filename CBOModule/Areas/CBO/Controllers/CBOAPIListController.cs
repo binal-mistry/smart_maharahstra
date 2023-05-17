@@ -12,6 +12,7 @@ using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -2124,35 +2125,35 @@ namespace CBOModule.Areas.CBO.Controllers
         //{
         //    string path = "";
         //    string filename = "";
-        //    //foreach (var file in data.Files)
-        //    //{
-        //    if (file.Length > 0)
-        //    {
-        //        using (var ms = new MemoryStream())
-        //        {
-        //            file.CopyTo(ms);
-        //            var fileBytes = ms.ToArray();
+            //foreach (var file in data.Files)
+            //{
+            //if (file.Length > 0)
+            //{
+            //    using (var ms = new MemoryStream())
+            //    {
+            //        file.CopyTo(ms);
+            //        var fileBytes = ms.ToArray();
 
-        //            string fileExtension = Path.GetExtension(file.FileName);
-        //            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+            //        string fileExtension = Path.GetExtension(file.FileName);
+            //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-        //            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-        //            var FullFileName = fileName + fileExtension;
+            //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+            //        var FullFileName = fileName + fileExtension;
 
-        //            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-        //            filename = FullFileName;
+            //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+            //        filename = FullFileName;
 
-        //            BusinessCalculatorFile obj = new BusinessCalculatorFile();
-        //            obj.cbonumber = cbonumber;
-        //            obj.attachedfilename = filename;
-        //            var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+            //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
+            //        obj.cbonumber = cbonumber;
+            //        obj.attachedfilename = filename;
+            //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
 
-        //        }
-        //    }
-        //    //}
+            //    }
+            //}
+            ////}
 
-        //    var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
-        //    return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+            //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+            //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
         //}
 
         //[HttpPost, Route("GetCBOBusinessCalculatorFile")]
@@ -2654,6 +2655,42 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpGet, Route("DownloadCBODocument")]
+        public async Task<IActionResult> DownloadCBODocument([FromQuery] string file)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var folderName = Path.Combine(@"wwwroot\CBOAttachments");
+                var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+                var filePath = Path.Combine(pathToSave, file);
+                if (!System.IO.File.Exists(filePath))
+                    return NotFound();
+                var memory = new MemoryStream();
+                using (var stream = new FileStream(filePath, FileMode.Open))
+                {
+                    await stream.CopyToAsync(memory);
+                }
+                memory.Position = 0;
+                return File(memory, GetContentType(filePath), file);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        private string GetContentType(string path)
+        {
+            var provider = new FileExtensionContentTypeProvider();
+            string contentType;
+            if (!provider.TryGetContentType(path, out contentType))
+            {
+                contentType = "application/octet-stream";
+            }
+            return contentType;
+        }
         [HttpPost, Route("InsertFPPSectionThreeKeyComponentsDetails")]
         public IActionResult InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj)
         {
@@ -2732,6 +2769,93 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("GetFppsectionthreeviewverification")]
+        public IActionResult GetFppsectionthreeviewverification(CommonModelforFPP model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetFppsectionthreeviewverification(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetProcurementSubmitVerification")]
+        public IActionResult GetProcurementSubmitVerification(CommonModelforFPP model)
+        {
+            //string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementSubmitVerification(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetCbodashboarddata")]
+        public IActionResult GetCbodashboarddata(CbodashboarddataModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCbodashboarddata(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+        [HttpGet, Route("GetTotalCBO")]
+        public IActionResult GetTotalCBO()
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetTotalCBO();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "GetTotalCBO");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 
 }

@@ -70,7 +70,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Authorizedpersoncontactnumber { get; set; }
         public string Authorizedpersonemail { get; set; }
         public int? Buyerorganizationid { get; set; }
-        public int? Buyerannualproduce { get; set; }
+        public Double? Buyerannualproduce { get; set; }
         public string Registrationno { get; set; }
     }
 
@@ -111,6 +111,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? approvalcost { get; set; }
         public int? worktype { get; set; }
         public int? businessactivityid { get; set; }
+        public bool? isactive { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
@@ -136,6 +137,7 @@ namespace CBOModule.Areas.CBO.Models
         public double? Percentage4 { get; set; }
         public double? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
+        public bool? isactive { get; set; }
     }
     public class FPPSectionThreeKeyComponentView
     {
@@ -163,6 +165,7 @@ namespace CBOModule.Areas.CBO.Models
         public Double? estimatedcost { get; set; }
         public List<ProcurementStages> ProcurementStages { get; set; }
         public int? businessactivitytableid { get; set; }
+        public bool? subsidystatus { get; set; }
     }
     public class ProcurementStages
     {
@@ -184,5 +187,10 @@ namespace CBOModule.Areas.CBO.Models
         public string UserId { get; set; }
         public string CBONumber { get; set; }
         public int? subbusinessactivityid { get; set; }
+    }
+    public class CommonModelforFPP
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
     }
 }
