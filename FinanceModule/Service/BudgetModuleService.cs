@@ -417,6 +417,9 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeyear));
+                param.Add(_baseRepository.PrepareCommand("@p_isnodellogin", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isNodelOfficer));
+                if (!string.IsNullOrEmpty(obj.LoginUserRoleId))
+                    param.Add(_baseRepository.PrepareCommand("@p_loginuserroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LoginUserRoleId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
                 if (!string.IsNullOrEmpty(obj.OrgId))

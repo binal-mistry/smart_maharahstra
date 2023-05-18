@@ -22,5 +22,9 @@
     <ProjectReference Include="..\SmartMaharashtra.Database.Domain\SmartMaharashtra.Database.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
 
 </Project>
