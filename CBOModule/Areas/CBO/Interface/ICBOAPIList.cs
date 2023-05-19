@@ -136,7 +136,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region Desk wise section detail
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
-        Result<string> GetLevelByDesk(int deskId, int formId);
+        Result<string> GetLevelByDesk(DeskWiseSectionDetail obj);
         
 
         #endregion
