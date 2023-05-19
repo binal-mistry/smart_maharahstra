@@ -2125,35 +2125,35 @@ namespace CBOModule.Areas.CBO.Controllers
         //{
         //    string path = "";
         //    string filename = "";
-            //foreach (var file in data.Files)
-            //{
-            //if (file.Length > 0)
-            //{
-            //    using (var ms = new MemoryStream())
-            //    {
-            //        file.CopyTo(ms);
-            //        var fileBytes = ms.ToArray();
+        //foreach (var file in data.Files)
+        //{
+        //if (file.Length > 0)
+        //{
+        //    using (var ms = new MemoryStream())
+        //    {
+        //        file.CopyTo(ms);
+        //        var fileBytes = ms.ToArray();
 
-            //        string fileExtension = Path.GetExtension(file.FileName);
-            //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+        //        string fileExtension = Path.GetExtension(file.FileName);
+        //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-            //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-            //        var FullFileName = fileName + fileExtension;
+        //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+        //        var FullFileName = fileName + fileExtension;
 
-            //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-            //        filename = FullFileName;
+        //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+        //        filename = FullFileName;
 
-            //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
-            //        obj.cbonumber = cbonumber;
-            //        obj.attachedfilename = filename;
-            //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+        //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
+        //        obj.cbonumber = cbonumber;
+        //        obj.attachedfilename = filename;
+        //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
 
-            //    }
-            //}
-            ////}
+        //    }
+        //}
+        ////}
 
-            //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
-            //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+        //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+        //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
         //}
 
         //[HttpPost, Route("GetCBOBusinessCalculatorFile")]
@@ -2287,14 +2287,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpGet, Route("GetLevelByDesk")]
-        public IActionResult GetLevelByDesk(int deskId, int formId)
+        [HttpPost, Route("GetLevelByDesk")]
+        public IActionResult GetLevelByDesk(DeskWiseSectionDetail obj)
         {
-            var jString = JsonConvert.SerializeObject(deskId);
+            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetLevelByDesk(deskId, formId);
+                var resultList = _ICBOAPIList.GetLevelByDesk(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2634,7 +2634,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         #endregion
         [HttpGet, Route("GetFinancialYearList")]
         public IActionResult GetFinancialYearList()
@@ -2855,7 +2855,25 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
+        [HttpGet, Route("GetPropsalCBORegisteredUserDetail")]
+        public IActionResult GetPropsalCBORegisteredUserDetail()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetPropsalCBORegisteredUserDetail();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 
 }

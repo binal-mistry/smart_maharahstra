@@ -71,7 +71,7 @@ namespace FinanceModule.Models
         public DateTime? AuditStartDate { get; set; }
         public string AuditRefNo { get; set; }
         public DateTime? AuditCompletedDate { get; set; }
-        public string AuditOfficeName { get; set; }
+     //   public string AuditOfficeName { get; set; }
     }
 
     public class AuditPara
@@ -87,6 +87,7 @@ namespace FinanceModule.Models
         public string AuditRefNo { get; set; }
         public bool IsLock { get; set; }
         public string LockedBy { get; set; }
+        public string UnLockedBy { get; set; }
     }
 
     public class AuditParaTemp
