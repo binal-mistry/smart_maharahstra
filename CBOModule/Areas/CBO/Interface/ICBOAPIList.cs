@@ -174,5 +174,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         Result<DataTable> GetTotalCBO();
+        Result<DataTable> GetEquipmentList();
+        Result<DataTable> GetUnitList();
     }
 }
