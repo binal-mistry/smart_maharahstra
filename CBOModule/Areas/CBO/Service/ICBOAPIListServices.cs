@@ -1538,6 +1538,25 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken)
         {
+            if(obj.role_name.ToLower().Contains("mis expert"))
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                //string districts = string.Join(",", districtList);
+
+                //var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
+                //assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+
+                var userDetails = GetUserList("DIU-Value Chain Expert", authToken, int.Parse(districtList[0]));
+
+                string v_AssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetails).Select(x => x.userid).FirstOrDefault();
+                obj.user_id = v_AssignUser;
+            }
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -3065,6 +3084,128 @@ namespace CBOModule.Areas.CBO.Service
 
             var resultList = _resultListDI.SelectResult("cbo.fngetapprovedproposalformuserdetail", param);
             return resultList;
+        }
+
+        public Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken)
+        {
+            var CBOFormLevel = new List<CBOFormLevel>();
+            var rf = new Result<DataTable>();
+            var resultList = new Result<string>();
+            var resultForwardCBOForm = new Result<DataTable>();
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formId));
+
+            resultList = _resultListDI.SelectResult("cbo.fngetcboformlevel", param);
+
+            CBOFormLevel = JsonConvert.DeserializeObject<List<CBOFormLevel>>(resultList.Data).Select(x => x).ToList();
+
+            var userList = GetActiveUserRoles(authToken);
+            var activeUserList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userList);
+
+            var lastLevel = CBOFormLevel.Select(x => x.Id).Max()+1;
+            string previousUserId = string.Empty;
+
+            for(int i =0; i < (CBOFormLevel.Count()+1); i++)
+            {
+                var assignedUser = string.Empty;
+                if ((i+1) < lastLevel)
+                {
+                    var activeUsers = activeUserList.Where(x => x.roleId == CBOFormLevel[i].RoleId).Select(x => x.id).ToList();
+                    var users = string.Join(",", activeUsers);
+                    var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
+                    assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+                    //var user = activeUserList.Where(x => x.roleId == CBOFormLevel[i].RoleId).Select(x => x).FirstOrDefault();
+                }
+
+                param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, i == 0 ? 0 : CBOFormLevel[i-1].Id));
+                param.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, lastLevel == (i + 1) ? previousUserId : assignedUser));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, i == 0 ? obj.cboUserId : previousUserId));
+                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, lastLevel == (i + 1) ? 6 : 3));
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserformmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboUserFormMasterId));
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "Forwarded by Superuser"));
+                param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, lastLevel == (i + 1) ? 0 : CBOFormLevel[i].Id));
+
+                previousUserId = assignedUser;
+                resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
+            }
+
+            return resultForwardCBOForm;
+
+            //ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
+            //if (!string.IsNullOrEmpty(obj.role_name))
+            //{
+            //    var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+
+            //    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            //}
+            //else
+            //{
+            //    var userDetail = GetDistrictWiseUserDetail(obj.user_id, obj.district_id).Data;
+            //    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            //}
+
+            //if (v_AssignUsers != null)
+            //{
+            //    //var param = new List<NpgsqlParameter>();
+            //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            //    if (obj.desk_id > 0)
+            //        param.Add(_baseRepository.PrepareCommand("@p_deskid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.desk_id));
+            //    if (obj.level_id >= 0)
+            //        param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level_id));
+            //    if (!string.IsNullOrEmpty(v_AssignUsers))
+            //        param.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
+            //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            //    param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+            //    param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            //    param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            //    param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.forwarded_level_id != null ? obj.forwarded_level_id : obj.level_id));
+            //    param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
+            //    param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
+
+            //    resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
+
+
+            //    //try
+            //    //{
+            //    //var senEmailDetail = GetSendEmailAndSMSDetail(obj, v_AssignUsers);
+            //    //var senEmailDetailObj = Conversion.ConvertJSonToObject<List<ForwardEmailDetail>>(senEmailDetail.Data).ToList();
+            //    //var userList = new List<string>();
+            //    //foreach (var item in senEmailDetailObj)
+            //    //{
+            //    //    var userDetail = GetActiveUserRoles(authToken);
+            //    //    var activeUserRoleList = JsonConvert.DeserializeObject<List<UserIDAMModel>>(userDetail);
+            //    //    item.email = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.email).FirstOrDefault();
+            //    //    item.mobileNo = activeUserRoleList.Where(x => x.id == item.responsible_designate_officer_name).Select(x => x.mobileNo).FirstOrDefault();
+            //    //    item.username = activeUserRoleList.Where(x => x.id == v_AssignUsers).Select(x => x.userName).FirstOrDefault();
+            //    //    item.responsible_designate_officer_name = activeUserRoleList.Where(x => x.id == obj.user_id).Select(x => x.userName).FirstOrDefault();
+            //    //}
+            //    //SendEmailNotification(senEmailDetailObj[0], 1, obj.role_name);
+            //    //}
+            //    //catch (Exception ex)
+            //    //{
+            //    //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+            //    //resultList.Message = ex.Message;
+            //    //return resultList;
+            //    //}
+            //    //string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " " + senEmailDetailObj[0].application_name + " Application Forwarded to Next " + obj.role_name + " level " + senEmailDetailObj[0].deskname;
+            //    return resultList;
+            //}
+            //else
+            //{
+            //    resultList.Message = "Value Chain Expert user does not exist. Please contact to administartor.";
+            //    resultList.IsSuccess = false;
+            //    return resultList;
+            //}
+
         }
     }
 }

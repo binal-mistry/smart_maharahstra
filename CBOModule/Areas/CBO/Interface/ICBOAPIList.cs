@@ -175,5 +175,6 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetTotalCBO();
         Result<string> GetPropsalCBORegisteredUserDetail();
+        Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
     }
 }
