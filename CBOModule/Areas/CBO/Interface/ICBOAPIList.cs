@@ -175,5 +175,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetTotalCBO();
         Result<string> GetPropsalCBORegisteredUserDetail();
+        
+        #region CBO Report
+        Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj);
+        #endregion
     }
 }
