@@ -336,9 +336,9 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
             if (obj.AuditStartDate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate.Value.AddDays(1)));
+                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate));
             if (obj.AuditCompletedDate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditCompletedDate.Value.AddDays(1)));
+                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditCompletedDate));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditschedule", param);
