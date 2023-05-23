@@ -175,5 +175,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetTotalCBO();
         Result<string> GetPropsalCBORegisteredUserDetail();
+        Result<DataTable> GetEquipmentList();
+        Result<DataTable> GetUnitList();
     }
 }
