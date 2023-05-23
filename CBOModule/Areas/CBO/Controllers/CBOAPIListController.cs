@@ -2938,7 +2938,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("ApproveCBOForm")]
-        //[CustomeAuthorization]
+        [CustomeAuthorization]
         public IActionResult ApproveCBOFormBySuperUser(ForwardCBOForm obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
