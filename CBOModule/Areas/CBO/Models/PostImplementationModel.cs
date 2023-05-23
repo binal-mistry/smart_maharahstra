@@ -12,6 +12,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? month { get; set; }
         public string year { get; set; }
         public string userid { get; set; }
+        public string date { get; set; }
         public List<MarketLinkageMapDetail> MarketLinkageMapDetail { get; set; }
         public List<FinanceDetail> FinanceDetail { get; set; }
         public List<FarmerReachDetail> FarmerReachDetails { get; set; }
@@ -23,6 +24,7 @@ namespace CBOModule.Areas.CBO.Models
         public int marketlinkagemasterid { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
+        public string date { get; set; }
         public string monthremark { get; set; }
         public int marketlinkagedetailid { get; set; }
     }
@@ -33,6 +35,7 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string monthremark { get; set; }
         public int financedetailid { get; set; }
+        public string date { get; set; }
     }
     public class FarmerReachDetail
     {
@@ -41,6 +44,7 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string monthremark { get; set; }
         public int farmerreachdetailid { get; set; }
+        public string date { get; set; }
     }
     public class MarketLinkageCMADetail
     {
@@ -48,6 +52,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? month { get; set; }
         public int year { get; set; }
         public string monthremark { get; set; }
+        public string date { get; set; }
+        public string response { get; set; }
         public int marketlinkagecmadetailid { get; set; }
     }
     public class EmploymentGenerationDetail
@@ -58,7 +64,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isparent { get; set; }
         public string monthremark { get; set; }
         public int empgenerationdetailid { get; set; }
-        public List<categoryModel> categoryData { get; set; }
+        public List<List<categoryModel>> categoryData { get; set; }
     }
     public class categoryModel{
         public int empgenerationmasterid { get; set; }
@@ -68,6 +74,17 @@ namespace CBOModule.Areas.CBO.Models
         public string monthremark { get; set; }
         public int empgenerationdetailid { get; set; }
         public int categoryid { get; set; }
-        }
+        public int subcategoryid { get; set; }
+        public List<categoryDetailModel> categoryDetailModel { get; set; }
+    }
+    public class categoryDetailModel
+    {
+        public int empgenerationmasterid { get; set; }
+        public int? month { get; set; }
+        public int year { get; set; }
 
+        public string monthremark { get; set; }
+        public int empgenerationdetailid { get; set; }
+        public int categorydetailid { get; set; }
+    }
 }

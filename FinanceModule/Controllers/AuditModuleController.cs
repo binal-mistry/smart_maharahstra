@@ -911,7 +911,7 @@ namespace FinanceModule.Controllers
                                         }
                                         else
                                         {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Trim()));
                                         }
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))

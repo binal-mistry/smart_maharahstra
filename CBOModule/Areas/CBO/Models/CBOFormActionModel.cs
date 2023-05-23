@@ -54,6 +54,7 @@ namespace CBOModule.Areas.CBO.Models
         public string email { get; set; }
         public string mobileNo { get; set; }
         public string firstName { get; set; }
+        public string roleId { get; set; }
     }
     public class OrgatizationWiseUserModel
     {
