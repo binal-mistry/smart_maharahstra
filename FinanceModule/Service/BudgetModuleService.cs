@@ -577,7 +577,7 @@ namespace FinanceModule.Service
             return null;
         }
 
-        private int SendEmailNotification(DataTable data, string EmailIds, int? check, string username, string LoginBy)
+        private async Task<int> SendEmailNotification(DataTable data, string EmailIds, int? check, string username, string LoginBy)
         {
             var date = DateTime.Now.ToString("dd/MM/yyyy");
             
@@ -729,7 +729,10 @@ namespace FinanceModule.Service
 
             try
             {
-                isSent = Constant.EmailSettings.SendEmail("maharshi@amnex.com", "", "", EmailContent, EmailSubject);
+                await Task.Run(() =>
+                {
+                    isSent = Constant.EmailSettings.SendEmail("maharshi@amnex.com", "", "", EmailContent, EmailSubject);
+                });
             }
             catch (Exception ex)
             {

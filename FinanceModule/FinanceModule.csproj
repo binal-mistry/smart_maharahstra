@@ -24,6 +24,10 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\" />
+    <Folder Include="wwwroot\AuditParaUpload\" />
+    <Folder Include="wwwroot\ClarificationUpload\" />
+    <Folder Include="wwwroot\ComplianceCertificate\" />
+    <Folder Include="wwwroot\ComplianceUpload\" />
   </ItemGroup>
 
 
