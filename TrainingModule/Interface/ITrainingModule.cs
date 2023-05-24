@@ -1,0 +1,18 @@
+﻿using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using TrainingModule.Models;
+
+namespace TrainingModule.Interface
+{
+    public interface ITrainingModule
+    {
+        Result<string> GetPlanEventDetails(TrainingModuleModel obj);
+        Result<string> GetAllDropDownForTrainingModule(DropDownModule obj);
+        Result<DataTable> AddUpdatePlanEvent(TrainingModuleModel obj);
+        Result<DataTable> DeletePlanEvent(TrainingModuleModel obj);
+    }
+}

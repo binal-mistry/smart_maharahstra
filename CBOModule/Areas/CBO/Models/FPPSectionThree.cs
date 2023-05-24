@@ -33,7 +33,7 @@ namespace CBOModule.Areas.CBO.Models
         public string State { get; set; }
         public string Villagelatitude { get; set; }
         public string Villagelongitude { get; set; }
-        public Double? Totalrequiredland { get; set; }
+        public double? Totalrequiredland { get; set; }
         public bool? Islandownedbyorganization { get; set; }
         public string Surveyno { get; set; }
         public string Landlatitude { get; set; }
@@ -103,7 +103,7 @@ namespace CBOModule.Areas.CBO.Models
         //public string Srno { get; set; }
         public string Capacity { get; set; }
         public decimal? Rate { get; set; }
-        public string Unit { get; set; }
+        public decimal? Unit { get; set; }
         public int? TotalUnit { get; set; }
         public decimal? TotalAmount { get; set; }
         public string attachmentdetails { get; set; }
@@ -112,6 +112,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? worktype { get; set; }
         public int? businessactivityid { get; set; }
         public bool? isactive { get; set; }
+        public string equipment { get; set; }
+        public string capacityname { get; set; }
+        public int? capacityid { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
