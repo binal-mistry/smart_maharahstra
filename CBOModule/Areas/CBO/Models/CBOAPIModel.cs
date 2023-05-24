@@ -525,8 +525,13 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public int formid { get; set; }
         public int deskid { get; set; }
-        public int districtid { get; set; }
+        public string districtid { get; set; }
+        public int? taluka { get; set; }
+        public int? village { get; set; }
         public int levelid { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public string registrationid { get; set; }
     }
     public class CBOReportFilterDetail
     {

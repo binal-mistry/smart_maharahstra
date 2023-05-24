@@ -13,7 +13,7 @@ namespace CBOModule.Areas.CBO.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public string registrationid { get; set; }
-        public int? district { get; set; }
+        public string district { get; set; }
         public int? taluka { get; set; }
         public int? village { get; set; }
         public bool? isactive { get; set; }

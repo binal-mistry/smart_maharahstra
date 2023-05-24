@@ -10,7 +10,6 @@ namespace CBOModule.Areas.CBO.Models
         public int id { get; set; }
         public string registrationid { get; set; }
         public int? district { get; set; }
-
         public string districtname { get; set; }
         public int? taluka { get; set; }
         public int? village { get; set; }
@@ -27,6 +26,7 @@ namespace CBOModule.Areas.CBO.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public int? year { get; set; }
+        public string districtid { get; set; }
     }
 
     public class UserMenuModelUI
