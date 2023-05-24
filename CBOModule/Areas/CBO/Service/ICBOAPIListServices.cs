@@ -3134,12 +3134,22 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<string> GetPropsalCBORegisteredUserDetail()
+        public Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj, string authToken)
         {
+            var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+            var districtList = new List<string>();
+            foreach (var r in userDistrictList)
+            {
+                districtList.Add(r.ItemArray[0].ToString());
+            }
+
+            string districts = string.Join(",", districtList);
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetapprovedproposalformuserdetail", param);
             return resultList;
@@ -3249,6 +3259,9 @@ namespace CBOModule.Areas.CBO.Service
                 }
 
                 param = new List<NpgsqlParameter>();
+
+              
+
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, i == 0 ? 0 : CBOFormLevel[i-1].Id));
@@ -3260,7 +3273,19 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, lastLevel == (i + 1) ? 0 : CBOFormLevel[i].Id));
 
                 previousUserId = assignedUser;
-                resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
+                //if (obj.formId <= 2 && ((i + 1) != lastLevel))
+                if(obj.formId == 1)
+                {
+                    resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
+                }
+                else if(obj.formId == 2)
+                {
+                    if((i + 1) != lastLevel)
+                    {
+                        resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
+                    }
+                }
+                
             }
 
             return resultForwardCBOForm;
