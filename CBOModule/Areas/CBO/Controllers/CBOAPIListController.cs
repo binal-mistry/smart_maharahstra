@@ -1634,6 +1634,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetSectionWiseScrutinyActivity")]
+        [CustomeAuthorization]
         public IActionResult GetSectionWiseScrutinyActivity(CBOFormActionModel model)
         {
             //var jString = JsonConvert.SerializeObject(obj);
@@ -2249,11 +2250,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetSectionWiseDeskList")]
         public IActionResult GetSectionWiseDeskList(DeskWiseSectionDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseDeskList(obj);
+                var resultList = _ICBOAPIList.GetSectionWiseDeskList(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2291,11 +2293,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetLevelByDesk")]
         public IActionResult GetLevelByDesk(DeskWiseSectionDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetLevelByDesk(obj);
+                var resultList = _ICBOAPIList.GetLevelByDesk(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2818,10 +2821,11 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCbodashboarddata")]
         public IActionResult GetCbodashboarddata(CbodashboarddataModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCbodashboarddata(obj);
+                var resultList = _ICBOAPIList.GetCbodashboarddata(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2935,6 +2939,36 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("ApproveCBOForm")]
+        [CustomeAuthorization]
+        public IActionResult ApproveCBOFormBySuperUser(ForwardCBOForm obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+            //var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.ApproveCBOFormBySuperUser(obj, authToken);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                else if (!resultList.IsSuccess && resultList.Message != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "Approve CBO Form");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 
     }
