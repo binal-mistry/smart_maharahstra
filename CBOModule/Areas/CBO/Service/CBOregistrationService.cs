@@ -313,12 +313,24 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #region CBO DIU Dashboard
-        public Result<string> GetCBORegisteredUserDetail()
+        public Result<string> GetCBORegisteredUserDetail(CBORegistrationModel obj)
         {
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.year != null && obj.year > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            if (obj.fromdate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.fromdate)));
+            if (obj.todate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.todate)));
+            if (obj.registrationid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.registrationid));
+            if (obj.taluka != null)
+                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
+            if (obj.village != null)
+                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
 
             var resultList = _resultListDI.SelectResult("cbo.fncboregistrationcrud", param);
             return resultList;
