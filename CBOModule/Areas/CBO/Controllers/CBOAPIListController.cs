@@ -2860,13 +2860,15 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [HttpGet, Route("GetPropsalCBORegisteredUserDetail")]
-        public IActionResult GetPropsalCBORegisteredUserDetail()
+        [HttpPost, Route("GetPropsalCBORegisteredUserDetail")]
+        public IActionResult GetPropsalCBORegisteredUserDetail(PostImplementationModel model)
         {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetPropsalCBORegisteredUserDetail();
+                var resultList = _ICBOAPIList.GetPropsalCBORegisteredUserDetail(model, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
