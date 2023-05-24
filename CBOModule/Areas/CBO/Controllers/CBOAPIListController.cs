@@ -2868,7 +2868,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetPropsalCBORegisteredUserDetail(model, authToken);
+                var resultList = _ICBOAPIList.GetPropsalCBORegisteredUserDetail(model,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
