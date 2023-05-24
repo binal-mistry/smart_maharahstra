@@ -26,6 +26,7 @@
         "dependencies": {
           "KibanaLog": "1.0.0",
           "MasterMS": "1.0.0",
+          "Microsoft.CodeAnalysis.Analyzers": "2.9.4",
           "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": "1.11.1",
           "SmartMaharashtra.Business": "1.0.0",
           "SmartMaharashtra.Business.Services": "1.0.0",

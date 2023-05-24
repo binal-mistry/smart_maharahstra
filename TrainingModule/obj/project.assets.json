@@ -702,7 +702,7 @@
       "Microsoft.CodeAnalysis.Analyzers/2.9.4": {
         "type": "package",
         "build": {
-          "build/_._": {}
+          "build/Microsoft.CodeAnalysis.Analyzers.props": {}
         }
       },
       "Microsoft.CodeAnalysis.Common/3.3.1": {
@@ -11806,6 +11806,7 @@
     ".NETCoreApp,Version=v3.1": [
       "KibanaLog >= 1.0.0",
       "MasterMS >= 1.0.0",
+      "Microsoft.CodeAnalysis.Analyzers >= 2.9.4",
       "Microsoft.VisualStudio.Azure.Containers.Tools.Targets >= 1.11.1",
       "SmartMaharashtra.Business >= 1.0.0",
       "SmartMaharashtra.Business.Services >= 1.0.0",
@@ -11869,6 +11870,12 @@
     "frameworks": {
       "netcoreapp3.1": {
         "dependencies": {
+          "Microsoft.CodeAnalysis.Analyzers": {
+            "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+            "suppressParent": "All",
+            "target": "Package",
+            "version": "[2.9.4, )"
+          },
           "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": {
             "target": "Package",
             "version": "[1.11.1, )"
