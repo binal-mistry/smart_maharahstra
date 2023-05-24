@@ -2250,11 +2250,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetSectionWiseDeskList")]
         public IActionResult GetSectionWiseDeskList(DeskWiseSectionDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseDeskList(obj);
+                var resultList = _ICBOAPIList.GetSectionWiseDeskList(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2292,11 +2293,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetLevelByDesk")]
         public IActionResult GetLevelByDesk(DeskWiseSectionDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetLevelByDesk(obj);
+                var resultList = _ICBOAPIList.GetLevelByDesk(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2819,10 +2821,11 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCbodashboarddata")]
         public IActionResult GetCbodashboarddata(CbodashboarddataModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCbodashboarddata(obj);
+                var resultList = _ICBOAPIList.GetCbodashboarddata(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

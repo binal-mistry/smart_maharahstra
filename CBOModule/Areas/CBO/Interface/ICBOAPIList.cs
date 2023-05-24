@@ -134,9 +134,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
 
         #region Desk wise section detail
-        Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj);
+        Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
-        Result<string> GetLevelByDesk(DeskWiseSectionDetail obj);
+        Result<string> GetLevelByDesk(DeskWiseSectionDetail obj, string authToken);
         
 
         #endregion
@@ -170,7 +170,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProcurementSubmitVerification(CommonModelforFPP obj);
 
         #region
-        Result<DataTable> GetCbodashboarddata(CbodashboarddataModel obj);
+        Result<DataTable> GetCbodashboarddata(CbodashboarddataModel obj, string authToken);
         #endregion
 
         Result<DataTable> GetTotalCBO();
