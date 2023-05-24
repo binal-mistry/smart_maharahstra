@@ -174,7 +174,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         Result<DataTable> GetTotalCBO();
-        Result<string> GetPropsalCBORegisteredUserDetail();
+        Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj,string authToken);
         Result<DataTable> GetEquipmentList();
         Result<DataTable> GetUnitList();
     }
