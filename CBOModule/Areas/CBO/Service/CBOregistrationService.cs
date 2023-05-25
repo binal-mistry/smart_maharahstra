@@ -316,7 +316,7 @@ namespace CBOModule.Areas.CBO.Service
         public Result<string> GetCBORegisteredUserDetail(CBORegistrationModel obj, string authToken)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            string district = Convert.ToString(obj.district);
+            string district = Convert.ToString(obj.districtid);
             if (string.IsNullOrEmpty(district))
             {
                 var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
@@ -332,7 +332,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             else
             {
-                district = Convert.ToString(obj.district);
+                district = Convert.ToString(obj.districtid);
             }
 
             var param = new List<NpgsqlParameter>();
