@@ -313,8 +313,28 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #region CBO DIU Dashboard
-        public Result<string> GetCBORegisteredUserDetail(CBORegistrationModel obj)
+        public Result<string> GetCBORegisteredUserDetail(CBORegistrationModel obj, string authToken)
         {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string district = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(district))
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                district = string.Join(",", districtList);
+
+            }
+            else
+            {
+                district = Convert.ToString(obj.districtid);
+            }
+
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -327,14 +347,34 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.todate)));
             if (obj.registrationid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.registrationid));
-            if (obj.districtid != null)
-                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.districtid));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
             if (obj.taluka != null)
                 param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
             if (obj.village != null)
                 param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
 
             var resultList = _resultListDI.SelectResult("cbo.fncboregistrationcrud", param);
+            return resultList;
+        }
+        public Result<DataTable> GetDistrictListByUserId(string authToken, string userId)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, userId);
+                resultList.Message = ex.Message;
+            }
             return resultList;
         }
         #endregion

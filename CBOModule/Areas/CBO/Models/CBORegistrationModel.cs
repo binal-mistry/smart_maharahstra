@@ -27,6 +27,7 @@ namespace CBOModule.Areas.CBO.Models
         public string todate { get; set; }
         public int? year { get; set; }
         public string districtid { get; set; }
+        public string userid { get; set; }
     }
 
     public class UserMenuModelUI
