@@ -79,9 +79,11 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GetCBORegisteredUserDetail(CBORegistrationModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            
             try
             {
-                var resultList = _ICBOregistration.GetCBORegisteredUserDetail(obj);
+                var resultList = _ICBOregistration.GetCBORegisteredUserDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
