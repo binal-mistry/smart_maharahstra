@@ -2521,6 +2521,7 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
                 param1.Add(_baseRepository.PrepareCommand("@p_attachedfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attachedfilename));
+                param1.Add(_baseRepository.PrepareCommand("@p_filetype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filetype));
                 //param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnbusinesscalculatorfilecbocrud", param1);
             }
@@ -2533,7 +2534,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber)
+        public Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber, string filetype)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -2547,6 +2548,7 @@ namespace CBOModule.Areas.CBO.Service
                 //param.Add(_baseRepository.PrepareCommand("@p_attachedfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attachedfilename));
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 //resultList = _resultListDI.SelectResult("cbo.fnbusinesscalculatorfilecbocrud", param);
+                param.Add(_baseRepository.PrepareCommand("@p_filetype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, filetype));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fnbusinesscalculatorfilecbocrud", param);
             }
             catch (Exception ex)

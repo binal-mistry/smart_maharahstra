@@ -9,5 +9,6 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string cbonumber { get; set; }
         public string attachedfilename { get; set; }
+        public string filetype { get; set; }
     }
 }
