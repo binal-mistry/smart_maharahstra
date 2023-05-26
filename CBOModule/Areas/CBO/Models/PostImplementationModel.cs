@@ -65,6 +65,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isparent { get; set; }
         public string monthremark { get; set; }
         public int empgenerationdetailid { get; set; }
+        public string date { get; set; }
         public List<List<categoryModel>> categoryData { get; set; }
     }
     public class categoryModel{
@@ -76,6 +77,7 @@ namespace CBOModule.Areas.CBO.Models
         public int empgenerationdetailid { get; set; }
         public int categoryid { get; set; }
         public int subcategoryid { get; set; }
+        public string date { get; set; }
         public List<categoryDetailModel> categoryDetailModel { get; set; }
     }
     public class categoryDetailModel

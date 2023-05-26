@@ -174,7 +174,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         Result<DataTable> GetTotalCBO();
-        Result<string> GetPropsalCBORegisteredUserDetail();
+        Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj, string authToken);
         
         #region CBO Report
         Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj);
@@ -186,5 +186,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyDetail(PostImplementationModel obj);
         Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
         Result<string> GetCSATechnologyName(PostImplementationModel obj); 
+        Result<string> GetMonthData();
+        Result<string> GetYearData();
     }
 }

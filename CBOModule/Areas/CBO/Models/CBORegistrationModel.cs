@@ -9,11 +9,10 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int id { get; set; }
         public string registrationid { get; set; }
-        public int district { get; set; }
-
+        public int? district { get; set; }
         public string districtname { get; set; }
-        public int taluka { get; set; }
-        public int village { get; set; }
+        public int? taluka { get; set; }
+        public int? village { get; set; }
         public int farmerdetail { get; set; }
         public string cboname { get; set; }
         public string responsiblemanager { get; set; }
@@ -23,8 +22,12 @@ namespace CBOModule.Areas.CBO.Models
         public string cbousername { get; set; }
         public string password { get; set; }
         public string CBOAutoCode { get; set; }
-        public int agencyid { get; set; }
-
+        public int? agencyid { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public int? year { get; set; }
+        public string districtid { get; set; }
+        public string userid { get; set; }
     }
 
     public class UserMenuModelUI
