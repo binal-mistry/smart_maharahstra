@@ -13,8 +13,14 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> CreateCBOregistration(CBORegistrationModel obj);
         #region CBO DIU Dashboard
-        Result<string> GetCBORegisteredUserDetail();
+        Result<string> GetCBORegisteredUserDetail(CBORegistrationModel obj, string authToken);
+        #endregion
 
+        #region Renewable energy source infrast Detail
+        Result<string> GetRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
+        Result<DataTable> CreateUpdateRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
+        Result<string> GetYearDetails();
+        Result<string> GetMonthdetails();
         #endregion
     }
 }
