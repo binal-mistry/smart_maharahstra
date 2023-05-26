@@ -2971,6 +2971,33 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetcboRegistrationDetails")]        
+        public IActionResult GetcboRegistrationDetails(string userid)
+        {
+
+            var jString = JsonConvert.SerializeObject(userid);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetcboRegistrationDetails(userid);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                else if (!resultList.IsSuccess && resultList.Message != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "Approve CBO Form");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 
     }

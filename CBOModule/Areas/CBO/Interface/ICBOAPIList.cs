@@ -78,13 +78,13 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOAllFormDetail(CBOFormActionModel obj);
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
-        Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj,string authToken);
+        Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken);
         #endregion
 
         #region CBO logs Detail
         Result<string> GetScrutinyFormList();
-        Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj,string authToken);
+        Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken);
         Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken);
         Result<string> GetCBODashboard(string authToken);
         #endregion
@@ -122,7 +122,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region Primary Saction Reject List
         Result<string> GetRejectChecklistMasterData(RejectChecklistMasterModel obj);
         Result<string> GetRejectChecklist(RejectChecklistModel obj);
-        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj,string authToken);
+        Result<DataTable> InsertRejectChecklist(RejectChecklistModel obj, string authToken);
 
 
         #endregion
@@ -137,12 +137,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetLevelByDesk(DeskWiseSectionDetail obj, string authToken);
-        
+
 
         #endregion
 
         #region Post Implementation Api
-        Result<string> GetMarketLinkageMapDetail (PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
         Result<string> GetFinanceDetail(PostImplementationModel obj);
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
@@ -175,12 +175,14 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetTotalCBO();
         Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj, string authToken);
-        
+
         #region CBO Report
         Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj);
         #endregion
         Result<DataTable> GetEquipmentList();
         Result<DataTable> GetUnitList();
         Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
+
+        Result<string> GetcboRegistrationDetails(string userid);
     }
 }
