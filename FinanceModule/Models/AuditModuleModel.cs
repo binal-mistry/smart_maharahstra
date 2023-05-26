@@ -210,4 +210,16 @@ namespace FinanceModule.Models
         public string roleid { get; set; }       
     }
 
+    public class AuditParaClarificationNODData
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string clarificationdocnod { get; set; }
+        public string clarificationremarksnod { get; set; }       
+        public string clarificationactionby { get; set; }
+        public string clarificationactionon { get; set; }    
+    }
+
 }

@@ -42,5 +42,7 @@ namespace FinanceModule.Interface
         Result<DataTable> UpdateAuditParaLock(AuditPara obj);
         Result<string> GetViewAuditCount(CommonAuditModel obj);
         Result<DataTable> GetAuditSectionList();
+        Result<string> GetNodClarificationData(AuditParaClarificationNODData obj);
+        Result<string> GetViewComplianceData(AuditParaCompliance obj);
     }
 }
