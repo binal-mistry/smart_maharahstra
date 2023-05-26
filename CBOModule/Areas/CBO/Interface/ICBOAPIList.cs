@@ -183,7 +183,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetUnitList();
         Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
 
-        Result<string> GetCSATechnologyDetail(PostImplementationModel obj);
+        Result<string> GetCSATechnologyDetail(CSATechnologyDetail obj);
         Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
         Result<string> GetCSATechnologyName(PostImplementationModel obj); 
         Result<string> GetMonthData();

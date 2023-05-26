@@ -2972,7 +2972,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetCSATechnologyDetail")]
-        public IActionResult GetCSATechnologyDetail(PostImplementationModel obj)
+        public IActionResult GetCSATechnologyDetail(CSATechnologyDetail obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
