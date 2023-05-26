@@ -18,10 +18,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\GrievanceMS\GrievanceMS.csproj" />
     <ProjectReference Include="..\KibanaLog\KibanaLog.csproj" />
-    <ProjectReference Include="..\MasterMS\MasterMS.csproj" />
     <ProjectReference Include="..\SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj" />
     <ProjectReference Include="..\SmartMaharashtra.Business\SmartMaharashtra.Business.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\TrainingModuleAttachments\" />
   </ItemGroup>
 
 

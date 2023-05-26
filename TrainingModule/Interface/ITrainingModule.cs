@@ -14,5 +14,10 @@ namespace TrainingModule.Interface
         Result<string> GetAllDropDownForTrainingModule(DropDownModule obj);
         Result<DataTable> AddUpdatePlanEvent(TrainingModuleModel obj);
         Result<DataTable> DeletePlanEvent(TrainingModuleModel obj);
+        Result<DataTable> AddScheduleOfPlannedEvent(ViewPlannedEventModel obj);
+
+        Result<string> GetScheduledEventDashboardCount(TrainingModuleModel obj);
+        Result<string> GetScheduledEventDetails(TrainingModuleModel obj);
+        Result<DataTable> CancelScheduleEvent(ViewPlannedEventModel obj);
     }
 }
