@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
@@ -115,5 +116,154 @@ namespace TrainingModule.Classes
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("AddScheduleOfPlannedEvent")]
+        public IActionResult AddScheduleOfPlannedEvent(ViewPlannedEventModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.AddScheduleOfPlannedEvent(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetScheduledEventDashboardCount")]
+        public IActionResult GetScheduledEventDashboardCount(TrainingModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.GetScheduledEventDashboardCount(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetScheduledEventDetails")]
+        public IActionResult GetScheduledEventDetails(TrainingModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.GetScheduledEventDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("CancelScheduleEvent")]
+        public IActionResult CancelScheduleEvent(ViewPlannedEventModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.CancelScheduleEvent(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        #region Upload Attchments
+        [HttpPost, Route("UploadAttchments")]
+        public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string path = "";
+            string filename = "";
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+
+                            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            filename = FullFileName;
+
+                        }
+                    }
+                }
+                return Ok(JsonConvert.SerializeObject(filename));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        private string SaveFileInFolder(byte[] file, string fileName, string WebRootPath)
+        {
+            string filePath = "";
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                string checkPath = "";
+                checkPath = Path.Combine(WebRootPath, "TrainingModuleAttachments");
+
+                // var checkPath = Path.Combine(contentRootPath, Constant.folderList.VehicleDocs);
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+
+                // var fileNameWithType = fileName.Split('.')[0] + '_' + DateTime.Now.Ticks.ToString() + '.' + fileName.Split('.')[1];
+
+                var destinationPath = Path.Combine(checkPath, fileName);
+                filePath = Path.Combine(checkPath, fileName);
+                System.IO.File.WriteAllBytes(destinationPath, file);
+            }
+            return filePath;
+        }
+        #endregion
     }
 }
