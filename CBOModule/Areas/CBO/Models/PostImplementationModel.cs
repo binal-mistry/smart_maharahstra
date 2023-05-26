@@ -18,6 +18,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<FarmerReachDetail> FarmerReachDetails { get; set; }
         public List<MarketLinkageCMADetail> MarketLinkageCMADetail { get; set; }
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
+        public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
     }
     public class MarketLinkageMapDetail
     {
@@ -86,5 +87,13 @@ namespace CBOModule.Areas.CBO.Models
         public string monthremark { get; set; }
         public int empgenerationdetailid { get; set; }
         public int categorydetailid { get; set; }
+    }
+
+    public class CSATechnologyDetail
+    {
+        public int csatechnologymasterid { get; set; }
+        public string csatechnologyresponse { get; set; }
+        public int csatechnologydetailid { get; set; }
+        public string date { get; set; }
     }
 }
