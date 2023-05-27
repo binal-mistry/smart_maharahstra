@@ -1576,6 +1576,8 @@ namespace CBOModule.Areas.CBO.Service
                 string roleName = clientRoles["Smart_Maharashtra"][0];
                 item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
                 item.ResponsibleDesignatedOfficer = roleName;
+                var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
+                item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
 
             }
             string gg = JsonConvert.SerializeObject(resultDta);
@@ -2657,6 +2659,8 @@ namespace CBOModule.Areas.CBO.Service
                     string roleName = clientRoles["Smart_Maharashtra"][0];
                     item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
                     item.ResponsibleDesignatedOfficer = roleName;
+                    var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
+                    item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
                 }
 
             }
@@ -2930,8 +2934,21 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #region report
-        public Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj)
+        public Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken)
         {
+            string districts = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(districts) || districts == "0")
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -2941,8 +2958,8 @@ namespace CBOModule.Areas.CBO.Service
                 //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.agencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.agencyid)));
-                if (obj.districtid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.districtid)));
+                //if (obj.districtid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
                 if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
@@ -2956,8 +2973,22 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj)
+        public Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken)
         {
+            string districts = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(districts) || districts == "0")
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
+
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -2967,8 +2998,8 @@ namespace CBOModule.Areas.CBO.Service
                 //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.agencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.agencyid)));
-                if (obj.districtid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.districtid)));
+                //if (obj.districtid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
                 if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
@@ -3207,8 +3238,21 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #region CBO Report
-        public Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj)
+        public Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj, string authToken)
         {
+            string districts = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(districts) || districts == "0")
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -3217,8 +3261,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 if (obj.agencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.agencyid)));
-                if (obj.districtid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToString(obj.districtid)));
+                //if (obj.districtid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
                 if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 

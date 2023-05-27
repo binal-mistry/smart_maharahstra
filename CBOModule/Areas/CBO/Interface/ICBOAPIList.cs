@@ -159,8 +159,8 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOCode(CBOAPIModel obj);
         #region report
-        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
-        Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj);
+        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
+        Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetFinancialYearList();
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
@@ -177,7 +177,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj, string authToken);
         
         #region CBO Report
-        Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj);
+        Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetEquipmentList();
         Result<DataTable> GetUnitList();

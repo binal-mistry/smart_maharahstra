@@ -2602,10 +2602,11 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
+            string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBORegisteredUserFormDetail(obj);
+                var resultList = _ICBOAPIList.GetCBORegisteredUserFormDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2622,10 +2623,11 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
+            string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBOPendingDocumentReportDetail(obj);
+                var resultList = _ICBOAPIList.GetCBOPendingDocumentReportDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2886,10 +2888,11 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
+            string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBODeskDesignationPendingReportDetail(obj);
+                var resultList = _ICBOAPIList.GetCBODeskDesignationPendingReportDetail(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
