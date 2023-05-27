@@ -190,5 +190,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetYearData();
 
         Result<string> GetcboRegistrationDetails(string userid);
+        Result<DataTable> InsertFPPSectionThreePhase1Details(FPPSectionThreePhase1Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase3Details(FPPSectionThreePhase3Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase4Details(FPPSectionThreePhase4Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase5Details(FPPSectionThreePhase5Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase6Details(FPPSectionThreePhase6Save obj);
     }
 }
