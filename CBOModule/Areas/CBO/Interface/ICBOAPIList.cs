@@ -190,5 +190,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetYearData();
 
         Result<string> GetcboRegistrationDetails(string userid);
+        string GetMarketLinkageType();
     }
 }

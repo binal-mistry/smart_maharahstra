@@ -101,4 +101,10 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string userid { get; set; }
     }
+    public class MarketinkageType
+    {
+        public string Text { get; set; }
+        public int Value { get; set; }
+    }
+
 }
