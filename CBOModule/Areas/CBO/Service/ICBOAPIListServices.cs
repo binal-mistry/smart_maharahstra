@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Enums.General;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
@@ -3342,25 +3343,6 @@ namespace CBOModule.Areas.CBO.Service
             return resultForwardCBOForm;
         }
 
-        public Result<string> GetMonthData()
-        {
-            var param = new List<NpgsqlParameter>();
-
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            var resultList = _resultListDI.SelectResult("cbo.fngetmonthyeardata", param);
-            return resultList;
-        }
-        public Result<string> GetYearData()
-        {
-            var param = new List<NpgsqlParameter>();
-
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-            var resultList = _resultListDI.SelectResult("cbo.fngetmonthyeardata", param);
-            return resultList;
-        }
-
         public Result<string> GetcboRegistrationDetails(string userid)
         {         
             var param = new List<NpgsqlParameter>();
@@ -3369,6 +3351,29 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userid));
             var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationdetails", param);
+            return resultList;
+        }
+        public string GetMarketLinkageType()
+        {
+            var param = new List<NpgsqlParameter>();
+            
+            List<MarketinkageType> marketLinkagelst = new List<MarketinkageType>();
+            MarketinkageType marketinkageObj = new MarketinkageType();
+            marketinkageObj.Text = MarketLinkageType.Buyer.ToString();
+            marketinkageObj.Value = (int)MarketLinkageType.Buyer;
+            marketLinkagelst.Add(marketinkageObj);
+
+            MarketinkageType marketinkageObj1 = new MarketinkageType();
+            marketinkageObj1.Text = MarketLinkageType.market.ToString();
+            marketinkageObj1.Value = (int)MarketLinkageType.market;
+            marketLinkagelst.Add(marketinkageObj1);
+
+            MarketinkageType marketinkageObj2 = new MarketinkageType();
+            marketinkageObj2.Text = MarketLinkageType.Exporter.ToString();
+            marketinkageObj2.Value = (int)MarketLinkageType.Exporter;
+            marketLinkagelst.Add(marketinkageObj2);
+
+            var resultList= JsonConvert.SerializeObject(marketLinkagelst);
             return resultList;
         }
     }

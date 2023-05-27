@@ -182,9 +182,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetEquipmentList();
         Result<DataTable> GetUnitList();
         Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
-        Result<string> GetMonthData();
-        Result<string> GetYearData();
-
         Result<string> GetcboRegistrationDetails(string userid);
+        string GetMarketLinkageType();
     }
 }

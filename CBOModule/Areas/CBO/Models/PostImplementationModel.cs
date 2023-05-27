@@ -89,4 +89,9 @@ namespace CBOModule.Areas.CBO.Models
         public int empgenerationdetailid { get; set; }
         public int categorydetailid { get; set; }
     }
+    public class MarketinkageType
+    {
+        public int Value { get; set; }
+        public string Text { get; set; }
+    }
 }
