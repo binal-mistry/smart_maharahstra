@@ -2122,37 +2122,52 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         //Code is working, commented because telerik license package is not available
-        //[HttpPost, Route("Upload")]
-        //public ActionResult Upload(IFormFile file, string cbonumber)
-        //{
-        //    string path = "";
-        //    string filename = "";
-        //foreach (var file in data.Files)
-        //{
-        //if (file.Length > 0)
-        //{
-        //    using (var ms = new MemoryStream())
-        //    {
-        //        file.CopyTo(ms);
-        //        var fileBytes = ms.ToArray();
+        [HttpPost, Route("Upload")]
+        public ActionResult Upload(IFormFile file, string cbonumber)
+        {
+            string path = "";
+            string filename = "";
+            //foreach (var file in data.Files)
+            //{
+            if (file.Length > 0)
+            {
+                using (var ms = new MemoryStream())
+                {
+                    file.CopyTo(ms);
+                    var fileBytes = ms.ToArray();
+                    var filetype = "";
 
-        //        string fileExtension = Path.GetExtension(file.FileName);
-        //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                    string fileExtension = Path.GetExtension(file.FileName);
+                    string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-        //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-        //        var FullFileName = fileName + fileExtension;
+                    var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                    var FullFileName = fileName + fileExtension;
 
-        //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-        //        filename = FullFileName;
+                    path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                    filename = FullFileName;
 
-        //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
-        //        obj.cbonumber = cbonumber;
-        //        obj.attachedfilename = filename;
-        //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+                    if (fileExtension.ToLower() == ".pdf")
+                    {
+                        filetype = "pdf";
+                    }
+                    else
+                    {
+                        filetype = "excel";
+                    }
 
-        //    }
-        //}
-        ////}
+                    BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                    obj.cbonumber = cbonumber;
+                    obj.attachedfilename = filename;
+                    obj.filetype = filetype;
+                    var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+                }
+            }
+            //}
+
+            //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+            //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+            return Ok(JsonConvert.SerializeObject(filename));
+        }
 
         //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
         //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
@@ -3328,6 +3343,88 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("UploadPDFFile")]
+        public IActionResult UploadPDFFile(IFormCollection data, string cbonumber)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string path = "";
+            string filename = "";
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+                            var filetype = "";
+
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+
+                            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            filename = FullFileName;
+
+                            if (fileExtension.ToLower() == ".pdf")
+                            {
+                                filetype = "pdf";
+                            }
+                            else
+                            {
+                                filetype = "excel";
+                            }
+
+                            BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                            obj.cbonumber = cbonumber;
+                            obj.attachedfilename = filename;
+                            obj.filetype = filetype;
+                            var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+
+                        }
+                    }
+                }
+                return Ok(JsonConvert.SerializeObject(filename));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCBOBusinessCalculatorPDFFile")]
+        public IActionResult GetCBOBusinessCalculatorPDFFile(string cbonumber, string filetype)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                //filetype = "pdf";
+                var resultList = _ICBOAPIList.GetCBOBusinessCalculatorFile(cbonumber, filetype);
+                //var result = JsonConvert.SerializeObject(resultList);
+                ////var resultdata = result[0];
+                //dynamic data = JObject.Parse(result);
+                ////var userObj = data.Data;
+                ////var userObj = JObject.Parse(result);
+                //var attachedfile = Convert.ToString(data["Data"][0]["attachedfilename"]);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
