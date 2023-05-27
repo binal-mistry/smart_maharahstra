@@ -441,6 +441,26 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetCategoryInfrastructureDetails()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnrenewableenergysourceinfrastcrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetTypeofConstructiondetails()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnrenewableenergysourceinfrastcrud", param);
+            return resultList;
+        }
+
         public Result<string> GetRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -460,20 +480,22 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
             param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.yearid));
             param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.monthid));
-            param.Add(_baseRepository.PrepareCommand("@p_nameofpiu", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofpiu));
+            param.Add(_baseRepository.PrepareCommand("@p_nameofpiu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.nameofpiu));
             param.Add(_baseRepository.PrepareCommand("@p_approvedsubjectid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.approvedsubjectid));
             param.Add(_baseRepository.PrepareCommand("@p_nameofcbo", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofcbo));
             param.Add(_baseRepository.PrepareCommand("@p_typeofcbo", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofcbo));
-            param.Add(_baseRepository.PrepareCommand("@p_electricityconsumerbillnocbo", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.electricityconsumerbillnocbo));
-            param.Add(_baseRepository.PrepareCommand("@p_monthlyelectricityconsumption", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.monthlyelectricityconsumption));
-            param.Add(_baseRepository.PrepareCommand("@p_capacityofsolarpanel", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.capacityofsolarpanel));
-            param.Add(_baseRepository.PrepareCommand("@p_monthlysolarenergyconsumption", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.monthlysolarenergyconsumption));
-            param.Add(_baseRepository.PrepareCommand("@p_surpluselectricitygeneratedthroughsolarpanels", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.surpluselectricitygeneratedthroughsolarpanels));
-            param.Add(_baseRepository.PrepareCommand("@p_approxcostsavedthroughsolargeneration", NpgsqlTypes.NpgsqlDbType.Double, ParameterDirection.Input, obj.approxcostsavedthroughsolargeneration));
+            param.Add(_baseRepository.PrepareCommand("@p_categoryinfrastructureid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.categoryinfrastructureid));
+            param.Add(_baseRepository.PrepareCommand("@p_typeofconstructionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofconstructionid));
+            param.Add(_baseRepository.PrepareCommand("@p_electricityconsumerbillnocbo", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.electricityconsumerbillnocbo));
+            param.Add(_baseRepository.PrepareCommand("@p_monthlyelectricityconsumption", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.monthlyelectricityconsumption));
+            param.Add(_baseRepository.PrepareCommand("@p_capacityofsolarpanel", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.capacityofsolarpanel));
+            param.Add(_baseRepository.PrepareCommand("@p_monthlysolarenergyconsumption", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.monthlysolarenergyconsumption));
+            param.Add(_baseRepository.PrepareCommand("@p_surpluselectricitygeneratedthroughsolarpanels", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.surpluselectricitygeneratedthroughsolarpanels));
+            param.Add(_baseRepository.PrepareCommand("@p_approxcostsavedthroughsolargeneration", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.approxcostsavedthroughsolargeneration));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.createdon)));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userId));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.modifiedon)));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnrenewableenergysourceinfrastcrud", param);
