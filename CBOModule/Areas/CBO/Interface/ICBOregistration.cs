@@ -21,6 +21,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> CreateUpdateRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
         Result<string> GetYearDetails();
         Result<string> GetMonthdetails();
+
+        Result<string> GetCategoryInfrastructureDetails();
+        Result<string> GetTypeofConstructiondetails();
         #endregion
     }
 }
