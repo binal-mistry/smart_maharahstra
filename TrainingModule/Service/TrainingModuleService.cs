@@ -144,5 +144,122 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> AddScheduleOfPlannedEvent(ViewPlannedEventModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_planeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                if(obj.SchPlannedEventId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_schplannedeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SchPlannedEventId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.todate));
+                param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportingdate));
+                param.Add(_baseRepository.PrepareCommand("@p_eventmode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventmode));
+                if(obj.eventmode == "Online")
+                    param.Add(_baseRepository.PrepareCommand("@p_eventlink", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventlink));
+                else
+                    param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.trainingvenue));
+                if(!string.IsNullOrEmpty(obj.batchno))
+                    param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingcorname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconame));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingcornumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconumber));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingcoremailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingcoemail));
+                if(!string.IsNullOrEmpty(obj.daywiseschedule))
+                    param.Add(_baseRepository.PrepareCommand("@p_daywiseschedule", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.daywiseschedule));
+                if (!string.IsNullOrEmpty(obj.coursematerial))
+                    param.Add(_baseRepository.PrepareCommand("@p_coursematerial", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.coursematerial));
+                
+                var data = JsonConvert.SerializeObject(obj.facultydetails);
+                param.Add(_baseRepository.PrepareCommand("@p_facultydetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, data));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.FnAddScheduleOfPlannedEvent", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetScheduledEventDetails(TrainingModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetScheduledEventDashboardCount(TrainingModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDashboardCount", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> CancelScheduleEvent(ViewPlannedEventModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_planeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                param.Add(_baseRepository.PrepareCommand("@p_schplannedeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SchPlannedEventId));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.FnAddScheduleOfPlannedEvent", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

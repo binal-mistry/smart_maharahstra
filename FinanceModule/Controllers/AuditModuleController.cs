@@ -1404,7 +1404,7 @@ namespace FinanceModule.Controllers
                     //return Ok(JsonConvert.SerializeObject(resultList));
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Clarification Added successfully";
+                        resultList.Message = "Clarification Raised and Send to Nodel Officer Successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -1469,7 +1469,7 @@ namespace FinanceModule.Controllers
                 param.Add(_baseRepository.PrepareCommand("@p_clarificationnodremarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.clarificationnodremarks));
                 param.Add(_baseRepository.PrepareCommand("@p_clarificationdocnod", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                 param.Add(_baseRepository.PrepareCommand("@p_auditstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditstatus));
-                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_clarificationactionby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1768,6 +1768,48 @@ namespace FinanceModule.Controllers
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetNodClarificationData")]
+        public IActionResult GetNodClarificationData(AuditParaClarificationNODData obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetNodClarificationData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetViewComplianceData")]
+        public IActionResult GetViewComplianceData(AuditParaCompliance obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetViewComplianceData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
             }
         }
         #endregion

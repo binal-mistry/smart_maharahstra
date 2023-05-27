@@ -453,6 +453,29 @@ namespace FinanceModule.Service
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
             return resultList;
         }
+
+        public Result<string> GetNodClarificationData(AuditParaClarificationNODData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 13));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+        public Result<string> GetViewComplianceData(AuditParaCompliance obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 14));
+            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.parano));
+            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditrefno));
+            var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
         #endregion
 
         public Result<string> GetAuditorAuthorizationData(AuditAuthorization obj)

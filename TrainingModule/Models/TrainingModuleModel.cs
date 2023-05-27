@@ -29,4 +29,34 @@ namespace TrainingModule.Models
         public int check { get; set; }
         public string UserId { get; set; }
     }
+
+    public class ViewPlannedEventModel
+    {
+        public int? id { get; set; }
+        public int check { get; set; }
+        public int? eventid { get; set; }
+        public int? SchPlannedEventId { get; set; }
+        public string userid { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public string reportingdate { get; set; }
+        public string eventmode { get; set; }
+        public int trainingvenue { get; set; }
+        public string eventlink { get; set; }
+        public string batchno { get; set; }
+        public List<FacultyDetails> facultydetails { get; set; }
+        public string trainingconame { get; set; }
+        public string trainingconumber { get; set; }
+        public string trainingcoemail { get; set; }
+        public string daywiseschedule { get; set; }
+        public string coursematerial { get; set; }
+    }
+
+    public class FacultyDetails
+    {
+        public int? Id { get; set; }
+        public int? SchPlannedEventId { get; set; }
+        public string NewFacultyName { get; set; }
+        public string NewFacultySubeject { get; set; }
+    }
 }
