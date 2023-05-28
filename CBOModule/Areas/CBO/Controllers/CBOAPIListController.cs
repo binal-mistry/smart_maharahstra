@@ -2685,7 +2685,8 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var folderName = Path.Combine(@"CBOAttachments");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                //var folderName = Path.Combine(@"CBOAttachments");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
                 var filePath = Path.Combine(pathToSave, file);
                 if (!System.IO.File.Exists(filePath))
