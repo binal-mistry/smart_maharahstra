@@ -1577,8 +1577,8 @@ namespace CBOModule.Areas.CBO.Service
                 string roleName = clientRoles["Smart_Maharashtra"][0];
                 item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
                 item.ResponsibleDesignatedOfficer = roleName;
-                var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
-                item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
+                //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
+                //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
 
             }
             string gg = JsonConvert.SerializeObject(resultDta);
@@ -2662,8 +2662,8 @@ namespace CBOModule.Areas.CBO.Service
                     string roleName = clientRoles["Smart_Maharashtra"][0];
                     item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
                     item.ResponsibleDesignatedOfficer = roleName;
-                    var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
-                    item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
+                    //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
+                    //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
                 }
 
             }

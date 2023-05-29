@@ -85,7 +85,7 @@ namespace CBOModule.Areas.CBO.Service
                         phoneNo = obj.cbomobile,
                         mobileNo = obj.cbomobile,
                         menuUIModel = GetRoleaccessDataByRoleId("Smart_Maharashtra", "Smart_Maharashtra"),
-                        firstName = obj.cbousername,
+                        firstName = obj.cboname,
                         lastName = null
 
                     };
