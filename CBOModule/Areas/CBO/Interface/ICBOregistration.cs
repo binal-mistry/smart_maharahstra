@@ -25,5 +25,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCategoryInfrastructureDetails();
         Result<string> GetTypeofConstructiondetails();
         #endregion
+
+        #region Renewable energy source infrast Detail
+        Result<string> GetDropdownlist(int tableid,int? id);
+        #endregion
     }
 }

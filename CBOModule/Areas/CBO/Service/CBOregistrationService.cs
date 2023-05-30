@@ -503,5 +503,20 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #endregion
+
+        #region GHG Emissions(Agri Value chain)
+        public Result<string> GetDropdownlist(int tableid, int? id)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            if (id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, id));
+            param.Add(_baseRepository.PrepareCommand("@p_talbeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, tableid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnghgemissionsofAgriculturevaluechaincrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
