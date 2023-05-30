@@ -53,7 +53,7 @@
 /CBOModule/wwwroot/CBOAttachments/Primary Sanction - Revised CBO fornat for Development_130323030349.pdf
 /CBOModule/wwwroot/CBOAttachments
 /TrainingModule/obj/Debug/netcoreapp3.1/.NETCoreApp,Version=v3.1.AssemblyAttributes.cs
-/FinanceModule/wwwroot/AuditParaUpload
-/FinanceModule/wwwroot/ClarificationUpload
-/FinanceModule/wwwroot/ComplianceCertificate
-/FinanceModule/wwwroot/ComplianceUpload
+/FinanceModule/wwwroot/AuditAttachments/AuditParaUpload
+/FinanceModule/wwwroot/AuditAttachments/ClarificationUpload
+/FinanceModule/wwwroot/AuditAttachments/ComplianceCertificate
+/FinanceModule/wwwroot/AuditAttachments/ComplianceUpload
