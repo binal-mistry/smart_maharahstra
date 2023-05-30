@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
@@ -6,21 +6,7 @@
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="wwwroot\ClarificationUpload\**" />
-    <Compile Remove="wwwroot\ComplianceCertificate\**" />
-    <Compile Remove="wwwroot\ComplianceUpload\**" />
-    <Content Remove="wwwroot\ClarificationUpload\**" />
-    <Content Remove="wwwroot\ComplianceCertificate\**" />
-    <Content Remove="wwwroot\ComplianceUpload\**" />
-    <EmbeddedResource Remove="wwwroot\ClarificationUpload\**" />
-    <EmbeddedResource Remove="wwwroot\ComplianceCertificate\**" />
-    <EmbeddedResource Remove="wwwroot\ComplianceUpload\**" />
-    <None Remove="wwwroot\ClarificationUpload\**" />
-    <None Remove="wwwroot\ComplianceCertificate\**" />
-    <None Remove="wwwroot\ComplianceUpload\**" />
-  </ItemGroup>
-
+  
   <ItemGroup>
     <PackageReference Include="ExcelDataReader" Version="3.6.0" />
     <PackageReference Include="ExcelDataReader.DataSet" Version="3.6.0" />
@@ -38,8 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\" />
-    <Folder Include="wwwroot\AuditParaUpload\" />
+	<Folder Include="wwwroot\" />
   </ItemGroup>
 
 
