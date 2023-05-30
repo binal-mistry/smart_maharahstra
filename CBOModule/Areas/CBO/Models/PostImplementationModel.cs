@@ -11,6 +11,7 @@ namespace CBOModule.Areas.CBO.Models
         public string description { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
+        public int? yearid { get; set; }
         public string userid { get; set; }
         public string date { get; set; }
         public List<MarketLinkageMapDetail> MarketLinkageMapDetail { get; set; }
@@ -19,6 +20,8 @@ namespace CBOModule.Areas.CBO.Models
         public List<MarketLinkageCMADetail> MarketLinkageCMADetail { get; set; }
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
+        public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
+        public string cbouserid { get; set; }
     }
     public class MarketLinkageMapDetail
     {
@@ -106,5 +109,14 @@ namespace CBOModule.Areas.CBO.Models
         public string Text { get; set; }
         public int Value { get; set; }
     }
-
+    public class GHGGoatRearingDetails
+    {
+        public int ghggoatrearingmasterid { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public int? yearid { get; set; }
+        public string response { get; set; }
+        public int ghggoatrearingdetailsid { get; set; }
+        public string date { get; set; }
+    }
 }
