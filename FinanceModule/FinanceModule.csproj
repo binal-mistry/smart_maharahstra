@@ -7,15 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\AuditAttachment\**" />
     <Compile Remove="wwwroot\ClarificationUpload\**" />
     <Compile Remove="wwwroot\ComplianceCertificate\**" />
     <Compile Remove="wwwroot\ComplianceUpload\**" />
+    <Content Remove="wwwroot\AuditAttachment\**" />
     <Content Remove="wwwroot\ClarificationUpload\**" />
     <Content Remove="wwwroot\ComplianceCertificate\**" />
     <Content Remove="wwwroot\ComplianceUpload\**" />
+    <EmbeddedResource Remove="wwwroot\AuditAttachment\**" />
     <EmbeddedResource Remove="wwwroot\ClarificationUpload\**" />
     <EmbeddedResource Remove="wwwroot\ComplianceCertificate\**" />
     <EmbeddedResource Remove="wwwroot\ComplianceUpload\**" />
+    <None Remove="wwwroot\AuditAttachment\**" />
     <None Remove="wwwroot\ClarificationUpload\**" />
     <None Remove="wwwroot\ComplianceCertificate\**" />
     <None Remove="wwwroot\ComplianceUpload\**" />
@@ -38,10 +42,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\AuditAttachment\ClarificationUpload\" />
-    <Folder Include="wwwroot\AuditAttachment\ComplianceCertificate\" />
-    <Folder Include="wwwroot\AuditAttachment\ComplianceUpload\" />
-    <Folder Include="wwwroot\AuditParaUpload\" />
+AuditAttachmentsAuditAttachmentsAuditAttachments    <Folder Include="wwwroot\AuditParaUpload\" />
   </ItemGroup>
 
 
