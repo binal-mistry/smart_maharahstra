@@ -19,6 +19,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<MarketLinkageCMADetail> MarketLinkageCMADetail { get; set; }
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
+        public string loginuserid { get; set; }
     }
     public class MarketLinkageMapDetail
     {
