@@ -28,6 +28,10 @@ namespace CBOModule.Areas.CBO.Interface
 
         #region Renewable energy source infrast Detail
         Result<string> GetDropdownlist(int tableid,int? id);
+
+        Result<string> GetGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj);
+
+        Result<DataTable> CreateUpdateGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj);
         #endregion
     }
 }

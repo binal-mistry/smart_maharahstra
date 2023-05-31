@@ -101,8 +101,8 @@ namespace CBOModule.Areas.CBO.Models
         public string csatechnologyresponse { get; set; }
         public int csatechnologydetailid { get; set; }
         public string date { get; set; }
-        public string month { get; set; }
-        public string year { get; set; }
+        public int month { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
     }
     public class MarketinkageType
@@ -119,5 +119,11 @@ namespace CBOModule.Areas.CBO.Models
         public string response { get; set; }
         public int ghggoatrearingdetailsid { get; set; }
         public string date { get; set; }
+    }
+    public class PostImplementationReport
+    {
+        public string month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
     }
 }
