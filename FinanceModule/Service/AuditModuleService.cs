@@ -14,6 +14,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using SmartMaharashtra.Business.Common;
 using System.Globalization;
+using Microsoft.Extensions.Options;
 
 namespace FinanceModule.Service
 {
@@ -31,11 +32,12 @@ namespace FinanceModule.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public AuditModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public AuditModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         #region Audit Office Master
@@ -320,9 +322,9 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditQuarterId));
             param.Add(_baseRepository.PrepareCommand("@p_auditplandate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditPlanDate));
             if(obj.AuditStartDate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate));
+                param.Add(_baseRepository.PrepareCommand("@p_auditstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.AuditStartDate.Value.AddDays(1)));
             if (obj.AuditCompletedDate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input,obj.AuditCompletedDate));
+                param.Add(_baseRepository.PrepareCommand("@p_auditcompleteddate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input,obj.AuditCompletedDate.Value.AddDays(1)));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
            // param.Add(_baseRepository.PrepareCommand("@p_auditoffice", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditOfficeName));
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditschedule", param);
@@ -494,8 +496,54 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             param.Add(_baseRepository.PrepareCommand("@p_isapprove", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isapprove));
-            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditorregistrationcrud", param);
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditorregistrationcrud", param);            
+            if (obj.isapprove == "yes")
+            {
+                int issent = SendEmailNotification(obj, 1);
+            }
             return resultList;
+        }
+
+        private int SendEmailNotification(AuditAuthorization obj, int StatusId)
+        {
+            int isSent = 0;
+
+            var ToEmailIds = "";
+            var EmailSubject = "";
+            var EmailContent = "";
+
+            if (!string.IsNullOrEmpty(obj.emailid))
+                ToEmailIds = obj.emailid;
+            else
+                ToEmailIds = "prachi2@amnex.com";
+
+            EmailContent = "<HTML><BODY>Dear " + obj.auditorusername
+                + ",</b>";
+            if (StatusId == 1)
+            {
+                //When Admin Approve Auditor
+                EmailSubject = "Auditor Approved Sucessfully";
+                //"CBO Autocode" Application Rejected from "Level Name" level "Desk name" by "Respective Designated officer" with Below  Details
+                EmailContent = EmailContent + "<p>Auditor Approved Successfully with below Details</ p>";
+                EmailContent = EmailContent + "<p><b>Auditor Details :</b></p>";
+                EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + "><tr><th>Sr.No</th><th>Auditor Email </th><th>Auditor Password</th></tr>" +
+                                              "<tr><td>" + 1 + "</td><td>" + obj.emailid + "</td><td>" + obj.password + "</td>" + "</tr></table>";
+            }
+
+            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+            return isSent;
         }
         public Result<string> GetComplianceCertificateData(ComplianceCertificate obj)
         {

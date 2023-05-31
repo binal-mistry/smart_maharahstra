@@ -773,7 +773,7 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditParaUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/AuditParaUpload");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
                 var filePath = Path.Combine(pathToSave, file);
                 if (!System.IO.File.Exists(filePath))
@@ -823,7 +823,7 @@ namespace FinanceModule.Controllers
                 var formCollection = Request.Form;
                 AuditPara auditpara = JsonConvert.DeserializeObject<AuditPara>(formCollection["attachment"]);
                 var file = formCollection.Files.First();
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditParaUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/AuditParaUpload");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 #region Get File Size
@@ -1209,7 +1209,7 @@ namespace FinanceModule.Controllers
                 {
                     file = formCollection.Files.First();
                 }
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ComplianceUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file != null && file.Length > 0)
@@ -1281,7 +1281,7 @@ namespace FinanceModule.Controllers
                 {
                     file = formCollection.Files.First();
                 }
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ComplianceUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file != null && file.Length > 0)
@@ -1345,7 +1345,7 @@ namespace FinanceModule.Controllers
         [Route("DownloadComplianceFile")]
         public async Task<IActionResult> DownloadComplianceFile([FromQuery] string file)
         {
-            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceUpload");
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ComplianceUpload");
             var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
             var filePath = Path.Combine(OriginalDirectory, file);
             if (!System.IO.File.Exists(filePath))
@@ -1373,7 +1373,7 @@ namespace FinanceModule.Controllers
                 {
                     file = formCollection.Files.First();
                 }
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file != null && file.Length > 0)
@@ -1446,7 +1446,7 @@ namespace FinanceModule.Controllers
                 {
                     file = formCollection.Files.First();
                 }
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file != null && file.Length > 0)
@@ -1508,7 +1508,7 @@ namespace FinanceModule.Controllers
         [Route("DownloadClarificationFile")]
         public async Task<IActionResult> DownloadClarificationFile([FromQuery] string file)
         {
-            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
             var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
             var filePath = Path.Combine(OriginalDirectory, file);
             if (!System.IO.File.Exists(filePath))
@@ -1538,7 +1538,7 @@ namespace FinanceModule.Controllers
                     {
                         file = formCollection.Files.First();
                     }
-                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
                     var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                     if (file != null && file.Length > 0)
@@ -1594,7 +1594,7 @@ namespace FinanceModule.Controllers
                     {
                         file = formCollection.Files.First();
                     }
-                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
                     var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                     if (file != null && file.Length > 0)
@@ -1650,7 +1650,7 @@ namespace FinanceModule.Controllers
                     {
                         file = formCollection.Files.First();
                     }
-                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ClarificationUpload");
+                    var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ClarificationUpload");
                     var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                     if (file != null && file.Length > 0)
@@ -1889,7 +1889,7 @@ namespace FinanceModule.Controllers
                 var formCollection = await Request.ReadFormAsync();
                 ComplianceCertificate obj = JsonConvert.DeserializeObject<ComplianceCertificate>(formCollection["attachment"]);
                 var file = formCollection.Files.First();
-                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceCertificate");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ComplianceCertificate");
                 var originalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
 
                 if (file.Length > 0)
@@ -2013,7 +2013,7 @@ namespace FinanceModule.Controllers
         [Route("DownloadComplianceCertificate")]
         public async Task<IActionResult> DownloadComplianceCertificate([FromQuery] string file)
         {
-            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "ComplianceCertificate");
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "AuditAttachments/ComplianceCertificate");
             var OriginalDirectory = Path.Combine(Directory.GetCurrentDirectory(), folderName);
             var filePath = Path.Combine(OriginalDirectory, file);
             if (!System.IO.File.Exists(filePath))
