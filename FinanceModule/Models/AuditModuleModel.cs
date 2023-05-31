@@ -191,6 +191,8 @@ namespace FinanceModule.Models
         public string emailid { get; set; }
         public string mobilenumber { get; set; }         
         public string isapprove { get; set; }
+        public string auditorusername { get; set; }
+        public string password { get; set; }
     }
 
     public class ComplianceCertificate

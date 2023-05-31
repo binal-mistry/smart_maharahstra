@@ -6,7 +6,33 @@
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
   </PropertyGroup>
 
-  
+  <ItemGroup>
+    <Compile Remove="wwwroot\AuditAttachment\ClarificationUpload\**" />
+    <Compile Remove="wwwroot\AuditAttachment\ComplianceCertificate\**" />
+    <Compile Remove="wwwroot\AuditAttachment\ComplianceUpload\**" />
+    <Compile Remove="wwwroot\ClarificationUpload\**" />
+    <Compile Remove="wwwroot\ComplianceCertificate\**" />
+    <Compile Remove="wwwroot\ComplianceUpload\**" />
+    <Content Remove="wwwroot\AuditAttachment\ClarificationUpload\**" />
+    <Content Remove="wwwroot\AuditAttachment\ComplianceCertificate\**" />
+    <Content Remove="wwwroot\AuditAttachment\ComplianceUpload\**" />
+    <Content Remove="wwwroot\ClarificationUpload\**" />
+    <Content Remove="wwwroot\ComplianceCertificate\**" />
+    <Content Remove="wwwroot\ComplianceUpload\**" />
+    <EmbeddedResource Remove="wwwroot\AuditAttachment\ClarificationUpload\**" />
+    <EmbeddedResource Remove="wwwroot\AuditAttachment\ComplianceCertificate\**" />
+    <EmbeddedResource Remove="wwwroot\AuditAttachment\ComplianceUpload\**" />
+    <EmbeddedResource Remove="wwwroot\ClarificationUpload\**" />
+    <EmbeddedResource Remove="wwwroot\ComplianceCertificate\**" />
+    <EmbeddedResource Remove="wwwroot\ComplianceUpload\**" />
+    <None Remove="wwwroot\AuditAttachment\ClarificationUpload\**" />
+    <None Remove="wwwroot\AuditAttachment\ComplianceCertificate\**" />
+    <None Remove="wwwroot\AuditAttachment\ComplianceUpload\**" />
+    <None Remove="wwwroot\ClarificationUpload\**" />
+    <None Remove="wwwroot\ComplianceCertificate\**" />
+    <None Remove="wwwroot\ComplianceUpload\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="ExcelDataReader" Version="3.6.0" />
     <PackageReference Include="ExcelDataReader.DataSet" Version="3.6.0" />
@@ -24,7 +50,10 @@
   </ItemGroup>
 
   <ItemGroup>
-	<Folder Include="wwwroot\" />
+    <Folder Include="wwwroot\AuditAttachment\ClarificationUpload\" />
+    <Folder Include="wwwroot\AuditAttachment\ComplianceCertificate\" />
+    <Folder Include="wwwroot\AuditAttachment\ComplianceUpload\" />
+    <Folder Include="wwwroot\AuditAttachment\AuditParaUpload\" />
   </ItemGroup>
 
 
