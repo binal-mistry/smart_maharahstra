@@ -925,7 +925,17 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0]));
                                         }
 
-                                        param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
+                                        {
+                                            cntr += 1;
+                                            errors.Add("Enter Valid Bill Date");
+                                            concat = string.Join(",", errors);
+                                            //param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        }
+                                        else
+                                        {
+                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        }
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
                                         {
@@ -1009,6 +1019,13 @@ namespace FinanceModule.Controllers
                                             cntr += 1;
                                             errors.Add("Para Amount is Mendatory");
                                             concat = string.Join(",", errors);
+                                        }
+                                        else if (dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
+                                        {
+                                            cntr += 1;
+                                            errors.Add("Enter Valid Para Amount");
+                                            concat = string.Join(",", errors);
+                                            //param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
                                         }
                                         else
                                         {
