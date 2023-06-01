@@ -22,7 +22,6 @@ namespace CBOModule.Areas.CBO.Models
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
         public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
-        public string cbouserid { get; set; }
         public string loginuserid { get; set; }
     }
     public class MarketLinkageMapDetail
