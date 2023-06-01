@@ -11,10 +11,11 @@ namespace CBOModule.Areas.CBO.Models
         public string description { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
+        public string cbouserid { get; set; }
+
         public int? yearid { get; set; }
         public string userid { get; set; }
         public string date { get; set; }
-        public string cbouserid { get; set; }
         public List<MarketLinkageMapDetail> MarketLinkageMapDetail { get; set; }
         public List<FinanceDetail> FinanceDetail { get; set; }
         public List<FarmerReachDetail> FarmerReachDetails { get; set; }

@@ -1,0 +1,47 @@
+﻿using CBOModule.Areas.CBO.Models;
+using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Interface
+{
+    public interface IMnEForms
+    {
+        Result<string> GetAllDropdownData_MnE(DropdownModel obj);
+
+        Result<string> GetCapabilityAssessmentDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCapabilityAssessmentDetails(CapabilityAssessmentModel obj);
+        Result<DataTable> DeleteCapabilityAssessmentDetails(CapabilityAssessmentModel obj);
+        
+        Result<string> GetCapabilityAssessmentVanaRametiDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCapabilityAssessmentVanRameDetails(CapabilityAssessmentModel obj);
+        Result<DataTable> DeleteCapabilityAssessmentVanRameDetails(CapabilityAssessmentModel obj);
+
+        Result<string> GetActivitySchAssessmentDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateActivitySchAssessmentDetails(ActivitiesSchAssessment obj);
+        Result<DataTable> DeleteActivitySchAssessmentDetails(ActivitiesSchAssessment obj);
+
+        Result<string> GetFieldHorticultureCropsDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateFieldHorticultureCropsDetails(FieldHorticultureCropsModel obj);
+        Result<DataTable> DeleteFieldHorticultureCropsDetails(FieldHorticultureCropsModel obj);
+
+        Result<string> GetMarketLedCropDemosTrainingsDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateMarketLedCropDemosTrainingsDetails(MarketLedCropDemosTrainingsModel obj);
+        Result<DataTable> DeleteMarketLedCropDemosTrainingsDetails(MarketLedCropDemosTrainingsModel obj);
+
+        Result<string> GetBeneficiariesReachedPriceDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateBeneficiariesReachedPriceDetails(BeneficiariesReachedPriceModel obj);
+        Result<DataTable> DeleteBeneficiariesReachedPriceDetails(BeneficiariesReachedPriceModel obj);
+
+        Result<string> GetRiskMitigationAdvisoriesForGovDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateRiskMitigationAdvisoriesForGovDetails(RiskMitigationAdvisoriesForGovModel obj);
+        Result<DataTable> DeleteRiskMitigationAdvisoriesForGovDetails(RiskMitigationAdvisoriesForGovModel obj);
+        
+        Result<string> GetStudyRptConstraintsDevelopmentStrategyDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStudyRptConstraintsDevelopmentStrategyDetails(StudyRptConstraintsDevelopmentStrategyModel obj);
+        Result<DataTable> DeleteStudyRptConstraintsDevelopmentStrategyDetails(StudyRptConstraintsDevelopmentStrategyModel obj);
+    }
+}
