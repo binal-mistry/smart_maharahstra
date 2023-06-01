@@ -12,10 +12,11 @@ namespace CBOModule.Areas.CBO.Interface
     {
         Result<string> GetAllDropdownData_MnE(DropdownModel obj);
 
+        #region DoA Forms
         Result<string> GetCapabilityAssessmentDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateCapabilityAssessmentDetails(CapabilityAssessmentModel obj);
         Result<DataTable> DeleteCapabilityAssessmentDetails(CapabilityAssessmentModel obj);
-        
+
         Result<string> GetCapabilityAssessmentVanaRametiDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateCapabilityAssessmentVanRameDetails(CapabilityAssessmentModel obj);
         Result<DataTable> DeleteCapabilityAssessmentVanRameDetails(CapabilityAssessmentModel obj);
@@ -39,9 +40,21 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetRiskMitigationAdvisoriesForGovDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateRiskMitigationAdvisoriesForGovDetails(RiskMitigationAdvisoriesForGovModel obj);
         Result<DataTable> DeleteRiskMitigationAdvisoriesForGovDetails(RiskMitigationAdvisoriesForGovModel obj);
-        
+
         Result<string> GetStudyRptConstraintsDevelopmentStrategyDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateStudyRptConstraintsDevelopmentStrategyDetails(StudyRptConstraintsDevelopmentStrategyModel obj);
         Result<DataTable> DeleteStudyRptConstraintsDevelopmentStrategyDetails(StudyRptConstraintsDevelopmentStrategyModel obj);
+        #endregion
+
+        #region DoM Forms
+        Result<string> GetCapabilityAssessmentDetails_DoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCapabilityAssessmentDetails_DoM(CapabilityAssessmentModel obj);
+        Result<DataTable> DeleteCapabilityAssessmentDetails_DoM(CapabilityAssessmentModel obj);
+
+        Result<string> GetActivitySchAssessmentDetails_DoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
+        Result<DataTable> DeleteActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
+        #endregion
+
     }
 }

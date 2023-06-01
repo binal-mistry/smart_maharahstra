@@ -36,6 +36,9 @@ namespace CBOModule.Areas.CBO.Models
         public string DateSubmissionOfDoA { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+
+        public string CapaAsDoMPrepared { get; set; }
+        public string CapaAsDoMShared { get; set; }
     }
 
     public class ActivitiesSchAssessment
