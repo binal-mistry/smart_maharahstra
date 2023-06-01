@@ -3535,6 +3535,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        
+        [HttpPost, Route("GetMarketLinkageCMAReport")]
+        public IActionResult GetMarketLinkageCMAReport(PostImplementationReport obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageCMAReport(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 
 }
