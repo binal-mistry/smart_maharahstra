@@ -104,7 +104,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Capacity { get; set; }
         public decimal? Rate { get; set; }
         public decimal? Unit { get; set; }
-        public int? TotalUnit { get; set; }
+        public decimal? TotalUnit { get; set; }
         public decimal? TotalAmount { get; set; }
         public string attachmentdetails { get; set; }
         public int? approval { get; set; }
@@ -195,5 +195,54 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string UserId { get; set; }
         public string CBONumber { get; set; }
+    }
+    public class FPPSectionThreePhase1Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public string ProposedSubProjectName { get; set; }
+        public string DecidedPriceofCommodity { get; set; }
+        public int? proposedsubjecttypeid { get; set; }
+        public int? fincancialyearid { get; set; }
+        public List<ProposedobjectiveModel> ProposedobjectiveModel { get; set; }
+    }
+    public class FPPSectionThreePhase2Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public InfrastructureDetails InfrastructureDetails { get; set; }
+    }
+    public class FPPSectionThreePhase3Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
+        public int? fincancialyearid { get; set; }
+    }
+    public class FPPSectionThreePhase4Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public BuyersDetails BuyersDetails { get; set; }
+    }
+    public class FPPSectionThreePhase5Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public string DecidedPriceofCommodity { get; set; }
+        public int? proposedsubjecttypeid { get; set; }
+        public List<QualityofAgriProduceModel> QualityofAgriProduceModel { get; set; }
+    }
+    public class FPPSectionThreePhase6Save
+    {
+        //public int Id { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
     }
 }

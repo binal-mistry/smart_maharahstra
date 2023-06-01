@@ -2122,37 +2122,52 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         //Code is working, commented because telerik license package is not available
-        //[HttpPost, Route("Upload")]
-        //public ActionResult Upload(IFormFile file, string cbonumber)
-        //{
-        //    string path = "";
-        //    string filename = "";
-        //foreach (var file in data.Files)
-        //{
-        //if (file.Length > 0)
-        //{
-        //    using (var ms = new MemoryStream())
-        //    {
-        //        file.CopyTo(ms);
-        //        var fileBytes = ms.ToArray();
+        [HttpPost, Route("Upload")]
+        public ActionResult Upload(IFormFile file, string cbonumber)
+        {
+            string path = "";
+            string filename = "";
+            //foreach (var file in data.Files)
+            //{
+            if (file.Length > 0)
+            {
+                using (var ms = new MemoryStream())
+                {
+                    file.CopyTo(ms);
+                    var fileBytes = ms.ToArray();
+                    var filetype = "";
 
-        //        string fileExtension = Path.GetExtension(file.FileName);
-        //        string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                    string fileExtension = Path.GetExtension(file.FileName);
+                    string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
-        //        var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-        //        var FullFileName = fileName + fileExtension;
+                    var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                    var FullFileName = fileName + fileExtension;
 
-        //        path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
-        //        filename = FullFileName;
+                    path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                    filename = FullFileName;
 
-        //        BusinessCalculatorFile obj = new BusinessCalculatorFile();
-        //        obj.cbonumber = cbonumber;
-        //        obj.attachedfilename = filename;
-        //        var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+                    if (fileExtension.ToLower() == ".pdf")
+                    {
+                        filetype = "pdf";
+                    }
+                    else
+                    {
+                        filetype = "excel";
+                    }
 
-        //    }
-        //}
-        ////}
+                    BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                    obj.cbonumber = cbonumber;
+                    obj.attachedfilename = filename;
+                    obj.filetype = filetype;
+                    var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+                }
+            }
+            //}
+
+            //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
+            //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
+            return Ok(JsonConvert.SerializeObject(filename));
+        }
 
         //var workbook = Workbook.Load(file.OpenReadStream(), Path.GetExtension(file.FileName));
         //return Content(workbook.ToJson(), Telerik.Web.Spreadsheet.MimeTypes.JSON);
@@ -2601,11 +2616,13 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCBORegisteredUserFormDetail")]
         public IActionResult GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBORegisteredUserFormDetail(obj);
+                var resultList = _ICBOAPIList.GetCBORegisteredUserFormDetail(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2621,11 +2638,13 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCBOPendingDocumentReportDetail")]
         public IActionResult GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBOPendingDocumentReportDetail(obj);
+                var resultList = _ICBOAPIList.GetCBOPendingDocumentReportDetail(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2666,7 +2685,8 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var folderName = Path.Combine(@"wwwroot\CBOAttachments");
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                //var folderName = Path.Combine(@"CBOAttachments");
                 var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
                 var filePath = Path.Combine(pathToSave, file);
                 if (!System.IO.File.Exists(filePath))
@@ -2885,11 +2905,13 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCBODeskDesignationPendingReportDetail")]
         public IActionResult GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBODeskDesignationPendingReportDetail(obj);
+                var resultList = _ICBOAPIList.GetCBODeskDesignationPendingReportDetail(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2971,47 +2993,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpGet, Route("GetMonthData")]
-        public IActionResult GetMonthData()
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.GetMonthData();
-
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "Approve CBO Form");
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-        [HttpGet, Route("GetYearData")]
-        public IActionResult GetYearData()
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _ICBOAPIList.GetYearData();
-
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "Approve CBO Form");
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-
         [HttpPost, Route("GetcboRegistrationDetails")]        
         public IActionResult GetcboRegistrationDetails(string userid)
         {
@@ -3039,6 +3020,521 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpGet, Route("GetMarketLinkageType")]
+        public IActionResult GetMarketLinkageType()
+        {
+
+            //var jString = JsonConvert.SerializeObject();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageType();
+
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "Approve CBO Form");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase1Details")]
+        public IActionResult InsertFPPSectionThreePhase1Details(FPPSectionThreePhase1Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase1Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Proposed sub-project details saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Proposed sub-project details updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Proposed sub-project details updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Proposed sub-project details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Proposed sub-project details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase2Details")]
+        public IActionResult InsertFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase2Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details of existing infrastructure saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of existing infrastructure updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Details of existing infrastructure updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Details of existing infrastructure";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Details of existing infrastructure";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase3Details")]
+        public IActionResult InsertFPPSectionThreePhase3Details(FPPSectionThreePhase3Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase3Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Agri./Horti.Produce aggregation plan saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Agri./Horti.Produce aggregation plan updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Agri./Horti.Produce aggregation plan updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Agri./Horti.Produce aggregation plan";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Agri./Horti.Produce aggregation plan";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase4Details")]
+        public IActionResult InsertFPPSectionThreePhase4Details(FPPSectionThreePhase4Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase4Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details of buyers saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of buyers updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Details of buyers updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Details of buyers";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Details of buyers";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase5Details")]
+        public IActionResult InsertFPPSectionThreePhase5Details(FPPSectionThreePhase5Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase5Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Quality parameters saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Quality parameters updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Quality parameters updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Quality parameters";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Quality parameters";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("InsertFPPSectionThreePhase6Details")]
+        public IActionResult InsertFPPSectionThreePhase6Details(FPPSectionThreePhase6Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertFPPSectionThreePhase6Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Components of sub-project saved successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Components of sub-project updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Components of sub-project updated successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Components of sub-project";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Components of sub-project";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCSATechnologyDetail")]
+        public IActionResult GetCSATechnologyDetail(CSATechnologyDetail obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCSATechnologyDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("SaveCSATechnologyDetail")]
+        public IActionResult SaveCSATechnologyDetail(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveCSATechnologyDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetCSATechnologyName")]
+        public IActionResult GetCSATechnologyName(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCSATechnologyName(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("UploadPDFFile")]
+        public IActionResult UploadPDFFile(IFormCollection data, string cbonumber)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string path = "";
+            string filename = "";
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+                            var filetype = "";
+
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+
+                            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            filename = FullFileName;
+
+                            if (fileExtension.ToLower() == ".pdf")
+                            {
+                                filetype = "pdf";
+                            }
+                            else
+                            {
+                                filetype = "excel";
+                            }
+
+                            BusinessCalculatorFile obj = new BusinessCalculatorFile();
+                            obj.cbonumber = cbonumber;
+                            obj.attachedfilename = filename;
+                            obj.filetype = filetype;
+                            var resultList = _ICBOAPIList.InsertBusinessCalculatorCBOFile(obj);
+
+                        }
+                    }
+                }
+                return Ok(JsonConvert.SerializeObject(filename));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCBOBusinessCalculatorPDFFile")]
+        public IActionResult GetCBOBusinessCalculatorPDFFile(string cbonumber, string filetype)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                //filetype = "pdf";
+                var resultList = _ICBOAPIList.GetCBOBusinessCalculatorFile(cbonumber, filetype);
+                //var result = JsonConvert.SerializeObject(resultList);
+                ////var resultdata = result[0];
+                //dynamic data = JObject.Parse(result);
+                ////var userObj = data.Data;
+                ////var userObj = JObject.Parse(result);
+                //var attachedfile = Convert.ToString(data["Data"][0]["attachedfilename"]);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetGHGgoatRearingdetails")]
+        public IActionResult GetGHGgoatRearingdetails(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetGHGgoatRearingdetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpGet, Route("GetGHGgoatRearingdetailsDropdown")]
+        public IActionResult GetYearDetails()
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetGHGgoatRearingdetailsDropdown();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("saveGHGgoatRearingdetails")]
+        public IActionResult saveGHGgoatRearingdetails(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.saveGHGgoatRearingdetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetCSATechnologyReport")]
+        public IActionResult GetCSATechnologyReport(CSATechnologyDetail obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCSATechnologyReport(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetRenewableEnergySourceInfrastReport")]
+        public IActionResult GetRenewableEnergySourceInfrastReport(PostImplementationReport obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetRenewableEnergySourceInfrastReport(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 
 }

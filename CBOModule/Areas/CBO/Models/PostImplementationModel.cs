@@ -11,6 +11,9 @@ namespace CBOModule.Areas.CBO.Models
         public string description { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
+        public string cbouserid { get; set; }
+
+        public int? yearid { get; set; }
         public string userid { get; set; }
         public string date { get; set; }
         public List<MarketLinkageMapDetail> MarketLinkageMapDetail { get; set; }
@@ -18,6 +21,9 @@ namespace CBOModule.Areas.CBO.Models
         public List<FarmerReachDetail> FarmerReachDetails { get; set; }
         public List<MarketLinkageCMADetail> MarketLinkageCMADetail { get; set; }
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
+        public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
+        public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
+        public string loginuserid { get; set; }
     }
     public class MarketLinkageMapDetail
     {
@@ -88,5 +94,37 @@ namespace CBOModule.Areas.CBO.Models
         public string monthremark { get; set; }
         public int empgenerationdetailid { get; set; }
         public int categorydetailid { get; set; }
+    }
+
+    public class CSATechnologyDetail
+    {
+        public int csatechnologymasterid { get; set; }
+        public string csatechnologyresponse { get; set; }
+        public int csatechnologydetailid { get; set; }
+        public string date { get; set; }
+        public int month { get; set; }
+        public int year { get; set; }
+        public string userid { get; set; }
+    }
+    public class MarketinkageType
+    {
+        public string Text { get; set; }
+        public int Value { get; set; }
+    }
+    public class GHGGoatRearingDetails
+    {
+        public int ghggoatrearingmasterid { get; set; }
+        public int? month { get; set; }
+        public string year { get; set; }
+        public int? yearid { get; set; }
+        public string response { get; set; }
+        public int ghggoatrearingdetailsid { get; set; }
+        public string date { get; set; }
+    }
+    public class PostImplementationReport
+    {
+        public string month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
     }
 }

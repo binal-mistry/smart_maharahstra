@@ -131,7 +131,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
         Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
-        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber);
+        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber,string filetype);
 
         #region Desk wise section detail
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
@@ -159,8 +159,8 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOCode(CBOAPIModel obj);
         #region report
-        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj);
-        Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj);
+        Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
+        Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetFinancialYearList();
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
@@ -177,14 +177,30 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPropsalCBORegisteredUserDetail(PostImplementationModel obj, string authToken);
 
         #region CBO Report
-        Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj);
+        Result<string> GetCBODeskDesignationPendingReportDetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetEquipmentList();
         Result<DataTable> GetUnitList();
         Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
+
+        Result<string> GetCSATechnologyDetail(CSATechnologyDetail obj);
+        Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
+        Result<string> GetCSATechnologyName(PostImplementationModel obj); 
         Result<string> GetMonthData();
         Result<string> GetYearData();
 
         Result<string> GetcboRegistrationDetails(string userid);
+        string GetMarketLinkageType();
+        Result<DataTable> InsertFPPSectionThreePhase1Details(FPPSectionThreePhase1Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase3Details(FPPSectionThreePhase3Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase4Details(FPPSectionThreePhase4Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase5Details(FPPSectionThreePhase5Save obj);
+        Result<DataTable> InsertFPPSectionThreePhase6Details(FPPSectionThreePhase6Save obj);
+        Result<string> GetGHGgoatRearingdetails(PostImplementationModel obj);
+        Result<string> GetGHGgoatRearingdetailsDropdown();
+        Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
+        Result<string> GetCSATechnologyReport(CSATechnologyDetail obj);
+        Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj); 
     }
 }
