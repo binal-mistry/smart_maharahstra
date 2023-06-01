@@ -17,5 +17,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetBeneficiariesReachedPriceReportData(MnEReportModel obj);
         Result<string> GetRiskMitigationAdvisoriesForGovReportData(MnEReportModel obj);
         Result<string> GetStudyRptConstraintsDevelopmentStrategyReportData(MnEReportModel obj);
+
+        Result<string> GetCapabilityAssessmentReport_DoM(MnEReportModel obj);
+        Result<string> GetActivityScheduledAssessmentReport_DoM(MnEReportModel obj);
     }
 }
