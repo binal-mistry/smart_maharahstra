@@ -4082,10 +4082,10 @@ namespace CBOModule.Areas.CBO.Service
             var param1 = new List<NpgsqlParameter>();
             param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            if (obj.month != null)
-                param1.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.month));
-            if (obj.year != null)
-                param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            if (obj.month != 0)
+                param1.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            if (obj.year != 0)
+                param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
             param1.Add(_baseRepository.PrepareCommand("@p_userids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userIds));
             var resultList = _resultListDI.SelectResult("cbo.fngetmarketlinkagecmareportdata", param1);
 
@@ -4130,10 +4130,10 @@ namespace CBOModule.Areas.CBO.Service
             var param1 = new List<NpgsqlParameter>();
             param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            if (obj.month != null)
-                param1.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.month));
-            if (obj.year != null)
-                param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            if (obj.month != 0)
+                param1.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            if (obj.year != 0)
+                param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
             param1.Add(_baseRepository.PrepareCommand("@p_userids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userIds));
             var resultList = _resultListDI.SelectResult("cbo.fngetmarketlinkageppmapreportdata", param1);
 
