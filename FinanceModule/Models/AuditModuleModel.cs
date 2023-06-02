@@ -81,7 +81,7 @@ namespace FinanceModule.Models
         public int AccountingCenterId { get; set; }       
         public string filename { get; set; }
         public string filegroup { get; set; }
-      //  public int randomtempno { get; set; }
+        public int randomtempno { get; set; }
         public string BillNo { get; set; }
         public int ParaNo { get; set; }
         public string AuditRefNo { get; set; }
