@@ -199,7 +199,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertFPPSectionThreePhase6Details(FPPSectionThreePhase6Save obj);
         Result<string> GetGHGgoatRearingdetails(PostImplementationModel obj);
         Result<string> GetGHGgoatRearingdetailsDropdown();
-        Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
+        Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj); 
+        Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj,string authToken); 
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
         Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);

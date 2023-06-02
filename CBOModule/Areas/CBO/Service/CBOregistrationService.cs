@@ -517,6 +517,99 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fnghgemissionsofAgriculturevaluechaincrud", param);
             return resultList;
         }
+
+        public Result<string> GetGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.yearid));
+            param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.monthid));
+
+
+            var resultList = _resultListDI.SelectResult("cbo.fnghgemissionsofAgriculturevaluechaincrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> CreateUpdateGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj)
+        {
+            var resultList = new Result<DataTable>();
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.yearid));
+            param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.monthid));
+            param.Add(_baseRepository.PrepareCommand("@p_nameofpiu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.nameofpiu));
+            param.Add(_baseRepository.PrepareCommand("@p_approvedsubjectid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.approvedsubjectid));
+            param.Add(_baseRepository.PrepareCommand("@p_nameofcbo", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofcbo));
+            param.Add(_baseRepository.PrepareCommand("@p_typeofcbo", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofcbo));
+
+            param.Add(_baseRepository.PrepareCommand("@p_targetcropmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.targetcrop));
+            param.Add(_baseRepository.PrepareCommand("@p_methodadoptedmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.methodadopted));
+            param.Add(_baseRepository.PrepareCommand("@p_areaunderproduction", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.areaunderproduction));
+            param.Add(_baseRepository.PrepareCommand("@p_tillagepracticesadoptedmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tillagepracticesadopted));
+            param.Add(_baseRepository.PrepareCommand("@p_averagequantityproduced", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.averagequantityproduced));
+            param.Add(_baseRepository.PrepareCommand("@p_irrigationtypemasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.irrigationtype));
+            param.Add(_baseRepository.PrepareCommand("@p_sourceirrrigationmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.sourceirrrigation));
+            param.Add(_baseRepository.PrepareCommand("@p_averagewaterrequirement", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.averagewaterrequirement));
+            param.Add(_baseRepository.PrepareCommand("@p_methodplantprotectionmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.methodplantprotection));
+            param.Add(_baseRepository.PrepareCommand("@p_typeofmeasureadoptedmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofmeasureadopted));
+            param.Add(_baseRepository.PrepareCommand("@p_nameoftheinput", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameoftheinputmethod));
+            param.Add(_baseRepository.PrepareCommand("@p_nameofthetargetpest", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofthetargetpest));
+            param.Add(_baseRepository.PrepareCommand("@p_frequencyofattack", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.frequencyofattack));
+            param.Add(_baseRepository.PrepareCommand("@p_chemicalmethodmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chemicalmethod));
+            param.Add(_baseRepository.PrepareCommand("@p_quantityapplied", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityapplied));////
+            param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
+            param.Add(_baseRepository.PrepareCommand("@p_mrl", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.mrl));
+            param.Add(_baseRepository.PrepareCommand("@p_typeoffertilizermasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fertilizerType));
+            param.Add(_baseRepository.PrepareCommand("@p_nameoffertilizer", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofthefertilizer));
+            param.Add(_baseRepository.PrepareCommand("@p_quantityapplied1", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityapplied1));////
+            param.Add(_baseRepository.PrepareCommand("@p_price1", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price1));/////
+
+            param.Add(_baseRepository.PrepareCommand("@p_whethersoilhealthcardissued", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.soilhealthcard));
+            param.Add(_baseRepository.PrepareCommand("@p_whetherfertigationdoneaspersoilhealthcard", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fertigationdoneasperSoilHealthCard));
+
+            param.Add(_baseRepository.PrepareCommand("@p_agricultureequipmentname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agricultureEquipment));
+            param.Add(_baseRepository.PrepareCommand("@p_energyequipmentmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.energyequipment));
+
+            param.Add(_baseRepository.PrepareCommand("@p_quantityofenergysourceused", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityofenergy));
+
+            param.Add(_baseRepository.PrepareCommand("@p_typeofwastegeneratedmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofWasteGenerated));///////
+            param.Add(_baseRepository.PrepareCommand("@p_quantityproduced", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityproduced));
+            param.Add(_baseRepository.PrepareCommand("@p_reusedonfield", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reusedonfield));
+            param.Add(_baseRepository.PrepareCommand("@p_purposereuse", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.purposereuse));
+            param.Add(_baseRepository.PrepareCommand("@p_disposalmethod", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.disposalmethod));
+            param.Add(_baseRepository.PrepareCommand("@p_postharvestactivity", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.postHarvestActivity));
+            param.Add(_baseRepository.PrepareCommand("@p_dieselpetrolconsumed", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.dieselpetrolconsumed));
+            param.Add(_baseRepository.PrepareCommand("@p_electricityconsumed", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.electricityconsumed));
+            param.Add(_baseRepository.PrepareCommand("@p_sourceofelectricity", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.sourceofElectricity));
+            param.Add(_baseRepository.PrepareCommand("@p_purposetransportation", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.purposetransportation));
+            param.Add(_baseRepository.PrepareCommand("@p_modeoftransportation", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.modeofTransportation));
+            param.Add(_baseRepository.PrepareCommand("@p_averagedistancetravelled", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.averagedistancetravelled));
+
+            param.Add(_baseRepository.PrepareCommand("@p_typeoffuel", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofFuel));
+            param.Add(_baseRepository.PrepareCommand("@p_quantityoffuelused", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityoffuelused));
+            param.Add(_baseRepository.PrepareCommand("@p_averagepriceofthefuel", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.averagepriceofthefuel));
+            param.Add(_baseRepository.PrepareCommand("@p_processingactivity", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.processingActivity));
+            param.Add(_baseRepository.PrepareCommand("@p_storageinformation", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.storageinformation));
+            param.Add(_baseRepository.PrepareCommand("@p_nameofthemachinery", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofthemachinery));
+            param.Add(_baseRepository.PrepareCommand("@p_electricityconsumed1", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.electricityconsumed1));
+            param.Add(_baseRepository.PrepareCommand("@p_waterusedforprocessing", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.waterUsedforProcessing));
+            param.Add(_baseRepository.PrepareCommand("@p_sourceofelectricityprocessactivity", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.sourceofElectricityprocessactivity));
+
+            param.Add(_baseRepository.PrepareCommand("@p_quantityofwasteproduced", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityofwasteproduced));
+            param.Add(_baseRepository.PrepareCommand("@p_quantityofwastewaterproducedinprocessingactivities", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityofwastewaterproducedinprocessingactivities));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.createdon)));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.modifiedon)));
+            resultList = _resultListDI.InsertUpdateResult("cbo.fnghgemissionsofAgriculturevaluechaincrud", param);
+            return resultList;
+        }
         #endregion
     }
 }

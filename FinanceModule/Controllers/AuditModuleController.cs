@@ -1,6 +1,7 @@
 ﻿using ExcelDataReader;
 using FinanceModule.Interface;
 using FinanceModule.Models;
+using MasterMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -33,6 +34,7 @@ namespace FinanceModule.Controllers
         //Created by DeepPatel on 15-03-2023
         private readonly INpgRepository _baseRepository;
         private readonly IAuditModule _IAuditModule;
+        private readonly IBaseRepository baseRepository = new BaseRepository();
         ICustomLogger _customLogger;
         private IHostingEnvironment _hostingEnvironment;
         private readonly IResultListDI _resultListDI;
@@ -743,6 +745,31 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpGet, Route("GetAuditorType")]
+        public IActionResult GetAuditorType(string userid)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+
+                param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userid));
+                var resultList = ResultList.SelectResult("masterms.fnauditschedule", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
 
         #region Audit Para
@@ -890,7 +917,7 @@ namespace FinanceModule.Controllers
                                         param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                                         param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                                         param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, auditpara.AccountingCenterId));
-                                       // param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
+                                        param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
                                         param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                                         param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
 
@@ -908,6 +935,7 @@ namespace FinanceModule.Controllers
                                         {
                                             cntr += 1;
                                             errors.Add("Enter Valid Audit Reference No");
+                                            concat = string.Join(",", errors);
                                         }
                                         else
                                         {
@@ -925,7 +953,17 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0]));
                                         }
 
-                                        param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
+                                        {
+                                            cntr += 1;
+                                            errors.Add("Enter Valid Bill Date");
+                                            concat = string.Join(",", errors);
+                                            //param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        }
+                                        else
+                                        {
+                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                        }
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
                                         {
@@ -1009,6 +1047,13 @@ namespace FinanceModule.Controllers
                                             cntr += 1;
                                             errors.Add("Para Amount is Mendatory");
                                             concat = string.Join(",", errors);
+                                        }
+                                        else if (dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
+                                        {
+                                            cntr += 1;
+                                            errors.Add("Enter Valid Para Amount");
+                                            concat = string.Join(",", errors);
+                                            //param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
                                         }
                                         else
                                         {
@@ -1311,7 +1356,7 @@ namespace FinanceModule.Controllers
                     //return Ok(JsonConvert.SerializeObject(resultList));
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Compliance Added successfully";
+                        resultList.Message = "Compliance Updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
