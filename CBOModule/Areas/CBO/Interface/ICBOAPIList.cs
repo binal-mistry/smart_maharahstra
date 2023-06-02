@@ -200,7 +200,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetGHGgoatRearingdetails(PostImplementationModel obj);
         Result<string> GetGHGgoatRearingdetailsDropdown();
         Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
-        Result<string> GetCSATechnologyReport(CSATechnologyDetail obj);
-        Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj); 
+        Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
+        Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
+        Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);
+        Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
+        Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
     }
 }
