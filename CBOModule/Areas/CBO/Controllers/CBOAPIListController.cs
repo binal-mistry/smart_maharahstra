@@ -3544,7 +3544,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetMarketLinkageCMAReport(obj);
+                var resultList = _ICBOAPIList.GetMarketLinkageCMAReport(obj,authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
