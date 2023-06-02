@@ -23,7 +23,8 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddSingleton<ICustomLogger, ELKLogger>();
 
             //For accessing Keycloak IDM APIs
-            services.AddScoped<IClientConfigurationService, ClientConfigurationService>();            
+            services.AddScoped<ILoginUserService, LoginUserService>();
+            services.AddScoped<IClientConfigurationService, ClientConfigurationService>();
             services.AddSingleton<INpgRepository, MasterNgpRepository>(); // 2 Element for Master DB
 
             services.AddSingleton<IResultListDI, ResultListDI>();

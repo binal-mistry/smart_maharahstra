@@ -27,6 +27,7 @@ using System.Threading.Tasks;
 using UserManagementMS.Areas.AuditTrail.Model;
 using UserManagementMS.Areas.ClientConfiguration.Interface;
 using UserManagementMS.Areas.Login.Interface;
+using UserManagementMS.Areas.Login.Model;
 //using UserManagementMS.Areas.Login.Model;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
@@ -83,7 +84,7 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                         var userRealmData = JsonConvert.DeserializeObject<KeyCloakLoginModel>(userRealmDataJson.Data);
                         var loginResponse = _ClientConfigurationService.GenerateKeyCloakWebToken(user.UserName, user.Password, userRealmData.realm_name);
-                                          
+
                         if (loginResponse != null)
                         {
                             if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.OK))
@@ -890,6 +891,137 @@ namespace UserManagementMS.Areas.Login.Controllers
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+        [HttpPost, Route("forgotpasswordotp")]
+        public IActionResult CreateotpDetails(string emailid)
+        {
+            var jString = JsonConvert.SerializeObject(emailid);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ILoginUserService.CreateotpDetails(new otpModel { email = emailid });
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "OTP Send successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "OTP already sent.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while Send OTP.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Send OTP.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "User not found.";
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+        [HttpPost, Route("VerifiedotpDetails")]
+        public IActionResult VerifiedotpDetails(otpModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ILoginUserService.VerifiedotpDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "OTP Verified successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Invalid OTP.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while OTP Verified.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while OTP Verified.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "User not found.";
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("ResetUserPassword")]
+        public IActionResult ResetUserPassword(otpModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ILoginUserService.ResetUserPassword(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Password Reset successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Invalid OTP.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while Reset Password.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Reset Password.";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "User not found.";
+                return Ok(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
