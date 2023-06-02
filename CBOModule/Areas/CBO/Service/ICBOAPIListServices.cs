@@ -3811,5 +3811,57 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetcsatechnologyreportdata", param);
             return resultList;
         }
+
+        //public Result<DataTable> ForwardPostImplementationForm(CBOFormActionModel obj, string authToken)
+        //{
+        //    string v_AssignUsers = "";
+        //    var resultList = new Result<DataTable>();
+        //    var jString = JsonConvert.SerializeObject(obj);
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+        //    ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
+        //    if (!string.IsNullOrEmpty(obj.role_name))
+        //    {
+        //        var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+
+        //        v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+        //    }
+        //    else
+        //    {
+        //        var userDetail = GetDistrictWiseUserDetail(obj.user_id, obj.district_id).Data;
+        //        v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+        //    }
+
+        //    if (v_AssignUsers != null)
+        //    {
+        //        var param = new List<NpgsqlParameter>();
+        //        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+        //        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+        //        if (obj.desk_id > 0)
+        //            param.Add(_baseRepository.PrepareCommand("@p_deskid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.desk_id));
+        //        if (obj.level_id >= 0)
+        //            param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level_id));
+        //        if (!string.IsNullOrEmpty(v_AssignUsers))
+        //            param.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
+        //        param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+        //        param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+        //        param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+        //        param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+        //        param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.forwarded_level_id != null ? obj.forwarded_level_id : obj.level_id));
+        //        param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
+        //        param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
+
+        //        resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
+                
+        //        return resultList;
+        //    }
+        //    else
+        //    {
+        //        resultList.Message = "Value Chain Expert user does not exist. Please contact to administartor.";
+        //        resultList.IsSuccess = false;
+        //        return resultList;
+        //    }
+
+        //}
     }
 }

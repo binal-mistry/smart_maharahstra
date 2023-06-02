@@ -201,5 +201,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetGHGgoatRearingdetailsDropdown();
         Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj);
+
+        //Result<DataTable> ForwardPostImplementationForm(ForwardPostImplementationFormModel obj, string authToken); 
     }
 }

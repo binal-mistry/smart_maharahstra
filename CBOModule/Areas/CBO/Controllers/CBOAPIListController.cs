@@ -3513,6 +3513,37 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+
+        //[HttpPost, Route("ForwardPostImplementationForm")]
+        //[CustomeAuthorization]
+        //public IActionResult ForwardPostImplementationForm(ForwardPostImplementationFormModel model)
+        //{
+        //    string authToken = Request.Headers["authToken"].ToString();
+        //    string refreshToken = Request.Headers["refreshToken"].ToString();
+        //    var jString = JsonConvert.SerializeObject(model);
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    try
+        //    {
+        //        var resultList = _ICBOAPIList.ForwardPostImplementationForm(model, authToken);
+
+        //        if (resultList.IsSuccess && resultList.Data != null)
+        //        {
+        //            return Ok(JsonConvert.SerializeObject(resultList));
+        //        }
+        //        else if (!resultList.IsSuccess && resultList.Message != null)
+        //        {
+        //            return Ok(JsonConvert.SerializeObject(resultList));
+        //        }
+        //        return BadRequest(JsonConvert.SerializeObject(resultList));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+        //        return BadRequest(new { message = ex.Message, isException = true });
+        //    }
+        //}
+
     }
 
 }
