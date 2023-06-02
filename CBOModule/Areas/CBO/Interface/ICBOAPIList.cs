@@ -202,5 +202,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj); 
+        Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj,string authToken); 
     }
 }
