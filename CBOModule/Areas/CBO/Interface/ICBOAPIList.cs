@@ -203,5 +203,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj); 
         Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj,string authToken); 
+        Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj,string authToken); 
     }
 }
