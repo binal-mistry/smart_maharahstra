@@ -2957,6 +2957,10 @@ namespace CBOModule.Areas.CBO.Service
 
                 districts = string.Join(",", districtList);
             }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
+            }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -2995,6 +2999,10 @@ namespace CBOModule.Areas.CBO.Service
                 }
 
                 districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
             }
 
             var param = new List<NpgsqlParameter>();
@@ -3260,6 +3268,10 @@ namespace CBOModule.Areas.CBO.Service
                 }
 
                 districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
             }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
