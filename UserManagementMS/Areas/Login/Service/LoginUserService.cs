@@ -384,17 +384,7 @@ namespace UserManagementMS.Areas.Login.Service
                             var data = JsonConvert.DeserializeObject<string>(apiResponse);
                             if (!String.IsNullOrEmpty(data))
                             {
-                                DataTable dt = new DataTable();
-                                dt.Columns.Add(new DataColumn("flag", typeof(Int32)));
-                                DataRow row = dt.NewRow();
-                                dt.Rows.Add(row);
-                                row["flag"] = 1;
                                 obj.userid = data;
-
-                                resultList.Data = dt;
-                                resultList.Message = "Reset Password Successfully";
-                                resultList.IsSuccess = true;
-                                return resultList;
                             }
                             else
                             {
@@ -458,6 +448,16 @@ namespace UserManagementMS.Areas.Login.Service
                             if (data > 0)
                             {
                                 finnalresult = data;
+
+                                DataTable dt = new DataTable();
+                                dt.Columns.Add(new DataColumn("flag", typeof(Int32)));
+                                DataRow row = dt.NewRow();
+                                dt.Rows.Add(row);
+                                row["flag"] = data;
+                                resultList.Data = dt;
+                                resultList.Message = "Reset Password Successfully";
+                                resultList.IsSuccess = true;
+                                return resultList;
                             }
                             else
                             {
