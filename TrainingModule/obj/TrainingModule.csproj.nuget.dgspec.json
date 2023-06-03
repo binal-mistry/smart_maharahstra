@@ -1,20 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj": {}
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj": {}
   },
   "projects": {
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj",
         "projectName": "GrievanceMS",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -23,20 +26,19 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
               }
             }
           }
@@ -49,7 +51,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": {
               "target": "Package",
@@ -90,21 +91,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
         "projectName": "KibanaLog",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -113,11 +117,10 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {}
           }
         },
@@ -129,7 +132,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "Newtonsoft.Json": {
               "target": "Package",
@@ -151,21 +153,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj",
         "projectName": "SmartMaharashtra.Business.Services",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -174,17 +179,16 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
               }
             }
           }
@@ -197,7 +201,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "Npgsql": {
               "target": "Package",
@@ -219,21 +222,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj",
         "projectName": "SmartMaharashtra.Business",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -242,14 +248,13 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
               }
             }
           }
@@ -262,7 +267,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "AspNetCore.Http.Extensions": {
               "target": "Package",
@@ -320,21 +324,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj",
         "projectName": "SmartMaharashtra.Database.Domain",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -343,14 +350,13 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
               }
             }
           }
@@ -363,7 +369,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "NLog": {
               "target": "Package",
@@ -393,21 +398,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj": {
+    "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj",
+        "projectUniqueName": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj",
         "projectName": "TrainingModule",
-        "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj",
-        "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
-        "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\obj\\",
+        "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\TrainingModule.csproj",
+        "packagesPath": "C:\\Users\\maharshi.prajapati\\.nuget\\packages\\",
+        "outputPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\TrainingModule\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
-          "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\maharshi.prajapati\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -416,23 +424,22 @@
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {},
-          "https://nuget.telerik.com/v3/index.json": {}
+          "https://nuget.telerik.com/nuget": {}
         },
         "frameworks": {
           "netcoreapp3.1": {
-            "targetAlias": "netcoreapp3.1",
             "projectReferences": {
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\GrievanceMS\\GrievanceMS.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\KibanaLog\\KibanaLog.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
               },
-              "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-                "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+              "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+                "projectPath": "D:\\TFS\\Smart Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
               }
             }
           }
@@ -445,7 +452,6 @@
       },
       "frameworks": {
         "netcoreapp3.1": {
-          "targetAlias": "netcoreapp3.1",
           "dependencies": {
             "Microsoft.CodeAnalysis.Analyzers": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
@@ -488,7 +494,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.200\\RuntimeIdentifierGraph.json"
         }
       }
     }

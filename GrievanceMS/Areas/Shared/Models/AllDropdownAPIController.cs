@@ -830,29 +830,29 @@ namespace GrievanceMS.Areas.Shared
             }
         }
 
-        [HttpGet, Route("GetCodefromAuditCenter")]
-        public IActionResult GetCodefromAuditCenter(int auditcenterid)
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var param = new List<NpgsqlParameter>();
+        //[HttpGet, Route("GetCodefromAuditCenter")]
+        //public IActionResult GetCodefromAuditCenter(int auditcenterid)
+        //{
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    try
+        //    {
+        //        var param = new List<NpgsqlParameter>();
 
-                param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 16));
-                param.Add(baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditcenterid));
-                var resultList = ResultList.SelectResult("masterms.fngetalldropdownlist", param);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(UtilityHelper.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
+        //        param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+        //        param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 16));
+        //        param.Add(baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditcenterid));
+        //        var resultList = ResultList.SelectResult("masterms.fngetalldropdownlist", param);
+        //        if (resultList.IsSuccess && resultList.Data != null)
+        //        {
+        //            return Ok(UtilityHelper.SerializeObject(resultList));
+        //        }
+        //        return BadRequest(JsonConvert.SerializeObject(resultList));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+        //        return BadRequest(new { message = ex.Message, isException = true });
+        //    }
+        //}
     }
 }

@@ -234,7 +234,7 @@ namespace IdentityManagementAPIs.Controllers
                         string UserID = ISDataAccess.FetchUserID(email, null, true);
 
                         HttpStatusCode responseCode;
-                        bool isSent = apiObject.SendResetPasswordLink(UserID, tokenData.realm_name, accessToken, out responseCode);
+                        bool isSent = apiObject.SendResetPasswordLink(UserID, tokenData.client_id, accessToken, out responseCode);
                         Response.StatusCode = (int)responseCode;
                         return isSent;
                     }
@@ -246,6 +246,97 @@ namespace IdentityManagementAPIs.Controllers
                 Response.StatusCode = (int)HttpStatusCode.InternalServerError;
             }
             return false;
+        }
+
+        /// <summary>
+        /// Sends an email of password-reset to registered email address from keycloak server
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns>Status of success/failure</returns>
+        /// <response code="204">If reset mail sent successfully</response>
+        /// <response code="404">If user email not found</response>
+        /// <response code="500">If any error occured</response>
+        /// <response code="401">If token not found or is invalid</response>
+        [HttpPost]
+        public string getUsetId(string email)
+        {
+            try
+            {
+                // First fetch the token and pass same token data to server
+                bool authHeaderPresent = Request.Headers.TryGetValue("Authorization", out var authToken);
+
+                if (!authHeaderPresent)
+                {
+                    Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                }
+                else
+                {
+                    // Validate the token then insert rolemenu mappings in database
+                    string accessToken = authToken[0].Replace("Bearer ", "");
+
+                    if (!apiObject.ValidateToken(accessToken, ISDataAccess, false))
+                    {
+                        Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                    }
+                    else
+                    {
+                        TokenParameters tokenData = apiObject.ParseToken(accessToken);
+
+                        // Fetch user details from database based on email
+                        string UserID = ISDataAccess.FetchUserID(email, null, true);
+                        return UserID;
+
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
+                Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            }
+            return null;
+        }
+
+        [HttpPost]
+        public string ResetUserPassword(PasswordRetrieve fp)
+        {
+            try
+            {
+                // First fetch the token and pass same token data to server
+                bool authHeaderPresent = Request.Headers.TryGetValue("Authorization", out var authToken);
+
+                if (!authHeaderPresent)
+                {
+                    Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                }
+                else
+                {
+                    // Validate the token then insert rolemenu mappings in database
+                    string accessToken = authToken[0].Replace("Bearer ", "");
+
+                    if (!apiObject.ValidateToken(accessToken, ISDataAccess, false))
+                    {
+                        Response.StatusCode = (int)HttpStatusCode.Unauthorized;
+                    }
+                    else
+                    {
+                        TokenParameters tokenData = apiObject.ParseToken(accessToken);
+
+                        HttpStatusCode responseCode;
+                        string isSent = apiObject.ResetUserPassword(fp);
+                        if (isSent == "1")
+                            //Response.StatusCode = 1;
+                        return isSent;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                apiObject.LogError(ex, MethodBase.GetCurrentMethod().Name);
+                Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            }
+            return null;
         }
 
         /// <summary>

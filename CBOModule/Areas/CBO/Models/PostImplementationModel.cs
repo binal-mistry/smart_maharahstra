@@ -11,6 +11,8 @@ namespace CBOModule.Areas.CBO.Models
         public string description { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
+        public string cbouserid { get; set; }
+
         public int? yearid { get; set; }
         public string userid { get; set; }
         public string date { get; set; }
@@ -21,7 +23,6 @@ namespace CBOModule.Areas.CBO.Models
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
         public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
-        public string cbouserid { get; set; }
         public string loginuserid { get; set; }
     }
     public class MarketLinkageMapDetail
@@ -101,9 +102,10 @@ namespace CBOModule.Areas.CBO.Models
         public string csatechnologyresponse { get; set; }
         public int csatechnologydetailid { get; set; }
         public string date { get; set; }
-        public string month { get; set; }
-        public string year { get; set; }
+        public int month { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
+        public string districtuserids { get; set; }
     }
     public class MarketinkageType
     {
@@ -119,5 +121,24 @@ namespace CBOModule.Areas.CBO.Models
         public string response { get; set; }
         public int ghggoatrearingdetailsid { get; set; }
         public string date { get; set; }
+    }
+    public class PostImplementationReport
+    {
+        public int month { get; set; }
+        public int year { get; set; }
+        public string userid { get; set; }
+    }
+    public class CSAUserDetailModel
+    {
+        public string registrationid { get; set; }
+        public string district { get; set; }
+        public string talukaname { get; set; }
+        public string villagename { get; set; }
+        public string responsiblemanager { get; set; }
+        public string responsiblemanagermobile { get; set; }
+        public int farmerdetail { get; set; }
+        public string cboname { get; set; }
+        public string userid { get; set; }
+        public string cbocode { get; set; }
     }
 }
