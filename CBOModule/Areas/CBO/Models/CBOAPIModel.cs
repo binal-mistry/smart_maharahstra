@@ -538,6 +538,6 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public int? agencyid { get; set; }
         public string year { get; set; }
-        public int? districtid { get; set; }
+        public string districtid { get; set; }
     }
 }
