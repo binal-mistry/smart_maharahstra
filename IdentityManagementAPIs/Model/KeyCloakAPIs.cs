@@ -677,34 +677,38 @@ namespace IdentityManagementAPIs.Model
         //    return fp;
         //}
 
-        //internal string ResetUserPassword(PasswordRetrieve fp)
-        //{
-        //    string result = "";
-        //    string url = KeycloakUrl + "/admin/realms/" + Realm + "/users/" + fp.userid + "/reset-password";
-        //    var obj = Newtonsoft.Json.JsonConvert.SerializeObject(new { type = "password", value = fp.newpassword, temporary = "false" });
-        //    var content = new StringContent(obj.ToString(), Encoding.UTF8, "application/json");
+        internal string ResetUserPassword(PasswordRetrieve fp)
+        {
+            string result = "";
 
-        //    httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", getAccessTokenAdmin());
-        //    HttpResponseMessage response = httpClient.PutAsync(url, content).Result;
-        //    if (response.IsSuccessStatusCode)
-        //    {
-        //        result = "1";
-        //    }
-        //    else
-        //    {
-        //        JObject joResponse = JObject.Parse(response.Content.ReadAsStringAsync().Result.ToString());
-        //        //if (joResponse["error"] != null)
-        //        //{
-        //        //    result = joResponse["error"].ToString();
-        //        //}
-        //        if (joResponse["error_description"] != null)
-        //        {
-        //            result = joResponse["error_description"].ToString();
-        //        }
-        //    }
+            //string url = KeycloakUrl + "/admin/realms/" + Realm + "/users/" + fp.userid + "/reset-password";
+            string url = KeycloakUrl + "/admin/realms/" + "Smart_Maharashtra" + "/users/" + fp.userid + "/reset-password";
+            var obj = Newtonsoft.Json.JsonConvert.SerializeObject(new { type = "password", value = fp.newpassword, temporary = "false" });
+            var content = new StringContent(obj.ToString(), Encoding.UTF8, "application/json");
+            using (HttpClient httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", getAccessTokenAdmin());
+                HttpResponseMessage response = httpClient.PutAsync(url, content).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    result = "1";
+                }
+                else
+                {
+                    JObject joResponse = JObject.Parse(response.Content.ReadAsStringAsync().Result.ToString());
+                    //if (joResponse["error"] != null)
+                    //{
+                    //    result = joResponse["error"].ToString();
+                    //}
+                    if (joResponse["error_description"] != null)
+                    {
+                        result = joResponse["error_description"].ToString();
+                    }
+                }
+            }
 
-        //    return result;
-        //}
+            return result;
+        }
 
         #endregion
 
@@ -885,36 +889,37 @@ namespace IdentityManagementAPIs.Model
             };
         }
 
-        //private string getAccessTokenAdmin(string realm_name = "master")
-        //{
-        //    string accessToken = "";
-        //    string url1 = KeycloakUrl + "/realms/" + realm_name + "/protocol/openid-connect/token";
-        //    Dictionary<string, string> paramssd = new Dictionary<string, string>();
-        //    paramssd.Add("grant_type", "password");
-        //    paramssd.Add("username", "amnex_admin");
-        //    paramssd.Add("password", "12345");
-        //    paramssd.Add("client_id", "admin-cli");
+        private string getAccessTokenAdmin(string realm_name = "master")
+        {
+            string accessToken = "";
+            string url1 = KeycloakUrl + "/realms/" + realm_name + "/protocol/openid-connect/token";
+            Dictionary<string, string> paramssd = new Dictionary<string, string>();
+            paramssd.Add("grant_type", "password");
+            paramssd.Add("username", "admin");
+            paramssd.Add("password", "admin");
+            paramssd.Add("client_id", "admin-cli");
+            using (HttpClient httpClient = new HttpClient())
+            {
+                httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-        //    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                HttpResponseMessage response = httpClient.PostAsync(url1, new FormUrlEncodedContent(paramssd)).Result;
+                string result1 = response.Content.ReadAsStringAsync().Result;
+                JObject joResponse = JObject.Parse(response.Content.ReadAsStringAsync().Result.ToString());
 
-        //    HttpResponseMessage response = httpClient.PostAsync(url1, new FormUrlEncodedContent(paramssd)).Result;
-        //    string result1 = response.Content.ReadAsStringAsync().Result;
-        //    JObject joResponse = JObject.Parse(response.Content.ReadAsStringAsync().Result.ToString());
-
-        //    if (response.IsSuccessStatusCode)
-        //    {
-        //        if (joResponse["access_token"] != null)
-        //        {
-        //            accessToken = joResponse["access_token"].ToString();
-        //        }
-        //    }
-        //    else
-        //    {
-        //        accessToken = "";
-        //    }
-
-        //    return accessToken;
-        //}
+                if (response.IsSuccessStatusCode)
+                {
+                    if (joResponse["access_token"] != null)
+                    {
+                        accessToken = joResponse["access_token"].ToString();
+                    }
+                }
+                else
+                {
+                    accessToken = "";
+                }
+            }
+            return accessToken;
+        }
 
 
         private string getAccessTokenSuperAdmin(string realm_name = "master")
