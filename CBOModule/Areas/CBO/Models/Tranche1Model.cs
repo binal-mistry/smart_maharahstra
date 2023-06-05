@@ -32,6 +32,12 @@ namespace CBOModule.Areas.CBO.Models
         public string latestbankstatement { get; set; }
         public string landingbankname { get; set; }
         public string branchname { get; set; }
+
+        /* Load Approval Fields  */
+        public string nameofbank { get; set; }
+        public string accountnumber { get; set; }
+        public decimal loanamount { get; set; }
+        public string dateofloansaction { get; set; }
     }
 
     public class Tranche1details

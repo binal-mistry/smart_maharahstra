@@ -21,6 +21,8 @@ namespace CBOModule.Areas.CBO.Models
         public FPPSectionThreeCommonDetails FPPSectionThreeCommonDetails { get; set; }
         public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
         public int? fincancialyearid { get; set; }
+        public KeyComponentMasterApprovalDetails KeyComponentMasterApprovalDetails { get; set; }
+        public string loginUserId { get; set; }
     }
     public class InfrastructureDetails
     {
@@ -115,6 +117,7 @@ namespace CBOModule.Areas.CBO.Models
         public string equipment { get; set; }
         public string capacityname { get; set; }
         public int? capacityid { get; set; }
+        public string scheme{ get; set; }
 
     }
     public class FPPSectionThreeCommonDetails
@@ -169,6 +172,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProcurementStages> ProcurementStages { get; set; }
         public int? businessactivitytableid { get; set; }
         public bool? subsidystatus { get; set; }
+        public double? tendercost { get; set; }
     }
     public class ProcurementStages
     {
@@ -184,6 +188,7 @@ namespace CBOModule.Areas.CBO.Models
         public string actualdate { get; set; }
         public int? procurementstagescbomasterid { get; set; }
         public int? businessactivitytableid { get; set; }
+        public string attachmentdetails { get; set; }
     }
     public class ProcurementSubDropDownList
     {
@@ -244,5 +249,13 @@ namespace CBOModule.Areas.CBO.Models
         public string UserId { get; set; }
         public string CBONumber { get; set; }
         public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
+    }
+    public class KeyComponentMasterApprovalDetails {
+        public int? id { get; set; }
+        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
+        public double? totalapprovedamount { get; set; }
+        public double? expentitureamount { get; set; }
+        public double? approvedprojectcostamount { get; set; }
     }
 }

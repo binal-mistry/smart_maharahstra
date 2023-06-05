@@ -81,7 +81,7 @@ namespace FinanceModule.Models
         public int AccountingCenterId { get; set; }       
         public string filename { get; set; }
         public string filegroup { get; set; }
-      //  public int randomtempno { get; set; }
+        public int randomtempno { get; set; }
         public string BillNo { get; set; }
         public int ParaNo { get; set; }
         public string AuditRefNo { get; set; }
@@ -117,7 +117,7 @@ namespace FinanceModule.Models
         public string severity { get; set; }
       //  public double reassignamount { get; set; }
         public int reassignsectionid { get; set; }
-        public string reasonforreassign { get; set; }
+     //   public string reasonforreassign { get; set; }
         public string auditstatus { get; set; }
     }
 
@@ -224,4 +224,15 @@ namespace FinanceModule.Models
         public string clarificationactionon { get; set; }    
     }
 
+    public class AuditActivityRoadmap
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public string AuditYear { get; set; }
+        public int AccountingCenterId { get; set; }
+        public int AuditeeSectionId { get; set; }
+        public string AuditCategory { get; set; }
+        public int AuditTypeId { get; set; }
+        public int AuditQuarterId { get; set; }       
+    }
 }

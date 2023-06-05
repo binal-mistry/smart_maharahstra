@@ -73,7 +73,8 @@ namespace CBOModule.Areas.CBO.Models
         public string date { get; set; }
         public List<List<categoryModel>> categoryData { get; set; }
     }
-    public class categoryModel{
+    public class categoryModel
+    {
         public int empgenerationmasterid { get; set; }
         public int? month { get; set; }
         public int year { get; set; }
@@ -105,6 +106,7 @@ namespace CBOModule.Areas.CBO.Models
         public int month { get; set; }
         public int year { get; set; }
         public string userid { get; set; }
+        public string districtuserids { get; set; }
     }
     public class MarketinkageType
     {
@@ -123,8 +125,28 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class PostImplementationReport
     {
-        public string month { get; set; }
-        public string year { get; set; }
+        public int month { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
+    }
+    public class CSAUserDetailModel
+    {
+        public string registrationid { get; set; }
+        public string district { get; set; }
+        public string talukaname { get; set; }
+        public string villagename { get; set; }
+        public string responsiblemanager { get; set; }
+        public string responsiblemanagermobile { get; set; }
+        public int farmerdetail { get; set; }
+        public string cboname { get; set; }
+        public string userid { get; set; }
+        public string cbocode { get; set; }
+    }
+
+    public class GHGvaluechainReport
+    {
+        public int? month { get; set; }
+        public int? year { get; set; }
+        public string createdby { get; set; }
     }
 }
