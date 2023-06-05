@@ -2450,6 +2450,7 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_estimatedcost", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.estimatedcost));
                 param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param1.Add(_baseRepository.PrepareCommand("@p_subsidystatus", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.subsidystatus));
+                param1.Add(_baseRepository.PrepareCommand("@p_tendercost", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.tendercost));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param1);
                 if (obj.ProcurementStages != null)
                 {
@@ -3069,8 +3070,10 @@ namespace CBOModule.Areas.CBO.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
             var param5 = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
             var resultList5 = new Result<DataTable>();
             try
             {
@@ -3096,6 +3099,19 @@ namespace CBOModule.Areas.CBO.Service
                         param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
                         resultList = _resultListDI.InsertUpdateResult("cbo.fppsectionviewverificationcrud", param);
+                    }
+                    if (resultList5.Data.Rows[0][0].ToString() == "1" && obj.KeyComponentMasterApprovalDetails != null)
+                    {
+                        param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                        param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                        param1.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.KeyComponentMasterApprovalDetails.cbouserid));
+                        param1.Add(_baseRepository.PrepareCommand("@p_totalapprovedamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.KeyComponentMasterApprovalDetails.totalapprovedamount));
+                        param1.Add(_baseRepository.PrepareCommand("@p_expentitureamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.KeyComponentMasterApprovalDetails.expentitureamount));
+                        param1.Add(_baseRepository.PrepareCommand("@p_approvedprojectcostamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.KeyComponentMasterApprovalDetails.approvedprojectcostamount));
+                        param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.loginUserId));
+
+                        resultList1 = _resultListDI.InsertUpdateResult("cbo.fppsectionthreekeycomponentmasterapprovaldetailscrud", param1);
                     }
                 }
             }
