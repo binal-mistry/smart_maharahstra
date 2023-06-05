@@ -2970,6 +2970,10 @@ namespace CBOModule.Areas.CBO.Service
 
                 districts = string.Join(",", districtList);
             }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
+            }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -3008,6 +3012,10 @@ namespace CBOModule.Areas.CBO.Service
                 }
 
                 districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
             }
 
             var param = new List<NpgsqlParameter>();
@@ -3273,6 +3281,10 @@ namespace CBOModule.Areas.CBO.Service
                 }
 
                 districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
             }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
@@ -4151,6 +4163,22 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetmarketlinkageppmapreportdata", param1);
 
 
+            return resultList;
+        }
+
+        public Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            if (obj.month != null)
+                param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.month));
+            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.createdby));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnghgagrivaluechainreport", param);
             return resultList;
         }
     }
