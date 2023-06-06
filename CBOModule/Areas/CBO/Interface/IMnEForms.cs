@@ -56,5 +56,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
         #endregion
 
+        #region Creation of Livestock Masterpan
+        Result<string> GetLivestockMasterPlanDetails(LivestockMasterPlanModel obj);        
+        Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        #endregion
     }
 }

@@ -140,4 +140,16 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+    public class LivestockMasterPlanModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public int year { get; set; }
+        public int HalfYearly { get; set; }
+        public string DevlopmentLivestockMasterplan { get; set; }
+        public string EffectiveStartDateofImplementation { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
