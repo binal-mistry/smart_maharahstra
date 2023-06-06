@@ -56,5 +56,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
         #endregion
 
+        #region Operational Integrated facility to MSAMB
+        Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        
+        Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+
+        #endregion
     }
 }
