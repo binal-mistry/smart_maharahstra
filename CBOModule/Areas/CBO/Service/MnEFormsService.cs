@@ -1387,7 +1387,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 if (obj.Id != null)
                     param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_halfyearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.HalfYearly));
                 param.Add(_baseRepository.PrepareCommand("@p_livestockmasterplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevlopmentLivestockMasterplan));
                 param.Add(_baseRepository.PrepareCommand("@p_effectivestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EffectiveStartDateofImplementation));
