@@ -122,13 +122,13 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpGet, Route("GetMonthdetails")]
-        public IActionResult GetMonthdetails()
+        public IActionResult GetMonthdetails(bool? isquarterly)
         {
-            //var jString = JsonConvert.SerializeObject(obj);
+            var jString = JsonConvert.SerializeObject(isquarterly);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOregistration.GetMonthdetails();
+                var resultList = _ICBOregistration.GetMonthdetails(isquarterly);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -223,7 +223,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Renewable energy source already exists.";
+                        resultList.Message = "Renewable energy source updated successfully";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }

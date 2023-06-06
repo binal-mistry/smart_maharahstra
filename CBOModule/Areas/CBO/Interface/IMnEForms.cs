@@ -54,7 +54,39 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetActivitySchAssessmentDetails_DoM(MnEFormsModel obj);
         Result<DataTable> AddUpdateActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
         Result<DataTable> DeleteActivitySchAssessmentDetails_DoM(ActivitiesSchAssessment obj);
+
+        Result<string> GetWorkshopsMarketRegulationsDoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateWorkshopsMarketRegulationsDoM(WorkshopsMarketRegulationsModel obj);
+        Result<DataTable> DeleteWorkshopsMarketRegulationsDoM(WorkshopsMarketRegulationsModel obj);
+
+        Result<string> GetDisseminationMarketInformationDoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateDisseminationMarketInformationDoM(DisseminationMarketInformationModel obj);
+        Result<DataTable> DeleteDisseminationMarketInformationDoM(DisseminationMarketInformationModel obj);
+
+        Result<string> GetTrainingsConductedAPMCDoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateTrainingsConductedAPMCDoM(TrainingsConductedAPMCModel obj);
+        Result<DataTable> DeleteTrainingsConductedAPMCDoM(TrainingsConductedAPMCModel obj);
+
+        Result<string> GetDisputeResolutionsToFieldOfficersDOM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateDisputeResolutionsToFieldOfficersDOM(DisputeResolutionsToFieldOfficersModel obj);
+        Result<DataTable> DeleteDisputeResolutionsToFieldOfficersDOM(DisputeResolutionsToFieldOfficersModel obj);
+
+        Result<string> GetResearchStudiesInitiatedDoM(MnEFormsModel obj);
+        Result<DataTable> AddUpdateResearchStudiesInitiatedDoM(ResearchStudiesInitiatedModel obj);
+        Result<DataTable> DeleteResearchStudiesInitiatedDoM(ResearchStudiesInitiatedModel obj);
         #endregion
 
+        #region Creation of Livestock Masterpan
+        Result<string> GetLivestockMasterPlanDetails(LivestockMasterPlanModel obj);        
+        Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        #endregion
+        #region Operational Integrated facility to MSAMB
+        Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        
+        Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+
+        #endregion
     }
 }
