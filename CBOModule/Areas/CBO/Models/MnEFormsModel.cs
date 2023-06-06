@@ -23,7 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int HalfYearly { get; set; }
         public string ExternalTechAgnHired { get; set; }
         public string ExternalTechAgnName { get; set; }
@@ -46,7 +46,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int HalfYearly { get; set; }
         public string Activities { get; set; }
         public string ActivitiesMajorRec { get; set; }
@@ -58,7 +58,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int Quarter { get; set; }
         public int District { get; set; }
         public int Taluka { get; set; }
@@ -75,7 +75,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int Quarter { get; set; }
         public int District { get; set; }
         public int Taluka { get; set; }
@@ -96,7 +96,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int Quarter { get; set; }
         public string ModeDis { get; set; }
         public int NoBeneficiaries { get; set; }
@@ -108,7 +108,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int Quarter { get; set; }
         public string ConductedName { get; set; }
         public string ConductedTheme { get; set; }
@@ -127,7 +127,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string UserId { get; set; }
         public int? Id { get; set; }
-        public int year { get; set; }
+        public string year { get; set; }
         public int HalfYearly { get; set; }
         public string ExternalConsultantName { get; set; }
         public string ConsultantName { get; set; }
@@ -138,6 +138,88 @@ namespace CBOModule.Areas.CBO.Models
         public string ReportShared { get; set; }
         public string ReportSharingDate { get; set; }
         public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class WorkshopsMarketRegulationsModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Month { get; set; }
+        public int WorkshopType { get; set; }
+        public string WorkshopTheme { get; set; }
+        public string WorkshopDate { get; set; }
+        public string WorkshopPlace { get; set; }
+        public int DistrictId { get; set; }
+        public int StaffAttWorkshopNo { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class DisseminationMarketInformationModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public int WorkshopType { get; set; }
+        public string CallCentreEstablished { get; set; }
+        public int DisbursementInfoMode { get; set; }
+        public string CallCentreTimings { get; set; }
+        public string AvailableLang { get; set; }
+        public string ServicStartDate { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class TrainingsConductedAPMCModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Month { get; set; }
+        public string TrainingTheme { get; set; }
+        public string TrainingDate { get; set; }
+        public string TraningPlace { get; set; }
+        public int DistrictId { get; set; }
+        public int TrainingAtteNo { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class DisputeResolutionsToFieldOfficersModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public string TrainingTheme { get; set; }
+        public string TrainingDate { get; set; }
+        public string TraningPlace { get; set; }
+        public int DistrictId { get; set; }
+        public int TrainingAtteNo { get; set; }
+        public string DisputeRes { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class ResearchStudiesInitiatedModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public string TechnicalCellEst { get; set; }
+        public string ServiceProApp { get; set; }
+        public string InitiationRes { get; set; }
+        public string ResearchTheme { get; set; }
+        public string Status { get; set; }
+        public string ResearchStudyPub { get; set; }
         public string Remarks { get; set; }
     }
     public class LivestockMasterPlanModel
