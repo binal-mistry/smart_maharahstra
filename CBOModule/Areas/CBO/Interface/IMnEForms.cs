@@ -76,5 +76,17 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteResearchStudiesInitiatedDoM(ResearchStudiesInitiatedModel obj);
         #endregion
 
+        #region Creation of Livestock Masterpan
+        Result<string> GetLivestockMasterPlanDetails(LivestockMasterPlanModel obj);        
+        Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
+        #endregion
+        #region Operational Integrated facility to MSAMB
+        Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        
+        Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+        Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
+
+        #endregion
     }
 }

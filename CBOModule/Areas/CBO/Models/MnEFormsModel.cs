@@ -222,4 +222,30 @@ namespace CBOModule.Areas.CBO.Models
         public string ResearchStudyPub { get; set; }
         public string Remarks { get; set; }
     }
+    public class LivestockMasterPlanModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public string DevlopmentLivestockMasterplan { get; set; }
+        public string EffectiveStartDateofImplementation { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+    public class OperationalIntegratedFacilityTOMSAMB
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public int year { get; set; }
+        public int quateryearly { get; set; }
+        public string isengagementagencyundertakestudy { get; set; }
+        public string studystartdate { get; set; }
+        public string studyenddate { get; set; }
+        public string completionstatus { get; set; }
+        public string isreportsubmitted { get; set; }
+        public string remarks { get; set; }
+    }
 }
