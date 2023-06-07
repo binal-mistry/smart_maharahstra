@@ -958,11 +958,11 @@ namespace FinanceModule.Controllers
                                             cntr += 1;
                                             errors.Add("Enter Valid Bill Date");
                                             concat = string.Join(",", errors);
-                                            //param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
                                         }
                                         else
                                         {
-                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1].ToString()));
                                         }
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
@@ -2116,7 +2116,27 @@ namespace FinanceModule.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
+        }
 
+        [HttpPost, Route("GetAuditActivityRoadmapData")]
+        public IActionResult GetAuditActivityRoadmapData(AuditActivityRoadmap obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditActivityRoadmapData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
 

@@ -337,6 +337,7 @@ namespace UserManagementMS.Areas.Login.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.otpcode));
                 param.Add(_baseRepository.PrepareCommand("@p_isvarified", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isvarified));
+                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));///For check current date time
                 param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
 
                 resultList = _resultListDI.InsertUpdateResult("usermanagement.otpmastercrud", param);
@@ -383,17 +384,7 @@ namespace UserManagementMS.Areas.Login.Service
                             var data = JsonConvert.DeserializeObject<string>(apiResponse);
                             if (!String.IsNullOrEmpty(data))
                             {
-                                DataTable dt = new DataTable();
-                                dt.Columns.Add(new DataColumn("flag", typeof(Int32)));
-                                DataRow row = dt.NewRow();
-                                dt.Rows.Add(row);
-                                row["flag"] = 1;
                                 obj.userid = data;
-
-                                resultList.Data = dt;
-                                resultList.Message = "Reset Password Successfully";
-                                resultList.IsSuccess = true;
-                                return resultList;
                             }
                             else
                             {
@@ -457,6 +448,16 @@ namespace UserManagementMS.Areas.Login.Service
                             if (data > 0)
                             {
                                 finnalresult = data;
+
+                                DataTable dt = new DataTable();
+                                dt.Columns.Add(new DataColumn("flag", typeof(Int32)));
+                                DataRow row = dt.NewRow();
+                                dt.Rows.Add(row);
+                                row["flag"] = data;
+                                resultList.Data = dt;
+                                resultList.Message = "Reset Password Successfully";
+                                resultList.IsSuccess = true;
+                                return resultList;
                             }
                             else
                             {

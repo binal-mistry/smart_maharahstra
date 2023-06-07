@@ -207,6 +207,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj,string authToken);
-        //Result<DataTable> ForwardPostImplementationForm(ForwardPostImplementationFormModel obj, string authToken); 
+
+        Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
     }
 }

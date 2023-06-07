@@ -20,5 +20,14 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCapabilityAssessmentReport_DoM(MnEReportModel obj);
         Result<string> GetActivityScheduledAssessmentReport_DoM(MnEReportModel obj);
+        Result<string> WorkshopsMarketRegulationsDoM(MnEReportModel obj);
+        Result<string> GetDisseminationMarketInformationReportDoM(MnEReportModel obj);
+        Result<string> GetTrainingsConductedAPMCDoM(MnEReportModel obj);
+        Result<string> GetDisputeResolutionsToFieldOfficersReportDOM(MnEReportModel obj);
+        Result<string> GetResearchStudiesInitiatedReportDOM(MnEReportModel obj);
+        Result<string> GetMAHACOTPMFReportData(MnEMahacotReportModel obj);
+        Result<string> GetMAHACOTPMF2ReportData(MnEMahacotReportModel obj);
+
+        Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj);
     }
 }

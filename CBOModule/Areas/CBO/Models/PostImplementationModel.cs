@@ -73,7 +73,8 @@ namespace CBOModule.Areas.CBO.Models
         public string date { get; set; }
         public List<List<categoryModel>> categoryData { get; set; }
     }
-    public class categoryModel{
+    public class categoryModel
+    {
         public int empgenerationmasterid { get; set; }
         public int? month { get; set; }
         public int year { get; set; }
@@ -140,5 +141,12 @@ namespace CBOModule.Areas.CBO.Models
         public string cboname { get; set; }
         public string userid { get; set; }
         public string cbocode { get; set; }
+    }
+
+    public class GHGvaluechainReport
+    {
+        public int? month { get; set; }
+        public int? year { get; set; }
+        public string createdby { get; set; }
     }
 }
