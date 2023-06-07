@@ -3649,7 +3649,8 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetGHGvaluechainReport")]
         public IActionResult GetGHGvaluechainReport(GHGvaluechainReport obj)
         {
-            string authToken = Request.Headers["authToken"].ToString();
+            
+            
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try

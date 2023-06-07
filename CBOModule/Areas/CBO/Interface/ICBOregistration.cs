@@ -20,14 +20,14 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
         Result<DataTable> CreateUpdateRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
         Result<string> GetYearDetails();
-        Result<string> GetMonthdetails();
+        Result<string> GetMonthdetails(bool? isquarterly);
 
         Result<string> GetCategoryInfrastructureDetails();
         Result<string> GetTypeofConstructiondetails();
         #endregion
 
         #region Renewable energy source infrast Detail
-        Result<string> GetDropdownlist(int tableid,int? id);
+        Result<string> GetDropdownlist(int tableid, int? id);
 
         Result<string> GetGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj);
 
