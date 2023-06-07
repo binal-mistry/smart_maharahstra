@@ -3452,7 +3452,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 previousUserId = assignedUser;
                 //if (obj.formId <= 2 && ((i + 1) != lastLevel))
-                if (obj.formId == 1)
+                if (obj.formId >= 1 && obj.formId < 7 && obj.formId != 2)
                 {
                     resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
                 }
