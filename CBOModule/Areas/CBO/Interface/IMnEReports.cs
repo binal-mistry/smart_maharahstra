@@ -25,5 +25,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetTrainingsConductedAPMCDoM(MnEReportModel obj);
         Result<string> GetDisputeResolutionsToFieldOfficersReportDOM(MnEReportModel obj);
         Result<string> GetResearchStudiesInitiatedReportDOM(MnEReportModel obj);
+        Result<string> GetMAHACOTPMFReportData(MnEMahacotReportModel obj);
+        Result<string> GetMAHACOTPMF2ReportData(MnEMahacotReportModel obj);
+
     }
 }
