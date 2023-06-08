@@ -1026,7 +1026,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #region Creation of Livestock Masterpan
         [HttpPost, Route("GetLivestockMasterPlanDetails")]
-        public IActionResult GetLivestockMasterPlanDetails(LivestockMasterPlanModel obj)
+        public IActionResult GetLivestockMasterPlanDetails(MnEFormsModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -1271,6 +1271,71 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _IMnEForms.DeleteOperationalIntegratedFacilityDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Knowledge Partner on Interventions of AHD
+        [HttpPost, Route("GetKnowledgePartnerInterventionDetails")]
+        public IActionResult GetKnowledgePartnerInterventionDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.GetKnowledgePartnerInterventionDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddUpdateKnowledgePartnerInterventionDetails")]
+        public IActionResult AddUpdateKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.AddUpdateKnowledgePartnerInterventionDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteKnowledgePartnerInterventionDetails")]
+        public IActionResult DeleteKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.DeleteKnowledgePartnerInterventionDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
