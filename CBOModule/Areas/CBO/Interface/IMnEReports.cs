@@ -26,5 +26,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDisputeResolutionsToFieldOfficersReportDOM(MnEReportModel obj);
         Result<string> GetResearchStudiesInitiatedReportDOM(MnEReportModel obj);
         Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj);
+        Result<string> GetLivestockMasterPlanDetails(MnEReportModel obj);
+        Result<string> GetKnowledgePartnerInterventionDetails(MnEReportModel obj);
     }
 }

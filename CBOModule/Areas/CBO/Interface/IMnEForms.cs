@@ -77,7 +77,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Creation of Livestock Masterpan
-        Result<string> GetLivestockMasterPlanDetails(LivestockMasterPlanModel obj);        
+        Result<string> GetLivestockMasterPlanDetails(MnEFormsModel obj);        
         Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         #endregion
@@ -87,6 +87,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
         Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
 
+        #endregion
+
+        #region Knowledge Partner on Interventions of AHD
+        Result<string> GetKnowledgePartnerInterventionDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj);
+        Result<DataTable> DeleteKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj);
         #endregion
     }
 }
