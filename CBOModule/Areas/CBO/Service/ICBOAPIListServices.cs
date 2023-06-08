@@ -639,6 +639,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_loanamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.loanamount));
             if(obj.dateofloansaction != null)
             param.Add(_baseRepository.PrepareCommand("@p_dateofloansaction", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateofloansaction)));
+            param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.insertedbyanotheruser));
+            param.Add(_baseRepository.PrepareCommand("@p_updatedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.updatedbyanotheruser));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
             return resultList;
