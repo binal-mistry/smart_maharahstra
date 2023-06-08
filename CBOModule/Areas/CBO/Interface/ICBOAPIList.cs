@@ -209,5 +209,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj,string authToken);
 
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
+        Result<DataTable> getRIUListDetails();
+        Result<DataTable> GetProcurementReport(CbodashboarddataModel obj,string authToken);
     }
 }

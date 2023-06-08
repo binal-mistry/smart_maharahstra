@@ -3452,7 +3452,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 previousUserId = assignedUser;
                 //if (obj.formId <= 2 && ((i + 1) != lastLevel))
-                if (obj.formId == 1)
+                if (obj.formId >= 1 && obj.formId < 7 && obj.formId != 2)
                 {
                     resultForwardCBOForm = _resultListDI.InsertUpdateResult("cbo.fnforwardcboformbysuperuser", param);
                 }
@@ -4229,6 +4229,44 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.createdby));
 
             var resultList = _resultListDI.SelectResult("cbo.fnghgagrivaluechainreport", param);
+            return resultList;
+        }
+        public Result<DataTable> getRIUListDetails()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetriudetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> GetProcurementReport(CbodashboarddataModel obj, string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
             return resultList;
         }
     }

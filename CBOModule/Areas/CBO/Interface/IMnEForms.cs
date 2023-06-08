@@ -81,6 +81,19 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         #endregion
+
+
+        #region MAHACOT PMF B.1.4(i) 1
+        Result<string> Getmahacotpmfb14Details(Mahacotpmfb14Model obj);
+        Result<DataTable> AddUpdatemahacotpmfb14Details(Mahacotpmfb14Model obj);
+        Result<DataTable> Deletemahacotpmfb14Details(Mahacotpmfb14Model obj);
+        #endregion
+
+        #region MAHACOT PMF B.1.4(i) 2
+        Result<string> Getmahacotpmfb142Details(Mahacotpmfb142Model obj);
+        Result<DataTable> AddUpdatemahacotpmfb142Details(Mahacotpmfb142Model obj);
+        Result<DataTable> Deletemahacotpmfb142Details(Mahacotpmfb142Model obj);
+        #endregion
         #region Operational Integrated facility to MSAMB
         Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
         
