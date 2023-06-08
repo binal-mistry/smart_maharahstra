@@ -211,5 +211,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
         Result<DataTable> GetProcurementReport(CbodashboarddataModel obj,string authToken);
+        #region district wise report
+        Result<string> GetDistrictWiseCBOUserFormReportData(CbodashboarddataModel obj,string authToken);
+        #endregion
     }
 }
