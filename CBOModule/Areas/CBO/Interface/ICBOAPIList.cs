@@ -209,5 +209,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj,string authToken);
 
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
+        #region district wise report
+        Result<string> GetDistrictWiseCBOUserFormReportData(CbodashboarddataModel obj,string authToken);
+        #endregion
     }
 }
