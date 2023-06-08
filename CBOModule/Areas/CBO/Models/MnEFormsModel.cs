@@ -249,6 +249,22 @@ namespace CBOModule.Areas.CBO.Models
         public string remarks { get; set; }
     }
 
+    public class KnowledgePartnerInterventionModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public string EngagementKnowledgePartner { get; set; }
+        public string ReportStartDate { get; set; }
+        public string ReportEndDate { get; set; }
+        public string ReportStatus { get; set; }
+        public string SubmissionTo { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
     public class Mahacotpmfb14Model
     {
         public int? id { get; set; }
