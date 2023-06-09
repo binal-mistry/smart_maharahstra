@@ -929,9 +929,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
             if (obj.reportdocument != null)
-            {
                 param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
-            }
+            if (obj.insertedbyanotheruser != null)
+                param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
+
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
         }
@@ -965,9 +966,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
             if (obj.reportdocument != null)
-            {
                 param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
-            }
+            if (obj.insertedbyanotheruser != null)
+                param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -1003,6 +1005,9 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
+            if (obj.insertedbyanotheruser != null)
+                param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
@@ -1024,6 +1029,9 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_tranchdemandcertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchdemandcertificate));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompletionreport", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projectcompletionreport));
+            if (obj.insertedbyanotheruser != null)
+                param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
