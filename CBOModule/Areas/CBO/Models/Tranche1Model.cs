@@ -38,6 +38,8 @@ namespace CBOModule.Areas.CBO.Models
         public string accountnumber { get; set; }
         public decimal loanamount { get; set; }
         public string dateofloansaction { get; set; }
+        public string insertedbyanotheruser { get; set; }
+        
     }
 
     public class Tranche1details
