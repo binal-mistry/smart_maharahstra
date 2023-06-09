@@ -405,13 +405,13 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-                if (obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.year));
-                if (obj.month != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.month));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
 
-                resultList = _resultListDI.SelectResult("MnE.fngetmahacotreport", param);
+                resultList = _resultListDI.SelectResult("mne.fngetmahacotreport", param);
             }
             catch (Exception ex)
             {
@@ -432,11 +432,12 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-                if (obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.year));
-                if (obj.month != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.month));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
 
                 resultList = _resultListDI.SelectResult("MnE.fngetmahacotreport", param);
             }
@@ -461,7 +462,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                if(obj.year != null)
+                if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_selectyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 if (obj.halfyearly != null)
                     param.Add(_baseRepository.PrepareCommand("@p_selectquateryearly", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.halfyearly));
