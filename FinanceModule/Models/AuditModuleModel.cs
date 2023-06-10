@@ -235,4 +235,14 @@ namespace FinanceModule.Models
         public int AuditTypeId { get; set; }
         public int AuditQuarterId { get; set; }       
     }
+
+    public class AuditReport
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public string AuditYear { get; set; }
+        public int AccountingCenterId { get; set; }
+        public int AuditeeSectionId { get; set; }     
+    }
 }
