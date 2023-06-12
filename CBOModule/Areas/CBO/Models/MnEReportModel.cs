@@ -12,4 +12,13 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string halfyearly { get; set; }
     }
+
+    public class MnEMahacotReportModel
+    {
+        public int fromyear { get; set; }
+        public int frommonth { get; set; }
+        public int toyear { get; set; }
+        public int tomonth { get; set; }
+        public string userid { get; set; }
+    }
 }

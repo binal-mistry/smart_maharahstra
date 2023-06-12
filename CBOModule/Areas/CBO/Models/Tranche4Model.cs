@@ -19,5 +19,7 @@ namespace CBOModule.Areas.CBO.Models
         public string createdon { get; set; }
         public string tranchdemandcertificate { get; set; }
         public string projectcompletionreport { get; set; }
+        public string insertedbyanotheruser { get; set; }
+        
     }
 }
