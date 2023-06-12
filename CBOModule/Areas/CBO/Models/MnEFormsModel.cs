@@ -121,7 +121,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
-    
+
     public class StudyRptConstraintsDevelopmentStrategyModel
     {
         public int check { get; set; }
@@ -247,5 +247,61 @@ namespace CBOModule.Areas.CBO.Models
         public string completionstatus { get; set; }
         public string isreportsubmitted { get; set; }
         public string remarks { get; set; }
+    }
+
+    public class KnowledgePartnerInterventionModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int HalfYearly { get; set; }
+        public string EngagementKnowledgePartner { get; set; }
+        public string ReportStartDate { get; set; }
+        public string ReportEndDate { get; set; }
+        public string ReportStatus { get; set; }
+        public string SubmissionTo { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class Mahacotpmfb14Model
+    {
+        public int? id { get; set; }
+        public int yearid { get; set; }
+        public int monthid { get; set; }
+        public int districtid { get; set; }
+        public int talukaid { get; set; }
+        public string ginnername { get; set; }
+        public int empanelmentplatformid { get; set; }
+        public decimal totalnobalesprocessed { get; set; }
+        public decimal noofsmartcottonbalesprocessed { get; set; }
+        public decimal noofsmartcottonbalessold { get; set; }
+        public int ginnergetregistered { get; set; }
+        public decimal noofbalessoldbyregisteredginners { get; set; }
+        public decimal quantityofbalessoldbyginner { get; set; }
+        public string remarks { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class Mahacotpmfb142Model
+    {
+        public int? id { get; set; }
+        public int yearid { get; set; }
+        public int monthid { get; set; }
+        public int districtid { get; set; }
+        public int talukaid { get; set; }
+        public decimal numberoffarmerssellingcotton { get; set; }
+        public decimal numberofginnersempanelled { get; set; }
+        public decimal numberofempanelledginnersselling { get; set; }
+        public decimal noofginnersregisteredtosellself { get; set; }
+        public decimal noofregisteredginnerssellingself { get; set; }        
+        public decimal numberofbuyers { get; set; }
+        public decimal averagemonthlypriceonine { get; set; }
+        public decimal averagemonthlypricenearbygov { get; set; }
+        public string remarks { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
     }
 }

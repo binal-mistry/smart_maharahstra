@@ -25,5 +25,6 @@ namespace CBOModule.Areas.CBO.Models
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
+        public string insertedbyanotheruser { get; set; }
     }
 }
