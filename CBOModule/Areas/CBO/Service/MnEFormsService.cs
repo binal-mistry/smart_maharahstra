@@ -1049,7 +1049,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_halfyearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.HalfYearly));
                 param.Add(_baseRepository.PrepareCommand("@p_callcentreestablished", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreEstablished));
-                param.Add(_baseRepository.PrepareCommand("@p_disbursementinfomode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DisbursementInfoMode));
+                param.Add(_baseRepository.PrepareCommand("@p_disbursementinfomode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisbursementInfoMode));
                 param.Add(_baseRepository.PrepareCommand("@p_callcentretimings", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTimings));
                 param.Add(_baseRepository.PrepareCommand("@p_availablelang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AvailableLang));
                 param.Add(_baseRepository.PrepareCommand("@p_servicstartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServicStartDate));
