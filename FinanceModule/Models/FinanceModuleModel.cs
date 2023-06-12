@@ -64,9 +64,13 @@ namespace FinanceModule.Models
         public string FinancialYear { get; set; }
         public int? Month { get; set; }
         public int? Achievement { get; set; }
+        public int FromYear { get; set; }
         public int FromMonth { get; set; }
+        public int ToYear { get; set; }
         public int ToMonth { get; set; }
         public string SelectedMonth { get; set; }
+        public string TotalMonths { get; set; }
+        public string TotalFinancialYear { get; set; }
     }
 
     public class ActivityTrailReportModel{
