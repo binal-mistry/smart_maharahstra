@@ -45,5 +45,7 @@ namespace FinanceModule.Interface
         Result<string> GetNodClarificationData(AuditParaClarificationNODData obj);
         Result<string> GetViewComplianceData(AuditParaCompliance obj);
         Result<string> GetAuditActivityRoadmapData(AuditActivityRoadmap obj);
+        Result<string> GetAuditReportData(AuditReport obj);
+        Result<string> GetSectionWiseAuditReportData(AuditReport obj);
     }
 }

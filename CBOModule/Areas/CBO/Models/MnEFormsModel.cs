@@ -304,4 +304,23 @@ namespace CBOModule.Areas.CBO.Models
         public bool isactive { get; set; }
         public string userid { get; set; }
     }
+
+    public class ServiceTrainingAHDStaffGAHPModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string AppointmentofTSA { get; set; }
+        public string NameofTSA { get; set; }
+        public string ThemeofTraining { get; set; }
+        public string TrainingStartDate { get; set; }
+        public string TrainingEndDate { get; set; }
+        public int District { get; set; }
+        public string PlaceofTraining { get; set; }
+        public decimal StaffAttendedTraining { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
