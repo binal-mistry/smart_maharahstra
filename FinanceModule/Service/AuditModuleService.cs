@@ -669,13 +669,76 @@ namespace FinanceModule.Service
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+            string districts = Convert.ToString(obj.AccountingCenterId);
+            if (string.IsNullOrEmpty(districts))
+            {
+                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+                string userIds = string.Empty;
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.AccountingCenterId);
+            }
+
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));                
-                param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AccountingCenterId));
+                param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
                 param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditeeSectionId));               
+                resultList = _resultListDI.SelectResult("masterms.fnauditreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetSectionWiseAuditReportData(AuditReport obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            string districts = Convert.ToString(obj.AccountingCenterId);
+            if (string.IsNullOrEmpty(districts))
+            {
+                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+                string userIds = string.Empty;
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.AccountingCenterId);
+            }
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
+                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditeeSectionId));
                 resultList = _resultListDI.SelectResult("masterms.fnauditreport", param);
             }
             catch (Exception ex)
