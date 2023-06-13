@@ -167,7 +167,7 @@ namespace CBOModule.Areas.CBO.Models
         public int HalfYearly { get; set; }
         public int WorkshopType { get; set; }
         public string CallCentreEstablished { get; set; }
-        public int DisbursementInfoMode { get; set; }
+        public string DisbursementInfoMode { get; set; }
         public string CallCentreTimings { get; set; }
         public string AvailableLang { get; set; }
         public string ServicStartDate { get; set; }
