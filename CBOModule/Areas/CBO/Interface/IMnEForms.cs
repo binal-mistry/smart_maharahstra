@@ -107,5 +107,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj);
         Result<DataTable> DeleteKnowledgePartnerInterventionDetails(KnowledgePartnerInterventionModel obj);
         #endregion
+
+        #region Service Training for AHD Staff on GAHP
+        Result<string> GetServiceTrainingStaffGAHPDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateServiceTrainingStaffGAHPDetails(ServiceTrainingAHDStaffGAHPModel obj);
+        Result<DataTable> DeleteServiceTrainingStaffGAHPDetails(ServiceTrainingAHDStaffGAHPModel obj);
+        #endregion
     }
 }
