@@ -31,5 +31,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj);
         Result<string> GetLivestockMasterPlanDetails(MnEReportModel obj);
         Result<string> GetKnowledgePartnerInterventionDetails(MnEReportModel obj);
+        Result<string> GetOutputIndicatorData(MnEReportModel obj);
     }
 }
