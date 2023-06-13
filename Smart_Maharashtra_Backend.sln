@@ -33,7 +33,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CBOModule", "CBOModule\CBOM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FinanceModule", "FinanceModule\FinanceModule.csproj", "{346FFBCF-ED03-4F41-BC77-8CC15B6ACC59}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrainingModule", "TrainingModule\TrainingModule.csproj", "{DBBD940E-E678-4B02-BC5B-882E4BBC5AF3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TrainingModule", "TrainingModule\TrainingModule.csproj", "{DBBD940E-E678-4B02-BC5B-882E4BBC5AF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgriCoopDashboard", "AgriCoopDashboard\AgriCoopDashboard.csproj", "{96F9DCCD-F74C-44B1-B085-2596518CB79C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -97,6 +99,10 @@ Global
 		{DBBD940E-E678-4B02-BC5B-882E4BBC5AF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DBBD940E-E678-4B02-BC5B-882E4BBC5AF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DBBD940E-E678-4B02-BC5B-882E4BBC5AF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96F9DCCD-F74C-44B1-B085-2596518CB79C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96F9DCCD-F74C-44B1-B085-2596518CB79C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96F9DCCD-F74C-44B1-B085-2596518CB79C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96F9DCCD-F74C-44B1-B085-2596518CB79C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

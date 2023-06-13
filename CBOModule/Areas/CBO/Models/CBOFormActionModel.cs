@@ -96,6 +96,8 @@ namespace CBOModule.Areas.CBO.Models
         public string email { get; set; }
         public string mobileNo { get; set; }
         public string AgencyName { get; set; }
+        public string AmountDisbursed { get; set; }
+        public DateTime? TrancheDate { get; set; }
     }
     public class CBOUserModel
     {
