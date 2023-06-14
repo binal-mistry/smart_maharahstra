@@ -3292,6 +3292,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
             if (obj.formid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
+            if (obj.fromformid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_fromformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromformid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
             return resultList;
