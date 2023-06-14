@@ -33,5 +33,11 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> CreateUpdateGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj);
         #endregion
+
+        Result<string> GetSeasonData(AgriDashboardAPIModel obj);
+        Result<string> GetYearData(AgriDashboardAPIModel obj);
+        Result<string> GetDashboardData(AgriDashboardAPIModel obj);
+
+        Result<string> GetApplicationDashboardData(AgriDashboardAPIModel obj);
     }
 }
