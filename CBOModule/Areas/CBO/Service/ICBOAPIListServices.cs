@@ -4450,6 +4450,27 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetMNEIndicatorCount(string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            //var resultList = new Result<DataTable>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                resultList = _resultListDI.SelectResult("cbo.fngetpostimplemantationdashboardcount", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 
 }
