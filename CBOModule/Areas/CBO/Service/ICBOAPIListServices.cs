@@ -3308,7 +3308,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, 0));
 
-                resultList = _resultListDI.InsertUpdateResult("cbo.fngettotalcbobydistrict", param);
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngettotacclcbobydistrict", param);
             }
             catch (Exception ex)
             {
@@ -4350,6 +4350,30 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                if(obj.district != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.district));
+                if(obj.taluka != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
+                resultList = _resultListDI.SelectResult("cbo.fngetcbouserwiseformstatusdetail", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                 resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
         #endregion
 
         //public Result<DataTable> ForwardPostImplementationForm(CBOFormActionModel obj, string authToken)
@@ -4392,7 +4416,7 @@ namespace CBOModule.Areas.CBO.Service
         //        param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
 
         //        resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
-                
+
         //        return resultList;
         //    }
         //    else

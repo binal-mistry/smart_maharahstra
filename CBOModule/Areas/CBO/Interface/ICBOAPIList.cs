@@ -214,5 +214,6 @@ namespace CBOModule.Areas.CBO.Interface
         #region district wise report
         Result<string> GetDistrictWiseCBOUserFormReportData(CbodashboarddataModel obj,string authToken);
         #endregion
+        Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj);
     }
 }
