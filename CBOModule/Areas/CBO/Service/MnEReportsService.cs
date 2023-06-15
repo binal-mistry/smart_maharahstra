@@ -478,7 +478,7 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #region Creation of Livestock Masterpan
-        public Result<string> GetLivestockMasterPlanDetails(MnEReportModel obj)
+        public Result<string> GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -491,8 +491,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fngetcreationlivestockmasterplandetails", param);
+                resultList = _resultListDI.SelectResult("MnE.fncreationlivestockmasterplanreportdata", param);
             }
             catch (Exception ex)
             {
@@ -504,7 +508,7 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region Knowledge Partner on Interventions of AHD
-        public Result<string> GetKnowledgePartnerInterventionDetails(MnEReportModel obj)
+        public Result<string> GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -517,8 +521,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fnknowledgepartnerinterventioncrud", param);
+                resultList = _resultListDI.SelectResult("MnE.fnknowledgepartnerinterventionreportdata", param);
             }
             catch (Exception ex)
             {
@@ -530,7 +538,7 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region Service Training for AHD Staff on GAHP
-        public Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportModel obj)
+        public Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -542,8 +550,12 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fnservicetrainingahdstaffdetailscrud", param);
+                resultList = _resultListDI.SelectResult("MnE.fnservicetrainingahdstaffdetailsreportdata", param);
             }
             catch (Exception ex)
             {

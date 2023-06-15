@@ -414,7 +414,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #region Creation of Livestock Masterpan
         [HttpPost, Route("GetLivestockMasterPlanDetails")]
-        public IActionResult GetLivestockMasterPlanDetails(MnEReportModel obj)
+        public IActionResult GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -437,7 +437,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #region Knowledge Partner on Interventions of AHD
         [HttpPost, Route("GetKnowledgePartnerInterventionDetails")]
-        public IActionResult GetKnowledgePartnerInterventionDetails(MnEReportModel obj)
+        public IActionResult GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -460,7 +460,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #region Service Training for AHD Staff on GAHP
         [HttpPost, Route("GetServiceTrainingStaffGAHPReportData")]
-        public IActionResult GetServiceTrainingStaffGAHPReportData(MnEReportModel obj)
+        public IActionResult GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
