@@ -258,4 +258,11 @@ namespace CBOModule.Areas.CBO.Models
         public double? expentitureamount { get; set; }
         public double? approvedprojectcostamount { get; set; }
     }
+    public class CboAndDistrictDetails
+    {
+        public string userid { get; set; }
+        public string cbonumber{ get; set; }
+        public int? districtid { get; set; }
+        public int? chk { get; set; }
+    }
 }
