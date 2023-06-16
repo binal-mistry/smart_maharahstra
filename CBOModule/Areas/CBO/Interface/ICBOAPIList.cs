@@ -217,5 +217,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj);
         Result<string> GetMNEIndicatorCount(string authToken);
+        Result<DataTable> GetDistrictAndCBODetails(CboAndDistrictDetails obj);
+        Result<string> GetKPICBOLevelReport(CbodashboarddataModel obj, string authToken);
     }
 }
