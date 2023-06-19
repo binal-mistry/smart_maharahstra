@@ -19,6 +19,9 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isactive { get; set; }
         public int? agencyid { get; set; }
         public int? formid { get; set; }
+        public int? fromformid { get; set; }
         public int? riuid { get; set; }
+        public string cbonumber { get; set; }
+        public int? districtid { get; set; }
     }
 }

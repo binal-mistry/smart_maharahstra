@@ -13,6 +13,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMAHACOTPMF2ReportData(MnEMahacotReportModel obj);
 
         Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj);
+        Result<string> GetOutputIndicatorData(MnEReportModel obj);
         Result<string> GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj);
         Result<string> GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj);
         Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj);

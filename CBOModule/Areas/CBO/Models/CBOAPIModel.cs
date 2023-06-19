@@ -540,4 +540,9 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string districtid { get; set; }
     }
+    public class CBOGEOTaggingModel
+    {
+        public string district { get; set; }
+        public string taluka { get; set; }
+    }
 }

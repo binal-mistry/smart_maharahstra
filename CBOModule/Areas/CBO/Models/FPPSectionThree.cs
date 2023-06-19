@@ -144,6 +144,7 @@ namespace CBOModule.Areas.CBO.Models
         public double? Quantity5 { get; set; }
         public double? Percentage5 { get; set; }
         public bool? isactive { get; set; }
+        public string CBONumber { get; set; }
     }
     public class FPPSectionThreeKeyComponentView
     {
@@ -257,5 +258,12 @@ namespace CBOModule.Areas.CBO.Models
         public double? totalapprovedamount { get; set; }
         public double? expentitureamount { get; set; }
         public double? approvedprojectcostamount { get; set; }
+    }
+    public class CboAndDistrictDetails
+    {
+        public string userid { get; set; }
+        public string cbonumber{ get; set; }
+        public int? districtid { get; set; }
+        public int? chk { get; set; }
     }
 }

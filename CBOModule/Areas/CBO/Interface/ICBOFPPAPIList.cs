@@ -33,7 +33,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> AddDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
         Result<DataTable> UpdateDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
-        Result<DataTable> DeleteDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj);
+        Result<DataTable> DeleteDetailsBoardMemebersMasterData(DetailsBoardMemebersdatalist obj);
         #endregion
 
         #region Training Details Master Data
@@ -91,7 +91,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModel obj);
         Result<DataTable> AddMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModel obj);
         Result<DataTable> UpdateMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModel obj);
-        Result<DataTable> DeleteMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModel obj);
+        Result<DataTable> DeleteMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModellist obj);
         #endregion
 
         #region Details Agro Produce Aggregated Sold By CBO Master Data
@@ -140,5 +140,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         public Result<string> Getcheckfppsectiondetails(string userid);
         public Result<string> GetcheckProcurementdetails(string userid);
+        Result<DataTable> DeleteDetailsShareholdersDetailsCBOMasterData(shareholdersdetailscbomaster obj);
+        Result<DataTable> DeleteLicensesObtainedCBODetailsMasterData(LicensesObtainedCBODetailslist obj);
     }
 }

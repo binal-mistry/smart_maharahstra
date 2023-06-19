@@ -4634,6 +4634,7 @@
       "path": "runtime.opensuse.13.2-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.opensuse.13.2-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -4673,6 +4674,7 @@
       "path": "runtime.osx.10.10-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.osx.10.10-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -4686,6 +4688,7 @@
       "path": "runtime.rhel.7-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.rhel.7-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -4699,6 +4702,7 @@
       "path": "runtime.ubuntu.14.04-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.ubuntu.14.04-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -4712,6 +4716,7 @@
       "path": "runtime.ubuntu.16.04-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.ubuntu.16.04-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -4725,6 +4730,7 @@
       "path": "runtime.ubuntu.16.10-x64.runtime.native.system.security.cryptography.openssl/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "runtime.ubuntu.16.10-x64.runtime.native.system.security.cryptography.openssl.4.3.0.nupkg.sha512",
@@ -5360,6 +5366,7 @@
       "path": "system.componentmodel.primitives/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/MonoAndroid10/_._",
@@ -9489,6 +9496,7 @@
       "path": "system.xml.xmlserializer/4.3.0",
       "files": [
         ".nupkg.metadata",
+        ".signature.p7s",
         "ThirdPartyNotices.txt",
         "dotnet_library_license.txt",
         "lib/MonoAndroid10/_._",
@@ -9661,23 +9669,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\binal.mistry\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
+      "projectUniqueName": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
       "projectName": "AgriCoopDashboard",
-      "projectPath": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
-      "packagesPath": "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\",
-      "outputPath": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\obj\\",
+      "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
+      "packagesPath": "C:\\Users\\binal.mistry\\.nuget\\packages\\",
+      "outputPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\AgriCoopDashboard\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-      ],
       "configFilePaths": [
-        "C:\\Users\\jaykumar.chandarana\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\binal.mistry\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -9685,21 +9689,21 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\jaykumar.chandarana\\Downloads\\telerik.ui.for.aspnet.core.2023.1.314.trial": {},
-        "https://api.nuget.org/v3/index.json": {}
+        "https://api.nuget.org/v3/index.json": {},
+        "https://nuget.telerik.com/v3/index.json": {}
       },
       "frameworks": {
         "netcoreapp3.1": {
           "targetAlias": "netcoreapp3.1",
           "projectReferences": {
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
+            "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+              "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
             },
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+            "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+              "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
             },
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
+            "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
+              "projectPath": "D:\\projects\\Smart_Maharashtra\\Smart_Maharashtra_Backend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
             }
           }
         }
@@ -9745,7 +9749,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.415\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.408\\RuntimeIdentifierGraph.json"
       }
     }
   }

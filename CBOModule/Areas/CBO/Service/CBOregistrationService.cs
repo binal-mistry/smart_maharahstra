@@ -22,6 +22,7 @@ namespace CBOModule.Areas.CBO.Service
 {
     public class CBOregistrationService : ICBOregistration
     {
+        private string agricoopConnectionString = "Server=10.195.202.66;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
         ICustomLogger _customLogger;
@@ -616,5 +617,54 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+
+        public Result<string> GetSeasonData(AgriDashboardAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResultCustom("pmfby.fngetdashboarddata", param, agricoopConnectionString);
+            return resultList;
+        }
+
+        public Result<string> GetYearData(AgriDashboardAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+            var resultList = _resultListDI.SelectResultCustom("pmfby.fngetdashboarddata", param, agricoopConnectionString);
+            return resultList;
+        }
+        public Result<string> GetDashboardData(AgriDashboardAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            if (obj.season != null)
+                param.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.season));
+
+            var resultList = _resultListDI.SelectResultCustom("pmfby.fngetdashboarddata", param, agricoopConnectionString);
+            return resultList;
+        }
+        public Result<string> GetApplicationDashboardData(AgriDashboardAPIModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (obj.district != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+
+            var resultList = _resultListDI.SelectResultCustom("pmfby.fngetapplicationdashboarddata", param, agricoopConnectionString);
+            return resultList;
+        }
     }
 }

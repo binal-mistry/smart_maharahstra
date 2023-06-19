@@ -33,6 +33,6 @@ namespace CBOModule.Areas.CBO
         public bool isactive { get; set; }
         public int totalmale { get; set; }
         public int totalfemale { get; set; }
-
+        public string cbonumber { get; set; }
     }
 }
