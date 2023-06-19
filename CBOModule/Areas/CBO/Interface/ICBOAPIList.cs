@@ -219,5 +219,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMNEIndicatorCount(string authToken);
         Result<DataTable> GetDistrictAndCBODetails(CboAndDistrictDetails obj);
         Result<string> GetKPICBOLevelReport(CbodashboarddataModel obj, string authToken);
+        Result<DataTable> DeleteProposedobjective(ProposedobjectiveModel obj);
+        Result<DataTable> DeleteAgriProduceAggregation(AgriProduceAggregationModel obj);
+        Result<DataTable> DeleteQualityParametersofAgriProduce(QualityofAgriProduceModel obj);
     }
 }
