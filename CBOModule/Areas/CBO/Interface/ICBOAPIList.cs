@@ -222,5 +222,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteProposedobjective(ProposedobjectiveModel obj);
         Result<DataTable> DeleteAgriProduceAggregation(AgriProduceAggregationModel obj);
         Result<DataTable> DeleteQualityParametersofAgriProduce(QualityofAgriProduceModel obj);
+        Result<DataTable> DeleteFppSectionFiveBudgetDetails(SubProjectBudgetModel obj);
     }
 }
