@@ -33,366 +33,7 @@ namespace CBOModule.Areas.CBO.Service
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
-
-        public Result<string> GetCapabilityAssessmentReport(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.fnGetCapabilityAssessmentDoASubmittedDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetCapabilityAssessmentVanRameReport(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDCapabilityAssessmentVanRameDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetActivityScheduledAssessmentReport(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDActivitySchduledAssessmentDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetFieldHorticultureCropsReportData(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDFieldAndHorticultureCropsDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetMarketLedCropDemosTrainingsReportData(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDMarketLedCropDemosTrainingsDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetBeneficiariesReachedPriceReportData(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDBeneficiariesReachedPriceForecastDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetRiskMitigationAdvisoriesForGovReportData(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDRiskMitigationAdvisoriesForGovDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetStudyRptConstraintsDevelopmentStrategyReportData(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDStudyRptConstraintsDevelopmentStrategyDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetCapabilityAssessmentReport_DoM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.fnGetCapabilityAssessmentDoMDetails", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetActivityScheduledAssessmentReport_DoM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUDActivitySchduledAssessmentDetails_DoM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> WorkshopsMarketRegulationsDoM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUFWorkshopsMarketRegulationsDoM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetDisseminationMarketInformationReportDoM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUFDisseminationMarketInformationDoM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetTrainingsConductedAPMCDoM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUFTrainingsConductedAPMCDoM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetDisputeResolutionsToFieldOfficersReportDOM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUFDisputeResolutionsToFieldOfficersDOM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-
-        public Result<string> GetResearchStudiesInitiatedReportDOM(MnEReportModel obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-
-                resultList = _resultListDI.SelectResult("MnE.CRUFResearchStudiesInitiatedDoM", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
+        
         public Result<string> GetMAHACOTPMFReportData(MnEMahacotReportModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -478,7 +119,7 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #region Creation of Livestock Masterpan
-        public Result<string> GetLivestockMasterPlanDetails(MnEReportModel obj)
+        public Result<string> GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -491,8 +132,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fngetcreationlivestockmasterplandetails", param);
+                resultList = _resultListDI.SelectResult("MnE.fncreationlivestockmasterplanreportdata", param);
             }
             catch (Exception ex)
             {
@@ -504,7 +149,7 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region Knowledge Partner on Interventions of AHD
-        public Result<string> GetKnowledgePartnerInterventionDetails(MnEReportModel obj)
+        public Result<string> GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -517,8 +162,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fnknowledgepartnerinterventioncrud", param);
+                resultList = _resultListDI.SelectResult("MnE.fnknowledgepartnerinterventionreportdata", param);
             }
             catch (Exception ex)
             {
@@ -530,7 +179,7 @@ namespace CBOModule.Areas.CBO.Service
         #endregion
 
         #region Service Training for AHD Staff on GAHP
-        public Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportModel obj)
+        public Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -542,8 +191,462 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fnservicetrainingahdstaffdetailscrud", param);
+                resultList = _resultListDI.SelectResult("MnE.fnservicetrainingahdstaffdetailsreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Capability Assesment Report Data
+        public Result<string> GetCapabilityAssessmentdoaSubmittedReportData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fncapabilityassessmentdoasubmittedreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Capability Assesment Van Rame Report Search Data
+        public Result<string> GetCapabilityAssessmentVanRameReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fncapabilityassessmentvanramereportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Activity Scheduled Assessment Report Search Data
+        public Result<string> GetActivityScheduledAssessmentReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnactivityschduledassessmentreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Field Horticulture Crops Report Search Data
+        public Result<string> GetFieldHorticultureCropsReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnfieldandhorticulturecropsreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Field Horticulture Crops Report Search Data
+        public Result<string> GetMarketLedCropDemosTrainingsReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnmarketledcropdemostrainingsreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Beneficiaries Reached Price Report Search Data
+        public Result<string> GetBeneficiariesReachedPriceReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnbeneficiariesreachedpriceforecastreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Risk Mitigation Advisories For Gov Report Search Data
+        public Result<string> GetRiskMitigationAdvisoriesForGovReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnriskmitigationadvisoriesforgovreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Study Rpt Constraints Development Strategy Report Search Data
+        public Result<string> GetStudyRptConstraintsDevelopmentStrategyReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnstudyrptconstraintsdevelopmentstrategyreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Capability Assessment DoM Report Search Data
+        public Result<string> GetCapabilityAssessment_DoMReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fncapabilityassessmentdomreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Activity Schduled Assessment DOM Report Search Data
+        public Result<string> GetActivityScheduledAssessment_DoMReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnActivitySchduledAssessmentDOMreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Workshops Market Regulations DoM
+        public Result<string> GetWorkshopsMarketRegulationsDoMReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnworkshopsmarketregulationsdomreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Workshops Market Regulations DoM
+        public Result<string> GetDisseminationMarketInformationReportDoMSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fndisseminationmarketinformationdomsearchreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Trainings Conducted APMC DoM
+        public Result<string> GetTrainingsConductedAPMCDoMReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fntrainingsconductedapmcdomreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Dispute Resolutions To Field Officers
+        public Result<string> GetDisputeResolutionsToFieldOfficersDOMReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fndisputeresolutionstofieldofficersdomsearchreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Research Studies Initiated
+        public Result<string> GetResearchStudiesInitiatedReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fnresearchstudiesinitiateddomsearchreportdata", param);
             }
             catch (Exception ex)
             {

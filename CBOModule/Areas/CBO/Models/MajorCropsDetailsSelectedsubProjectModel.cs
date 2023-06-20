@@ -26,5 +26,6 @@ namespace CBOModule.Areas.CBO
         public string quantityproduceaggregatedsoldbycbo { get; set; }
         public string quantityproducesoldmemberindividuallevel { get; set; }
         public bool isactive { get; set; }
+        public string cbonumber { get; set; }
     }
 }

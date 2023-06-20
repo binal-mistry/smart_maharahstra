@@ -498,9 +498,9 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("DeleteDetailsBoardMemebersMasterData")]
-        public IActionResult DeleteDetailsBoardMemebersMasterData(DetailsBoardMemebersModel obj)
+        public IActionResult DeleteDetailsBoardMemebersMasterData(DetailsBoardMemebersdatalist obj)
         {
-            var jString = JsonConvert.SerializeObject(obj);
+            //var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
@@ -510,7 +510,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information deleted successfully";
+                        resultList.Message = "Details of Board Memebers deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of Board Memebers deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
@@ -534,7 +539,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "DeleteDetailsBoardMemebersMasterData");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
@@ -1457,7 +1462,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("DeleteMajorCropsDetailsSelectedsubProjectMasterData")]
-        public IActionResult DeleteMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModel obj)
+        public IActionResult DeleteMajorCropsDetailsSelectedsubProjectMasterData(MajorCropsDetailsSelectedsubProjectModellist obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -1469,26 +1474,31 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "General Information deleted successfully";
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of major crops selected for sub-project and its marketing status deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while deleting General Information";
+                        resultList.Message = "Error while deleting Details of major crops selected for sub-project and its marketing status";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while deleting Shift";
+                        resultList.Message = "Error while deleting Details of major crops selected for sub-project and its marketing status";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
                 {
-                    resultList.Message = "Error while deleting General Information";
+                    resultList.Message = "Error while deleting Details of major crops selected for sub-project and its marketing status";
                     return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
-                resultList.Message = "Error while deleting General Information";
+                resultList.Message = "Error while deleting Details of major crops selected for sub-project and its marketing status";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -2241,6 +2251,98 @@ namespace CBOModule.Areas.CBO.Controllers
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 return BadRequest(new { message = ex.Message });
+            }
+        }
+        [HttpPost, Route("DeleteDetailsShareholdersDetailsCBOMasterData")]
+        public IActionResult DeleteDetailsShareholdersDetailsCBOMasterData(shareholdersdetailscbomaster obj)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.DeleteDetailsShareholdersDetailsCBOMasterData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details of ShareHolders deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of ShareHolders deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while deleting General Information";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while deleting Shift";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                if (resultList.Message == null)
+                {
+                    resultList.Message = "Error while deleting General Information";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                resultList.Message = "Error while deleting General Information";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "DeleteDetailsShareholdersDetailsCBOMasterData");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("DeleteLicensesObtainedCBODetailsMasterData")]
+        public IActionResult DeleteLicensesObtainedCBODetailsMasterData(LicensesObtainedCBODetailslist obj)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOFPPAPIList.DeleteLicensesObtainedCBODetailsMasterData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Details of Licenses deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Details of Licenses deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while deleting General Information";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while deleting Shift";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                if (resultList.Message == null)
+                {
+                    resultList.Message = "Error while deleting General Information";
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                resultList.Message = "Error while deleting General Information";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "DeleteLicensesObtainedCBODetailsMasterData");
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
     }

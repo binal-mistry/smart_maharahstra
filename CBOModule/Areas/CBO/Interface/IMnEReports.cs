@@ -9,29 +9,30 @@ namespace CBOModule.Areas.CBO.Interface
 {
     public interface IMnEReports
     {
-        Result<string> GetCapabilityAssessmentReport(MnEReportModel obj);
-        Result<string> GetCapabilityAssessmentVanRameReport(MnEReportModel obj);
-        Result<string> GetActivityScheduledAssessmentReport(MnEReportModel obj);
-        Result<string> GetFieldHorticultureCropsReportData(MnEReportModel obj);
-        Result<string> GetMarketLedCropDemosTrainingsReportData(MnEReportModel obj);
-        Result<string> GetBeneficiariesReachedPriceReportData(MnEReportModel obj);
-        Result<string> GetRiskMitigationAdvisoriesForGovReportData(MnEReportModel obj);
-        Result<string> GetStudyRptConstraintsDevelopmentStrategyReportData(MnEReportModel obj);
-
-        Result<string> GetCapabilityAssessmentReport_DoM(MnEReportModel obj);
-        Result<string> GetActivityScheduledAssessmentReport_DoM(MnEReportModel obj);
-        Result<string> WorkshopsMarketRegulationsDoM(MnEReportModel obj);
-        Result<string> GetDisseminationMarketInformationReportDoM(MnEReportModel obj);
-        Result<string> GetTrainingsConductedAPMCDoM(MnEReportModel obj);
-        Result<string> GetDisputeResolutionsToFieldOfficersReportDOM(MnEReportModel obj);
-        Result<string> GetResearchStudiesInitiatedReportDOM(MnEReportModel obj);
         Result<string> GetMAHACOTPMFReportData(MnEMahacotReportModel obj);
         Result<string> GetMAHACOTPMF2ReportData(MnEMahacotReportModel obj);
 
         Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj);
-        Result<string> GetLivestockMasterPlanDetails(MnEReportModel obj);
-        Result<string> GetKnowledgePartnerInterventionDetails(MnEReportModel obj);
-        Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportModel obj);
         Result<string> GetOutputIndicatorData(MnEReportModel obj);
+        Result<string> GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj);
+        Result<string> GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj);
+        Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj);
+        Result<string> GetCapabilityAssessmentdoaSubmittedReportData(MnEReportSearchDataModel obj);
+        Result<string> GetCapabilityAssessmentVanRameReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetActivityScheduledAssessmentReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetFieldHorticultureCropsReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetMarketLedCropDemosTrainingsReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetBeneficiariesReachedPriceReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetRiskMitigationAdvisoriesForGovReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetStudyRptConstraintsDevelopmentStrategyReportSearchData(MnEReportSearchDataModel obj);
+
+        Result<string> GetCapabilityAssessment_DoMReportSearchData(MnEReportSearchDataModel obj);
+
+        Result<string> GetActivityScheduledAssessment_DoMReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetWorkshopsMarketRegulationsDoMReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetDisseminationMarketInformationReportDoMSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetTrainingsConductedAPMCDoMReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetDisputeResolutionsToFieldOfficersDOMReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetResearchStudiesInitiatedReportSearchData(MnEReportSearchDataModel obj);
     }
 }

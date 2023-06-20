@@ -217,5 +217,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj);
         Result<string> GetMNEIndicatorCount(string authToken);
+        Result<DataTable> GetDistrictAndCBODetails(CboAndDistrictDetails obj);
+        Result<string> GetKPICBOLevelReport(CbodashboarddataModel obj, string authToken);
+        Result<DataTable> DeleteProposedobjective(ProposedobjectiveModel obj);
+        Result<DataTable> DeleteAgriProduceAggregation(AgriProduceAggregationModel obj);
+        Result<DataTable> DeleteQualityParametersofAgriProduce(QualityofAgriProduceModel obj);
+        Result<DataTable> DeleteFppSectionFiveBudgetDetails(SubProjectBudgetModel obj);
     }
 }
