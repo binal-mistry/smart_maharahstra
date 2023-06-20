@@ -2059,5 +2059,91 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        #region Mentoring, Hand held support and Training of entrepreneurs on issues of quality, food certification and traceability
+        public Result<string> GetWeeklyMarketFoodPilotDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("MnE.fnentrepreneurtrainingissuescrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddUpdateWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.Id != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
+                param.Add(_baseRepository.PrepareCommand("@p_farmermarketname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FarmerMarketName));
+                param.Add(_baseRepository.PrepareCommand("@p_establishmentdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EstablishmentDate));
+                param.Add(_baseRepository.PrepareCommand("@p_establishmentplace", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlaceofEstablishment));
+                param.Add(_baseRepository.PrepareCommand("@p_noofparticipants", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfCBOParticipants));
+                param.Add(_baseRepository.PrepareCommand("@p_facilitiesdeveloped", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.FacilitiesDeveloped));                
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
+                if (!string.IsNullOrEmpty(obj.Remarks))
+                    param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fnentrepreneurtrainingissuescrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> DeleteWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fnentrepreneurtrainingissuescrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
     }
 }

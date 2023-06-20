@@ -125,5 +125,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateEntrepreneursTrainingIssuesDetails(EntrepreneursTrainingIssuesModel obj);
         Result<DataTable> DeleteEntrepreneursTrainingIssuesDetails(EntrepreneursTrainingIssuesModel obj);
         #endregion
+
+        #region Weekly markets upgraded under the urban food pilot intervention
+        Result<string> GetWeeklyMarketFoodPilotDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj);
+        Result<DataTable> DeleteWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj);
+        #endregion
     }
 }

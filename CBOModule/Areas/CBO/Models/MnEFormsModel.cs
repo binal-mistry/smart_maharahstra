@@ -360,4 +360,19 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+    public class WeeklyMarketFoodInterventionModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string FarmerMarketName { get; set; }
+        public string FacilitiesDeveloped { get; set; }
+        public string EstablishmentDate { get; set; }
+        public string PlaceofEstablishment { get; set; }
+        public decimal NoOfCBOParticipants { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
