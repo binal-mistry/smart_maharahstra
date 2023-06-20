@@ -323,4 +323,41 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class CLFCMRCBridgeTechnicalSupportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ThemeofTraining { get; set; }
+        public string TrainingDate { get; set; }
+        public int District { get; set; }
+        public string PlaceofTraining { get; set; }
+        public decimal CLFCMRCAttendedTraining { get; set; }
+        public decimal MemberAttendedTraining { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class EntrepreneursTrainingIssuesModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ThemeofTraining { get; set; }
+        public string TrainingDate { get; set; }
+        public int District { get; set; }
+        public string PlaceofTraining { get; set; }
+        public decimal EntrepreneursAttendedTraining { get; set; }
+        public decimal NoofMale { get; set; }
+        public decimal NoofFemale { get; set; }
+        public decimal NoofScst { get; set; }
+        public decimal NoofOthers { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }

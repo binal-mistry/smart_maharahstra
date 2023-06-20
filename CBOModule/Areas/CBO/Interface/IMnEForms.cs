@@ -113,5 +113,17 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateServiceTrainingStaffGAHPDetails(ServiceTrainingAHDStaffGAHPModel obj);
         Result<DataTable> DeleteServiceTrainingStaffGAHPDetails(ServiceTrainingAHDStaffGAHPModel obj);
         #endregion
+
+        #region Bridge Technical Support Training and Exposure Visits
+        Result<string> GetBridgeTechnicalSupportDetails(MnEFormsModel obj);
+        Result<DataTable> AddBridgeTechnicalSupportUpdateDetails(CLFCMRCBridgeTechnicalSupportModel obj);
+        Result<DataTable> DeleteBridgeTechnicalSupportDetails(CLFCMRCBridgeTechnicalSupportModel obj);
+        #endregion
+
+        #region Mentoring, Hand held support and Training of entrepreneurs on issues of quality, food certification and traceability
+        Result<string> GetEntrepreneursTrainingIssuesDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateEntrepreneursTrainingIssuesDetails(EntrepreneursTrainingIssuesModel obj);
+        Result<DataTable> DeleteEntrepreneursTrainingIssuesDetails(EntrepreneursTrainingIssuesModel obj);
+        #endregion
     }
 }

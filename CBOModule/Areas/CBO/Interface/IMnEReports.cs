@@ -34,5 +34,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetTrainingsConductedAPMCDoMReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetDisputeResolutionsToFieldOfficersDOMReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetResearchStudiesInitiatedReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetBridgeTechnicalSupportReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetEntrepreneursTrainingIssuesReportSearchData(MnEReportSearchDataModel obj);
     }
 }
