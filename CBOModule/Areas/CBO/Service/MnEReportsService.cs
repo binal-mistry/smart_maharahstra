@@ -730,7 +730,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
                 param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fnentrepreneurtrainingissuescrud", param);
+                //resultList = _resultListDI.SelectResult("MnE.FnGetOutputIndicatorData", param); //Static
+                resultList = _resultListDI.SelectResult("MnE.FnGetOutputIndicatorData_V1", param); //Dynamic
             }
             catch (Exception ex)
             {

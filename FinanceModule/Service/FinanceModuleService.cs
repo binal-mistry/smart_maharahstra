@@ -17,7 +17,6 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text;
-using System.Threading.Tasks;
 using static GrievanceMS.Areas.Classes.CommonModels;
 using static GrievanceMS.Areas.GrievanceLodge.Models.GrievanceModel;
 
@@ -901,6 +900,127 @@ namespace FinanceModule.Service
             }
             return resultList;
         }
+        #endregion
+
+        #region Insert PFAchievements Details - Telly Integration
+        //public async Task<Result<Models.KeyCloakLoginResponseModel>> GenerateToken(GenerateTokenModel obj)
+        //{
+        //    var resultList = new Result<Models.KeyCloakLoginResponseModel>();
+        //    KeyCloakLoginModel keyCloakLoginModel = new KeyCloakLoginModel();
+        //    obj.realmid = "Smart_Maharashtra";
+        //    keyCloakLoginModel.realm_id = obj.realmid;
+
+        //    if (obj.realmid == "master")
+        //    {
+        //        keyCloakLoginModel.client_id = "master";
+        //    }
+        //    else if (obj.realmid == "Smart_Maharashtra")
+        //    {
+        //        keyCloakLoginModel.client_id = "Smart_Maharashtra";
+        //    }
+        //    else if (obj.realmid == "NMDC_Stagging")
+        //    {
+        //        keyCloakLoginModel.client_id = "NMDC_Stagging";
+        //    }
+        //    else
+        //    {
+        //        keyCloakLoginModel.client_id = "MASTER";
+        //    }
+        //    //Get Client Secret based on client id and relam id of IDAM
+
+        //    var clientSecret = keyCloakLoginModel.GetClientSecret(keyCloakLoginModel.realm_id, keyCloakLoginModel.client_id);
+
+        //    if (clientSecret != "")
+        //    {
+        //        //keyCloakLoginModel.client_secret = "95bc489c-df3a-4f18-9665-26ca7e61e8ae";
+        //        keyCloakLoginModel.client_secret = clientSecret;
+        //        keyCloakLoginModel.grant_type = "password";
+        //        keyCloakLoginModel.username = "smartpcmu.fin@gmail.com";
+        //        keyCloakLoginModel.password = "Pcmu@12345";
+        //        //keyCloakLoginModel.email = password;
+
+        //        Models.KeyCloakLoginResponseModel responseObj = new Models.KeyCloakLoginResponseModel();
+
+        //        var jsonObj = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(keyCloakLoginModel));
+        //        var response = await CallPostAsyncAPI<object>("api/token/GenerateAccess", jsonObj);
+        //        if (response.IsSuccessStatusCode)
+        //        {
+        //            var contents = await response.Content.ReadAsStringAsync();
+        //            responseObj = JsonConvert.DeserializeObject<Models.KeyCloakLoginResponseModel>(contents);
+        //            resultList.Data = responseObj;
+        //            resultList.Message = response.StatusCode.ToString();
+        //            return resultList;
+        //        }
+        //        resultList.Message = response.StatusCode.ToString();
+        //        return resultList;
+        //    }
+        //    resultList.Message = StatusCodes.Status500InternalServerError.ToString();
+
+        //    return resultList;
+        //}
+
+        public Result<DataTable> GetSubActivityList(FinanceModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (!string.IsNullOrEmpty(obj.UserId))
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetSubActivityList", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            //var token = GenerateProductAdminToken();
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_inserteddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AchDataDate));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+
+                var data = JsonConvert.SerializeObject(obj.financeModuleModels);
+                param.Add(_baseRepository.PrepareCommand("@p_achievementdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, data));
+
+                resultList = _resultListDI.InsertUpdateResult("MasterMs.FnInsertPhysicalFinancialAchievements_RawData", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        //private async Task<HttpResponseMessage> CallPostAsyncAPI<T>(string APIUrl, T request)
+        //{
+        //    _httpClient = _httpClientFactory.CreateClient();
+        //    _httpClient.BaseAddress = new Uri(_baseUrl);
+        //    _httpClient.DefaultRequestHeaders.Accept.Clear();
+        //    _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //    return await _httpClient.PostAsJsonAsync(APIUrl, request);
+        //}
         #endregion
     }
 }

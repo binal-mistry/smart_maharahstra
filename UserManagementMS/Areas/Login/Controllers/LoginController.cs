@@ -1029,5 +1029,27 @@ namespace UserManagementMS.Areas.Login.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("GeneratekWebToken")]
+        public IActionResult GeneratekWebToken(GenerateTokenModel obj)
+        {
+            obj.UserName = "smartpcmu.fin@gmail.com";
+            obj.Password = "Pcmu@12345";
+            obj.realmid = "Smart_Maharashtra";
+
+            try
+            {
+                var loginResponse = _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
+                if(loginResponse != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(loginResponse));
+                }
+                return BadRequest(UtilityHelper.SerializeObject(loginResponse));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }
