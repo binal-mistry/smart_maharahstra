@@ -28,5 +28,6 @@ namespace CBOModule.Areas.CBO
         public string aadharnumber { get; set; }
         public string contactnumber { get; set; }
         public bool isactive { get; set; }
+        public string cbonumber { get; set; }
     }
 }
