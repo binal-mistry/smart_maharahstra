@@ -1040,7 +1040,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             try
             {
                 var loginResponse = await _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
-                if (loginResponse != null)
+                if(loginResponse != null)
                 {
                     return Ok(UtilityHelper.SerializeObject(loginResponse));
                 }
