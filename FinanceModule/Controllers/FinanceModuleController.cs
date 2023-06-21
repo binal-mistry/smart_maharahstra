@@ -35,28 +35,6 @@ namespace FinanceModule.Controllers
             _IFinanceModule = financeModule;
         }
 
-        //[HttpPost, Route("GenerateToken")]
-        //public IActionResult GenerateToken(GenerateTokenModel obj)
-        //{
-        //    var jString = JsonConvert.SerializeObject(obj);
-        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-        //    try
-        //    {
-        //        var resultList = _IFinanceModule.GenerateToken(obj);
-        //        if (resultList != null)
-        //        {
-        //            return Ok(JsonConvert.SerializeObject(resultList));
-        //        }
-        //        return BadRequest(JsonConvert.SerializeObject(resultList));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-        //        return BadRequest(new { message = ex.Message, isException = true });
-        //    }
-
-        //}
-
         [HttpPost, Route("GetSubActivityList")]
         public IActionResult GetSubActivityList(FinanceModuleModel obj)
         {
