@@ -48,7 +48,7 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> CreateCBOregistration(CBORegistrationModel obj)
         {
             var resultList = new Result<DataTable>();
-            var existresilt = CheckCBOregistrationExist(obj.registrationid);
+            var existresilt = CheckCBOregistrationExist(obj.registrationid, obj.cbomobile);
             if (existresilt.IsSuccess && existresilt.Data != null)
             {
                 if (existresilt.Data.Rows[0][0].ToString() == "1")
@@ -286,7 +286,7 @@ namespace CBOModule.Areas.CBO.Service
             return childsList;
         }
 
-        public Result<DataTable> CheckCBOregistrationExist(string registrationid)
+        public Result<DataTable> CheckCBOregistrationExist(string registrationid, string cbomobilenumber)
         {
             var resultList = new Result<DataTable>();
             var jString = JsonConvert.SerializeObject(registrationid);
@@ -299,6 +299,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
                 param.Add(_baseRepository.PrepareCommand("@p_registrationid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, registrationid));
+                param.Add(_baseRepository.PrepareCommand("@p_cbomobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, cbomobilenumber));
 
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fncboregistrationcrud", param);

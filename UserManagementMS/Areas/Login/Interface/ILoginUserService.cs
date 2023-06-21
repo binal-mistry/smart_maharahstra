@@ -15,6 +15,8 @@ namespace UserManagementMS.Areas.Login.Interface
         bool forgotpassword(string emailid);
 
         Result<DataTable> CreateotpDetails(otpModel obj);
+
+        Result<DataTable> CreatecbouserotpDetails(otpModel obj);
         Result<DataTable> VerifiedotpDetails(otpModel obj);
         Result<DataTable> ResetUserPassword(otpModel obj);
     }
