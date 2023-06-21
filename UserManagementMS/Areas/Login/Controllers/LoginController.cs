@@ -1031,7 +1031,7 @@ namespace UserManagementMS.Areas.Login.Controllers
         }
 
         [HttpPost, Route("GeneratekWebToken")]
-        public IActionResult GeneratekWebToken(GenerateTokenModel obj)
+        public async Task<IActionResult> GeneratekWebToken(GenerateTokenModel obj)
         {
             obj.UserName = "smartpcmu.fin@gmail.com";
             obj.Password = "Pcmu@12345";
@@ -1039,8 +1039,8 @@ namespace UserManagementMS.Areas.Login.Controllers
 
             try
             {
-                var loginResponse = _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
-                if(loginResponse != null)
+                var loginResponse = await _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
+                if (loginResponse != null)
                 {
                     return Ok(UtilityHelper.SerializeObject(loginResponse));
                 }
