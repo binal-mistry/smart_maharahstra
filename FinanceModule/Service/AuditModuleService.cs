@@ -352,14 +352,14 @@ namespace FinanceModule.Service
         #region Audit Para
         public Result<string> GetAuditParaData(AuditSchedule obj)
         {
-            var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            var userDistrictList = GetDistrictListByUserId(obj.UserId,obj.chk).Data.AsEnumerable().ToList();
 
             var districtList = new List<string>();
             foreach (var r in userDistrictList)
             {
                 districtList.Add(r.ItemArray[0].ToString());
             }
-
+           
             string districts = string.Join(",", districtList);
             var param = new List<NpgsqlParameter>();
 
@@ -372,7 +372,7 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<DataTable> GetDistrictListByUserId(string userId)
+        public Result<DataTable> GetDistrictListByUserId(string userId,int chk)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var param = new List<NpgsqlParameter>();
@@ -381,7 +381,7 @@ namespace FinanceModule.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, chk));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetAllDropdownList", param);
@@ -672,7 +672,7 @@ namespace FinanceModule.Service
             string districts = Convert.ToString(obj.AccountingCenterId);
             if (string.IsNullOrEmpty(districts))
             {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+                var userDistrictList = GetDistrictListByUserId(obj.UserId,1).Data.AsEnumerable().ToList();
                 string userIds = string.Empty;
 
                 var districtList = new List<string>();
@@ -716,7 +716,7 @@ namespace FinanceModule.Service
             string districts = Convert.ToString(obj.AccountingCenterId);
             if (string.IsNullOrEmpty(districts))
             {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+                var userDistrictList = GetDistrictListByUserId(obj.UserId,1).Data.AsEnumerable().ToList();
                 string userIds = string.Empty;
 
                 var districtList = new List<string>();
@@ -750,6 +750,44 @@ namespace FinanceModule.Service
             return resultList;
         }
 
+        public Result<string> GetCommonDashboardData(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            var userDistrictList = GetDistrictListByUserId(obj.UserId,1).Data.AsEnumerable().ToList();
+
+            var districtList = new List<string>();
+            foreach (var r in userDistrictList)
+            {
+                districtList.Add(r.ItemArray[0].ToString());
+            }
+            string districts = string.Join(",", districtList);
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
+                param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
+                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditeeSectionId));
+                if (obj.AuditCategory != "")
+                    param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditCategory));
+                param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
+                if (obj.AuditQuarterId != 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditQuarterId));
+                resultList = _resultListDI.SelectResult("masterms.fnauditcommondashboard", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
 
     }
 }
