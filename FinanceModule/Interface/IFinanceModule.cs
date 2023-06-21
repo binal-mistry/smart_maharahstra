@@ -11,7 +11,6 @@ namespace FinanceModule.Interface
 {
     public interface IFinanceModule
     {
-        //Task<Result<KeyCloakLoginResponseModel>> GenerateToken(GenerateTokenModel obj);
         Result<DataTable> GetSubActivityList(FinanceModuleModel obj);
         Result<DataTable> GetPFAchievementsDetails(FinanceModuleModel obj);
         //Result<DataTable> UpdatePFAchievementsDetails(FinanceModuleModel obj);

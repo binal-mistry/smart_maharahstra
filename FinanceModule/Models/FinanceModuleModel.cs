@@ -102,22 +102,4 @@ namespace FinanceModule.Models
         public string level { get; set; }
         public int sequence { get; set; }
     }
-
-    //public class GenerateTokenModel
-    //{
-    //    public string UnitName { get; set; }
-    //    public string realmid { get; set; }
-    //}
-
-    //public class KeyCloakLoginResponseModel
-    //{
-    //    public string accessToken { get; set; }
-    //    public string refreshToken { get; set; }
-    //    public int accessTokenExpiryTime { get; set; }
-    //    public int refreshTokenExpiryTime { get; set; }
-    //    public string sessionState { get; set; }
-    //    public int statusCode { get; set; }
-    //    public string message { get; set; }
-    //}
-
 }
