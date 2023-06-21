@@ -569,7 +569,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
-                resultList = _resultListDI.SelectResult("MnE.FnGetOutputIndicatorData", param);
+                //resultList = _resultListDI.SelectResult("MnE.FnGetOutputIndicatorData", param); //Static
+                resultList = _resultListDI.SelectResult("MnE.FnGetOutputIndicatorData_V1", param); //Dynamic
             }
             catch (Exception ex)
             {
