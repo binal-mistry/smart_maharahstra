@@ -47,5 +47,6 @@ namespace FinanceModule.Interface
         Result<string> GetAuditActivityRoadmapData(AuditActivityRoadmap obj);
         Result<string> GetAuditReportData(AuditReport obj);
         Result<string> GetSectionWiseAuditReportData(AuditReport obj);
+        Result<string> GetCommonDashboardData(AuditCommonDashboard obj);
     }
 }
