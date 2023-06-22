@@ -42,6 +42,7 @@ namespace FinanceModule.Models
         public string SelectedFinancialYear { get; set; }
         public int SelectedMonth { get; set; }
         public int OrgId { get; set; }
+        public string AchDataDate { get; set; }
     }
 
     public class CostDataUpdateModel
@@ -101,6 +102,4 @@ namespace FinanceModule.Models
         public string level { get; set; }
         public int sequence { get; set; }
     }
-
-
 }

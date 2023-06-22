@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using FinanceModule.Interface;
@@ -11,6 +12,7 @@ using Newtonsoft.Json;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain.Common;
 using static GrievanceMS.Areas.Classes.CommonModels;
 
 namespace FinanceModule.Controllers
@@ -31,6 +33,38 @@ namespace FinanceModule.Controllers
             _customLogger = customLogger;
             _hostingEnvironment = environment;
             _IFinanceModule = financeModule;
+        }
+
+        [HttpPost, Route("GetSubActivityList")]
+        public IActionResult GetSubActivityList(FinanceModuleModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                if (!string.IsNullOrEmpty(authToken))
+                {
+                    resultList = _IFinanceModule.GetSubActivityList(obj);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                else
+                {
+                    resultList.Message = "This is user is not authorize.";
+                    return Unauthorized(JsonConvert.SerializeObject(resultList));
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
         }
 
         [HttpPost, Route("GetPFAchievementsDetails")]
@@ -68,6 +102,38 @@ namespace FinanceModule.Controllers
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
+        }
+
+        [HttpPost, Route("InsertUpdatePFAchievementsDetails")]
+        public IActionResult InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                if(!string.IsNullOrEmpty(authToken))
+                {
+                    resultList = _IFinanceModule.InsertUpdatePFAchievementsDetails(obj);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                else
+                {
+                    resultList.Message = "This is user is not authorize.";
+                    return Unauthorized(JsonConvert.SerializeObject(resultList));
+                }
             }
             catch (Exception ex)
             {
