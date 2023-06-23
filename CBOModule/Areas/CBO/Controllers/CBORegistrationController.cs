@@ -56,7 +56,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating CBO Registation";
+                        resultList.Message = "CBO Mobile No already exists.";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
