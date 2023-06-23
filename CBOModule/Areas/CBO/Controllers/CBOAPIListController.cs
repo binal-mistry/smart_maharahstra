@@ -4039,5 +4039,27 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("getFPPSectionThreeBusinessActivityApprovalDetails")]
+        public IActionResult getFPPSectionThreeBusinessActivityApprovalDetails(FPPSectionThree obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.getFPPSectionThreeBusinessActivityApprovalDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }
