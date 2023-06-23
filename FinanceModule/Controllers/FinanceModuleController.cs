@@ -36,7 +36,7 @@ namespace FinanceModule.Controllers
         }
 
         [HttpPost, Route("GetSubActivityList")]
-        public IActionResult GetSubActivityList(FinanceModuleModel obj)
+        public IActionResult GetSubActivityList(FinanceModuleModel_Telly obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -112,7 +112,7 @@ namespace FinanceModule.Controllers
         }
 
         [HttpPost, Route("InsertUpdatePFAchievementsDetails")]
-        public IActionResult InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate obj)
+        public IActionResult InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate_Telly obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;

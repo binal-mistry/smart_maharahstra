@@ -901,40 +901,74 @@ namespace UserManagementMS.Areas.Login.Controllers
 
 
         [HttpPost, Route("forgotpasswordotp")]
-        public IActionResult CreateotpDetails(string emailid)
+        public IActionResult CreateotpDetails(string emailid, string mobileno, bool iscbouser)
         {
             var jString = JsonConvert.SerializeObject(emailid);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-
-                var resultList = _ILoginUserService.CreateotpDetails(new otpModel { email = emailid });
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (!iscbouser)
                 {
-                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    var resultList = _ILoginUserService.CreateotpDetails(new otpModel { email = emailid });
+
+                    if (resultList.IsSuccess && resultList.Data != null)
                     {
-                        resultList.Message = "OTP Send successfully";
-                        return Created("", UtilityHelper.SerializeObject(resultList));
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "OTP Send successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "OTP already sent.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
                     }
-                    else if (resultList.Data.Rows[0][0].ToString() == "2")
-                    {
-                        resultList.Message = "OTP already sent.";
-                        resultList.IsSuccess = false;
-                        return Ok(JsonConvert.SerializeObject(resultList));
-                    }
-                    else if (resultList.Data.Rows[0][0].ToString() == "3")
-                    {
-                        resultList.Message = "Error while Send OTP.";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
-                    }
-                    else
-                    {
-                        resultList.Message = "Error while Send OTP.";
-                        return Ok(UtilityHelper.SerializeObject(resultList));
-                    }
+                    resultList.Message = "User not found.";
+                    return Ok(JsonConvert.SerializeObject(resultList));
                 }
-                resultList.Message = "User not found.";
-                return Ok(JsonConvert.SerializeObject(resultList));
+                else {
+                    var resultList = _ILoginUserService.CreatecbouserotpDetails(new otpModel { mobileno = mobileno });
+
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "OTP Send successfully";
+                            return Created("", UtilityHelper.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "OTP already sent.";
+                            resultList.IsSuccess = false;
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            return Ok(UtilityHelper.SerializeObject(resultList));
+                        }
+                    }
+                    resultList.Message = "User not found.";
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+              
             }
             catch (Exception ex)
             {

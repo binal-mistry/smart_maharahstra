@@ -122,6 +122,7 @@ namespace UserManagementMS
             services.AddOptions();
             services.Configure<JWTSetting>(Configuration.GetSection("JWT"));
             services.Configure<EmailSettings>(Configuration.GetSection("Email"));
+            services.Configure<SMSSettings>(Configuration.GetSection("SMS"));
             services.AddSingleton<Microsoft.Extensions.Configuration.IConfiguration>(Configuration);
             services.Configure<Folders>(Configuration.GetSection("Folders"));
             //services.AddSingleton<IFileProvider>(new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/VehicleDocs")));
