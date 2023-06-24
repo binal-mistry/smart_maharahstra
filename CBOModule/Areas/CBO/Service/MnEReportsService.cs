@@ -90,7 +90,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<string> GetOperationalIntegratedFacilityReport(MnEReportModel obj)
+        public Result<string> GetOperationalIntegratedFacilityReport(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -103,10 +103,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                if (obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_selectyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
-                if (obj.halfyearly != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_selectquateryearly", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.halfyearly));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+                //if (obj.year != null)
+                //    param.Add(_baseRepository.PrepareCommand("@p_selectyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                //if (obj.halfyearly != null)
+                //    param.Add(_baseRepository.PrepareCommand("@p_selectquateryearly", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.halfyearly));
 
                 resultList = _resultListDI.SelectResult("MnE.crudoperationalintegratedfacilitytomsambdetails", param);
             }
