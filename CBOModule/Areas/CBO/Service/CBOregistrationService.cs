@@ -667,5 +667,41 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResultCustom("pmfby.fngetapplicationdashboarddata", param, agricoopConnectionString);
             return resultList;
         }
+
+        public Result<string> GetCboUserMandependencyReportDetails(MandependencyReportModel obj, string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string district = Convert.ToString(obj.district);
+            if (string.IsNullOrEmpty(district))
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                district = string.Join(",", districtList);
+
+            }
+            else
+            {
+                district = Convert.ToString(obj.district);
+            }
+
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.yearid != null && obj.yearid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.yearid));
+            if (obj.monthid != null && obj.monthid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.monthid));
+            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbousermandependencyreportdetails", param);
+            return resultList;
+        }
     }
 }
