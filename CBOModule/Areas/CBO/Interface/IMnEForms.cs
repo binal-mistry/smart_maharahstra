@@ -131,5 +131,17 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj);
         Result<DataTable> DeleteWeeklyMarketFoodPilotDetails(WeeklyMarketFoodInterventionModel obj);
         #endregion
+
+        #region Establishment of functioning Agriculture Stewardship Councils, CBOs members and non-CBO members of the ASCs
+        Result<string> GetAgricultureStewardshipCouncilDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateAgricultureStewardshipCouncilDetails(AgricultureStewardshipCouncilModel obj);
+        Result<DataTable> DeleteAgricultureStewardshipCouncilDetails(AgricultureStewardshipCouncilModel obj);
+        #endregion
+
+        #region Institutional re-alignment and stregthening of Department of Agriculture and allied departments towards outcomes
+        Result<string> GetInstitutionalRealignmentStregtheningDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateInstitutionalRealignmentStregtheningDetails(InstitutionalRealignmentStregtheningModel obj);
+        Result<DataTable> DeleteInstitutionalRealignmentStregtheningDetails(InstitutionalRealignmentStregtheningModel obj);
+        #endregion
     }
 }

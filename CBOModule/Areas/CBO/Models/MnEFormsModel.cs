@@ -371,7 +371,44 @@ namespace CBOModule.Areas.CBO.Models
         public string FacilitiesDeveloped { get; set; }
         public string EstablishmentDate { get; set; }
         public string PlaceofEstablishment { get; set; }
+        public string FarmerMarketOrganizerName { get; set; }
         public decimal NoOfCBOParticipants { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class AgricultureStewardshipCouncilModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string NameOfCSC { get; set; }
+        public string FocusCrop { get; set; }
+        public string RegistrationStatus { get; set; }
+        public string ContributedPolicy { get; set; }
+        public decimal TotalCBOAssociated { get; set; }
+        public decimal NoOfPrivateSector { get; set; }
+        public decimal NoOfCivilSociety { get; set; }
+        public decimal NoOfResearchInstitute { get; set; }
+        public decimal NoOfServiceProvider { get; set; }
+        public decimal NoOfCBOMember { get; set; }
+        public decimal NoOfNonCBOMember { get; set; }
+        public decimal TotalMembersASC { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class InstitutionalRealignmentStregtheningModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ReportSuggestiontoHR { get; set; }
+        public string NameofHR { get; set; }
+        public string StatusofAdoption { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
