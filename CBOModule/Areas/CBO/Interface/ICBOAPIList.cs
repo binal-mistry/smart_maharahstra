@@ -224,5 +224,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteQualityParametersofAgriProduce(QualityofAgriProduceModel obj);
         Result<DataTable> DeleteFppSectionFiveBudgetDetails(SubProjectBudgetModel obj);
         Result<string> GetRIUKPIReport(CbodashboarddataModel obj, string authToken);
+        Result<string> getFPPSectionThreeBusinessActivityApprovalDetails(FPPSectionThree obj);
     }
 }

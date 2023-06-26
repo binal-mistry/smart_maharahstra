@@ -8,6 +8,7 @@ namespace UserManagementMS.Areas.Login.Model
     public class otpModel
     {
         public string email { get; set; }
+        public string mobileno { get; set; }
         public string userid { get; set; }
         public int otpcode { get; set; }
         public bool isvarified { get; set; }

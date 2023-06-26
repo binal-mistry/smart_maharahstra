@@ -2140,14 +2140,14 @@ namespace FinanceModule.Controllers
         }
 
         #region Audit Report
-        [HttpPost, Route("GetAuditReportData")]
-        public IActionResult GetAuditReportData(AuditReport obj)
+        [HttpPost, Route("GetComplianceWiseAuditReport")]
+        public IActionResult GetComplianceWiseAuditReport(AuditReport obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IAuditModule.GetAuditReportData(obj);
+                var resultList = _IAuditModule.GetComplianceWiseAuditReport(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -2183,7 +2183,26 @@ namespace FinanceModule.Controllers
         }
         #endregion
 
-
+        [HttpPost, Route("GetCommonDashboardData")]
+        public IActionResult GetCommonDashboardData(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetCommonDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
 
     }
 }

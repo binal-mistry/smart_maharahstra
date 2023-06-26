@@ -38,5 +38,10 @@ namespace FinanceModule.Interface
         Result<DataTable> GetCategoryWiseReport(ViewPFAchievementModel obj);
         Result<DataTable> GetActivityWiseExpenditureReport(ViewPFAchievementModel obj);
         #endregion
+
+        #region Telly Models
+        Result<DataTable> GetSubActivityList(FinanceModuleModel_Telly obj);
+        Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate_Telly obj);
+        #endregion
     }
 }

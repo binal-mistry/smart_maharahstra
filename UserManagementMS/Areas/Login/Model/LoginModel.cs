@@ -42,4 +42,12 @@ namespace UserManagementMS.Areas.Login.Models
         public string refreshToken { get; set; }
     }
 
+    public class GenerateTokenModel
+    {
+        public string UserName { get; set; }
+        public string Password { get; set; }
+        public string UnitName { get; set; }
+        public string realmid { get; set; }
+    }
+
 }

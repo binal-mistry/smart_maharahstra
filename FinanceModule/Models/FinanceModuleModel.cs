@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -42,6 +43,7 @@ namespace FinanceModule.Models
         public string SelectedFinancialYear { get; set; }
         public int SelectedMonth { get; set; }
         public int OrgId { get; set; }
+        public string AchDataDate { get; set; }
     }
 
     public class CostDataUpdateModel
@@ -102,5 +104,59 @@ namespace FinanceModule.Models
         public int sequence { get; set; }
     }
 
+    #region Models For Telly Integration
+    public class FinanceModuleModel_Telly
+    {
+        public int? check { get; set; }
+        public string UserId { get; set; }
+        public int? componentid { get; set; }
+        public string componentname { get; set; }
+        public int? subcomponentid { get; set; }
+        public string subcomponentname { get; set; }
+        public int? activityid { get; set; }
+        public string activityname { get; set; }
+        public int? subactivityid { get; set; }
+        public string subactivityname { get; set; }
+        public string costtableactivity { get; set; }
+        public int? objectcode { get; set; }
+        public int? categoryid { get; set; }
+        public int? physicaltarget { get; set; }
+        public int? financialtarget { get; set; }
+        
+        [RegularExpression(@"[0-9]$", ErrorMessage = "Enter only Numbers")]
+        public int? physicalachievements { get; set; }
 
+        [RegularExpression(@"[0-9]$", ErrorMessage = "Enter only Numbers")]
+        public int? financialachievements { get; set; }
+        public bool isHeader { get; set; }
+        public string financeyear { get; set; }
+        public int? month { get; set; }
+        public int? CostDataId { get; set; }
+        public string RoleId { get; set; }
+        public int? OrgId { get; set; }
+    }
+
+    public class FinanceModuleModelUpdate_Telly
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public List<CostDataUpdateModel_Telly> financeModuleModels { get; set; }
+        public List<FinanceModuleModel_Telly> financeModuleModelsNew { get; set; }
+        public string SelectedFinancialYear { get; set; }
+        public int SelectedMonth { get; set; }
+        public int OrgId { get; set; }
+        public string AchDataDate { get; set; }
+    }
+
+    public class CostDataUpdateModel_Telly
+    {
+        public int? componentid { get; set; }
+        public int? subactivityid { get; set; }
+        public string costtableactivity { get; set; }
+        public decimal physicalachievements { get; set; }
+        public decimal financialachievements { get; set; }
+        public int? CostDataId { get; set; }
+    }
+    #endregion
 }

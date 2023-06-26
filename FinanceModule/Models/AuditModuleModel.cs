@@ -243,6 +243,19 @@ namespace FinanceModule.Models
         public string RoleId { get; set; }
         public string AuditYear { get; set; }
         public string AccountingCenterId { get; set; }
-        public int AuditeeSectionId { get; set; }     
+        public int AuditeeSectionId { get; set; }
+        public int AuditTypeId { get; set; }
+    }
+
+    public class AuditCommonDashboard
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public string AuditYear { get; set; }
+        public string AccountingCenterId { get; set; }
+        public int AuditeeSectionId { get; set; }
+        public string AuditCategory { get; set; }
+        public int AuditTypeId { get; set; }
+        public int AuditQuarterId { get; set; }
     }
 }

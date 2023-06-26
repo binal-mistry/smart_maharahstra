@@ -75,7 +75,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetOperationalIntegratedFacilityReport")]
-        public IActionResult GetOperationalIntegratedFacilityReport(MnEReportModel obj)
+        public IActionResult GetOperationalIntegratedFacilityReport(MnEReportSearchDataModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
