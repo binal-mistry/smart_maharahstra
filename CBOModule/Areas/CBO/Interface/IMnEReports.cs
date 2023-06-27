@@ -38,6 +38,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEntrepreneursTrainingIssuesReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetWeeklyMarketFoodPilotDetails(MnEReportSearchDataModel obj);
         Result<string> GetAgricultureStewardshipCouncilReportSearchData(MnEReportSearchDataModel obj);
-        Result<string> GetInstitutionalRealignmentStregtheningReportSearchData(MnEReportSearchDataModel obj); 
+        Result<string> GetInstitutionalRealignmentStregtheningReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetStaffTrainingManagementReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetSchemeImplementationFinancingReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetOutcomeGoalsTrackedReportSearchData(MnEReportSearchDataModel obj);
+        
     }
 }

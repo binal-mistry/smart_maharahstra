@@ -143,5 +143,23 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateInstitutionalRealignmentStregtheningDetails(InstitutionalRealignmentStregtheningModel obj);
         Result<DataTable> DeleteInstitutionalRealignmentStregtheningDetails(InstitutionalRealignmentStregtheningModel obj);
         #endregion
+
+        #region Staff training management plan developed
+        Result<string> GetStaffTrainingManagementDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffTrainingManagementDetails(StaffTrainingManagementPlanModel obj);
+        Result<DataTable> DeleteStaffTrainingManagementDetails(StaffTrainingManagementPlanModel obj);
+        #endregion
+
+        #region Scheme implementation and financing converged on basis of cluster/commodity plans developed
+        Result<string> GetSchemeImplementationFinancingDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateSchemeImplementationFinancingDetails(SchemeImplementationFinancingModel obj);
+        Result<DataTable> DeleteSchemeImplementationFinancingDetails(SchemeImplementationFinancingModel obj);
+        #endregion
+
+        #region Progress against outcome goals tracked and reported annually
+        Result<string> GetOutcomeGoalsTrackedReporedDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateOutcomeGoalsTrackedReporedDetails(ProcessOutcomeGoalsTrackedReportedModel obj);
+        Result<DataTable> DeleteOutcomeGoalsTrackedReporedDetails(ProcessOutcomeGoalsTrackedReportedModel obj);
+        #endregion
     }
 }
