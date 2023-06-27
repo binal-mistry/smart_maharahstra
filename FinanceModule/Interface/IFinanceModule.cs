@@ -11,11 +11,9 @@ namespace FinanceModule.Interface
 {
     public interface IFinanceModule
     {
-        Result<DataTable> GetSubActivityList(FinanceModuleModel obj);
         Result<DataTable> GetPFAchievementsDetails(FinanceModuleModel obj);
         //Result<DataTable> UpdatePFAchievementsDetails(FinanceModuleModel obj);
         Result<DataTable> UpdatePFAchievementsDetails(FinanceModuleModelUpdate obj);
-        Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate obj);
         Result<DataTable> ViewPFAchievementData(ViewPFAchievementModel obj);
         Result<DataTable> PFAchievementDataYearlyReport(ViewPFAchievementModel obj);
         Result<DataTable> GetOrganizationStructureList(DropdownModel obj, string authToken, string refreshTokens);
@@ -39,6 +37,11 @@ namespace FinanceModule.Interface
         Result<DataTable> GetUnitWiseReport(ViewPFAchievementModel obj);
         Result<DataTable> GetCategoryWiseReport(ViewPFAchievementModel obj);
         Result<DataTable> GetActivityWiseExpenditureReport(ViewPFAchievementModel obj);
+        #endregion
+
+        #region Telly Models
+        Result<DataTable> GetSubActivityList(FinanceModuleModel_Telly obj);
+        Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate_Telly obj);
         #endregion
     }
 }

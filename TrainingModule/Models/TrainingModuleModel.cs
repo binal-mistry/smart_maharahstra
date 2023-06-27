@@ -22,6 +22,8 @@ namespace TrainingModule.Models
         public double norms { get; set; }
         public double amount { get; set; }
         public string scheme { get; set; }
+        public string batchno { get; set; }
+        public string year { get; set; }
     }
 
     public class DropDownModule

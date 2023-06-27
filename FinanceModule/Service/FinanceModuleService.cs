@@ -903,7 +903,7 @@ namespace FinanceModule.Service
         #endregion
 
         #region Insert PFAchievements Details - Telly Integration
-        public Result<DataTable> GetSubActivityList(FinanceModuleModel obj)
+        public Result<DataTable> GetSubActivityList(FinanceModuleModel_Telly obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -927,7 +927,7 @@ namespace FinanceModule.Service
             return resultList;
         }
 
-        public Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate obj)
+        public Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate_Telly obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
