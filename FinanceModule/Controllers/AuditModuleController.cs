@@ -1031,24 +1031,24 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[7]));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[8].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Severity is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
+                                        //if (dtAuditParaRecords.Rows[i].ItemArray[8].ToString().Length == 0)
+                                        //{
+                                        //    cntr += 1;
+                                        //    errors.Add("Severity is Mendatory");
+                                        //    concat = string.Join(",", errors);
+                                        //}
+                                        //else
+                                        //{
                                             param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
-                                        }
+                                        //}
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Para Amount is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else if (dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
+                                        //if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
+                                        //{
+                                        //    cntr += 1;
+                                        //    errors.Add("Para Amount is Mendatory");
+                                        //    concat = string.Join(",", errors);
+                                        //}
+                                        if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
                                         {
                                             cntr += 1;
                                             errors.Add("Enter Valid Para Amount");
@@ -2148,6 +2148,27 @@ namespace FinanceModule.Controllers
             try
             {
                 var resultList = _IAuditModule.GetComplianceWiseAuditReport(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetAuditParaDetailCenterWise")]
+        public IActionResult GetAuditParaDetailCenterWise(AuditReport obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditParaDetailCenterWise(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
