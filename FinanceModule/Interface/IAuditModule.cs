@@ -48,5 +48,6 @@ namespace FinanceModule.Interface
         Result<string> GetComplianceWiseAuditReport(AuditReport obj);
         Result<string> GetSectionWiseAuditReportData(AuditReport obj);
         Result<string> GetCommonDashboardData(AuditCommonDashboard obj);
+        Result<string> GetAuditParaDetailCenterWise(AuditReport obj);
     }
 }
