@@ -624,7 +624,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
         #endregion
 
-        #region 
+        #region GetInstitutionalRealignmentStregtheningReportSearchData
         [HttpPost, Route("GetInstitutionalRealignmentStregtheningReportSearchData")]
         public IActionResult GetInstitutionalRealignmentStregtheningReportSearchData(MnEReportSearchDataModel obj)
         {
@@ -633,6 +633,98 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _IMnEReports.GetInstitutionalRealignmentStregtheningReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region GetStaffTrainingManagementReportSearchData
+        [HttpPost, Route("GetStaffTrainingManagementReportSearchData")]
+        public IActionResult GetStaffTrainingManagementReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetStaffTrainingManagementReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region GetSchemeImplementationFinancingReportSearchData
+        [HttpPost, Route("GetSchemeImplementationFinancingReportSearchData")]
+        public IActionResult GetSchemeImplementationFinancingReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetSchemeImplementationFinancingReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region GetOutcomeGoalsTrackedReportSearchData
+        [HttpPost, Route("GetOutcomeGoalsTrackedReportSearchData")]
+        public IActionResult GetOutcomeGoalsTrackedReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetOutcomeGoalsTrackedReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region State Warehousing Grid Integration
+        [HttpPost, Route("GetStateWarehousingGridIntegrationReportSearchData")]
+        public IActionResult GetStateWarehousingGridIntegrationReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetStateWarehousingGridIntegrationReportSearchData(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

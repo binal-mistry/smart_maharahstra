@@ -412,4 +412,62 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class StaffTrainingManagementPlanModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string PlanDeveloped { get; set; }
+        public string DevelopmentProcessAppraisal { get; set; }
+        public string DevelopmentSystemTracking { get; set; }
+        public string PlanSharedWorldBank { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class SchemeImplementationFinancingModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string DevelopmentClusterPlan { get; set; }
+        public string ConvergenceOfSchemes { get; set; }
+        public string ClusterSharedWorldBank { get; set; }
+        public string SchemeConvergencePlanObjectives { get; set; }
+        public string ReportsOfActivities { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class ProcessOutcomeGoalsTrackedReportedModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string OutcomeGoals { get; set; }
+        public string Status { get; set; }
+        public string WorldBankReported { get; set; }
+        public string ReportingDate { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class StateWarehousingIntegrationModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ITInfrastructureEstablish { get; set; }
+        public string StateWarehousingGrid { get; set; }
+        public string IntegrationDate { get; set; }
+        public string Remarks { get; set; }
+    }
 }
