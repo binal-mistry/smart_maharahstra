@@ -161,5 +161,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateOutcomeGoalsTrackedReporedDetails(ProcessOutcomeGoalsTrackedReportedModel obj);
         Result<DataTable> DeleteOutcomeGoalsTrackedReporedDetails(ProcessOutcomeGoalsTrackedReportedModel obj);
         #endregion
+
+        #region State Warehousing Grid Integration
+        Result<string> GetStateWarehousingGridIntegrationDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
+        Result<DataTable> DeleteStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
+        #endregion
     }
 }
