@@ -715,5 +715,28 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        #region State Warehousing Grid Integration
+        [HttpPost, Route("GetStateWarehousingGridIntegrationReportSearchData")]
+        public IActionResult GetStateWarehousingGridIntegrationReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetStateWarehousingGridIntegrationReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

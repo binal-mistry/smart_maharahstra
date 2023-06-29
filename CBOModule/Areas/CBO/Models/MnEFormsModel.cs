@@ -457,4 +457,17 @@ namespace CBOModule.Areas.CBO.Models
         public string ReportingDate { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class StateWarehousingIntegrationModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ITInfrastructureEstablish { get; set; }
+        public string StateWarehousingGrid { get; set; }
+        public string IntegrationDate { get; set; }
+        public string Remarks { get; set; }
+    }
 }

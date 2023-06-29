@@ -42,6 +42,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetStaffTrainingManagementReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetSchemeImplementationFinancingReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetOutcomeGoalsTrackedReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetStateWarehousingGridIntegrationReportSearchData(MnEReportSearchDataModel obj);
         
     }
 }
