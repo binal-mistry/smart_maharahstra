@@ -19,5 +19,10 @@ namespace TrainingModule.Interface
         Result<string> GetScheduledEventDashboardCount(TrainingModuleModel obj);
         Result<string> GetScheduledEventDetails(TrainingModuleModel obj);
         Result<DataTable> CancelScheduleEvent(ViewPlannedEventModel obj);
+        #region Add Nominee
+        Result<DataTable> AddParticipantDetail(Nomination obj);
+        Result<string> GetScheduleEventWiseParticipantDetail(Nomination obj);
+        Result<string> GetNominationList(Nomination obj);
+        #endregion
     }
 }
