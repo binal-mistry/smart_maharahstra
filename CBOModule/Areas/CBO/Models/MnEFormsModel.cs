@@ -470,4 +470,63 @@ namespace CBOModule.Areas.CBO.Models
         public string IntegrationDate { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class MarketRegulationsPublicationReleasedModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string PublicationName { get; set; }
+        public string PublicationTheme { get; set; }
+        public string PublicationDate { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class AnnualRankingMarketMaharastraPublicationModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string MarketHealthIndicator { get; set; }
+        public string DisseminationAnnualRankings { get; set; }
+        public string FromMonth { get; set; }
+        public string ToMonth { get; set; }
+        public string MarketPublishedAnnualRankings { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class StaffManagementDevelopedInstitutedModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string StaffManagementPlanDeveloped { get; set; }
+        public string PerformanceManagementSystem { get; set; }
+        public string SharedWithWorldBank { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class ITBasedMISSystemModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string TrackingOutcomeGoal { get; set; }
+        public string IsSystemImplmented { get; set; }
+        public string IsSystemFunctional { get; set; }
+        public string MonthlyReviewReportByMIS { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }

@@ -167,5 +167,29 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
         Result<DataTable> DeleteStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
         #endregion
+
+        #region Compiling and disseminating information on market regulations measured through number of publications released
+        Result<string> GetMarketRegulationsPublicationsDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateMarketRegulationsPublicationsDetails(MarketRegulationsPublicationReleasedModel obj);
+        Result<DataTable> DeleteMarketRegulationsPublicationsDetails(MarketRegulationsPublicationReleasedModel obj);
+        #endregion
+
+        #region Annual ranking of markets in Maharashtra and publication of the same
+        Result<string> GetAnnualRankingMarketsMaharastraDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateAnnualRankingMarketsMaharastraDetails(AnnualRankingMarketMaharastraPublicationModel obj);
+        Result<DataTable> DeleteAnnualRankingMarketsMaharastraDetails(AnnualRankingMarketMaharastraPublicationModel obj);
+        #endregion
+
+        #region Staff Management Plan developed and instituted
+        Result<string> GetStaffManagementDevelopedInstitutedDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffManagementDevelopedInstitutedDetails(StaffManagementDevelopedInstitutedModel obj);
+        Result<DataTable> DeleteStaffManagementDevelopedInstitutedDetails(StaffManagementDevelopedInstitutedModel obj);
+        #endregion
+
+        #region IT based MIS System implemented
+        Result<string> GetITbasedMisSystemDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateITbasedMisSystemDetails(ITBasedMISSystemModel obj);
+        Result<DataTable> DeleteITbasedMisSystemDetails(ITBasedMISSystemModel obj);
+        #endregion
     }
 }
