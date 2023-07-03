@@ -352,22 +352,22 @@ namespace FinanceModule.Service
         #region Audit Para
         public Result<string> GetAuditParaData(AuditSchedule obj)
         {
-            var userDistrictList = GetDistrictListByUserId(obj.UserId, obj.chk).Data.AsEnumerable().ToList();
+            //var userDistrictList = GetDistrictListByUserId(obj.UserId, obj.chk).Data.AsEnumerable().ToList();
 
-            var districtList = new List<string>();
-            foreach (var r in userDistrictList)
-            {
-                districtList.Add(r.ItemArray[0].ToString());
-            }
+            //var districtList = new List<string>();
+            //foreach (var r in userDistrictList)
+            //{
+            //    districtList.Add(r.ItemArray[0].ToString());
+            //}
 
-            string districts = string.Join(",", districtList);
+            //string districts = string.Join(",", districtList);
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
-            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
+          //  param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
             return resultList;
         }
@@ -799,8 +799,9 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
+                if (obj.AuditYear != null)
+                { param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear)); }
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
                 resultList = _resultListDI.SelectResult("masterms.fnauditreportcompliancewise", param);
             }
