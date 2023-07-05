@@ -231,5 +231,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteProcurementTender(ProcurementStagesModel obj);
         Result<DataTable> FormwardCBOProcurementFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedCBOProcurementFormDetail(CBOFormActionModel obj, string authToken);
+        Result<DataTable> DeleteBusinessActivityComponent(BusinessActivitiesComponenetsModel obj);
     }
 }
