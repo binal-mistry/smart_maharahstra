@@ -112,6 +112,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_norms", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.norms));
                 param.Add(_baseRepository.PrepareCommand("@p_amount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.amount));
                 param.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheme));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
                 resultList = _resultListDI.InsertUpdateResult("Training.FnCRUDPlanEventDetails", param);
             }
@@ -169,7 +170,7 @@ namespace TrainingModule.Service
                 if(obj.eventmode == "Online")
                     param.Add(_baseRepository.PrepareCommand("@p_eventlink", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventlink));
                 else
-                    param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.trainingvenue));
+                    param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingvenue));
                 if(!string.IsNullOrEmpty(obj.batchno))
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingcorname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconame));
