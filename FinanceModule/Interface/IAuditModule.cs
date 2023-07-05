@@ -49,5 +49,7 @@ namespace FinanceModule.Interface
         Result<string> GetSectionWiseAuditReportData(AuditReport obj);
         Result<string> GetCommonDashboardData(AuditCommonDashboard obj);
         Result<string> GetAuditParaDetailCenterWise(AuditReport obj);
+
+        Result<DataTable> GetPIUsList();
     }
 }
