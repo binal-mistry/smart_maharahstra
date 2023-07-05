@@ -899,5 +899,51 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        #region Enhanced dispute resolution capacity through setting up of online reporting and tracking system for disputes
+        [HttpPost, Route("GetDisputsReportingTrackingSystemReportSearchData")]
+        public IActionResult GetDisputsReportingTrackingSystemReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetDisputsReportingTrackingSystemReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Initiation of Research Studies for Reform Units
+        [HttpPost, Route("GetResearchStudiesReformUnitReportSearchData")]
+        public IActionResult GetResearchStudiesReformUnitReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetResearchStudiesReformUnitReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

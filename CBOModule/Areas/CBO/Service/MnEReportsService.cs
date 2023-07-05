@@ -1151,5 +1151,63 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        #region Enhanced dispute resolution capacity through setting up of online reporting and tracking system for disputes
+        public Result<string> GetDisputsReportingTrackingSystemReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fndisputereportingandtrackingsystemcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
+
+        #region Initiation of Research Studies for Reform Units
+        public Result<string> GetResearchStudiesReformUnitReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_fromyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromyear));
+                param.Add(_baseRepository.PrepareCommand("@p_frommonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.frommonth));
+                param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
+                param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
+
+                resultList = _resultListDI.SelectResult("MnE.fninitiationresearchstudiesreformunitcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
     }
 }

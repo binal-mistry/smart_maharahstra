@@ -209,5 +209,17 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdatetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
         Result<DataTable> DeletetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
         #endregion
+
+        #region Enhanced dispute resolution capacity through setting up of online reporting and tracking system for disputes
+        Result<string> GetDisputsReportingTrackingSystemDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateDisputsReportingTrackingSystemDetails(DisputsReportingTrackingSystemModel obj);
+        Result<DataTable> DeleteDisputsReportingTrackingSystemDetails(DisputsReportingTrackingSystemModel obj);
+        #endregion
+
+        #region Initiation of Research Studies for Reform Units
+        Result<string> GetResearchStudiesReformUnitDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
+        Result<DataTable> DeletetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
+        #endregion
     }
 }

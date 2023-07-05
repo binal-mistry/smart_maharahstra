@@ -577,4 +577,39 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class DisputsReportingTrackingSystemModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string DisputeResolutionCentreEstablish { get; set; }
+        public string DisputeCentreOperational { get; set; }
+        public string CallCentreTiming { get; set; }
+        public string LanguageAvailable { get; set; }
+        public string ServiceStartDate { get; set; }
+        public decimal NoOfDisputeReported { get; set; }
+        public decimal NoOfDisputeResolved { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class InitiationResearchStudiesReformUnitModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string TechnicalCellEstablish { get; set; }
+        public string ServiceProviderAppoint { get; set; }
+        public string ResearchStudiesInitiation { get; set; }
+        public string ResearchStudyTheme { get; set; }
+        public string StudyStatus { get; set; }
+        public string ResearchStudyPublish { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
