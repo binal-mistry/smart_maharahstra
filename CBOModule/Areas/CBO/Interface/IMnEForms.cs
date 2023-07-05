@@ -191,5 +191,23 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateITbasedMisSystemDetails(ITBasedMISSystemModel obj);
         Result<DataTable> DeleteITbasedMisSystemDetails(ITBasedMISSystemModel obj);
         #endregion
+
+        #region Staff performance appraisals against outcome goals of department being conducted annually
+        Result<string> GetStaffPerformanceAppraisalDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffPerformanceAppraisalDetails(StaffPerformanceAppraisalModel obj);
+        Result<DataTable> DeleteStaffPerformanceAppraisalDetails(StaffPerformanceAppraisalModel obj);
+        #endregion
+
+        #region Staff trained using upgraded modules
+        Result<string> GetStaffTrainedUpgradedDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffTrainedUpgradedDetails(StaffTrainedUpgradedModulesModel obj);
+        Result<DataTable> DeleteStaffTrainedUpgradedDetails(StaffTrainedUpgradedModulesModel obj);
+        #endregion
+
+        #region  Increase in area under Ind GAP Standards
+        Result<string> GetIncreaseAreaGapStandardDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
+        Result<DataTable> DeletetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
+        #endregion
     }
 }

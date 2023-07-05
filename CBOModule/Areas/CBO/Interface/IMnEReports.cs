@@ -46,6 +46,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketRegulationsPublicationsReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetStaffManagementDevelopedInstitutedReportSearchData(MnEReportSearchDataModel obj);
         Result<string> GetITbasedMisSystemReportSearchData(MnEReportSearchDataModel obj);
-        
+        Result<string> GetStaffPerformanceAppraisalReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetStaffTrainedUpgradedModulesReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetIncreaseAreaGapStandardReportSearchData(MnEReportSearchDataModel obj);
+        Result<string> GetAnnualRankingMarketsMaharastraReportSearchData(MnEReportSearchDataModel obj);
     }
 }

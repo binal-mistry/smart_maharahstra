@@ -529,4 +529,52 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class StaffPerformanceAppraisalModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string DevelopmentAnnualAppraisal { get; set; }
+        public string DevelopmentProgressAppraisal { get; set; }
+        public string ConductionAnnualAppraisal { get; set; }
+        public string AnnualReviewStaffAppraisal { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class StaffTrainedUpgradedModulesModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string StaffTrainingConducted { get; set; }
+        public string TrainingTheme { get; set; }
+        public string TrainingPlace { get; set; }
+        public decimal NoOfStaffAttended { get; set; }
+        public string TrainingCompletionReport { get; set; }
+        public string IsDetailsSentToWorldBank { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class IncreaseAreaGapStandardModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string BaselineAreaGAPFinancing { get; set; }
+        public string CBOName { get; set; }
+        public string MarketLedCropDemo { get; set; }
+        public decimal NoOfFarmerTrained { get; set; }
+        public decimal AreaCovered { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
