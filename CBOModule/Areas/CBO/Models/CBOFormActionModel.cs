@@ -26,6 +26,7 @@ namespace CBOModule.Areas.CBO.Models
         public string correctionat { get; set; }
         public string document { get; set; }
         public string username { get; set; }
+        public int? procurementheaderid { get; set; }
     }
     public class ForwardEmailDetail
     {
