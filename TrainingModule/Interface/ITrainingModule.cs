@@ -23,6 +23,7 @@ namespace TrainingModule.Interface
         Result<DataTable> AddParticipantDetail(Nomination obj);
         Result<string> GetScheduleEventWiseParticipantDetail(Nomination obj);
         Result<string> GetNominationList(Nomination obj);
+        Result<DataTable> RemoveNomination(ParticipantDetail obj);
         #endregion
     }
 }
