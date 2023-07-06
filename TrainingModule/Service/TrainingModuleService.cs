@@ -112,6 +112,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_norms", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.norms));
                 param.Add(_baseRepository.PrepareCommand("@p_amount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.amount));
                 param.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheme));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
                 resultList = _resultListDI.InsertUpdateResult("Training.FnCRUDPlanEventDetails", param);
             }
@@ -169,7 +170,7 @@ namespace TrainingModule.Service
                 if(obj.eventmode == "Online")
                     param.Add(_baseRepository.PrepareCommand("@p_eventlink", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventlink));
                 else
-                    param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.trainingvenue));
+                    param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingvenue));
                 if(!string.IsNullOrEmpty(obj.batchno))
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingcorname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconame));
@@ -347,6 +348,32 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> RemoveNomination(ParticipantDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_nominationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleplanneveventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleplannedeventid));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.fncrudnominationdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         #endregion
     }
 }

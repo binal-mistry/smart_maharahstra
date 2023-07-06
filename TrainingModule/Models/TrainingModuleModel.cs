@@ -43,7 +43,7 @@ namespace TrainingModule.Models
         public string todate { get; set; }
         public string reportingdate { get; set; }
         public string eventmode { get; set; }
-        public int trainingvenue { get; set; }
+        public string trainingvenue { get; set; }
         public string eventlink { get; set; }
         public string batchno { get; set; }
         public List<FacultyDetails> facultydetails { get; set; }
@@ -79,6 +79,6 @@ namespace TrainingModule.Models
         public string employeeid { get; set; }
         public string participantname { get; set; }
         public string emailid { get; set; }
-        public int contactno { get; set; }
+        public string contactno { get; set; }
     }
 }
