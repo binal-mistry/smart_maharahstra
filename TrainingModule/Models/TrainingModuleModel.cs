@@ -43,7 +43,7 @@ namespace TrainingModule.Models
         public string todate { get; set; }
         public string reportingdate { get; set; }
         public string eventmode { get; set; }
-        public int trainingvenue { get; set; }
+        public string trainingvenue { get; set; }
         public string eventlink { get; set; }
         public string batchno { get; set; }
         public List<FacultyDetails> facultydetails { get; set; }
@@ -60,5 +60,25 @@ namespace TrainingModule.Models
         public int? SchPlannedEventId { get; set; }
         public string NewFacultyName { get; set; }
         public string NewFacultySubeject { get; set; }
+    }
+    public class Nomination {
+        public string userid { get; set; }
+        public int institute { get; set; }
+        public int eventtype { get; set; }
+        public int trainingsubject { get; set; }
+        public int scheduleplanneveventid { get; set; }
+        public List<ParticipantDetail> participantDetails {get; set;}
+    }
+    public class ParticipantDetail
+    {
+        public int id { get; set; }
+        public int scheduleplannedeventid { get; set; }
+        public int district { get; set; }
+        public int block { get; set; }
+        public string gender { get; set; }
+        public string employeeid { get; set; }
+        public string participantname { get; set; }
+        public string emailid { get; set; }
+        public string contactno { get; set; }
     }
 }

@@ -174,6 +174,11 @@ namespace CBOModule.Areas.CBO.Models
         public int? businessactivitytableid { get; set; }
         public bool? subsidystatus { get; set; }
         public double? tendercost { get; set; }
+        //public int? procurementheaderid { get; set; }
+        public int? procurementcommonmasterid { get; set; }
+        public int? typeofworkid { get; set; }
+        public string approvedsubcomponentsid { get; set; }
+        public string tendername { get; set; }
     }
     public class ProcurementStages
     {
@@ -265,5 +270,19 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber{ get; set; }
         public int? districtid { get; set; }
         public int? chk { get; set; }
+    }
+    public class ProcurementApprovedSubComponentDropDownModel
+    {
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public int? check { get; set; }
+        public int? worktypeid { get; set; }
+        public int? procurementid { get; set; }
+    }
+    public class ProcurementtendorlistModel
+    {
+        public string UserId { get; set; }
+        public int? check { get; set; }
+        public string CBONumber { get; set; }
     }
 }

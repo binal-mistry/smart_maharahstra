@@ -167,5 +167,59 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
         Result<DataTable> DeleteStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
         #endregion
+
+        #region Compiling and disseminating information on market regulations measured through number of publications released
+        Result<string> GetMarketRegulationsPublicationsDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateMarketRegulationsPublicationsDetails(MarketRegulationsPublicationReleasedModel obj);
+        Result<DataTable> DeleteMarketRegulationsPublicationsDetails(MarketRegulationsPublicationReleasedModel obj);
+        #endregion
+
+        #region Annual ranking of markets in Maharashtra and publication of the same
+        Result<string> GetAnnualRankingMarketsMaharastraDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateAnnualRankingMarketsMaharastraDetails(AnnualRankingMarketMaharastraPublicationModel obj);
+        Result<DataTable> DeleteAnnualRankingMarketsMaharastraDetails(AnnualRankingMarketMaharastraPublicationModel obj);
+        #endregion
+
+        #region Staff Management Plan developed and instituted
+        Result<string> GetStaffManagementDevelopedInstitutedDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffManagementDevelopedInstitutedDetails(StaffManagementDevelopedInstitutedModel obj);
+        Result<DataTable> DeleteStaffManagementDevelopedInstitutedDetails(StaffManagementDevelopedInstitutedModel obj);
+        #endregion
+
+        #region IT based MIS System implemented
+        Result<string> GetITbasedMisSystemDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateITbasedMisSystemDetails(ITBasedMISSystemModel obj);
+        Result<DataTable> DeleteITbasedMisSystemDetails(ITBasedMISSystemModel obj);
+        #endregion
+
+        #region Staff performance appraisals against outcome goals of department being conducted annually
+        Result<string> GetStaffPerformanceAppraisalDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffPerformanceAppraisalDetails(StaffPerformanceAppraisalModel obj);
+        Result<DataTable> DeleteStaffPerformanceAppraisalDetails(StaffPerformanceAppraisalModel obj);
+        #endregion
+
+        #region Staff trained using upgraded modules
+        Result<string> GetStaffTrainedUpgradedDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateStaffTrainedUpgradedDetails(StaffTrainedUpgradedModulesModel obj);
+        Result<DataTable> DeleteStaffTrainedUpgradedDetails(StaffTrainedUpgradedModulesModel obj);
+        #endregion
+
+        #region  Increase in area under Ind GAP Standards
+        Result<string> GetIncreaseAreaGapStandardDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
+        Result<DataTable> DeletetIncreaseAreaGapStandardDetails(IncreaseAreaGapStandardModel obj);
+        #endregion
+
+        #region Enhanced dispute resolution capacity through setting up of online reporting and tracking system for disputes
+        Result<string> GetDisputsReportingTrackingSystemDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateDisputsReportingTrackingSystemDetails(DisputsReportingTrackingSystemModel obj);
+        Result<DataTable> DeleteDisputsReportingTrackingSystemDetails(DisputsReportingTrackingSystemModel obj);
+        #endregion
+
+        #region Initiation of Research Studies for Reform Units
+        Result<string> GetResearchStudiesReformUnitDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
+        Result<DataTable> DeletetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
+        #endregion
     }
 }
