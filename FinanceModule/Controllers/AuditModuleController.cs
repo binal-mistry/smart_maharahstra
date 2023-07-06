@@ -2246,5 +2246,135 @@ namespace FinanceModule.Controllers
             }
         }
 
+        #region Audit Dashboard - PCMU
+
+        [HttpPost, Route("GetAuditeeSectionCount")]
+        public IActionResult GetAuditeeSectionCount(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditeeSectionCount(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetAuditCategoryCount")]
+        public IActionResult GetAuditCategoryCount(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditCategoryCount(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetMaxAuditParaCount")]
+        public IActionResult GetMaxAuditParaCount(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetMaxAuditParaCount(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetAuditAmtVSCompliedAmt")]
+        public IActionResult GetAuditAmtVSCompliedAmt(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditAmtVSCompliedAmt(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetAuditParavsCompliance")]
+        public IActionResult GetAuditParavsCompliance(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditParavsCompliance(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetAuditParaCount")]
+        public IActionResult GetAuditParaCount(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditParaCount(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        #endregion
+
     }
 }
