@@ -47,6 +47,8 @@ namespace MasterMS.Areas.Master.Models
         public string cbodistrictname { get; set; }
         public int? implementingunit { get; set; }
         public string implementingunitname { get; set; }
+        public int? cboproposalsaction { get; set; }
+
     }
     public class TenderDocumentValidateModel
     {        
