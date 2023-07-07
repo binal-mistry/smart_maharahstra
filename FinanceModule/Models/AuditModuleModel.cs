@@ -256,6 +256,7 @@ namespace FinanceModule.Models
     {
         public int chk { get; set; }
         public string UserId { get; set; }
+        public string RoleId { get; set; }
         public string AuditYear { get; set; }
         public string AccountingCenterId { get; set; }
         public int AuditeeSectionId { get; set; }
