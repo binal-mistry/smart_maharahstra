@@ -237,5 +237,7 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateInfomativeMasterData(InfomativeMasterModel infoModel);
         Result<DataTable> DeleteInfomativeMasterData(InfomativeMasterModel infoModel);
         #endregion
+
+        Result<string> FetchTenderCBOProposalSaction(TenderMasterModel obj);
     }
 }

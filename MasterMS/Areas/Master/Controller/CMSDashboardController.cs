@@ -5096,5 +5096,29 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
+
+        #region Tender Master CBO Proposal Saction CBO Name Data
+        [HttpPost, Route("FetchTenderCBOProposalSaction")]
+        public IActionResult FetchTenderCBOProposalSaction(TenderMasterModel obj)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.FetchTenderCBOProposalSaction(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
     }
 }
