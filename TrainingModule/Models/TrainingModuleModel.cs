@@ -80,5 +80,6 @@ namespace TrainingModule.Models
         public string participantname { get; set; }
         public string emailid { get; set; }
         public string contactno { get; set; }
+        public int accountcenterid { get; set; }
     }
 }
