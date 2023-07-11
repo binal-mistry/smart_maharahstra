@@ -25,5 +25,7 @@ namespace TrainingModule.Interface
         Result<string> GetNominationList(Nomination obj);
         Result<DataTable> RemoveNomination(ParticipantDetail obj);
         #endregion
+
+        Result<DataTable> GetImplementationUnitList();
     }
 }
