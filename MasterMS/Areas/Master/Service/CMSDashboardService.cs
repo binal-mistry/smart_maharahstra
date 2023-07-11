@@ -1081,7 +1081,10 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_implementingunit", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingunit));
             }
-
+            if (obj.cboproposalsaction != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_proposalsactioncboid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboproposalsaction));
+            }
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
         }
@@ -1142,6 +1145,10 @@ namespace MasterMS.Areas.Master.Service
             if (obj.implementingunit != null)
             {
                 param.Add(_baseRepository.PrepareCommand("@p_implementingunit", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingunit));
+            }
+            if (obj.cboproposalsaction != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_proposalsactioncboid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboproposalsaction));
             }
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
@@ -2441,5 +2448,18 @@ namespace MasterMS.Areas.Master.Service
         }
         #endregion
 
+        #region Tender Master CBO Proposal Saction CBO Name Data
+        public Result<string> FetchTenderCBOProposalSaction(TenderMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
+            if (obj.cbodistrict != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cbodistrictid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbodistrict));
+            
+            var resultList = _resultListDI.SelectResult("masterms.fntendermastercrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
