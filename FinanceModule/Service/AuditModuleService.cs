@@ -722,7 +722,7 @@ namespace FinanceModule.Service
                     districtList.Add(r.ItemArray[0].ToString());
                 }
                 districts = string.Join(",", districtList);
-                if (userDistrictList.Count() == 34 && obj.chk == 4) //PCMU
+                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35) && obj.chk == 4) //PCMU
                 {
                     districts = "4";
                 }
@@ -834,7 +834,7 @@ namespace FinanceModule.Service
                 }
 
                 districts = string.Join(",", districtList);
-                if (userDistrictList.Count() == 34 && obj.chk == 4) //PCMU
+                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35) && obj.chk == 4) //PCMU
                 {
                     districts = "4";
                 }
