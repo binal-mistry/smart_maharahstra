@@ -24,6 +24,9 @@ namespace TrainingModule.Interface
         Result<string> GetScheduleEventWiseParticipantDetail(Nomination obj);
         Result<string> GetNominationList(Nomination obj);
         Result<DataTable> RemoveNomination(ParticipantDetail obj);
+        Result<string> GetAccountCenterList();
         #endregion
+
+        Result<DataTable> GetImplementationUnitList();
     }
 }

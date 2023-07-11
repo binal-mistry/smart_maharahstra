@@ -4225,7 +4225,6 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.DeleteBusinessActivityComponent(obj);
-
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")

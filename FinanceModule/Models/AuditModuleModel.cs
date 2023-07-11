@@ -255,6 +255,7 @@ namespace FinanceModule.Models
     public class AuditCommonDashboard
     {
         public int chk { get; set; }
+        public int BoxChk { get; set; }
         public string UserId { get; set; }
         public string RoleId { get; set; }
         public string AuditYear { get; set; }

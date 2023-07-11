@@ -1039,7 +1039,7 @@ namespace FinanceModule.Controllers
                                         //}
                                         //else
                                         //{
-                                            param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
+                                        param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
                                         //}
 
                                         //if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
@@ -1077,7 +1077,7 @@ namespace FinanceModule.Controllers
                                         }
 
                                         var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
-                                        
+
                                         if (output.Data.Rows[0][0].ToString() == "1")
                                         {
                                             message = "Audit Para Uploaded Successfully";
@@ -1953,7 +1953,7 @@ namespace FinanceModule.Controllers
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audityear));
                     param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
-                    param.Add(_baseRepository.PrepareCommand("@p_compliancecertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));                   
+                    param.Add(_baseRepository.PrepareCommand("@p_compliancecertificate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                     param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     var resultList = _resultListDI.InsertUpdateResult("masterms.fncompliancecertificatecrud", param);
                     if (resultList.IsSuccess && resultList.Data != null)
@@ -2212,6 +2212,48 @@ namespace FinanceModule.Controllers
             try
             {
                 var resultList = _IAuditModule.GetCommonDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetBoxDetails")]
+        public IActionResult GetBoxDetails(AuditCommonDashboard obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetBoxDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetAuditAccountCenterListForPIU")]
+        public IActionResult GetAuditAccountCenterListForPIU(CommonAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditAccountCenterListForPIU(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
