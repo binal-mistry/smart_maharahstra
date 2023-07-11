@@ -402,5 +402,25 @@ namespace TrainingModule.Service
         }
 
         #endregion
+
+        public Result<DataTable> GetImplementationUnitList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                resultList = _resultListDI.InsertUpdateResult("usermanagement.fngetinplementationunitlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

@@ -26,5 +26,7 @@ namespace TrainingModule.Interface
         Result<DataTable> RemoveNomination(ParticipantDetail obj);
         Result<string> GetAccountCenterList();
         #endregion
+
+        Result<DataTable> GetImplementationUnitList();
     }
 }
