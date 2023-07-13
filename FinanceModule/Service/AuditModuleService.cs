@@ -672,45 +672,6 @@ namespace FinanceModule.Service
             string districts = Convert.ToString(obj.AccountingCenterId);
             string getRIUdistrict = Convert.ToString(obj.AccountingCenterId);
 
-            //if (obj.districtchk == 20)
-            //{
-            //    if (string.IsNullOrEmpty(districts))
-            //    {
-            //        for (var i = 0; i < 2; i++)
-            //        {
-            //            if (i == 0)
-            //            {
-            //                var userDistrictList = GetDistrictListByUserId(obj.UserId, 1).Data.AsEnumerable().ToList();
-            //                string userIds = string.Empty;
-
-            //                var districtList = new List<string>();
-            //                foreach (var r in userDistrictList)
-            //                {
-            //                    districtList.Add(r.ItemArray[0].ToString());
-            //                }
-            //                districts = string.Join(",", districtList);
-            //            }
-            //            else
-            //            {
-            //                var userDistrictList = GetDistrictListByUserId(obj.UserId, 21).Data.AsEnumerable().ToList();
-            //                string userIds = string.Empty;
-
-            //                var districtList = new List<string>();
-            //                foreach (var r in userDistrictList)
-            //                {
-            //                    districtList.Add(r.ItemArray[0].ToString());
-            //                }
-            //                getRIUdistrict = string.Join(",", districtList);
-            //            }
-            //        }
-            //    }
-            //    else
-            //    {
-            //        districts = Convert.ToString(obj.AccountingCenterId);
-            //    }
-            //}
-            // else
-            //{
             if (string.IsNullOrEmpty(districts))
             {
                 var userDistrictList = GetDistrictListByUserId(obj.UserId, obj.districtchk).Data.AsEnumerable().ToList();
@@ -736,21 +697,16 @@ namespace FinanceModule.Service
             {
                 districts = Convert.ToString(obj.AccountingCenterId);
             }
-            // }
+          
 
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                //if (obj.chk == 4)   //PCMU
-                //{
-                //    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, "4"));
-                //}
-                //else
-                //{
+                
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                //}
+                
                 if (getRIUdistrict != null && getRIUdistrict != "")
                 {
                     param.Add(_baseRepository.PrepareCommand("@p_riudistrictid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, getRIUdistrict));
