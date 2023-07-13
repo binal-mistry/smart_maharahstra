@@ -212,6 +212,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 if(obj.batchno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
+                if(obj.accountcenterid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
 
                 resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDetails", param);
             }
@@ -400,6 +402,54 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<string> GetImplementingUnitWiseAccountCenter(Nomination obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if(!string.IsNullOrEmpty(obj.userid))
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_implementunit", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                resultList = _resultListDI.SelectResult("training.fngetaccountcenteridbyuser", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AddEventImplementUnitAccountCenterMapping(Nomination obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@datajson_eventaccountcenterdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.eventAccountCeneterDetail)));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.fngetaccountcenteridbyuser", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
 
         #endregion
 
