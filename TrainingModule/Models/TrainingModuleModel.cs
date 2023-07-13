@@ -72,14 +72,16 @@ namespace TrainingModule.Models
         public int institute { get; set; }
         public int eventtype { get; set; }
         public int trainingsubject { get; set; }
-        public int scheduleplanneveventid { get; set; }
+        public int planeventmasterid { get; set; }
+        public int scheduledeventmasterid { get; set; }
         public List<ParticipantDetail> participantDetails {get; set;}
         public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
     }
     public class ParticipantDetail
     {
         public int id { get; set; }
-        public int scheduleplannedeventid { get; set; }
+        public int planeventmasterid { get; set; }
+        public int scheduledeventmasterid { get; set; }
         public int district { get; set; }
         public int block { get; set; }
         public string gender { get; set; }
