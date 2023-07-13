@@ -31,5 +31,8 @@ namespace TrainingModule.Interface
 
         Result<DataTable> GetImplementationUnitList();
         Result<DataTable> GetDesignationListBasedonImplementationUnit(ImplementationUnitDetails obj);
+
+        Result<string> GetTrainingAttedance(AttedanceModel obj);
+        Result<DataTable> AddUpdateTrainingAttedance(AttedanceModel obj);
     }
 }
