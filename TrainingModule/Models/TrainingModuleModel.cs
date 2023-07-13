@@ -24,6 +24,7 @@ namespace TrainingModule.Models
         public string scheme { get; set; }
         public string batchno { get; set; }
         public string year { get; set; }
+        public int accountcenterid { get; set; }
     }
 
     public class DropDownModule
@@ -63,11 +64,14 @@ namespace TrainingModule.Models
     }
     public class Nomination {
         public string userid { get; set; }
+        public int chk { get; set; }
+        public string role { get; set; }
         public int institute { get; set; }
         public int eventtype { get; set; }
         public int trainingsubject { get; set; }
         public int scheduleplanneveventid { get; set; }
         public List<ParticipantDetail> participantDetails {get; set;}
+        public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
     }
     public class ParticipantDetail
     {
@@ -80,6 +84,12 @@ namespace TrainingModule.Models
         public string participantname { get; set; }
         public string emailid { get; set; }
         public string contactno { get; set; }
+        public int accountcenterid { get; set; }
+    }
+    public class EventAccountCeneterDetail
+    {
+        public int eventid { get; set; }
+        public int implementingunitid { get; set; }
         public int accountcenterid { get; set; }
     }
 }
