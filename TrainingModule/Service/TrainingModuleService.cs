@@ -183,7 +183,7 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_schplannedeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SchPlannedEventId));
                 param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
                 param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.todate));
-                param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportingdate));
+                param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.reportingdate)));
                 param.Add(_baseRepository.PrepareCommand("@p_eventmode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventmode));
                 if(obj.eventmode == "Online")
                     param.Add(_baseRepository.PrepareCommand("@p_eventlink", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventlink));
@@ -458,6 +458,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@datajson_eventaccountcenterdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.eventAccountCeneterDetail)));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduledeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduledeventmasterid));
 
                 resultList = _resultListDI.InsertUpdateResult("Training.fngetaccountcenteridbyuser", param);
             }
