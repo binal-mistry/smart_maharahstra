@@ -28,5 +28,8 @@ namespace TrainingModule.Interface
         #endregion
 
         Result<DataTable> GetImplementationUnitList();
+
+        Result<string> GetTrainingAttedance(AttedanceModel obj);
+        Result<DataTable> AddUpdateTrainingAttedance(AttedanceModel obj);
     }
 }

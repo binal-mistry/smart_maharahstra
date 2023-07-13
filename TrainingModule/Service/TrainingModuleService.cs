@@ -73,7 +73,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                if(obj.year != null)
+                if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
                 resultList = _resultListDI.SelectResult("Training.FnGetPlanEventDetails", param);
@@ -98,7 +98,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                if(obj.id != null)
+                if (obj.id != null)
                     param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
                 param.Add(_baseRepository.PrepareCommand("@p_eventtype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
                 param.Add(_baseRepository.PrepareCommand("@p_eventtitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventtitle));
@@ -161,26 +161,26 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_planeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
-                if(obj.SchPlannedEventId != null)
+                if (obj.SchPlannedEventId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_schplannedeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.SchPlannedEventId));
                 param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
                 param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.todate));
                 param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportingdate));
                 param.Add(_baseRepository.PrepareCommand("@p_eventmode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventmode));
-                if(obj.eventmode == "Online")
+                if (obj.eventmode == "Online")
                     param.Add(_baseRepository.PrepareCommand("@p_eventlink", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventlink));
                 else
                     param.Add(_baseRepository.PrepareCommand("@p_trainingvenue", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingvenue));
-                if(!string.IsNullOrEmpty(obj.batchno))
+                if (!string.IsNullOrEmpty(obj.batchno))
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingcorname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconame));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingcornumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingconumber));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingcoremailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingcoemail));
-                if(!string.IsNullOrEmpty(obj.daywiseschedule))
+                if (!string.IsNullOrEmpty(obj.daywiseschedule))
                     param.Add(_baseRepository.PrepareCommand("@p_daywiseschedule", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.daywiseschedule));
                 if (!string.IsNullOrEmpty(obj.coursematerial))
                     param.Add(_baseRepository.PrepareCommand("@p_coursematerial", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.coursematerial));
-                
+
                 var data = JsonConvert.SerializeObject(obj.facultydetails);
                 param.Add(_baseRepository.PrepareCommand("@p_facultydetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, data));
 
@@ -206,11 +206,11 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
-                if(obj.eventtype > 0)
+                if (obj.eventtype > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_eventtype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
-                if(obj.month > 0)
+                if (obj.month > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                if(obj.batchno != null)
+                if (obj.batchno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
 
                 resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDetails", param);
@@ -314,6 +314,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.planeventmasterid));
                 param.Add(_baseRepository.PrepareCommand("@p_scheduleplanneveventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleplanneveventid));
 
                 resultList = _resultListDI.SelectResult("training.fncrudnominationdetails", param);
@@ -338,11 +339,11 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                if(obj.eventtype != 0)
+                if (obj.eventtype != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_eventtype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
-                if(obj.institute != 0)
+                if (obj.institute != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
-                if(obj.trainingsubject != 0)
+                if (obj.trainingsubject != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.trainingsubject));
 
                 resultList = _resultListDI.SelectResult("training.fncrudnominationdetails", param);
@@ -414,6 +415,59 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
                 resultList = _resultListDI.InsertUpdateResult("usermanagement.fngetinplementationunitlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
+        public Result<string> GetTrainingAttedance(AttedanceModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.scheduleplandate));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdby));
+
+
+                resultList = _resultListDI.SelectResult("training.fntrainingattedancecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddUpdateTrainingAttedance(AttedanceModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.scheduleplandate));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdby));
+                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingattedancedata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.trainingattedancedata)));
+
+
+                resultList = _resultListDI.InsertUpdateResult("training.fntrainingattedancecrud", param);
             }
             catch (Exception ex)
             {

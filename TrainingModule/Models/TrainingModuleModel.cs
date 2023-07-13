@@ -66,7 +66,9 @@ namespace TrainingModule.Models
         public int institute { get; set; }
         public int eventtype { get; set; }
         public int trainingsubject { get; set; }
+
         public int scheduleplanneveventid { get; set; }
+        public int planeventmasterid { get; set; }
         public List<ParticipantDetail> participantDetails {get; set;}
     }
     public class ParticipantDetail
