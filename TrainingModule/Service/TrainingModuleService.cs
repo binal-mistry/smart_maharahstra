@@ -212,6 +212,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 if(obj.batchno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
+                if(obj.accountcenterid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
 
                 resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDetails", param);
             }

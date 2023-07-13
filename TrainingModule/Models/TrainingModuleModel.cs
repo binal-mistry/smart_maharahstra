@@ -24,6 +24,7 @@ namespace TrainingModule.Models
         public string scheme { get; set; }
         public string batchno { get; set; }
         public string year { get; set; }
+        public int accountcenterid { get; set; }
     }
 
     public class DropDownModule
