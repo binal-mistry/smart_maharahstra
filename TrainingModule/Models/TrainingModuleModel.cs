@@ -16,7 +16,7 @@ namespace TrainingModule.Models
         public int institute { get; set; }
         public string implemetingunit { get; set; }
         public int participanttype { get; set; }
-        public int participantdes { get; set; }
+        public int? participantdes { get; set; }
         public double batchsize { get; set; }
         public int duration { get; set; }
         public double norms { get; set; }
@@ -25,6 +25,9 @@ namespace TrainingModule.Models
         public string batchno { get; set; }
         public string year { get; set; }
         public int accountcenterid { get; set; }
+        public string implemetingunitids { get; set; }
+        public string participantdesignationids { get; set; }
+        public List<ImplementationUnitDesignationMapping> participantdesignationlist { get; set; }
     }
 
     public class DropDownModule
@@ -91,5 +94,16 @@ namespace TrainingModule.Models
         public int eventid { get; set; }
         public int implementingunitid { get; set; }
         public int accountcenterid { get; set; }
+    }
+    public class ImplementationUnitDetails
+    {
+        public string implementationunitids { get; set; }
+    }
+    public class ImplementationUnitDesignationMapping
+    {
+        public int? implementationunitdesignationmasterid { get; set; }
+        public int? implementationunitid { get; set; }
+        public int? designationmasterid { get; set; }
+        public string designation_name { get; set; }
     }
 }

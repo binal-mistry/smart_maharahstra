@@ -92,7 +92,9 @@ namespace TrainingModule.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -114,7 +116,23 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheme));
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
 
+                param.Add(_baseRepository.PrepareCommand("@p_implemetingunitids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingunitids));
+                param.Add(_baseRepository.PrepareCommand("@p_participantdesignationids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantdesignationids));
+
                 resultList = _resultListDI.InsertUpdateResult("Training.FnCRUDPlanEventDetails", param);
+
+                if (Convert.ToInt32(resultList.Data.Rows[0][0]) > 0 && obj.participantdesignationlist != null)
+                {
+                    int planeventdataid = Convert.ToInt32(resultList.Data.Rows[0][0]);
+                    var participantdesignationlistData = JsonConvert.SerializeObject(obj.participantdesignationlist);
+                    param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                    //param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                    param1.Add(_baseRepository.PrepareCommand("@p_participantdesignationlistdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, participantdesignationlistData));
+                    param1.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param1.Add(_baseRepository.PrepareCommand("@p_planeventdataid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, planeventdataid));
+                    resultList1 = _resultListDI.InsertUpdateResult("training.fninsertplaneventimplementationunitmapping", param1);
+                }
             }
             catch (Exception ex)
             {
@@ -468,6 +486,25 @@ namespace TrainingModule.Service
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> GetDesignationListBasedonImplementationUnit(ImplementationUnitDetails obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_implementationunitids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementationunitids));
+                resultList = _resultListDI.InsertUpdateResult("training.fngetdesignationdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
                 resultList.Message = ex.Message;
             }
             return resultList;

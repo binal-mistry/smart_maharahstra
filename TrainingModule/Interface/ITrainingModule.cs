@@ -30,5 +30,6 @@ namespace TrainingModule.Interface
         #endregion
 
         Result<DataTable> GetImplementationUnitList();
+        Result<DataTable> GetDesignationListBasedonImplementationUnit(ImplementationUnitDetails obj);
     }
 }
