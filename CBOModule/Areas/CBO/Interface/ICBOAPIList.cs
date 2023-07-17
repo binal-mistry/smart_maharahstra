@@ -232,8 +232,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> FormwardCBOProcurementFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedCBOProcurementFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> DeleteBusinessActivityComponent(BusinessActivitiesComponenetsModel obj);
-        Result<string> GetProgressReportLabelList(CBOAPIModel obj);
-        Result<string> GetProgressReportBillDetailList(CBOAPIModel obj);
+        Result<string> GetProgressReportLabelList(ProgressReportModel obj);
+        Result<string> GetProgressReportBillDetailList(ProgressReportModel obj);
         Result<string> GetProgressReportBillDataList(CBOAPIModel obj);
+        Result<string> GetProgressReportWorkType(DropdownModel obj);
+        Result<string> GetProgressReportTenderListData(DropdownModel obj);
+        Result<DataTable> InsertProgressReportDetail(ProgressReportModel obj);
+        Result<string> GetProgressReportDetailList(ProgressReportModel obj);
     }
 }
