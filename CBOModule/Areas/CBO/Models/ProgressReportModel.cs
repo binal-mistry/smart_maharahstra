@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class ProgressReportModel
+    {
+      public string cboNumber { get; set; }
+      public string UserId { get; set; }
+      public int? tenderid { get; set; }
+      public int? worktypeid { get; set; }
+      public string progressdate { get; set; }
+      public string workcompleteid { get; set; }
+      public string workfilename { get; set; }
+      public string remark { get; set; }
+      public string amount { get; set; }
+      public string date { get; set; }
+      public string billdetailremark { get; set; }
+      public string billdetailfilename { get; set; }
+      public string mbrecordfilename { get; set; }
+      public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
+    }
+
+    public class ProgressReportBillDetailModel
+    {
+        public int? id { get; set; }
+        public int? firstamount { get; set; }
+        public int? secondamount { get; set; }
+        public int? thirdamount { get; set; }
+        public int? fourthamount { get; set; }
+        public int? finalamount { get; set; }
+        public int? totalexpediture { get; set; }
+        public string firstdate { get; set; }
+        public string seconddate { get; set; }
+        public string thirddate { get; set; }
+        public string fourthdate { get; set; }
+        public string finaldate { get; set; }
+        public string firstremark { get; set; }
+        public string secondremark { get; set; }
+        public string thirdremark { get; set; }
+        public string fourthremark { get; set; }
+        public string finalremark { get; set; }
+        public string firstfilename { get; set; }
+        public string secondfilename { get; set; }
+        public string thirdfilename { get; set; }
+        public string fourthfilename { get; set; }
+        public string finalfilename { get; set; }
+        public string mbrecordfilename { get; set; }
+    }
+}

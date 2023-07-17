@@ -4264,7 +4264,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetProgressReportLabelList")]
-        public IActionResult GetProgressReportLabelList(CBOAPIModel obj)
+        public IActionResult GetProgressReportLabelList(ProgressReportModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -4284,7 +4284,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetProgressReportBillDetailList")]
-        public IActionResult GetProgressReportBillDetailList(CBOAPIModel obj)
+        public IActionResult GetProgressReportBillDetailList(ProgressReportModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -4310,6 +4310,87 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetProgressReportBillDataList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetProgressReportWorkType")]
+        public IActionResult GetProgressReportWorkType(DropdownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportWorkType(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetProgressReportTenderListData")]
+        public IActionResult GetProgressReportTenderListData(DropdownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportTenderListData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("InsertProgressReportDetail")]
+        public IActionResult InsertProgressReportDetail(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.InsertProgressReportDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetProgressReportDetailList")]
+        public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDetailList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
