@@ -28,6 +28,8 @@ namespace TrainingModule.Models
         public string implemetingunitids { get; set; }
         public string participantdesignationids { get; set; }
         public List<ImplementationUnitDesignationMapping> participantdesignationlist { get; set; }
+        public bool isapproval { get; set; }
+        public string role { get; set; }
     }
 
     public class DropDownModule
@@ -76,6 +78,7 @@ namespace TrainingModule.Models
         public int scheduledeventmasterid { get; set; }
         public List<ParticipantDetail> participantDetails {get; set;}
         public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
+        public int? accountcenterid { get; set; }
     }
     public class ParticipantDetail
     {
@@ -107,5 +110,21 @@ namespace TrainingModule.Models
         public int? implementationunitid { get; set; }
         public int? designationmasterid { get; set; }
         public string designation_name { get; set; }
+    }
+    public class saveAndForwardModel
+    {
+        public int scheduleeventid { get; set; }
+        public string userid { get; set; }
+        public string loginuserroleid { get; set; }
+        public int check { get; set; }
+        public int accountcenterid { get; set; }
+        public string role { get; set; }
+    }
+    public class changestatusnominee
+    {
+        public int? participantid { get; set; }
+        public string userid { get; set; }
+        public string role { get; set; }
+        public int? approvestatus { get; set; }
     }
 }
