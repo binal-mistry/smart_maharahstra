@@ -16,7 +16,7 @@ namespace TrainingModule.Models
         public int institute { get; set; }
         public string implemetingunit { get; set; }
         public int participanttype { get; set; }
-        public int participantdes { get; set; }
+        public int? participantdes { get; set; }
         public double batchsize { get; set; }
         public int duration { get; set; }
         public double norms { get; set; }
@@ -24,6 +24,10 @@ namespace TrainingModule.Models
         public string scheme { get; set; }
         public string batchno { get; set; }
         public string year { get; set; }
+        public int accountcenterid { get; set; }
+        public string implemetingunitids { get; set; }
+        public string participantdesignationids { get; set; }
+        public List<ImplementationUnitDesignationMapping> participantdesignationlist { get; set; }
     }
 
     public class DropDownModule
@@ -63,16 +67,21 @@ namespace TrainingModule.Models
     }
     public class Nomination {
         public string userid { get; set; }
+        public int chk { get; set; }
+        public string role { get; set; }
         public int institute { get; set; }
         public int eventtype { get; set; }
         public int trainingsubject { get; set; }
-        public int scheduleplanneveventid { get; set; }
+        public int planeventmasterid { get; set; }
+        public int scheduledeventmasterid { get; set; }
         public List<ParticipantDetail> participantDetails {get; set;}
+        public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
     }
     public class ParticipantDetail
     {
         public int id { get; set; }
-        public int scheduleplannedeventid { get; set; }
+        public int planeventmasterid { get; set; }
+        public int scheduledeventmasterid { get; set; }
         public int district { get; set; }
         public int block { get; set; }
         public string gender { get; set; }
@@ -81,5 +90,22 @@ namespace TrainingModule.Models
         public string emailid { get; set; }
         public string contactno { get; set; }
         public int accountcenterid { get; set; }
+    }
+    public class EventAccountCeneterDetail
+    {
+        public int eventid { get; set; }
+        public int implementingunitid { get; set; }
+        public int accountcenterid { get; set; }
+    }
+    public class ImplementationUnitDetails
+    {
+        public string implementationunitids { get; set; }
+    }
+    public class ImplementationUnitDesignationMapping
+    {
+        public int? implementationunitdesignationmasterid { get; set; }
+        public int? implementationunitid { get; set; }
+        public int? designationmasterid { get; set; }
+        public string designation_name { get; set; }
     }
 }

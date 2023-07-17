@@ -132,6 +132,9 @@ namespace FinanceModule.Models
         public double complianceamount { get; set; }
         public string complianceremarks { get; set; }
         public string compliancedocument { get; set; }
+        public string complianceactionnod { get; set; }
+        public string complianceremarksnod { get; set; }
+        public string compliancedocnod { get; set; }
         public string auditoraction { get; set; }
         public string compliancedetails { get; set; }
         public string compliancedocauditor{ get; set; }
@@ -224,6 +227,18 @@ namespace FinanceModule.Models
         public string clarificationactionon { get; set; }    
     }
 
+    public class AuditParaComplianceNODData
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public int parano { get; set; }
+        public string auditrefno { get; set; }
+        public string compliancedocnod { get; set; }
+        public string compliancenremarksnod { get; set; }
+        public string complianceactionby { get; set; }
+        public string complianceactionon { get; set; }
+    }
+
     public class AuditActivityRoadmap
     {
         public int chk { get; set; }
@@ -243,7 +258,7 @@ namespace FinanceModule.Models
         public string UserId { get; set; }
         public string RoleId { get; set; }
         public string AuditYear { get; set; }
-        public string AccountingCenterId { get; set; }
+        public string? AccountingCenterId { get; set; }
         public string AccountingCenter { get; set; }
         public int AuditeeSectionId { get; set; }
         public string AuditeeSection { get; set; }

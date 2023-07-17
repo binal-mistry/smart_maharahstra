@@ -58,5 +58,6 @@ namespace FinanceModule.Interface
         Result<string> GetAuditParaCount(AuditCommonDashboard obj);
         Result<string> GetBoxDetails(AuditCommonDashboard obj);
         Result<string> GetAuditAccountCenterListForPIU(CommonAuditModel obj);
+        Result<string> GetNodComplianceData(AuditParaClarificationNODData obj);
     }
 }
