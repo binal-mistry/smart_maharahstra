@@ -4132,28 +4132,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Details Agri./Horti.Produce aggregation plan deleted successfully";
+                        resultList.Message = "Tender deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Details Agri./Horti.Produce aggregation plan deleted successfully";
+                        resultList.Message = "Tender deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while deleting Agri./Horti.Produce aggregation plan";
+                        resultList.Message = "Error while deleting tender";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while deleting Agri./Horti.Produce aggregation plan";
+                        resultList.Message = "Error while deleting tender";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
                 if (resultList.Message == null)
                 {
-                    resultList.Message = "Error while deleting Agri./Horti.Produce aggregation plan";
+                    resultList.Message = "Error while deleting tender";
                     return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
                 resultList.Message = "Error while deleting Agri./Horti.Produce aggregation plan";
