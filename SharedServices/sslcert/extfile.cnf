@@ -1,2 +1,2 @@
-subjectAltName = DNS:localhost,IP:10.0.2.94,IP:127.0.0.1
+subjectAltName=DNS:localhost,IP:10.45.30.101,IP:127.0.0.1
 extendedKeyUsage = serverAuth
