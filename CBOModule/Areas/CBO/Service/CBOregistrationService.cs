@@ -22,7 +22,7 @@ namespace CBOModule.Areas.CBO.Service
 {
     public class CBOregistrationService : ICBOregistration
     {
-        private string agricoopConnectionString = "Server=10.0.2.94;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
+        private string agricoopConnectionString = "Server=10.45.30.101;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
         ICustomLogger _customLogger;
