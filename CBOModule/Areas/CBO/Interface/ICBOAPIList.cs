@@ -239,5 +239,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProgressReportTenderListData(DropdownModel obj);
         Result<DataTable> InsertProgressReportDetail(ProgressReportModel obj);
         Result<string> GetProgressReportDetailList(ProgressReportModel obj);
+        Result<string> GetProgressReportDataByID(ProgressReportModel obj);
     }
 }
