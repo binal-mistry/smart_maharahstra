@@ -230,7 +230,7 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 if (obj.batchno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
-                if(obj.accountcenterid != null)
+                if (obj.accountcenterid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
 
                 resultList = _resultListDI.SelectResult("Training.FnGetScheduledEventDetails", param);
@@ -432,7 +432,7 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
-                if(!string.IsNullOrEmpty(obj.userid))
+                if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_implementunit", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
                 resultList = _resultListDI.SelectResult("training.fngetaccountcenteridbyuser", param);
@@ -525,7 +525,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
-                param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.scheduleplandate));
+                //param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.scheduleplandate));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdby));
 
 
@@ -540,6 +540,11 @@ namespace TrainingModule.Service
         }
         public Result<DataTable> AddUpdateTrainingAttedance(AttedanceModel obj)
         {
+            foreach (var item in obj.trainingattedancedata)
+            {
+                DateTime actualtime = Convert.ToDateTime(item.scheduleplandatestr);
+                item.scheduleplandate = actualtime.ToUniversalTime();
+            }
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
@@ -549,7 +554,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
-                param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.scheduleplandate));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleplandate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.scheduleplandate)));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdby));
                 param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
                 param.Add(_baseRepository.PrepareCommand("@p_trainingattedancedata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.trainingattedancedata)));

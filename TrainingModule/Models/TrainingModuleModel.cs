@@ -24,7 +24,7 @@ namespace TrainingModule.Models
         public string scheme { get; set; }
         public string batchno { get; set; }
         public string year { get; set; }
-        public int accountcenterid { get; set; }
+        public int? accountcenterid { get; set; }
         public string implemetingunitids { get; set; }
         public string participantdesignationids { get; set; }
         public List<ImplementationUnitDesignationMapping> participantdesignationlist { get; set; }
