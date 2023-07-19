@@ -37,6 +37,8 @@ namespace Microsoft.Extensions.DependencyInjection
 
             services.AddTransient<ICMSDashboard, CMSDashboardService>();
             services.AddTransient<ICMSMenuContent, CMSMenuContentService>();
+
+            services.AddTransient<IUserManualMaster, UserManualMasterService>();
             return services;
         }
     }
