@@ -7,6 +7,7 @@ namespace CBOModule.Areas.CBO.Models
 {
     public class ProgressReportModel
     {
+      public int? id { get; set; }
       public string cboNumber { get; set; }
       public string UserId { get; set; }
       public int? tenderid { get; set; }
