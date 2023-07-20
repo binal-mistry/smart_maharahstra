@@ -521,8 +521,8 @@ namespace TrainingModule.Service
         {
             foreach (var item in obj.trainingattedancedata)
             {
-                DateTime actualtime = Convert.ToDateTime(item.scheduleplandatestr);
-                item.scheduleplandate = actualtime.ToUniversalTime();
+                //DateTime actualtime = Convert.ToDateTime(item.scheduleplandatestr);
+                item.scheduleplandate = item.scheduleplandatestr;
             }
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
