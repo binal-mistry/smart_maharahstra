@@ -272,7 +272,7 @@ namespace TrainingModule.Classes
         public IActionResult AddParticipantDetail(Nomination obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name; 
             try
             {
                 var resultList = _ITrainingModule.AddParticipantDetail(obj);
