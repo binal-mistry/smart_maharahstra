@@ -942,16 +942,16 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Trim()));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Enter Valid Bill No");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
+                                        //if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))
+                                        //{
+                                        //    cntr += 1;
+                                        //    errors.Add("Enter Valid Bill No");
+                                        //    concat = string.Join(",", errors);
+                                        //}
+                                        //else
+                                        //{
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0]));
-                                        }
+                                        //}
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
                                         {
@@ -965,16 +965,16 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1].ToString()));
                                         }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Enter Valid Audit PFMS No");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
+                                        //if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
+                                        //{
+                                        //    cntr += 1;
+                                        //    errors.Add("Enter Valid Audit PFMS No");
+                                        //    concat = string.Join(",", errors);
+                                        //}
+                                        //else
+                                        //{
                                             param.Add(_baseRepository.PrepareCommand("@p_pfmsno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[2]));
-                                        }
+                                        //}
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[3].ToString().Length == 0)
                                         {
