@@ -26,5 +26,6 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string createdon { get; set; }
         public string insertedbyanotheruser { get; set; }
+        public string secondinstallmentgrantdemanddate { get; set; }
     }
 }
