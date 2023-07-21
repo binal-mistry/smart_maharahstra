@@ -28,5 +28,6 @@ namespace CBOModule.Areas.CBO.Models
         public string ispolicycompletedornot { get; set; }
         public string reportdocument { get; set; }
         public string insertedbyanotheruser { get; set; }
+        public string thirdinstallmentgrantdemanddate { get; set; }
     }
 }
