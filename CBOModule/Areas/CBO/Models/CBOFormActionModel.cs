@@ -27,6 +27,7 @@ namespace CBOModule.Areas.CBO.Models
         public string document { get; set; }
         public string username { get; set; }
         public int? procurementheaderid { get; set; }
+        public int? progressreportid { get; set; }
     }
     public class ForwardEmailDetail
     {
