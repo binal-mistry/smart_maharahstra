@@ -38,5 +38,9 @@ namespace TrainingModule.Interface
         Result<string> GetApprovalScheduledEventDetails(TrainingModuleModel obj);
         Result<string> GetApprovalScheduleEventWiseParticipantDetail(Nomination obj);
         Result<DataTable> ChangeParticipantDetailStatus(changestatusnominee obj);
+
+        Result<string> GetRatingMasterData();
+        Result<string> GetGeneralRatingMasterData();
+        Result<DataTable> AddFeedback(FeedbackModel obj);
     }
 }
