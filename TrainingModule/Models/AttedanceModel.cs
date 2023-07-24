@@ -20,7 +20,7 @@ namespace TrainingModule.Models
         public Int64 scheduleid { get; set; }
         public string scheduleplandatestr { get; set; }
 
-        public DateTime scheduleplandate { get; set; }
+        public string scheduleplandate { get; set; }
         public Int64 trainingassigneuserid { get; set; }
         public bool ispresent { get; set; }
         public bool isactive { get; set; }

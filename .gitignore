@@ -59,3 +59,7 @@
 /FinanceModule/wwwroot/AuditAttachments/ComplianceUpload
 /AgriCoopDashboard/obj/Debug/netcoreapp3.1
 /TrainingModule/bin/Debug/netcoreapp3.1
+/CBOModule/wwwroot/UserManual/CBO
+/FinanceModule/wwwroot/UserManual
+/GrievanceMS/wwwroot/UserManual/Grievance
+/MasterMS/wwwroot/CMSAttachments

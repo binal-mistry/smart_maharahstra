@@ -21,6 +21,7 @@ namespace CBOModule.Areas.CBO.Models
       public string billdetailremark { get; set; }
       public string billdetailfilename { get; set; }
       public string mbrecordfilename { get; set; }
+      public int? check { get; set; }
       public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
     }
 
