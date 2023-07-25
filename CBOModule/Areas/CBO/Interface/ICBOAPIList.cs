@@ -240,5 +240,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProgressReportDetail(ProgressReportModel obj);
         Result<string> GetProgressReportDetailList(ProgressReportModel obj);
         Result<string> GetProgressReportDataByID(ProgressReportModel obj);
+        Result<DataTable> FormwardCBOProgressReportFormDetail(CBOFormActionModel obj, string authToken);
+        Result<DataTable> RevertedProgressReportFormDetail(CBOFormActionModel obj, string authToken);
     }
 }
