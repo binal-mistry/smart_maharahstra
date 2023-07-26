@@ -10,6 +10,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
+        public string cbonumber { get; set; }
     }
 
     public class MnEFormsModel
