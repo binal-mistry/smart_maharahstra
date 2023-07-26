@@ -22,5 +22,7 @@ namespace CBOModule.Areas.CBO.Models
         public string insertedbyanotheruser { get; set; }
         public string auditdate { get; set; }
         public string finalinstallmentgrantdemanddate { get; set; }
+        public string computationgrantdate { get; set; }
+        public string projectcompleteddate { get; set; }
     }
 }

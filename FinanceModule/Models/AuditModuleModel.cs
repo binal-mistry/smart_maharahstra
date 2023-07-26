@@ -254,6 +254,7 @@ namespace FinanceModule.Models
     public class AuditReport
     {
         public int chk { get; set; }
+        public int gd_chk { get; set; }
         public int districtchk { get; set; }
         public string UserId { get; set; }
         public string RoleId { get; set; }

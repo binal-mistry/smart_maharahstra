@@ -2295,6 +2295,28 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("GetAuditParaDetailSectionWise")]
+        public IActionResult GetAuditParaDetailSectionWise(AuditReport obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IAuditModule.GetAuditParaDetailSectionWise(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         #endregion
 
         [HttpPost, Route("GetCommonDashboardData")]
