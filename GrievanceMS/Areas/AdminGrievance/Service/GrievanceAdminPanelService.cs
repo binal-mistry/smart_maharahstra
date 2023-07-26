@@ -204,40 +204,40 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                  join EUM in Userdata on dr.escalatedlevelofficer equals EUM.id into eum
                                  from escResult in eum.DefaultIfEmpty()
                                  select new //List<GrievanceHistoryModel>()
-                                {
-                                    grievancedetailid = dr.grievancedetailid,
-                                    grievanceid = dr.grievanceid,
-                                    grievancecode = dr.grievancecode,
-                                    name = dr.name,
-                                    address = dr.address,
-                                    districtname = dr.districtname,
-                                    talukaname = dr.talukaname,
-                                    villagename = dr.villagename,
-                                    pincode = dr.pincode,
-                                    correspondenceaddress = dr.correspondenceaddress,
-                                    emailid = dr.emailid,
-                                    mobileno = dr.mobileno,
-                                    raiseduserattachment = dr.raiseduserattachment,
-                                    naturename = dr.naturename,
-                                    mode = dr.mode,
-                                    grievancedescription = dr.grievancedescription,
-                                    createdon = dr.createdon,
-                                    levelid = dr.levelid,
-                                    levelname = dr.levelname,
-                                    escalatedlevel = dr.escalatedlevel,
-                                    statusname = dr.statusname,
-                                    remarks = dr.remarks,
-                                    attachment = dr.attachment,
-                                    designatedofficer = gauResult?.name ?? cbResult?.name,
-                                    forwardedtolevel = dr.forwardedtolevel,
-                                    forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
-                                    revertedtolevel = dr.revertedtolevel,
-                                    revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
-                                    transferredtodistrict = dr.transferredtodistrict,
-                                    transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
-                                    assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
-                                    escalatedlevelofficer = escResult?.name ?? "N/A",
-                                    escalatedoffname = dr.escalatedlevelofficer,
+                                 {
+                                     grievancedetailid = dr.grievancedetailid,
+                                     grievanceid = dr.grievanceid,
+                                     grievancecode = dr.grievancecode,
+                                     name = dr.name,
+                                     address = dr.address,
+                                     districtname = dr.districtname,
+                                     talukaname = dr.talukaname,
+                                     villagename = dr.villagename,
+                                     pincode = dr.pincode,
+                                     correspondenceaddress = dr.correspondenceaddress,
+                                     emailid = dr.emailid,
+                                     mobileno = dr.mobileno,
+                                     raiseduserattachment = dr.raiseduserattachment,
+                                     naturename = dr.naturename,
+                                     mode = dr.mode,
+                                     grievancedescription = dr.grievancedescription,
+                                     createdon = dr.createdon,
+                                     levelid = dr.levelid,
+                                     levelname = dr.levelname,
+                                     escalatedlevel = dr.escalatedlevel,
+                                     statusname = dr.statusname,
+                                     remarks = dr.remarks,
+                                     attachment = dr.attachment,
+                                     designatedofficer = gauResult?.name ?? cbResult?.name,
+                                     forwardedtolevel = dr.forwardedtolevel,
+                                     forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
+                                     revertedtolevel = dr.revertedtolevel,
+                                     revertedtoofficer = dr.statusid == 4 ? dr.revertedtoofficer + " " + rumResult?.name ?? "" : "N/A",
+                                     transferredtodistrict = dr.transferredtodistrict,
+                                     transfertoofficer = dr.statusid == 5 ? dr.transfertoofficer + " " + trnsResult?.name ?? "" : "N/A",
+                                     assigntoofficer = dr.statusid == 6 && dr.isreplayed == false ? aumResult?.name ?? "" : "N/A",
+                                     escalatedlevelofficer = escResult?.name ?? "N/A",
+                                     escalatedoffname = dr.escalatedlevelofficer,
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
@@ -346,18 +346,20 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     param.Add(_baseRepository.PrepareCommand("@p_grievanceid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.GrievanceID));
                     param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StatusId));
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
+                    if (!string.IsNullOrEmpty(obj.Attachment))
+                        param.Add(_baseRepository.PrepareCommand("@p_attachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachment));
                     if (obj.DistrictId != 0)
                         param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DistrictId));
+
 
                     if (!string.IsNullOrEmpty(obj.ExpertUserId))
                         param.Add(_baseRepository.PrepareCommand("@p_expertuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExpertUserId));
 
-                    if (!string.IsNullOrEmpty(obj.Attachment))
-                        param.Add(_baseRepository.PrepareCommand("@p_attachments", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachment));
+
 
                     //param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
-                    resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
+                    resultList = _resultListDI.InsertUpdateResult("grievance.fnupdategrievancestatus", param);
 
                     if (obj.StatusId == 2)
                     {
