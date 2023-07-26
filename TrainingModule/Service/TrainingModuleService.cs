@@ -1,5 +1,6 @@
 ﻿using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Common;
@@ -31,11 +32,12 @@ namespace TrainingModule.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
 
-        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            Constant.EmailSettings = emailsettings.Value;
         }
 
         public Result<string> GetAllDropDownForTrainingModule(DropDownModule obj)
@@ -223,7 +225,8 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 if (obj.eventtype > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_eventtype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
                 if (obj.month > 0)
@@ -620,11 +623,14 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.planeventmasterid));
                 param.Add(_baseRepository.PrepareCommand("@p_scheduledeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduledeventmasterid));
-                param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
-                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                if (obj.accountcenterid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+                if (obj.role != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
                 resultList = _resultListDI.SelectResult("training.fngetapprovalnominationdetails", param);
             }
             catch (Exception ex)
@@ -702,7 +708,7 @@ namespace TrainingModule.Service
             return resultList;
         }
         public Result<DataTable> AddFeedback(FeedbackModel obj)
-        {            
+        {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
@@ -713,11 +719,11 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
                 param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
                 param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
-                param.Add(_baseRepository.PrepareCommand("@p_participantid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.participantid));
-                param.Add(_baseRepository.PrepareCommand("@p_suggestion", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.suggestion));
+                param.Add(_baseRepository.PrepareCommand("@p_participantid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantid));
+                param.Add(_baseRepository.PrepareCommand("@p_suggestion", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.suggestion));
                 param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
-                param.Add(_baseRepository.PrepareCommand("@p_generalfeedbackdata", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.generalfeedbackdata));
-                param.Add(_baseRepository.PrepareCommand("@p_facultywisetrainingfeedbackdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.facultywisetrainingfeedbackdata));               
+                param.Add(_baseRepository.PrepareCommand("@p_generalfeedbackdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.generalfeedbackdata)));
+                param.Add(_baseRepository.PrepareCommand("@p_facultywisetrainingfeedbackdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.facultywisetrainingfeedbackdata)));
 
                 resultList = _resultListDI.InsertUpdateResult("training.fneventfeedbackcrud", param);
             }
@@ -728,5 +734,106 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> CheckExistsFeedback(FeedbackModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                param.Add(_baseRepository.PrepareCommand("@p_participantid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantid));
+
+                resultList = _resultListDI.InsertUpdateResult("training.fneventfeedbackcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj)
+        {
+            int emailresponse;
+            bool isSent = false;
+            var EmailSubject = "Submit Your Feedback";
+            var EmailContent = "";
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                param.Add(_baseRepository.PrepareCommand("@p_schedulelink", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.schedulelink));
+                param.Add(_baseRepository.PrepareCommand("@p_feedbackgenerateddate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.feedbackgenerateddate)));
+                param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.createdby));
+
+                resultList = _resultListDI.InsertUpdateResult("training.fngeneratefeedbacklinkcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            DataTable dt = resultList.Data;
+            if (Convert.ToInt16(dt.Rows[0][0]) == 1)
+            {
+
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+
+                param1.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                param1.Add(_baseRepository.PrepareCommand("@p_scheduledeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+
+                Result<List<employee>> resultList1 = _resultListDI.SelectResultToModel<employee>("training.fngetapprovalnominationdetails", param1);
+
+                var particippentdata = resultList1.Data;
+                foreach (var item in particippentdata)
+                {
+
+
+                    try
+                    {
+                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", event title that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
+                        EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
+                        EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+                        EmailContent = EmailContent + "<p>Administrator.</p>";
+                        var getresponse = Constant.EmailSettings.SendEmail(item.emailid, "", "", EmailContent, EmailSubject);
+                        if (getresponse == 1)
+                        {
+                            isSent = true;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+            }
+            return resultList;
+        }
     }
+    public class employee
+    {
+        public int id { get; set; }
+        public string emailid { get; set; }
+    }
+
 }

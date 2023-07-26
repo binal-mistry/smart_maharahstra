@@ -42,5 +42,10 @@ namespace TrainingModule.Interface
         Result<string> GetRatingMasterData();
         Result<string> GetGeneralRatingMasterData();
         Result<DataTable> AddFeedback(FeedbackModel obj);
+        Result<DataTable> CheckExistsFeedback(FeedbackModel obj);
+
+        Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj);
+
+
     }
 }

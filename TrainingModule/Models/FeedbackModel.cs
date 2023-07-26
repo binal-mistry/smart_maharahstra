@@ -18,12 +18,27 @@ namespace TrainingModule.Models
     public class GeneralFeedbackModel
     {
         public int generalratingmasterid { get; set; }
-        public int ratingmasterid { get; set; }
+        public int? ratingmasterid { get; set; }
     }
 
     public class FacultyWiseTrainingFeedbackModel
     {
-        public int generalratingmasterid { get; set; }
-        public int ratingmasterid { get; set; }
+        public string nameoffaculty { get; set; }
+        public string trainingsubject { get; set; }
+        public int? ratingmasterid { get; set; }
+    }
+
+    public class GeneratefeedbackModel
+    {
+        public int scheduleid { get; set; }
+        public int eventid { get; set; }
+        public string schedulelink { get; set; }
+        public string batchno { get; set; }
+        public string venue { get; set; }
+        public string fromdate { get; set; }
+        public string feedbackgenerateddate { get; set; }
+        public DateTime createdon { get; set; }
+        public string createdby { get; set; }
+
     }
 }
