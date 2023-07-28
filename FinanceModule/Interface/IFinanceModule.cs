@@ -42,6 +42,7 @@ namespace FinanceModule.Interface
         #region Telly Models
         Result<DataTable> GetSubActivityList(FinanceModuleModel_Telly obj);
         Result<DataTable> InsertUpdatePFAchievementsDetails(FinanceModuleModelUpdate_Telly obj);
+        Result<DataTable> InsertUpdateWebformAchievementsDetails(FinanceModuleModelUpdateTelly obj);
         #endregion
     }
 }
