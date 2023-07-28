@@ -545,4 +545,12 @@ namespace CBOModule.Areas.CBO.Models
         public string district { get; set; }
         public string taluka { get; set; }
     }
+    public class ProjectImplementationReportModel
+    {
+        public int check { get; set; }
+        public string startyear { get; set; }
+        public string endyear { get; set; }
+        public string userid { get; set; }
+        public int? districtid { get; set; }
+    }
 }
