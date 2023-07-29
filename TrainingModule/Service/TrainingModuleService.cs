@@ -622,7 +622,7 @@ namespace TrainingModule.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 if (obj.userid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.planeventmasterid));
@@ -805,10 +805,10 @@ namespace TrainingModule.Service
                 foreach (var item in particippentdata)
                 {
 
-
+                    EmailContent = "";
                     try
                     {
-                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", event title that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
+                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", " + obj.eventtitle + "that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
                         EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
