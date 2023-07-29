@@ -32,6 +32,7 @@ namespace TrainingModule.Models
     {
         public int scheduleid { get; set; }
         public int eventid { get; set; }
+        public string eventtitle { get; set; }
         public string schedulelink { get; set; }
         public string batchno { get; set; }
         public string venue { get; set; }

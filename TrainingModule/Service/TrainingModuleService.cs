@@ -805,10 +805,10 @@ namespace TrainingModule.Service
                 foreach (var item in particippentdata)
                 {
 
-
+                    EmailContent = "";
                     try
                     {
-                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", event title that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
+                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", " + obj.eventtitle + "that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
                         EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
