@@ -4334,6 +4334,14 @@ namespace CBOModule.Areas.CBO.Service
                     districtList.Add(r.ItemArray[0].ToString());
                 }
 
+                if(districtList.Count() == 1)
+                {
+                    if(int.Parse(districtList[0],0) >= 43 && int.Parse(districtList[0], 0) <= 53)
+                    {
+                        obj.checkid = 3;
+                    }
+                }
+
                 districts = string.Join(",", districtList);
             }
             else
