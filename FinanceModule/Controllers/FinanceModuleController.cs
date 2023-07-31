@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -605,6 +606,81 @@ namespace FinanceModule.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office section list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
+        }
+        [HttpPost, Route("InsertUpdateWebformAchievementsDetails")]
+        public IActionResult InsertUpdateWebformAchievementsDetails(FinanceModuleModelUpdateTelly obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                var data = JsonConvert.SerializeObject(obj);
+                var checkparentcodevalue = JObject.Parse(data)["financeModuleModels"].Where(category => category.Values<JProperty>().Any(property => property.Name == "groupcode" && string.IsNullOrEmpty(property.Value.ToString())));
+
+                if (!string.IsNullOrEmpty(authToken))
+                {
+                    if(checkparentcodevalue.Count() == 0)
+                    {
+                        resultList = _IFinanceModule.InsertUpdateWebformAchievementsDetails(obj);
+                        if (resultList.IsSuccess && resultList.Data != null)
+                        {
+                            return Ok(JsonConvert.SerializeObject(resultList));
+                        }
+                        else
+                        {
+                            return BadRequest(JsonConvert.SerializeObject(resultList));
+                        }
+                    }
+                    else
+                    {
+                        resultList.Message = "Invalid Request.";
+                        return Unauthorized(JsonConvert.SerializeObject(resultList));
+                    }
+                }
+                else
+                {
+                    resultList.Message = "This is user is not authorize.";
+                    return Unauthorized(JsonConvert.SerializeObject(resultList));
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetTallyWebFormData")]
+        public IActionResult GetTallyWebFormData(FinanceModuleModelUpdateTelly obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                if (!string.IsNullOrEmpty(authToken))
+                {
+                    resultList = _IFinanceModule.GetTallyWebFormData(obj);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
+                }
+                else
+                {
+                    resultList.Message = "This is user is not authorize.";
+                    return Unauthorized(JsonConvert.SerializeObject(resultList));
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+
         }
     }
 }

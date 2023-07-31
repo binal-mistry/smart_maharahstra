@@ -507,8 +507,30 @@ namespace TrainingModule.Classes
                 var resultList = _ITrainingModule.SaveAndForwardScheduleEvent(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    return Ok(JsonConvert.SerializeObject(resultList));
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Save & Forward successfully";
+                        ///return Created("", UtilityHelper.SerializeObject(resultList));
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Save & Forward successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Save & Forward successfully";
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Save & Forward";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
                 }
+                resultList.Message = "Error while Save & Forward";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -743,6 +765,49 @@ namespace TrainingModule.Classes
                     }
                 }
                 resultList.Message = "Error while generating Feedback link.";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        
+        [HttpPost, Route("SendNotificationToParticipantList")]
+        public IActionResult SendNotificationToParticipantList(EventWiseNotificationDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.SendNotificationToParticipantList(obj);
+                if (resultList.IsSuccess)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddAttendanceAndPrePostEvaluationDocument")]
+        public IActionResult AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.AddAttendanceAndPrePostEvaluationDocument(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
