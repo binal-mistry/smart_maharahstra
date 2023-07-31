@@ -41,6 +41,7 @@ namespace CBOModule.Areas.CBO.Models
         public string insertedbyanotheruser { get; set; }
         public string grantagreementdate { get; set; }
         public string firstinstallmentgrantdemanddate { get; set; }
+        public bool isaifcaseapproval { get; set; }
     }
 
     public class Tranche1details

@@ -46,6 +46,9 @@ namespace TrainingModule.Interface
 
         Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj);
 
+        Result<DataTable> SendNotificationToParticipantList(EventWiseNotificationDetail obj);
+        Result<DataTable> AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj);
+
 
     }
 }
