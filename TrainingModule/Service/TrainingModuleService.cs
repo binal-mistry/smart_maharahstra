@@ -1,4 +1,5 @@
 ﻿using MasterMS.Areas.Shared.Services;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
@@ -10,6 +11,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -31,13 +33,14 @@ namespace TrainingModule.Service
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         string token = string.Empty;
         string refresh_token = string.Empty;
-
-        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings)
+        private IHostingEnvironment _hostingEnvironment;
+        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             Constant.EmailSettings = emailsettings.Value;
+            _hostingEnvironment = environment;
         }
 
         public Result<string> GetAllDropDownForTrainingModule(DropDownModule obj)
@@ -622,7 +625,7 @@ namespace TrainingModule.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 if (obj.userid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.planeventmasterid));
@@ -805,10 +808,10 @@ namespace TrainingModule.Service
                 foreach (var item in particippentdata)
                 {
 
-
+                    EmailContent = "";
                     try
                     {
-                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", event title that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
+                        EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", " + obj.eventtitle + "that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
                         EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
@@ -816,6 +819,95 @@ namespace TrainingModule.Service
                         if (getresponse == 1)
                         {
                             isSent = true;
+                            resultList.IsSuccess = true;
+                        }
+                        
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> SendNotificationToParticipantList(EventWiseNotificationDetail obj)
+        {
+            int emailresponse;
+            bool isSent = false;
+            var EmailSubject = "Event Details";
+            var EmailContent = "";
+            int SendNotificationFlagUpdateCnt = 0;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string PathToAttachment = Path.Combine(_hostingEnvironment.WebRootPath, "TrainingModuleAttachments");
+            
+            var resultList = new Result<DataTable>();
+
+            foreach (var item in obj.notificationModels)
+            {
+                List<string> filePath = new List<string>();
+                SendNotificationFlagUpdateCnt = 0;
+                if (!string.IsNullOrEmpty(item.daywiseschedule))
+                {
+                    var documentLst = JsonConvert.DeserializeObject<List<dynamic>>(item.daywiseschedule).ToList();
+                    foreach(var doc in documentLst)
+                    {
+                        filePath.Add(PathToAttachment + "\\" + doc);
+                    }
+                }
+                if (!string.IsNullOrEmpty(item.coursematerial))
+                {
+                    var documentLst = JsonConvert.DeserializeObject<List<dynamic>>(item.coursematerial).ToList();
+                    foreach (var doc in documentLst)
+                    {
+                        filePath.Add(PathToAttachment + "\\" + doc);
+                    }
+                }
+                foreach (var participantObj in item.participantDetails)
+                {
+                    EmailContent = "";
+                    try
+                    {
+                        EmailContent = EmailContent + "Dear " + participantObj.participantname + "<br/>";
+                        EmailContent = EmailContent + "<p>" + "You have been nominated for the event of " + item.eventtitle + " that will be held in " + item.venue + " from " + item.fromdate + " to " + item.todate + ". Kindly find the event details below:-</p>";
+                        EmailContent = EmailContent + "<p> Type Of Event: " + item.eventtype + "</p>";
+                        EmailContent = EmailContent + "<p> Reporting Date & Time: " + Convert.ToDateTime(item.reportingdate).ToString("MM/dd/yyyy hh:mm tt") + " </p>";
+                        EmailContent = EmailContent + "<p> Batch No: " + item.batchno + "</p>";
+                        EmailContent = EmailContent + "<p> Faculty wise subject detial: </p>";
+                        EmailContent = EmailContent + "</p><table border=" + 1 + "><tr><th>Sr. No.</th><th>Faculty Name</th><th>Faculty Subject</th></tr><tr>";
+                        for (int i=0;i < item.facultydetails.Count; i++)
+                        {
+                            EmailContent = EmailContent + "<td>" + (i+ 1) + "</td><td>" + item.facultydetails[i].facultyname + "</td><td>" + item.facultydetails[i].facultysubeject + "</td></tr></table>";
+                        }
+                        
+                        EmailContent = EmailContent + "<p> Event Day wise schedule: kindly find the attached below.</p>";
+                        EmailContent = EmailContent + "<p> Event Material: kindly find the attached below.</p><br/>";
+                        EmailContent = EmailContent + "<p><b> In case of any query you can reach out the below contact detail's:</b></p>";
+                        EmailContent = EmailContent + "<p> Training Coordinator Name: " + item.trainingconame + "</p>";
+                        EmailContent = EmailContent + "<p> Training Coordinator Mobile No: " + item.trainingconumber + "</p>";
+                        EmailContent = EmailContent + "<p> Training Coordinator Email ID: " + item.trainingcoemail + "</p><br/>";
+                        EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
+                        EmailContent = EmailContent + "<p>Administrator.</p>";
+                        var getresponse = Constant.EmailSettings.SendEmail(participantObj.emailid, "", "", EmailContent, EmailSubject, filePath);
+                        if (getresponse == 1)
+                        {
+                            isSent = true;
+                            resultList.IsSuccess = true;
+                            var param = new List<NpgsqlParameter>();
+                            if (SendNotificationFlagUpdateCnt == 0)
+                            {
+                                SendNotificationFlagUpdateCnt++;
+                                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                                param.Add(_baseRepository.PrepareCommand("@p_scheduledeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, participantObj.scheduledeventmasterid));
+
+                                resultList = _resultListDI.InsertUpdateResult("training.fnsaveattandanceandprepostevaluationdoc", param);
+                            }
+                            
                         }
                     }
                     catch (Exception ex)
@@ -826,6 +918,30 @@ namespace TrainingModule.Service
                         return resultList;
                     }
                 }
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_scheduledeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduledeventmasterid));
+                param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.InsertUpdateResult("training.fnsaveattandanceandprepostevaluationdoc", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
             }
             return resultList;
         }

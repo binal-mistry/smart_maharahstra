@@ -158,5 +158,23 @@ namespace FinanceModule.Models
         public decimal financialachievements { get; set; }
         public int? CostDataId { get; set; }
     }
+    public class FinanceModuleModelUpdateTelly
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public List<CostDataUpdateModelTelly> financeModuleModels { get; set; }
+        //public List<FinanceModuleModel_Telly> financeModuleModelsNew { get; set; }
+        //public string SelectedFinancialYear { get; set; }
+        //public int SelectedMonth { get; set; }
+        //public int OrgId { get; set; }
+        //public string AchDataDate { get; set; }
+    }
+    public class CostDataUpdateModelTelly
+    {
+        public string parentgroupcode { get; set; }
+        public string achdatadate { get; set; }
+        public decimal financialachievements { get; set; }
+    }
     #endregion
 }

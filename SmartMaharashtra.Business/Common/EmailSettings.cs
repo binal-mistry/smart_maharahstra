@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Net.Mail;
 
 namespace SmartMaharashtra.Business.Common
@@ -12,7 +14,8 @@ namespace SmartMaharashtra.Business.Common
         public string EnableSsl { get; set; }
         public string SmtpUseDefaultCredentials { get; set; }
 
-        public int SendEmail(string to, string cc, string bcc, string body, string subject)
+
+        public int SendEmail(string to, string cc, string bcc, string body, string subject, List<string> attachmentpath=null)
         {
             int result;
             try
@@ -32,7 +35,11 @@ namespace SmartMaharashtra.Business.Common
                 email.BodyEncoding = System.Text.Encoding.UTF8;
                 email.IsBodyHtml = true;
                 email.Priority = System.Net.Mail.MailPriority.High;
-
+                foreach (string attachmentObj in attachmentpath)
+                {
+                    Attachment attachment = new Attachment(attachmentObj);
+                    email.Attachments.Add(attachment);
+                }
                 var client = new SmtpClient();
 
                 client.Port = Convert.ToInt32(Constant.EmailSettings.SmtpPort);

@@ -4336,6 +4336,14 @@ namespace CBOModule.Areas.CBO.Service
                     districtList.Add(r.ItemArray[0].ToString());
                 }
 
+                if(districtList.Count() == 1)
+                {
+                    if(int.Parse(districtList[0],0) >= 43 && int.Parse(districtList[0], 0) <= 53)
+                    {
+                        obj.checkid = 3;
+                    }
+                }
+
                 districts = string.Join(",", districtList);
             }
             else
@@ -5185,6 +5193,49 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_progressreportid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.progressreportid));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetprogressreportcboformleveldetail", param);
+            return resultList;
+        }
+        public Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken)
+        {
+            string districts = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(districts) || districts == "0")
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+
+                districts = string.Join(",", districtList);
+            }
+            else
+            {
+                districts = Convert.ToString(obj.districtid);
+            }
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                //if (obj.districtid != null)
+                //param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
+                if (obj.startyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.startyear));
+                if (obj.endyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_endyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.endyear));
+
+                resultList = _resultListDI.SelectResult("training.fngetcboprojectimplementationplandetailsreport", param);
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
             return resultList;
         }
     }
