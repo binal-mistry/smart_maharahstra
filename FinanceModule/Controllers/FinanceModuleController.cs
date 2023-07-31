@@ -617,7 +617,7 @@ namespace FinanceModule.Controllers
             try
             {
                 var data = JsonConvert.SerializeObject(obj);
-                var checkparentcodevalue = JObject.Parse(data)["financeModuleModels"].Where(category => category.Values<JProperty>().Any(property => property.Name == "parentgroupcode" && string.IsNullOrEmpty(property.Value.ToString())));
+                var checkparentcodevalue = JObject.Parse(data)["financeModuleModels"].Where(category => category.Values<JProperty>().Any(property => property.Name == "groupcode" && string.IsNullOrEmpty(property.Value.ToString())));
 
                 if (!string.IsNullOrEmpty(authToken))
                 {
@@ -638,6 +638,36 @@ namespace FinanceModule.Controllers
                         resultList.Message = "Invalid Request.";
                         return Unauthorized(JsonConvert.SerializeObject(resultList));
                     }
+                }
+                else
+                {
+                    resultList.Message = "This is user is not authorize.";
+                    return Unauthorized(JsonConvert.SerializeObject(resultList));
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetTallyWebFormData")]
+        public IActionResult GetTallyWebFormData(FinanceModuleModelUpdateTelly obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                if (!string.IsNullOrEmpty(authToken))
+                {
+                    resultList = _IFinanceModule.GetTallyWebFormData(obj);
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    return BadRequest(JsonConvert.SerializeObject(resultList));
                 }
                 else
                 {

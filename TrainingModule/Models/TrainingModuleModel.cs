@@ -127,4 +127,38 @@ namespace TrainingModule.Models
         public string role { get; set; }
         public int? approvestatus { get; set; }
     }
+    public class NotificationModel
+    {
+        public string eventtitle { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public string batchno { get; set; }
+        public string venue { get; set; }
+        public string eventtype { get; set; }
+        public string reportingdate { get; set; }
+        public List<facultyData> facultydetails { get; set; }
+        public string daywiseschedule { get; set; }
+        public string coursematerial { get; set; }
+        public string trainingconame { get; set; }
+        public string trainingconumber { get; set; }
+        public string trainingcoemail { get; set; }
+
+        public List<ParticipantDetail> participantDetails { get; set; }
+    }
+    public class EventWiseNotificationDetail
+    {
+        public List<NotificationModel> notificationModels { get; set; }
+    }
+    public class facultyData
+    {
+        public string facultyname { get; set; }
+        public string facultysubeject { get; set; }
+    }
+    public class uploadEventDocumentModel
+    {
+        public int chk { get; set; }
+        public int scheduledeventmasterid { get; set; }
+        public string document { get; set; }
+        public string userid { get; set; }
+    }
 }

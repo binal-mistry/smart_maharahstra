@@ -160,7 +160,7 @@ namespace FinanceModule.Models
     }
     public class FinanceModuleModelUpdateTelly
     {
-        public int check { get; set; }
+        public int? check { get; set; }
         public string UserId { get; set; }
         public string RoleId { get; set; }
         public List<CostDataUpdateModelTelly> financeModuleModels { get; set; }
@@ -172,7 +172,7 @@ namespace FinanceModule.Models
     }
     public class CostDataUpdateModelTelly
     {
-        public string parentgroupcode { get; set; }
+        public string groupcode { get; set; }
         public string achdatadate { get; set; }
         public decimal financialachievements { get; set; }
     }
