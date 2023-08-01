@@ -41,5 +41,14 @@ namespace TrainingModule.Models
         public DateTime createdon { get; set; }
         public string createdby { get; set; }
 
+        public int check { get; set; }
+        public int? typeofeventid { get; set; }
+        public int? monthid { get; set; }
+
+    }
+    public class employee
+    {
+        public int id { get; set; }
+        public string emailid { get; set; }
     }
 }
