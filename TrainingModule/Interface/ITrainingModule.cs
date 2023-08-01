@@ -49,6 +49,6 @@ namespace TrainingModule.Interface
         Result<DataTable> SendNotificationToParticipantList(EventWiseNotificationDetail obj);
         Result<DataTable> AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj);
 
-
+        Result<string> GetNominationApprovalTimePeriod(ActivityBufferTimeModel obj);
     }
 }
