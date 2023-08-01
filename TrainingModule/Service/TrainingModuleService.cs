@@ -945,6 +945,27 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<string> GetNominationApprovalTimePeriod(ActivityBufferTimeModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if(!string.IsNullOrEmpty(obj.activityname))
+                    param.Add(_baseRepository.PrepareCommand("@p_activity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.activityname));
+
+                resultList = _resultListDI.SelectResult("training.fngetnominationapprovaltimeperiod", param);
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
     public class employee
     {
