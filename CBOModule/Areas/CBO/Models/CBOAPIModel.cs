@@ -552,5 +552,6 @@ namespace CBOModule.Areas.CBO.Models
         public string endyear { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
+        public int? riuid { get; set; }
     }
 }
