@@ -5227,6 +5227,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.startyear));
                 if (obj.endyear != null)
                     param.Add(_baseRepository.PrepareCommand("@p_endyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.endyear));
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
 
                 resultList = _resultListDI.SelectResult("training.fngetcboprojectimplementationplandetailsreport", param);
             }
