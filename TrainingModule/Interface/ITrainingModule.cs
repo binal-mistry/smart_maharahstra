@@ -45,7 +45,7 @@ namespace TrainingModule.Interface
         Result<DataTable> CheckExistsFeedback(FeedbackModel obj);
 
         Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj);
-
+        public Result<string> GetRatingFeedbackData(GeneratefeedbackModel obj);
 
     }
 }
