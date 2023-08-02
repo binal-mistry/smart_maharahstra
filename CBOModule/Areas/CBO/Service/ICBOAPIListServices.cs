@@ -5214,6 +5214,12 @@ namespace CBOModule.Areas.CBO.Service
             {
                 districts = Convert.ToString(obj.districtid);
             }
+            int diudistrictid = 0;
+            if(obj.role.ToLower() == "diu")
+            {
+                diudistrictid = Convert.ToInt32(districts);
+                obj.diuid = diudistrictid;
+            }
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
@@ -5227,7 +5233,11 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.startyear));
                 if (obj.endyear != null)
                     param.Add(_baseRepository.PrepareCommand("@p_endyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.endyear));
-                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.diuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
 
                 resultList = _resultListDI.SelectResult("training.fngetcboprojectimplementationplandetailsreport", param);
             }
@@ -5236,6 +5246,27 @@ namespace CBOModule.Areas.CBO.Service
                 //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
+            }
+            return resultList;
+        }
+        public Result<DataTable> getDIUListDetails(DIUDropdown obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetdiudetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
             }
             return resultList;
         }
