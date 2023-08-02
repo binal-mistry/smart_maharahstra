@@ -21,6 +21,9 @@ namespace TrainingModule.Interface
         Result<DataTable> CancelScheduleEvent(ViewPlannedEventModel obj);
         #region Add Nominee
         Result<DataTable> AddParticipantDetail(Nomination obj);
+
+        Result<DataTable> ReplaceParticipantDetail(Nomination obj);
+
         Result<string> GetScheduleEventWiseParticipantDetail(Nomination obj);
         Result<string> GetNominationList(Nomination obj);
         Result<DataTable> RemoveNomination(ParticipantDetail obj);
