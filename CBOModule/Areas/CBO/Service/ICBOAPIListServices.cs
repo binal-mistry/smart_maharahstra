@@ -5239,7 +5239,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
                 param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
 
-                resultList = _resultListDI.SelectResult("training.fngetcboprojectimplementationplandetailsreport", param);
+                resultList = _resultListDI.SelectResult("cbo.fngetcboprojectimplementationplandetailsreport", param);
             }
             catch (Exception ex)
             {
