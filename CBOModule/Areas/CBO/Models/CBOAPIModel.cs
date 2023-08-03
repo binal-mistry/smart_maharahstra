@@ -555,6 +555,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? riuid { get; set; }
         public int? diuid { get; set; }
         public string role { get; set; }
+        public string cbonumber { get; set; }
     }
     public class DIUDropdown
     {
