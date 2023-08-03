@@ -58,7 +58,13 @@ namespace CBOModule.Areas.CBO.Models
         public decimal quantityoffuelused { get; set; }
         public decimal averagepriceofthefuel { get; set; }
         public int processingActivity { get; set; }
-        public decimal storageinformation { get; set; }
+        public string storageinformation { get; set; }
+
+        public decimal dayinstorage { get; set; }
+        public decimal totalvolume { get; set; }
+        public decimal oilconsumed { get; set; }
+        public decimal electricityconsumedin { get; set; }
+
         public string nameofthemachinery { get; set; }
         public decimal electricityconsumed1 { get; set; }
         public int waterUsedforProcessing { get; set; }
