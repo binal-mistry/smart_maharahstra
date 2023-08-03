@@ -163,15 +163,16 @@ namespace FinanceModule.Service
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
 
-            if (obj.ImplementingUnit == "65b7f452-aab1-4c04-a7f8-d0def8c4aafb" || obj.ImplementingUnit == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.ImplementingUnit == "11354b88-3879-45a1-b316-6c49d4c5adbe" ||
-                obj.ImplementingUnit == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.ImplementingUnit == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.ImplementingUnit == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" ||
-                obj.ImplementingUnit == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.ImplementingUnit == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.ImplementingUnit == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
+            if (obj.ImplementingUnit == "65b7f452-aab1-4c04-a7f8-d0def8c4aafb" || obj.ImplementingUnit == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
             {
                 obj.ImplementingUnit = "Other PIU";
             }
 
             //Find OrgId From UserId for RIU Nodel Officer For Budget
-            if(obj.ImplementingUnit == "67e83e3e-6ee6-474e-a743-66ef2af6c168")
+            if(obj.ImplementingUnit == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.ImplementingUnit == "11354b88-3879-45a1-b316-6c49d4c5adbe" ||
+               obj.ImplementingUnit == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.ImplementingUnit == "bfbca053-7626-4346-9b6c-b5246cd409c1" || 
+               obj.ImplementingUnit == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.ImplementingUnit == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" ||
+               obj.ImplementingUnit == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.ImplementingUnit == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
             {
                 var param2 = new List<NpgsqlParameter>();
                 var resultList2 = new Result<DataTable>();
@@ -183,22 +184,30 @@ namespace FinanceModule.Service
                 resultList2 = _resultListDI.InsertUpdateResult("MasterMs.FnFineOrgIdFromUserId", param2);
 
                 var orgid = Convert.ToInt32(resultList2.Data.Rows[0]["orgid"]);
-                if(orgid == 7)
-                    selectedRoleId = "565455f8-6a62-4863-9523-7fb8fc06527d";
+                if (orgid == 7)
+                    //selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63"; 
+                      selectedRoleId = "565455f8-6a62-4863-9523-7fb8fc06527d";
                 else if(orgid == 8)
+                    //selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63"; 
                     selectedRoleId = "11354b88-3879-45a1-b316-6c49d4c5adbe";
                 else if(orgid == 19)
+                   // selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63";
                     selectedRoleId = "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99";
                 else if(orgid == 20)
+                    //selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63"; 
                     selectedRoleId = "64cc8894-4ce9-47e8-af1f-8ca25323dbe8";
                 else if(orgid == 22)
-                    selectedRoleId = "bfbca053-7626-4346-9b6c-b5246cd409c1";
+                   // selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63"; 
+                    selectedRoleId =  "bfbca053-7626-4346-9b6c-b5246cd409c1";
                 else if (orgid == 25)
-                    selectedRoleId = "9f065a13-f9b8-46b1-ab7b-e33d189cf68c";
+                   // selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63";
+                    selectedRoleId ="9f065a13-f9b8-46b1-ab7b-e33d189cf68c";
                 else if (orgid == 4)
-                    selectedRoleId = "0c2f8ad6-4826-4bf3-a926-ac85a88698ea";
+                  //  selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63";
+                    selectedRoleId =  "0c2f8ad6-4826-4bf3-a926-ac85a88698ea";
                 else if(orgid == 3)
-                    selectedRoleId = "dd29b42d-6c81-4f9a-bea1-daa00af850b3";
+                   // selectedRoleId = "7a50dd2a-cba7-4196-bb83-c83a15b1ec63"; 
+                    selectedRoleId =  "dd29b42d-6c81-4f9a-bea1-daa00af850b3";
             }
             //Find OrgId From UserId for RIU Nodel Officer For Budget
 

@@ -161,4 +161,9 @@ namespace TrainingModule.Models
         public string document { get; set; }
         public string userid { get; set; }
     }
+
+    public class ActivityBufferTimeModel
+    {
+        public string activityname { get; set; }
+    }
 }

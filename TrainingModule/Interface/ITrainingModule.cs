@@ -21,6 +21,9 @@ namespace TrainingModule.Interface
         Result<DataTable> CancelScheduleEvent(ViewPlannedEventModel obj);
         #region Add Nominee
         Result<DataTable> AddParticipantDetail(Nomination obj);
+
+        Result<DataTable> ReplaceParticipantDetail(Nomination obj);
+
         Result<string> GetScheduleEventWiseParticipantDetail(Nomination obj);
         Result<string> GetNominationList(Nomination obj);
         Result<DataTable> RemoveNomination(ParticipantDetail obj);
@@ -45,10 +48,11 @@ namespace TrainingModule.Interface
         Result<DataTable> CheckExistsFeedback(FeedbackModel obj);
 
         Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj);
+        public Result<string> GetRatingFeedbackData(GeneratefeedbackModel obj);
 
         Result<DataTable> SendNotificationToParticipantList(EventWiseNotificationDetail obj);
         Result<DataTable> AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj);
 
-
+        Result<string> GetNominationApprovalTimePeriod(ActivityBufferTimeModel obj);
     }
 }
