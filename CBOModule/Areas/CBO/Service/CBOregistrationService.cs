@@ -601,7 +601,11 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_quantityoffuelused", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.quantityoffuelused));
             param.Add(_baseRepository.PrepareCommand("@p_averagepriceofthefuel", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.averagepriceofthefuel));
             param.Add(_baseRepository.PrepareCommand("@p_processingactivity", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.processingActivity));
-            param.Add(_baseRepository.PrepareCommand("@p_storageinformation", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.storageinformation));
+            param.Add(_baseRepository.PrepareCommand("@p_storageinformation", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.storageinformation));
+            param.Add(_baseRepository.PrepareCommand("@p_dayinstorage", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.dayinstorage));
+            param.Add(_baseRepository.PrepareCommand("@p_totalvolume", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalvolume));
+            param.Add(_baseRepository.PrepareCommand("@p_oilconsumed", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.oilconsumed));
+            param.Add(_baseRepository.PrepareCommand("@p_electricityconsumedin", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.electricityconsumedin));
             param.Add(_baseRepository.PrepareCommand("@p_nameofthemachinery", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.nameofthemachinery));
             param.Add(_baseRepository.PrepareCommand("@p_electricityconsumed1", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.electricityconsumed1));
             param.Add(_baseRepository.PrepareCommand("@p_waterusedforprocessing", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.waterUsedforProcessing));
