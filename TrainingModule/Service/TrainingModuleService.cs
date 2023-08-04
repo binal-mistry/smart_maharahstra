@@ -846,7 +846,7 @@ namespace TrainingModule.Service
                     try
                     {
                         EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", " + obj.eventtitle + "that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
-                        EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
+                        EmailContent = EmailContent + "<p>" + "https://smart-ms-trainingapi.smart-mh.org" + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
                         var getresponse = Constant.EmailSettings.SendEmail(item.emailid, "", "", EmailContent, EmailSubject);
