@@ -856,7 +856,8 @@ namespace TrainingModule.Service
                     var documentLst = JsonConvert.DeserializeObject<List<dynamic>>(item.daywiseschedule).ToList();
                     foreach(var doc in documentLst)
                     {
-                        filePath.Add(PathToAttachment + "\\" + doc);
+                        var path = Path.Combine(PathToAttachment, doc);
+                        filePath.Add(path);
                     }
                 }
                 if (!string.IsNullOrEmpty(item.coursematerial))
@@ -864,7 +865,8 @@ namespace TrainingModule.Service
                     var documentLst = JsonConvert.DeserializeObject<List<dynamic>>(item.coursematerial).ToList();
                     foreach (var doc in documentLst)
                     {
-                        filePath.Add(PathToAttachment + "\\" + doc);
+                        var path = Path.Combine(PathToAttachment, doc);
+                        filePath.Add(path);
                     }
                 }
                 foreach (var participantObj in item.participantDetails)
