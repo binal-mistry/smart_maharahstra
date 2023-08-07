@@ -22,6 +22,7 @@ using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
+using SmartMaharashtra.Database.Domain.Common;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -42,6 +43,8 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
         private string UserManagementUrl = string.Empty;
         private readonly IConfiguration Configuration;
+        public HttpClient _httpClient;
+        public readonly IHttpClientFactory _httpClientFactory;
         public CBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration)
         {
             var AppConfig = new AppSettings();
@@ -4538,5 +4541,60 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        //[HttpGet, Route("GetData")]
+        ////public async Task<Result<string>> GetData()
+        //public async Task<IActionResult> GetData()
+        //{
+        //    //var jString = JsonConvert.SerializeObject(obj);
+        //    //string authToken = Request.Headers["authToken"].ToString();
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    var resultList = new Result<string>();
+        //    try
+        //    {
+        //        //var resultList = _ICBOAPIList.GetData();
+        //        string authToken = "Q0w7c0Nqn5phzoSgnP4wFs6XCb2qIWMbWGTZCLGrhfaeLY2HPSBEl5Jt1sjGmA_UEbIKWPZspBHXXj_6jJUjviCNEXp4TQ0_f6GndkBsuzW8XogcJ49HmzqGQcBfmWjuYcaU4dOIkK-it6yMzaQZQRY3zpTLQbx7-t5-1QOdJ5F0qdfORzlBtjrh1sb7mKDB5vv3dj7OqlYDBciUskLbnyJ-d9F4kTurJb5mLNfw2rU1GO_nfndVhSGW3j-W67_v7dBqp9Ir1tcq3d-nyK3kW0aWMDUnpZY0pPoU07nwLIc";
+        //        string api_url_param = "http://mahaparwanaapi.mahaitgov.in/api/MahaParwanaMergeApi/GetMergingApiDetails";
+        //        //var response0 = await CallGetAsyncAPI0<object>(authToken, api_url_param);
+
+        //        HttpClient client = new HttpClient();
+        //        client.DefaultRequestHeaders.Add("Authorization", authToken);
+        //        string json = await client.GetStringAsync(api_url_param);
+
+        //        //using (HttpClient client = new HttpClient())
+        //        //{
+        //        //    // Note: this code assumes that the `postman.uipath.rocks` receives
+        //        //    // a **Bearer** token. If it receives another kind of authentication
+        //        //    // scheme, you should use it instead of "Bearer".
+        //        //    client.DefaultRequestHeaders.Authorization
+        //        //                 = new AuthenticationHeaderValue("Bearer", authToken);
+        //        //    await client.GetStringAsync("http://mahaparwanaapi.mahaitgov.in/api/MahaParwanaMergeApi/GetMergingApiDetails");
+        //        //}
+        //        dynamic customersList = JsonConvert.DeserializeObject(json);
+        //        return Ok(customersList);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+        //        //return BadRequest(new { message = ex.Message, isException = true });
+        //        return BadRequest(JsonConvert.SerializeObject(operation));
+        //    }
+        //}
+
+        //private async Task<HttpResponseMessage> CallGetAsyncAPI0<T>(string accesstoken, string APIUrl)
+        //{
+        //    _httpClient = _httpClientFactory.CreateClient();
+        //   // _httpClient.BaseAddress = new Uri(_baseUrl);
+        //    _httpClient.DefaultRequestHeaders.Accept.Clear();
+        //    _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accesstoken);
+        //    _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //    var response = await _httpClient.GetAsync(APIUrl);
+        //    //using (var sread = new StreamReader(response))
+        //    //using (var jsonText = new JsonTextReader(sread))
+        //    //{
+        //    //    var serialiser = new JsonSerializer();
+        //    //    return serialiser.Deserialize<T>(jsonText);
+        //    //}
+        //    return response;
+        //}
     }
 }
