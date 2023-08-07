@@ -493,7 +493,7 @@ namespace TrainingModule.Service
 
         #endregion
 
-        public Result<DataTable> GetImplementationUnitList()
+        public Result<DataTable> GetImplementationUnitList(bool iscbotype)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -503,6 +503,7 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                param.Add(_baseRepository.PrepareCommand("@p_iscbotype", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, iscbotype));
                 resultList = _resultListDI.InsertUpdateResult("usermanagement.fngetinplementationunitlist", param);
             }
             catch (Exception ex)

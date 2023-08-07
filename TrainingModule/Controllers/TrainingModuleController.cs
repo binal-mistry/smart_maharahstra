@@ -416,12 +416,12 @@ namespace TrainingModule.Classes
         #endregion
 
         [HttpGet, Route("GetImplementationUnitList")]
-        public IActionResult GetImplementationUnitList()
+        public IActionResult GetImplementationUnitList(bool iscbotype)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ITrainingModule.GetImplementationUnitList();
+                var resultList = _ITrainingModule.GetImplementationUnitList(iscbotype);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

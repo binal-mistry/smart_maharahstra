@@ -32,7 +32,7 @@ namespace TrainingModule.Interface
         Result<DataTable> AddEventImplementUnitAccountCenterMapping(Nomination obj);
         #endregion
 
-        Result<DataTable> GetImplementationUnitList();
+        Result<DataTable> GetImplementationUnitList(bool iscbotype);
         Result<DataTable> GetDesignationListBasedonImplementationUnit(ImplementationUnitDetails obj);
 
         Result<string> GetTrainingAttedance(AttedanceModel obj);
