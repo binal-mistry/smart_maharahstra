@@ -34,13 +34,14 @@ namespace TrainingModule.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
         private IHostingEnvironment _hostingEnvironment;
-        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment)
+        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             Constant.EmailSettings = emailsettings.Value;
             _hostingEnvironment = environment;
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<string> GetAllDropDownForTrainingModule(DropDownModule obj)
@@ -928,7 +929,7 @@ namespace TrainingModule.Service
                         EmailContent = EmailContent + "<p> Training Coordinator Email ID: " + item.trainingcoemail + "</p><br/>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
-                        var getresponse = Constant.EmailSettings.SendEmail(participantObj.emailid, "", "", EmailContent, EmailSubject, filePath);
+                         var getresponse = Constant.EmailSettings.SendEmail(participantObj.emailid, "", "", EmailContent, EmailSubject, filePath);
                         if (getresponse == 1)
                         {
                             isSent = true;

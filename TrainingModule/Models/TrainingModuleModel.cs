@@ -142,6 +142,7 @@ namespace TrainingModule.Models
         public string trainingconame { get; set; }
         public string trainingconumber { get; set; }
         public string trainingcoemail { get; set; }
+        public string institutename { get; set; }
 
         public List<ParticipantDetail> participantDetails { get; set; }
     }
