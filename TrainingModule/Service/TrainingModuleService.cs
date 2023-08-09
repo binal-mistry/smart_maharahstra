@@ -124,6 +124,7 @@ namespace TrainingModule.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_implemetingunitids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingunitids));
                 param.Add(_baseRepository.PrepareCommand("@p_participantdesignationids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantdesignationids));
+                param.Add(_baseRepository.PrepareCommand("@p_implementunitdesignationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementunitdesignationid));
 
                 resultList = _resultListDI.InsertUpdateResult("Training.FnCRUDPlanEventDetails", param);
 
