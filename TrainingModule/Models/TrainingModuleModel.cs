@@ -67,7 +67,8 @@ namespace TrainingModule.Models
         public string NewFacultyName { get; set; }
         public string NewFacultySubeject { get; set; }
     }
-    public class Nomination {
+    public class Nomination
+    {
         public string userid { get; set; }
         public int chk { get; set; }
         public string role { get; set; }
@@ -76,9 +77,10 @@ namespace TrainingModule.Models
         public int trainingsubject { get; set; }
         public int planeventmasterid { get; set; }
         public int scheduledeventmasterid { get; set; }
-        public List<ParticipantDetail> participantDetails {get; set;}
+        public List<ParticipantDetail> participantDetails { get; set; }
         public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
         public int? accountcenterid { get; set; }
+        public bool iscbotypeparticipant { get; set; }
     }
     public class ParticipantDetail
     {
@@ -93,6 +95,8 @@ namespace TrainingModule.Models
         public string emailid { get; set; }
         public string contactno { get; set; }
         public int accountcenterid { get; set; }
+        public string cbonumber { get; set; }
+        public int bodmasterid { get; set; }
     }
     public class EventAccountCeneterDetail
     {
@@ -103,6 +107,7 @@ namespace TrainingModule.Models
     public class ImplementationUnitDetails
     {
         public string implementationunitids { get; set; }
+        public bool iscbotype { get; set; }
     }
     public class ImplementationUnitDesignationMapping
     {
