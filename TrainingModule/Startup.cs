@@ -124,6 +124,7 @@ namespace TrainingModule
             services.AddOptions();
             services.Configure<JWTSetting>(Configuration.GetSection("JWT"));
             services.Configure<EmailSettings>(Configuration.GetSection("Email"));
+            services.Configure<SMSSettings>(Configuration.GetSection("SMS"));
             services.AddSingleton<IConfiguration>(Configuration);
             services.Configure<Folders>(Configuration.GetSection("Folders"));
 

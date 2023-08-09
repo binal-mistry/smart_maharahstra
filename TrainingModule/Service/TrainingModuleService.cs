@@ -34,13 +34,14 @@ namespace TrainingModule.Service
         string token = string.Empty;
         string refresh_token = string.Empty;
         private IHostingEnvironment _hostingEnvironment;
-        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment)
+        public TrainingModuleService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IOptions<SMSSettings> smsSettings)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             Constant.EmailSettings = emailsettings.Value;
             _hostingEnvironment = environment;
+            Constant.smsSettings = smsSettings.Value;
         }
 
         public Result<string> GetAllDropDownForTrainingModule(DropDownModule obj)
@@ -123,6 +124,7 @@ namespace TrainingModule.Service
 
                 param.Add(_baseRepository.PrepareCommand("@p_implemetingunitids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingunitids));
                 param.Add(_baseRepository.PrepareCommand("@p_participantdesignationids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantdesignationids));
+                param.Add(_baseRepository.PrepareCommand("@p_implementunitdesignationid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementunitdesignationid));
 
                 resultList = _resultListDI.InsertUpdateResult("Training.FnCRUDPlanEventDetails", param);
 
@@ -492,7 +494,7 @@ namespace TrainingModule.Service
 
         #endregion
 
-        public Result<DataTable> GetImplementationUnitList()
+        public Result<DataTable> GetImplementationUnitList(bool iscbotype)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -502,6 +504,7 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                param.Add(_baseRepository.PrepareCommand("@p_iscbotype", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, iscbotype));
                 resultList = _resultListDI.InsertUpdateResult("usermanagement.fngetinplementationunitlist", param);
             }
             catch (Exception ex)
@@ -928,7 +931,7 @@ namespace TrainingModule.Service
                         EmailContent = EmailContent + "<p> Training Coordinator Email ID: " + item.trainingcoemail + "</p><br/>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
-                        var getresponse = Constant.EmailSettings.SendEmail(participantObj.emailid, "", "", EmailContent, EmailSubject, filePath);
+                         var getresponse = Constant.EmailSettings.SendEmail(participantObj.emailid, "", "", EmailContent, EmailSubject, filePath);
                         if (getresponse == 1)
                         {
                             isSent = true;

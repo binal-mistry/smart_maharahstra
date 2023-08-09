@@ -27,6 +27,7 @@ namespace TrainingModule.Models
         public int? accountcenterid { get; set; }
         public string implemetingunitids { get; set; }
         public string participantdesignationids { get; set; }
+        public string implementunitdesignationid { get; set; }
         public List<ImplementationUnitDesignationMapping> participantdesignationlist { get; set; }
         public bool isapproval { get; set; }
         public string role { get; set; }
@@ -142,6 +143,7 @@ namespace TrainingModule.Models
         public string trainingconame { get; set; }
         public string trainingconumber { get; set; }
         public string trainingcoemail { get; set; }
+        public string institutename { get; set; }
 
         public List<ParticipantDetail> participantDetails { get; set; }
     }
