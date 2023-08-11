@@ -35,10 +35,13 @@ namespace SmartMaharashtra.Business.Common
                 email.BodyEncoding = System.Text.Encoding.UTF8;
                 email.IsBodyHtml = true;
                 email.Priority = System.Net.Mail.MailPriority.High;
-                foreach (string attachmentObj in attachmentpath)
+                if (attachmentpath != null)
                 {
-                    Attachment attachment = new Attachment(attachmentObj);
-                    email.Attachments.Add(attachment);
+                    foreach (string attachmentObj in attachmentpath)
+                    {
+                        Attachment attachment = new Attachment(attachmentObj);
+                        email.Attachments.Add(attachment);
+                    }
                 }
                 var client = new SmtpClient();
 
