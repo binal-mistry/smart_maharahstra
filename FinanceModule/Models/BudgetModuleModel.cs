@@ -31,18 +31,18 @@ namespace FinanceModule.Models
         public string LoginUserRoleId { get; set; }
         public string SelectedRoleId { get; set; }
         public string OrgId { get; set; }
-        public int? a1 { get; set; }
-        public int? a2 { get; set; }
-        public int? a3 { get; set; }
-        public int? a4 { get; set; }
-        public int? a5 { get; set; }
-        public int? a6 { get; set; }
-        public int? a7 { get; set; }
-        public int? a8 { get; set; }
-        public int? a9 { get; set; }
-        public int? a10 { get; set; }
-        public int? a11 { get; set; }
-        public int? a12 { get; set; }
+        public double? a1 { get; set; }
+        public double? a2 { get; set; }
+        public double? a3 { get; set; }
+        public double? a4 { get; set; }
+        public double? a5 { get; set; }
+        public double? a6 { get; set; }
+        public double? a7 { get; set; }
+        public double? a8 { get; set; }
+        public double? a9 { get; set; }
+        public double? a10 { get; set; }
+        public double? a11 { get; set; }
+        public double? a12 { get; set; }
 
         public double? b1 { get; set; }
         public double? b2 { get; set; }

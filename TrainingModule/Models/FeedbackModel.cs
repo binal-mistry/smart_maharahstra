@@ -44,6 +44,7 @@ namespace TrainingModule.Models
         public int check { get; set; }
         public int? typeofeventid { get; set; }
         public int? monthid { get; set; }
+        public bool iscbotypeparticipant { get; set; }
 
     }
     public class employee

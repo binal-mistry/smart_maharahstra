@@ -564,4 +564,12 @@ namespace CBOModule.Areas.CBO.Models
         public string role { get; set; }
         public string userid { get; set; }
     }
+
+    public class cbodetails {
+        public int check { get; set; }
+        public string districtid { get; set; }
+        public string cbonumber { get; set; }
+
+        public string userid { get; set; }
+    }
 }

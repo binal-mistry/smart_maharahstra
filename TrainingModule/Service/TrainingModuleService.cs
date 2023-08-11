@@ -524,6 +524,7 @@ namespace TrainingModule.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_implementationunitids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementationunitids));
+                param.Add(_baseRepository.PrepareCommand("@p_iscbotype", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscbotype));
                 resultList = _resultListDI.InsertUpdateResult("training.fngetdesignationdata", param);
             }
             catch (Exception ex)
@@ -671,6 +672,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
                 if (obj.role != null)
                     param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                param.Add(_baseRepository.PrepareCommand("@p_iscbotypeparticipant", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscbotypeparticipant));
+                
                 resultList = _resultListDI.SelectResult("training.fngetapprovalnominationdetails", param);
             }
             catch (Exception ex)
@@ -838,6 +841,7 @@ namespace TrainingModule.Service
 
                 param1.Add(_baseRepository.PrepareCommand("@p_planeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
                 param1.Add(_baseRepository.PrepareCommand("@p_scheduledeventmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                param1.Add(_baseRepository.PrepareCommand("@p_iscbotypeparticipant", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscbotypeparticipant));
 
                 Result<List<employee>> resultList1 = _resultListDI.SelectResultToModel<employee>("training.fngetapprovalnominationdetails", param1);
 
@@ -1030,7 +1034,9 @@ namespace TrainingModule.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }    
+
+
         }
-    }
 
 }
