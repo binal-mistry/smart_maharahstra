@@ -896,6 +896,9 @@ namespace TrainingModule.Service
                 {
                     if (participantObj.emailid != null && participantObj.emailid != "")
                     {
+                        daywisematetils = "";
+                        coursematerial = "";
+
                         List<string> filePath = new List<string>();
                         SendNotificationFlagUpdateCnt = 0;
                         if (!string.IsNullOrEmpty(item.daywiseschedule))
@@ -905,7 +908,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
-                                daywisematetils = daywisematetils + "<p>" + actualAttachmentpath + doc + "</p>";
+                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";                                
                             }
                         }
                         if (!string.IsNullOrEmpty(item.coursematerial))
@@ -915,7 +918,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
-                                coursematerial = coursematerial + "<p>" + actualAttachmentpath + doc + "</p>";
+                                coursematerial = coursematerial + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";
                             }
                         }
 
