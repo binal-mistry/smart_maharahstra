@@ -4552,7 +4552,9 @@ namespace CBOModule.Areas.CBO.Controllers
         //    try
         //    {
         //        //var resultList = _ICBOAPIList.GetData();
-        //        string authToken = "Q0w7c0Nqn5phzoSgnP4wFs6XCb2qIWMbWGTZCLGrhfaeLY2HPSBEl5Jt1sjGmA_UEbIKWPZspBHXXj_6jJUjviCNEXp4TQ0_f6GndkBsuzW8XogcJ49HmzqGQcBfmWjuYcaU4dOIkK-it6yMzaQZQRY3zpTLQbx7-t5-1QOdJ5F0qdfORzlBtjrh1sb7mKDB5vv3dj7OqlYDBciUskLbnyJ-d9F4kTurJb5mLNfw2rU1GO_nfndVhSGW3j-W67_v7dBqp9Ir1tcq3d-nyK3kW0aWMDUnpZY0pPoU07nwLIc";
+        //        //string authToken = "Q0w7c0Nqn5phzoSgnP4wFs6XCb2qIWMbWGTZCLGrhfaeLY2HPSBEl5Jt1sjGmA_UEbIKWPZspBHXXj_6jJUjviCNEXp4TQ0_f6GndkBsuzW8XogcJ49HmzqGQcBfmWjuYcaU4dOIkK-it6yMzaQZQRY3zpTLQbx7-t5-1QOdJ5F0qdfORzlBtjrh1sb7mKDB5vv3dj7OqlYDBciUskLbnyJ-d9F4kTurJb5mLNfw2rU1GO_nfndVhSGW3j-W67_v7dBqp9Ir1tcq3d-nyK3kW0aWMDUnpZY0pPoU07nwLIc";
+        //        //string authToken = "J5Dl9BJt39KNlEZTONKdviMaXGqJn0D1SQpugKx4Ui6On4Cx_4Q1JLUCEguDTTc3-bxGBOHM-VLZXan3LoKFjikbDN7_S-h52iPq19tWfHRzrF-is9eYt_fvnabJOjYIjaI4V2K8DF-pZzS9j8D15k6WuxatHew7dMV2q4ll6ykRwQyyCtwL_G8LUfLptvO6Os7bcT5Or-ti0yHjlbaHidvwrPpdQM4_n7lc3Hn9t3inZkugk5dQMRzSHDNR3GvaDIRQdEVvhozrwvf6mEex6bcC1D4we_lvMmHRqsxewxc";
+        //        string authToken = "hVE7K-9NJQc3K9xG1KO1m7a09v4eZ7lRsSuGMEoY8ZHoFAUHzj8XnuvLRxFwz1kKU0p4YjLPkpFshu7kCPrWtUozwpE-nxqO1naTu8RALUhYUQgnFG5D9MrPGnGfxwnkXRoq6UKJ8vnD6-icFRAjY8kHWx-K_BgxL8MErn0Mz0WvG7mXO7msrGccG19La7hayNYTr9GGcfZVR53tu5NyzO2A7TRycxXphVNSI6yKhL3-9Syh2GyiNA7cvFPC3OO_autFmOFxl2Olzie3WQeXb0QDaceZu4luAg_S7kQHBlg";
         //        string api_url_param = "http://mahaparwanaapi.mahaitgov.in/api/MahaParwanaMergeApi/GetMergingApiDetails";
         //        //var response0 = await CallGetAsyncAPI0<object>(authToken, api_url_param);
 
@@ -4596,5 +4598,67 @@ namespace CBOModule.Areas.CBO.Controllers
         //    //}
         //    return response;
         //}
+        [HttpPost, Route("GetProcurementTednerComponentDetails")]
+        public IActionResult GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj)
+        {
+            //string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementTednerComponentDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetProcurementCBOFormForwardDetaildata")]
+        public IActionResult GetProcurementCBOFormForwardDetaildata(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementCBOFormForwardDetaildata(model);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetProcurementDistrictWiseCBOReport")]
+        public IActionResult GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementDistrictWiseCBOReport(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }
