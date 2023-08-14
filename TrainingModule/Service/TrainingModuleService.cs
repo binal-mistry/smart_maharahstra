@@ -885,7 +885,9 @@ namespace TrainingModule.Service
             int SendNotificationFlagUpdateCnt = 0;
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             string PathToAttachment = Path.Combine(_hostingEnvironment.WebRootPath, "TrainingModuleAttachments");
-            string actualAttachmentpath = "http://10.195.202.66:5008/TrainingModuleAttachments/";
+            string actualAttachmentpath = "https://smart-ms-trainingapi.smart-mh.org/TrainingModuleAttachments/";
+            //http://10.195.202.66:5008/TrainingModuleAttachments/
+
             string daywisematetils = "";
             string coursematerial = "";
             var resultList = new Result<DataTable>();
@@ -908,7 +910,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
-                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";                                
+                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";
                             }
                         }
                         if (!string.IsNullOrEmpty(item.coursematerial))
