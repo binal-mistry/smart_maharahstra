@@ -58,54 +58,54 @@ namespace FinanceModule.Service
             var resultList = new Result<string>();
 
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN    
-            }              
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN    
+            //}              
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
-            //    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
+                obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             try
             {
@@ -148,54 +148,54 @@ namespace FinanceModule.Service
             string districts = null;
 
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN     
-            }
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN     
+            //}
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            //    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+                obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -234,55 +234,55 @@ namespace FinanceModule.Service
             string districts = null;
 
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN    
-            }
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN    
+            //}
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
 
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            //    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+                obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             try
             {
@@ -326,55 +326,55 @@ namespace FinanceModule.Service
             string districts = null;
 
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = 7; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = 25; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = 3; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = 4; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = 19; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = 20; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = 8; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = 22; // WHEN RIU NAGPUR WILL LOGIN    
-            }
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = 7; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = 25; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = 3; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = 4; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = 19; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = 20; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = 8; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = 22; // WHEN RIU NAGPUR WILL LOGIN    
+            //}
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
 
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = 7; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = 8; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = 19; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = 20; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = 22; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = 25; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = 4; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
-            //    obj.OrgId = 3; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = 7; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = 8; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = 19; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = 20; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = 22; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = 25; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = 4; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
+                obj.OrgId = 3; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -524,54 +524,54 @@ namespace FinanceModule.Service
 
             string districts = null;
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN       
-            }
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN       
+            //}
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
-            //    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
+                obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
@@ -603,54 +603,54 @@ namespace FinanceModule.Service
         {
             string districts = null;
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
-            {
-                var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
+            //if (obj.RoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63" || obj.SelectedRoleId == "7a50dd2a-cba7-4196-bb83-c83a15b1ec63")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(obj.UserId).Data.AsEnumerable().ToList();
 
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                districts = string.Join(",", districtList);
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    districts = string.Join(",", districtList);
 
-                if (districts.Contains("6,7,11,38,39"))
-                    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-                else if (districts.Contains("13,17,24,25"))
-                    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
-                else if (districts.Contains("27,30,31,34,3"))
-                    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-                else if (districts.Contains("5,4,35"))
-                    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
-                else if (districts.Contains("19,32,33"))
-                    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
-                else if (districts.Contains("16,20,23,26,28"))
-                    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-                else if (districts.Contains("8,9,18"))
-                    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
-                else if (districts.Contains("10,12,14,15,22,37"))
-                    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN      
-            }
+            //    if (districts.Contains("6,7,11,38,39"))
+            //        obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            //    else if (districts.Contains("13,17,24,25"))
+            //        obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN           
+            //    else if (districts.Contains("27,30,31,34,3"))
+            //        obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //    else if (districts.Contains("5,4,35"))
+            //        obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN           
+            //    else if (districts.Contains("19,32,33"))
+            //        obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN  
+            //    else if (districts.Contains("16,20,23,26,28"))
+            //        obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            //    else if (districts.Contains("8,9,18"))
+            //        obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN         
+            //    else if (districts.Contains("10,12,14,15,22,37"))
+            //        obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN      
+            //}
             //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
-            //if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
-            //    obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
-            //else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
-            //    obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
-            //else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
-            //    obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
-            //else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
-            //    obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
-            //else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
-            //    obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
-            //else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
-            //    obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
-            //else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
-            //    obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
-            //else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
-            //    obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
-            ////NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
+            if (obj.RoleId == "565455f8-6a62-4863-9523-7fb8fc06527d" || obj.SelectedRoleId == "565455f8-6a62-4863-9523-7fb8fc06527d")
+                obj.OrgId = "7"; // WHEN RIU AMRAVATI WILL LOGIN
+            else if (obj.RoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe" || obj.SelectedRoleId == "11354b88-3879-45a1-b316-6c49d4c5adbe")
+                obj.OrgId = "8"; // WHEN RIU AURANGABAD WILL LOGIN
+            else if (obj.RoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99" || obj.SelectedRoleId == "f664d6d9-cda9-4e94-9c0d-ad9b376a5e99")
+                obj.OrgId = "19"; // WHEN RIU KOLHAPUR WILL LOGIN
+            else if (obj.RoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8" || obj.SelectedRoleId == "64cc8894-4ce9-47e8-af1f-8ca25323dbe8")
+                obj.OrgId = "20"; // WHEN RIU LATUR WILL LOGIN
+            else if (obj.RoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1" || obj.SelectedRoleId == "bfbca053-7626-4346-9b6c-b5246cd409c1")
+                obj.OrgId = "22"; // WHEN RIU NAGPUR WILL LOGIN
+            else if (obj.RoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c" || obj.SelectedRoleId == "9f065a13-f9b8-46b1-ab7b-e33d189cf68c")
+                obj.OrgId = "25"; // WHEN RIU NASHIK WILL LOGIN
+            else if (obj.RoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea" || obj.SelectedRoleId == "0c2f8ad6-4826-4bf3-a926-ac85a88698ea")
+                obj.OrgId = "4"; // WHEN RIU PUNE WILL LOGIN
+            else if (obj.RoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3" || obj.SelectedRoleId == "dd29b42d-6c81-4f9a-bea1-daa00af850b3")
+                obj.OrgId = "3"; // WHEN RIU THANE WILL LOGIN
+            //NEED TO INSERT ORGID STATIC WHEN RIU IS LOGIN
 
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
