@@ -885,7 +885,9 @@ namespace TrainingModule.Service
             int SendNotificationFlagUpdateCnt = 0;
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             string PathToAttachment = Path.Combine(_hostingEnvironment.WebRootPath, "TrainingModuleAttachments");
-
+            string actualAttachmentpath = "http://10.195.202.66:5008/TrainingModuleAttachments/";
+            string daywisematetils = "";
+            string coursematerial = "";
             var resultList = new Result<DataTable>();
 
             foreach (var item in obj.notificationModels)
@@ -894,6 +896,9 @@ namespace TrainingModule.Service
                 {
                     if (participantObj.emailid != null && participantObj.emailid != "")
                     {
+                        daywisematetils = "";
+                        coursematerial = "";
+
                         List<string> filePath = new List<string>();
                         SendNotificationFlagUpdateCnt = 0;
                         if (!string.IsNullOrEmpty(item.daywiseschedule))
@@ -903,6 +908,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
+                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";                                
                             }
                         }
                         if (!string.IsNullOrEmpty(item.coursematerial))
@@ -912,6 +918,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
+                                coursematerial = coursematerial + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";
                             }
                         }
 
@@ -932,7 +939,9 @@ namespace TrainingModule.Service
                             }
 
                             EmailContent = EmailContent + "<p> Event Day wise schedule: kindly find the attached below.</p>";
+                            EmailContent = EmailContent + daywisematetils;
                             EmailContent = EmailContent + "<p> Event Material: kindly find the attached below.</p><br/>";
+                            EmailContent = EmailContent + coursematerial;
                             EmailContent = EmailContent + "<p><b> In case of any query you can reach out the below contact detail's:</b></p>";
                             EmailContent = EmailContent + "<p> Training Coordinator Name: " + item.trainingconame + "</p>";
                             EmailContent = EmailContent + "<p> Training Coordinator Mobile No: " + item.trainingconumber + "</p>";
