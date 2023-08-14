@@ -564,6 +564,23 @@ namespace CBOModule.Areas.CBO.Models
         public string role { get; set; }
         public string userid { get; set; }
     }
+    public class ProcurementKeyComponentMappingMaster
+    {
+        public long id { get; set; }
+        public string cbonumber { get; set; }
+        public long keycomponentmasterid { get; set; }
+        public decimal approvalcost { get; set; }
+        public decimal totalamount { get; set; }
+        public decimal usedtendercost { get; set; }
+        public decimal appliedtendercost { get; set; }
+        public string userid { get; set; }
+    }
+    public class ProcurementTenderComponentDetails
+    {
+        public int checkid { get; set; }
+        public string componentsid { get; set; }
+        public int? procurementheaderid { get; set; }
+    }
 
     public class cbodetails {
         public int check { get; set; }

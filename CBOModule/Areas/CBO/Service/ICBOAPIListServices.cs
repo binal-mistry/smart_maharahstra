@@ -2501,8 +2501,10 @@ namespace CBOModule.Areas.CBO.Service
 
             var param = new List<NpgsqlParameter>();
             var param1 = new List<NpgsqlParameter>();
+            var param2 = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             var resultList1 = new Result<DataTable>();
+            var resultList2 = new Result<DataTable>();
             try
             {
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -2537,6 +2539,20 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_procurementcommonmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, procurementcommonmasterid));
 
                     resultList = _resultListDI.InsertUpdateResult("cbo.fninsertcboprocurementstagesdata", param);
+                }
+                if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj.ProcurementKeyComponentMappingMaster != null)
+                {
+                    int procurementcommonmasterid = Convert.ToInt32(resultList1.Data.Rows[0][0]);
+                    var Procurementtenderdata = JsonConvert.SerializeObject(obj.ProcurementKeyComponentMappingMaster);
+                    param2.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param2.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+                    param2.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+                    param2.Add(_baseRepository.PrepareCommand("@p_procurementtenderdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, Procurementtenderdata));
+                    param2.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param2.Add(_baseRepository.PrepareCommand("@p_procurementcommonmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, procurementcommonmasterid));
+
+                    resultList2 = _resultListDI.InsertUpdateResult("cbo.fninsertcboprocurementtenderdata", param2);
                 }
             }
             catch (Exception ex)
@@ -4775,9 +4791,26 @@ namespace CBOModule.Areas.CBO.Service
             ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
             if (!string.IsNullOrEmpty(obj.role_name))
             {
-                var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                if (obj.role_name == "CBO")
+                {
+                    var cboUserFormMasterParam = new List<NpgsqlParameter>();
 
-                v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, ""));
+                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cbouserformmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+
+                    var cboUserFormMasterResultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
+                    var resultDta = JsonConvert.DeserializeObject<List<CBUUserFormMaster>>(cboUserFormMasterResultList.Data);
+                    v_AssignUsers = resultDta[0].UserId;
+
+                }
+                else
+                {
+                    var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+
+                    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+                }
             }
             else
             {
@@ -5317,6 +5350,65 @@ namespace CBOModule.Areas.CBO.Service
                 //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 return resultList;
+            }
+            return resultList;
+        }
+        public Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            //var resultList = new Result<DataTable>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
+                param.Add(_baseRepository.PrepareCommand("@p_componentsid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentsid));
+                if (obj.procurementheaderid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_procurementheaderid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.procurementheaderid));
+                //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+                //resultList = _resultListDI.InsertUpdateResult("cbo.fngetkpireportdata", param);
+                resultList = _resultListDI.SelectResult("cbo.fngetprocurementtendercomponentdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<string> GetProcurementCBOFormForwardDetaildata(CBOFormActionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            param.Add(_baseRepository.PrepareCommand("@p_loginroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role_id));
+            param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, (obj.level_id)));
+            param.Add(_baseRepository.PrepareCommand("@p_procurementheaderid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, (obj.procurementheaderid)));
+            param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, (obj.flag)));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetprocurementcboformleveldetail", param);
+            return resultList;
+        }
+        public Result<DataTable> GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj, string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementdistrictwisecboreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
             }
             return resultList;
         }
