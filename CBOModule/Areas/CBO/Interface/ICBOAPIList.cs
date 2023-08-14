@@ -245,6 +245,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
+        Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
+        Result<string> GetProcurementCBOFormForwardDetaildata(CBOFormActionModel obj);
+        Result<DataTable> GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj, string authToken);
 
         public Result<string> GetCboDetailsforTraining(cbodetails obj, string authToken);
     }
