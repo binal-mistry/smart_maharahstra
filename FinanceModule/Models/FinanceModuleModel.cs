@@ -175,6 +175,19 @@ namespace FinanceModule.Models
         public string groupcode { get; set; }
         public string achdatadate { get; set; }
         public decimal financialachievements { get; set; }
+        public string entryno { get; set; }
+        public string entrytype { get; set; }
+        public string uniqueid { get; set; }
+        public string ledgername { get; set; }
+        public string groupname { get; set; }
+    }
+    public class TallyErrorModel
+    {
+        public string groupcode { get; set; }
+        public string entryno { get; set; }
+        public string uniqueid { get; set; }
+        public string ledgername { get; set; }
+        public string response { get; set; }
     }
     #endregion
 }

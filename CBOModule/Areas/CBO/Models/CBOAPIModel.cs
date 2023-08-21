@@ -569,11 +569,12 @@ namespace CBOModule.Areas.CBO.Models
         public long id { get; set; }
         public string cbonumber { get; set; }
         public long keycomponentmasterid { get; set; }
-        public decimal approvalcost { get; set; }
-        public decimal totalamount { get; set; }
-        public decimal usedtendercost { get; set; }
-        public decimal appliedtendercost { get; set; }
+        public decimal? approvalcost { get; set; }
+        public decimal? totalamount { get; set; }
+        public decimal? usedtendercost { get; set; }
+        public decimal? appliedtendercost { get; set; }
         public string userid { get; set; }
+        public decimal? extraamount { get; set; }
     }
     public class ProcurementTenderComponentDetails
     {
