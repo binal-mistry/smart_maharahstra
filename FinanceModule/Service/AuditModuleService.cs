@@ -913,13 +913,13 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
                 if(obj.AccountingCenterId != null)
                 param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountingCenterId));
-                if(obj.AuditeeSectionId != 0)
-                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditeeSectionId));
+                if(obj.AuditeeSectionId != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditeeSectionId));
                 if (obj.AuditCategory != null)
                     param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditCategory));
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
-                if (obj.AuditQuarterId != 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditQuarterId));
+                if (obj.AuditQuarterId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditQuarterId));
                 resultList = _resultListDI.SelectResult("masterms.fnauditcommondashboard", param);
             }
             catch (Exception ex)
@@ -947,12 +947,12 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
                 param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AccountingCenterId));
-                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditeeSectionId));
+                param.Add(_baseRepository.PrepareCommand("@p_auditeesectionid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditeeSectionId));
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
                 if (obj.AuditCategory != null)
                     param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditCategory));
-                if (obj.AuditQuarterId != 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditQuarterId));
+                if (obj.AuditQuarterId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_auditquarterid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditQuarterId));
                 resultList = _resultListDI.SelectResult("masterms.fnauditcommondashboard", param);
             }
             catch (Exception ex)

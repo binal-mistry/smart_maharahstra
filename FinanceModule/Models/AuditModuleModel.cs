@@ -276,9 +276,9 @@ namespace FinanceModule.Models
         public string RoleId { get; set; }
         public string AuditYear { get; set; }
         public string AccountingCenterId { get; set; }
-        public int AuditeeSectionId { get; set; }
+        public string AuditeeSectionId { get; set; }
         public string AuditCategory { get; set; }
         public int AuditTypeId { get; set; }
-        public int AuditQuarterId { get; set; }
+        public string AuditQuarterId { get; set; }
     }
 }
