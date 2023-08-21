@@ -100,6 +100,10 @@ namespace CBOModule.Areas.CBO.Models
         public string AgencyName { get; set; }
         public string AmountDisbursed { get; set; }
         public DateTime? TrancheDate { get; set; }
+        public int TalukaId { get; set; }
+        public string TalukaName { get; set; }
+        public int VillageId { get; set; }
+        public string VillageName { get; set; }
     }
     public class CBOUserModel
     {
