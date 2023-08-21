@@ -5,11 +5,14 @@ using System.Linq;
 using System.Threading.Tasks;
 using FinanceModule.Interface;
 using FinanceModule.Models;
+using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Npgsql;
+using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -23,17 +26,21 @@ namespace FinanceModule.Controllers
     public class FinanceModuleController : ControllerBase
     {
         //Created by Maharshi on 27-11-2022
-        private readonly IBaseRepository baseRepository = new BaseRepository();
+        //private readonly IBaseRepository _baseRepository = new BaseRepository();
+        private readonly INpgRepository _baseRepository;
         private readonly IFinanceModule _IFinanceModule;
         ICustomLogger _customLogger;
         private IHostingEnvironment _hostingEnvironment;
         string page = "FinanceModuleController";
+        private readonly IResultListDI _resultListDI;
 
-        public FinanceModuleController(ICustomLogger customLogger, IFinanceModule financeModule, IHostingEnvironment environment)
+        public FinanceModuleController(ICustomLogger customLogger, IFinanceModule financeModule, IHostingEnvironment environment, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
         {
             _customLogger = customLogger;
             _hostingEnvironment = environment;
             _IFinanceModule = financeModule;
+            _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
+            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         [HttpPost, Route("GetSubActivityList")]
@@ -607,8 +614,8 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [HttpPost, Route("InsertUpdateWebformAchievementsDetails")]
-        public IActionResult InsertUpdateWebformAchievementsDetails(FinanceModuleModelUpdateTelly obj)
+        [HttpPost, Route("InsertUpdateWebformAchievementsDetailsOld")]
+        public IActionResult InsertUpdateWebformAchievementsDetailsOld(FinanceModuleModelUpdateTelly obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -681,6 +688,147 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
 
+        }
+        [HttpPost, Route("InsertUpdateWebformAchievementsDetails")]
+        public IActionResult InsertUpdateWebformAchievementsDetails(FinanceModuleModelUpdateTelly obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["Authorization"].ToString();
+            string message = "";
+            var resultList = new Result<DataTable>();
+            try
+            {
+                var data = JsonConvert.SerializeObject(obj);
+                var checkparentcodevalue = JObject.Parse(data)["financeModuleModels"].Where(category => category.Values<JProperty>().Any(property => property.Name == "groupcode" && string.IsNullOrEmpty(property.Value.ToString())));
+
+                if (!string.IsNullOrEmpty(authToken))
+                {
+                    if (checkparentcodevalue.Count() == 0)
+                    {
+                        var groupedUniqueIDList = obj.financeModuleModels.GroupBy(u => u.uniqueid).Select(grp => grp.ToList()).ToList();
+
+                        if (groupedUniqueIDList != null)
+                        {
+                            for (var t = 0; t < groupedUniqueIDList.Count; t++)
+                            {
+                                var param1 = new List<NpgsqlParameter>();
+                                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                                param1.Add(_baseRepository.PrepareCommand("@p_uniqueid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, groupedUniqueIDList[t][0].uniqueid));
+                                var output = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawdatanew2", param1);
+                            }
+                        }
+
+                        if (obj.financeModuleModels != null && obj.financeModuleModels.Count > 0)
+                        {
+                            //List<string> errors = new List<string>();
+                            List<TallyErrorModel> errors = new List<TallyErrorModel>();
+                            for (var i = 0; i < obj.financeModuleModels.Count; i++)
+                            {
+                                try
+                                {
+                                    int cntr = 0;
+                                    string concat = null;
+                                    var param = new List<NpgsqlParameter>();
+
+                                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                                    //param.Add(_baseRepository.PrepareCommand("@p_inserteddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AchDataDate));
+                                    param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                                    param.Add(_baseRepository.PrepareCommand("@p_groupcode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].groupcode));
+                                    param.Add(_baseRepository.PrepareCommand("@p_achdatadate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].achdatadate));
+                                    param.Add(_baseRepository.PrepareCommand("@p_financialachievements", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.financeModuleModels[i].financialachievements));
+                                    param.Add(_baseRepository.PrepareCommand("@p_entryno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].entryno));
+                                    param.Add(_baseRepository.PrepareCommand("@p_entrytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].entrytype));
+                                    param.Add(_baseRepository.PrepareCommand("@p_uniqueid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].uniqueid));
+                                    param.Add(_baseRepository.PrepareCommand("@p_ledgername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].ledgername));
+
+                                    var output = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawdatanew2", param);
+                                    //var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+
+                                    TallyErrorModel response = new TallyErrorModel();
+                                    if (output.Data.Rows.Count > 0)
+                                    {
+                                        if (output.Data.Rows[0][0].ToString() == "1")
+                                        {
+                                            //message = "Success";
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Success";
+                                            errors.Add(response);
+                                        }
+                                        else if (output.Data.Rows[0][0].ToString() == "3")
+                                        {
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Group Code not found";
+                                            errors.Add(response);
+                                        }
+                                        else if (output.Data.Rows[0][0].ToString() == "4")
+                                        {
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Group Code not found";
+                                            errors.Add(response);
+                                        }
+                                        else
+                                        {
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Fail";
+                                            errors.Add(response);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        response.entryno = obj.financeModuleModels[i].entryno;
+                                        response.groupcode = obj.financeModuleModels[i].groupcode;
+                                        response.ledgername = obj.financeModuleModels[i].ledgername;
+                                        response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                        response.response = "Fail";
+                                        errors.Add(response);
+                                    }
+                                    //message = "Success";
+                                    //return Ok(JsonConvert.SerializeObject(errors));
+                                }
+                                catch (Exception ex)
+                                {
+                                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                                    return BadRequest(new { message = ex.Message });
+                                }
+                            }
+                            message = "Response";
+                            return Ok(JsonConvert.SerializeObject(errors));
+                        }
+                        else
+                        {
+                            resultList.Message = "Data Not Found";
+                            return Unauthorized(JsonConvert.SerializeObject(resultList));
+                        }
+                    }
+                    else
+                    {
+                        resultList.Message = "This is user is not authorize.";
+                        return Unauthorized(JsonConvert.SerializeObject(resultList));
+                    }
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
         }
     }
 }
