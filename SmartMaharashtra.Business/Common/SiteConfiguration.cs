@@ -22,6 +22,8 @@
         public string ConnectionPCMS { get; set; }
 
         public string MasterAPIUrl { get; set; }
+        public string staginglink { get; set; }
+        public string liveLink { get; set; }
         public string TPMSAPIUrl { get; set; }
 
         public string UsermanagementAPIUrl { get; set; }
