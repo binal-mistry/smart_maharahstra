@@ -97,7 +97,7 @@ namespace TrainingModule.Models
         public string contactno { get; set; }
         public int accountcenterid { get; set; }
         public string cbonumber { get; set; }
-        public int bodmasterid { get; set; }
+        public int? bodmasterid { get; set; }
     }
     public class EventAccountCeneterDetail
     {
