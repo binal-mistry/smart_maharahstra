@@ -806,7 +806,7 @@ namespace TrainingModule.Service
 
         public Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj)
         {
-            obj.schedulelink = _baseliveLinkUrl;
+            obj.schedulelink = _basestaginglinkUrl;
             int emailresponse;
             bool isSent = false;
             var EmailSubject = "Submit Your Feedback";
