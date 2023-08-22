@@ -135,9 +135,7 @@ namespace UserManagementMS
             Constant.siteConfiguration.PISAPIauthToken = Configuration["SiteConfiguration:PISAPIauthToken"];
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
-            Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
-            Constant.siteConfiguration.staginglink = Configuration["SiteConfiguration:staginglink"];
-            Constant.siteConfiguration.liveLink = Configuration["SiteConfiguration:liveLink"];
+            Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];          
 
 
 
