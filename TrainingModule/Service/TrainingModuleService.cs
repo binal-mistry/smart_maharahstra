@@ -31,6 +31,8 @@ namespace TrainingModule.Service
         public HttpClient _httpClient;
 
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+        private readonly string _basestaginglinkUrl = Constant.siteConfiguration.staginglink;
+        private readonly string _baseliveLinkUrl = Constant.siteConfiguration.liveLink;
         string token = string.Empty;
         string refresh_token = string.Empty;
         private IHostingEnvironment _hostingEnvironment;
@@ -804,6 +806,7 @@ namespace TrainingModule.Service
 
         public Result<DataTable> Generatefeedbacklink(GeneratefeedbackModel obj)
         {
+            obj.schedulelink = _baseliveLinkUrl;
             int emailresponse;
             bool isSent = false;
             var EmailSubject = "Submit Your Feedback";
@@ -908,7 +911,7 @@ namespace TrainingModule.Service
                             {
                                 var path = Path.Combine(PathToAttachment, doc);
                                 filePath.Add(path);
-                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";                                
+                                daywisematetils = daywisematetils + "<p><a href='" + actualAttachmentpath + doc + " '>" + doc + "</a></p>";
                             }
                         }
                         if (!string.IsNullOrEmpty(item.coursematerial))

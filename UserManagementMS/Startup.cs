@@ -136,8 +136,10 @@ namespace UserManagementMS
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
+            Constant.siteConfiguration.staginglink = Configuration["SiteConfiguration:staginglink"];
+            Constant.siteConfiguration.liveLink = Configuration["SiteConfiguration:liveLink"];
 
-            
+
 
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
