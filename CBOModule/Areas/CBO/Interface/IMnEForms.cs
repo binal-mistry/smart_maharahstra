@@ -221,5 +221,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdatetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
         Result<DataTable> DeletetResearchStudiesReformUnitDetails(InitiationResearchStudiesReformUnitModel obj);
         #endregion
+
+        #region Grievance Monitoring
+        Result<string> GetGrievanceMonitoringDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateGrievanceMonitoringDetails(GrievanceMonitoringModel obj);
+        Result<DataTable> DeleteGrievanceMonitoringDetails(GrievanceMonitoringModel obj);
+        #endregion
     }
 }
