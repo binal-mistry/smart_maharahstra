@@ -644,7 +644,7 @@ namespace TrainingModule.Service
                 if (obj.accountcenterid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
 
-                //param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
 
                 resultList = _resultListDI.SelectResult("Training.fngetapprovalscheduledeventdetails", param);
             }
