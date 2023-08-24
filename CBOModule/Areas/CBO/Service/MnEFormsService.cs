@@ -3429,5 +3429,97 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
         #endregion
+
+        #region Grievance Monitoring
+        public Result<string> GetGrievanceMonitoringDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("MnE.fngrievancemonitoringcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddUpdateGrievanceMonitoringDetails(GrievanceMonitoringModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.Id != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.District));
+                param.Add(_baseRepository.PrepareCommand("@p_complaintreceiveddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ComplaintReceivedDate));
+                param.Add(_baseRepository.PrepareCommand("@p_redressalexpecteddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RedressalExpectedDate));
+                param.Add(_baseRepository.PrepareCommand("@p_complaintmode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ComplaintMode));
+                param.Add(_baseRepository.PrepareCommand("@p_complainttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ComplaintType));
+                param.Add(_baseRepository.PrepareCommand("@p_complaintsubject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ComplaintSubject));
+                param.Add(_baseRepository.PrepareCommand("@p_acknowledgethreeday", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AcknowledgeThreeDay));
+                param.Add(_baseRepository.PrepareCommand("@p_actualredressalgivendate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ActualRedressalGivenDate));
+                param.Add(_baseRepository.PrepareCommand("@p_acknowledgesevenday", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AcknowledgeSevenDay));
+                param.Add(_baseRepository.PrepareCommand("@p_assignto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AssignTo));
+                param.Add(_baseRepository.PrepareCommand("@p_currentstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CurrentStatus));
+                param.Add(_baseRepository.PrepareCommand("@p_closecomplaintrequireday", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CloseComplaintRequireDay));
+                if (!string.IsNullOrEmpty(obj.Remarks))
+                    param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fngrievancemonitoringcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> DeleteGrievanceMonitoringDetails(GrievanceMonitoringModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fngrievancemonitoringcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
     }
 }

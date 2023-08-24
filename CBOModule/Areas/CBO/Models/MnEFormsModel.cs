@@ -613,4 +613,27 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class GrievanceMonitoringModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string PIU { get; set; }
+        public int District { get; set; }
+        public string ComplaintReceivedDate { get; set; }
+        public string RedressalExpectedDate { get; set; }
+        public string ComplaintMode { get; set; }
+        public string ComplaintType { get; set; }
+        public string ComplaintSubject { get; set; }
+        public string AcknowledgeThreeDay { get; set; }
+        public string ActualRedressalGivenDate { get; set; }
+        public string AcknowledgeSevenDay { get; set; }
+        public string AssignTo { get; set; }
+        public string CurrentStatus { get; set; }
+        public int CloseComplaintRequireDay { get; set; }
+        public string Remarks { get; set; }
+    }
 }

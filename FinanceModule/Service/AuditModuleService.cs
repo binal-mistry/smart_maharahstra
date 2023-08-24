@@ -695,11 +695,11 @@ namespace FinanceModule.Service
                     districtList.Add(r.ItemArray[0].ToString());
                 }
                 districts = string.Join(",", districtList);
-                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35) && obj.chk == 4) //PCMU
+                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35 || userDistrictList.Count() == 0) && obj.chk == 4) //PCMU
                 {
                     districts = "4";
                 }
-                else if(obj.chk == 5)
+                else if(obj.chk == 5)  //ALL PIU
                 {
                     districts = "47,48,49,50,51,52,1,57,53,54,56,55";
                 }
@@ -805,11 +805,11 @@ namespace FinanceModule.Service
                 }
 
                 districts = string.Join(",", districtList);
-                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35) && obj.chk == 4) //PCMU
+                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35 || userDistrictList.Count() == 0) && obj.chk == 4) //PCMU
                 {
                     districts = "4";
                 }
-                else if (obj.chk == 5)
+                else if (obj.chk == 5)  //ALL PIU
                 {
                     districts = "47,48,49,50,51,52,1,57,53,54,56,55";
                 }
