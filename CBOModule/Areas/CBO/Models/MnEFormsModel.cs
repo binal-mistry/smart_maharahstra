@@ -570,7 +570,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Id { get; set; }
         public string year { get; set; }
         public int Quaterly { get; set; }
-        public string BaselineAreaGAPFinancing { get; set; }
+        public decimal BaselineAreaGAPFinancing { get; set; }
         public string CBOName { get; set; }
         public string MarketLedCropDemo { get; set; }
         public decimal NoOfFarmerTrained { get; set; }
@@ -589,7 +589,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DisputeResolutionCentreEstablish { get; set; }
         public string DisputeCentreOperational { get; set; }
         public string CallCentreTiming { get; set; }
-        public string LanguageAvailable { get; set; }
+        public decimal LanguageAvailable { get; set; }
         public string ServiceStartDate { get; set; }
         public decimal NoOfDisputeReported { get; set; }
         public decimal NoOfDisputeResolved { get; set; }
