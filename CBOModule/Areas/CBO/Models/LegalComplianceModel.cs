@@ -16,6 +16,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int legalcompliaceid { get; set; }
         public string compliancedate { get; set; }
+        //public DateTime? compliancedate { get; set; }
         public string reason { get; set; }
         public string notapplicableremark { get; set; }
         public bool authority { get; set; }
