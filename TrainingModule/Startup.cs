@@ -139,6 +139,8 @@ namespace TrainingModule
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["AppSettings:UserManagementAPIUrl"];
+            Constant.siteConfiguration.staginglink = Configuration["SiteConfiguration:staginglink"];
+            Constant.siteConfiguration.liveLink = Configuration["SiteConfiguration:liveLink"];
             ///IDAMConfiguration
 
             Constant.IDAMConfigurationConfig.IDAMWebAPIUrl = Configuration["IDAMConfiguration:IDAMWebAPIUrl"];
@@ -148,8 +150,7 @@ namespace TrainingModule
             Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
             Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
             Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
-            Constant.siteConfiguration.staginglink = Configuration["SiteConfiguration:staginglink"];
-            Constant.siteConfiguration.liveLink = Configuration["SiteConfiguration:liveLink"];
+          
 
             #region Set KibanaLog project's constants
             Constants.KibanaApiURL = Configuration["ELKAPIConfiguration:ElasticConnectionString"];
