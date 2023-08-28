@@ -348,7 +348,10 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].district));
                 param.Add(_baseRepository.PrepareCommand("@p_block", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].block));
                 param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].gender));
-                param.Add(_baseRepository.PrepareCommand("@p_employeeid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].employeeid));
+                if (obj.participantDetails[0].employeeid != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_employeeid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].employeeid));
+                }
                 param.Add(_baseRepository.PrepareCommand("@p_participantname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].participantname));
                 param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].emailid));
                 param.Add(_baseRepository.PrepareCommand("@p_contactno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].contactno));
