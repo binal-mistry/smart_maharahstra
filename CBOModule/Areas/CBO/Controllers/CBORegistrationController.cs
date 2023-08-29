@@ -305,23 +305,23 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "CBO Registation added successfully";
+                        resultList.Message = "GHG emissions agri value chain details added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "CBO Registation updated successfully.";
+                        resultList.Message = "GHG emissions agri value chain details updated successfully.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while creating CBO Registation";
+                        resultList.Message = "Error while creating GHG emissions agri value chain details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while creating CBO Registation";
+                        resultList.Message = "Error while creating GHG emissions agri value chain details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
