@@ -1053,7 +1053,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_callcentretimings", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTimings));
                 param.Add(_baseRepository.PrepareCommand("@p_availablelang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AvailableLang));
                 param.Add(_baseRepository.PrepareCommand("@p_servicstartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServicStartDate));
-                param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
