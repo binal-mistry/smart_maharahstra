@@ -14,6 +14,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
         Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
+        Result<DataTable> DeletecbofinancialDetails(CBOFinancialDetailModel obj);
         #region CBO Registration      
         Result<string> GetFarmerDetail();
         #endregion
@@ -131,7 +132,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> GetProcurementCommonDetails(ProcurementStagesModel obj);
         Result<DataTable> InsertBusinessCalculatorCBOFile(BusinessCalculatorFile obj);
-        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber,string filetype);
+        Result<DataTable> GetCBOBusinessCalculatorFile(string cbonumber, string filetype);
 
         #region Desk wise section detail
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
@@ -185,7 +186,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCSATechnologyDetail(CSATechnologyDetail obj);
         Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
-        Result<string> GetCSATechnologyName(PostImplementationModel obj); 
+        Result<string> GetCSATechnologyName(PostImplementationModel obj);
         Result<string> GetMonthData();
         Result<string> GetYearData();
 
@@ -199,20 +200,20 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertFPPSectionThreePhase6Details(FPPSectionThreePhase6Save obj);
         Result<string> GetGHGgoatRearingdetails(PostImplementationModel obj);
         Result<string> GetGHGgoatRearingdetailsDropdown();
-        Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj); 
-        Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj,string authToken); 
+        Result<DataTable> saveGHGgoatRearingdetails(PostImplementationModel obj);
+        Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj, string authToken);
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
         Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
-        Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj,string authToken);
+        Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
 
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
-        Result<DataTable> GetProcurementReport(CbodashboarddataModel obj,string authToken);
+        Result<DataTable> GetProcurementReport(CbodashboarddataModel obj, string authToken);
         #region district wise report
-        Result<string> GetDistrictWiseCBOUserFormReportData(CbodashboarddataModel obj,string authToken);
+        Result<string> GetDistrictWiseCBOUserFormReportData(CbodashboarddataModel obj, string authToken);
         #endregion
         Result<string> GetKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj);

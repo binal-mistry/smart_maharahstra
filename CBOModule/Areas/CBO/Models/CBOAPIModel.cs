@@ -135,6 +135,7 @@ namespace CBOModule.Areas.CBO.Models
         public string FinancialYear { get; set; }
         public decimal? TurnoverInLakh { get; set; }
         public string AuditReportBalanceSheet { get; set; }
+        public string cbouserid { get; set; }
     }
 
     public class CBOBoardofDirModel
@@ -583,7 +584,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? procurementheaderid { get; set; }
     }
 
-    public class cbodetails {
+    public class cbodetails
+    {
         public int check { get; set; }
         public string districtid { get; set; }
         public string cbonumber { get; set; }
