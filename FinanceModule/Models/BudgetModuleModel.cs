@@ -82,4 +82,15 @@ namespace FinanceModule.Models
         public string RoleName { get; set; }
         public int? LevelId { get; set; }
     }
+
+    public class BudgetReportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public string OrgId { get; set; }
+        public int ReportType { get; set; }        
+        public string FinancialYearStart { get; set; }
+        public string FinancialYearEnd { get; set; }
+    }
 }
