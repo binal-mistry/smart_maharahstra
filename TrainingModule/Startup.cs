@@ -150,8 +150,7 @@ namespace TrainingModule
             Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
             Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
             Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
-            Constant.siteConfiguration.staginglink = Configuration["SiteConfiguration:staginglink"];
-            Constant.siteConfiguration.liveLink = Configuration["SiteConfiguration:liveLink"];
+          
 
             #region Set KibanaLog project's constants
             Constants.KibanaApiURL = Configuration["ELKAPIConfiguration:ElasticConnectionString"];

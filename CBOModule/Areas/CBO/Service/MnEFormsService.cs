@@ -1053,7 +1053,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_callcentretimings", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTimings));
                 param.Add(_baseRepository.PrepareCommand("@p_availablelang", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AvailableLang));
                 param.Add(_baseRepository.PrepareCommand("@p_servicstartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServicStartDate));
-                param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
@@ -3210,7 +3211,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
-                param.Add(_baseRepository.PrepareCommand("@p_baselineareagapfinancing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.BaselineAreaGAPFinancing));
+                param.Add(_baseRepository.PrepareCommand("@p_baselineareagapfinancing", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.BaselineAreaGAPFinancing));
                 param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOName));
                 param.Add(_baseRepository.PrepareCommand("@p_marketledcropdemo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MarketLedCropDemo));
                 param.Add(_baseRepository.PrepareCommand("@p_nooffarmertrained", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfFarmerTrained));
@@ -3299,7 +3300,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_disputeresolutioncentreestablish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisputeResolutionCentreEstablish));
                 param.Add(_baseRepository.PrepareCommand("@p_disputecentreoperational", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisputeCentreOperational));
                 param.Add(_baseRepository.PrepareCommand("@p_callcentretiming", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTiming));
-                param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LanguageAvailable));
+                param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.LanguageAvailable));
                 param.Add(_baseRepository.PrepareCommand("@p_servicestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceStartDate));
                 param.Add(_baseRepository.PrepareCommand("@p_noofdisputereported", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeReported));
                 param.Add(_baseRepository.PrepareCommand("@p_noofdisputeresolved", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeResolved));
