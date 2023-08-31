@@ -251,5 +251,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj, string authToken);
 
         public Result<string> GetCboDetailsforTraining(cbodetails obj, string authToken);
+
+        public Result<string> GetCBOApplicationCheckList(CBOApplicationCheckListModel obj);
+        public Result<DataTable> InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj);
+        public Result<DataTable> UpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj);
+        
     }
 }
