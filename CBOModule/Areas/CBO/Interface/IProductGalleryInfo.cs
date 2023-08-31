@@ -1,0 +1,21 @@
+﻿using CBOModule.Areas.CBO.Models;
+using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Interface
+{
+    public interface IProductGalleryInfo
+    {
+        Result<string> GetProductCropList();
+        Result<string> GetProductTypeList();
+        Result<string> GetProductUnitList();
+        Result<string> GetProductCertificateList();
+        Result<string> GetProductGalleryInformation(ProductGalleryModel obj);
+        Result<DataTable> SaveProductGalleryInformation(ProductGalleryModel obj);
+        Result<DataTable> DeleteProductGalleryInfo(ProductGalleryModel obj);
+    }
+}
