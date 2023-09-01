@@ -5599,7 +5599,6 @@ namespace CBOModule.Areas.CBO.Service
             }
         }
         #endregion
-        }
         public Result<string> GetESlipDefaultCBODetails(CBOCommonDetails obj)
         {
             var param = new List<NpgsqlParameter>();
