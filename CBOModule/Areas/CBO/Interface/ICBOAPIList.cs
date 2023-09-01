@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
+using static CBOModule.Areas.CBO.Models.EslipModel;
 
 namespace CBOModule.Areas.CBO.Interface
 {
@@ -250,5 +251,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj, string authToken);
 
         public Result<string> GetCboDetailsforTraining(cbodetails obj, string authToken);
+        Result<string> GetESlipDefaultCBODetails(CBOCommonDetails obj);
+        Result<string> getESlipPaymentofNature();
+        Result<string> GetESlipTenderListData(DropdownModel obj);
+        Result<DataTable> saveESlipDetails(EslipModel obj);
+        Result<string> GetESlipDataList(DropdownModel obj);
+        Result<string> GetEslipforView(EslipModel obj);
     }
 }

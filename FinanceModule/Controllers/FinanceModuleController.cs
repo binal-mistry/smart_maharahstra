@@ -744,6 +744,7 @@ namespace FinanceModule.Controllers
                                     param.Add(_baseRepository.PrepareCommand("@p_entrytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].entrytype));
                                     param.Add(_baseRepository.PrepareCommand("@p_uniqueid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].uniqueid));
                                     param.Add(_baseRepository.PrepareCommand("@p_ledgername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].ledgername));
+                                    //param.Add(_baseRepository.PrepareCommand("@p_companycode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].companycode));
 
                                     var output = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawdatanew2", param);
                                     //var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
@@ -767,7 +768,7 @@ namespace FinanceModule.Controllers
                                             response.groupcode = obj.financeModuleModels[i].groupcode;
                                             response.ledgername = obj.financeModuleModels[i].ledgername;
                                             response.uniqueid = obj.financeModuleModels[i].uniqueid;
-                                            response.response = "Group Code not found";
+                                            response.response = "Fail - Group Code not found";
                                             errors.Add(response);
                                         }
                                         else if (output.Data.Rows[0][0].ToString() == "4")
@@ -776,7 +777,27 @@ namespace FinanceModule.Controllers
                                             response.groupcode = obj.financeModuleModels[i].groupcode;
                                             response.ledgername = obj.financeModuleModels[i].ledgername;
                                             response.uniqueid = obj.financeModuleModels[i].uniqueid;
-                                            response.response = "Group Code not found";
+                                            response.response = "Fail - Group Code not found";
+                                            errors.Add(response);
+                                        }
+                                        if (output.Data.Rows[0][0].ToString() == "5")
+                                        {
+                                            //message = "Success";
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Fail - Company Code is Blank";
+                                            errors.Add(response);
+                                        }
+                                        if (output.Data.Rows[0][0].ToString() == "6")
+                                        {
+                                            //message = "Success";
+                                            response.entryno = obj.financeModuleModels[i].entryno;
+                                            response.groupcode = obj.financeModuleModels[i].groupcode;
+                                            response.ledgername = obj.financeModuleModels[i].ledgername;
+                                            response.uniqueid = obj.financeModuleModels[i].uniqueid;
+                                            response.response = "Fail - Company Code not found in system";
                                             errors.Add(response);
                                         }
                                         else

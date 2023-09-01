@@ -180,6 +180,7 @@ namespace FinanceModule.Models
         public string uniqueid { get; set; }
         public string ledgername { get; set; }
         public string groupname { get; set; }
+        public string companycode { get; set; }
     }
     public class TallyErrorModel
     {
