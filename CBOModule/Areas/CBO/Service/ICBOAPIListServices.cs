@@ -5707,6 +5707,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_totalbreakupamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalbreakupamount));
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.statusid));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.createdby));
+                if (obj.billdocattachment != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_billdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.billdocattachment));
+                if (obj.quatationsdocattachment != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_quatationsdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.quatationsdocattachment));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
