@@ -24,14 +24,32 @@ namespace CBOModule.Areas.CBO.Models
         public bool isaspercriteriaofcbsturnover { get; set; }
         public string buyernameandcontactdetails { get; set; }
         public bool buyerregardingtrustworthiness { get; set; }
-        public bool isbuyeroftogethernessagreement { get; set; }
+        public bool? isbuyeroftogethernessagreement { get; set; }
         public string marketcontactgrowthcase1 { get; set; }
-        public bool marketcontactgrowthcase2 { get; set; }
+        public bool? marketcontactgrowthcase2 { get; set; }
         public string marketcontactgrowthcase2details { get; set; }
         public bool isinstitutiontrueinsenseallofshareholders { get; set; }
         public string regionalvisitbygivingbycbo { get; set; }
         public string recommenddoneaccordingtocbo { get; set; }
         public string uploaddocument { get; set; }
         public string userid { get; set; }
+        public List<TurnoverfromBusinessModel> turnoverfromBusinessModels { get; set; }
+        public List<CBOAgriculturalProduceDetailsModel> cboAgriculturalProduceDetailsModels { get; set; }
+    }
+
+    public class TurnoverfromBusinessModel
+    {
+        public int id { get; set; }
+        public string cbobusiness { get; set; }
+        public decimal turnoveramount { get; set; }
+    }
+
+    public class CBOAgriculturalProduceDetailsModel
+    {
+        public int id { get; set; }
+        public string cropname { get; set; }
+        public decimal buyerfromthecbo { get; set; }
+        public string agriculturalproducequality { get; set; }
+        public string ratesofcertaintymethod { get; set; }
     }
 }

@@ -254,9 +254,11 @@ namespace CBOModule.Areas.CBO.Interface
         public Result<string> GetCboDetailsforTraining(cbodetails obj, string authToken);
 
         public Result<string> GetCBOApplicationCheckList(CBOApplicationCheckListModel obj);
-        public Result<DataTable> InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj);
-        public Result<DataTable> UpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj);
-        
+        public Result<string> GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj);
+        public Result<string> GetCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj);
+        public Result<DataTable> AddUpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj);
+
+
         Result<string> GetESlipDefaultCBODetails(CBOCommonDetails obj);
         Result<string> getESlipPaymentofNature();
         Result<string> GetESlipTenderListData(DropdownModel obj);

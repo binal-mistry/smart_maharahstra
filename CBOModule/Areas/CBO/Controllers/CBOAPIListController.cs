@@ -4809,16 +4809,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-
-
-        [HttpPost, Route("InsertCBOApplicationCheckList")]
-        public IActionResult InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        [HttpPost, Route("GetTurnoverfrombusinessList")]
+        public IActionResult GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.InsertCBOApplicationCheckList(obj);
+                var resultList = _ICBOAPIList.GetTurnoverfrombusinessList(obj);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -4833,14 +4831,38 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("UpdateCBOApplicationCheckList")]
-        public IActionResult UpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        [HttpPost, Route("GetCBOAgriculturalproducedetailsList")]
+        public IActionResult GetCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.UpdateCBOApplicationCheckList(obj);
+                var resultList = _ICBOAPIList.GetCBOAgriculturalproducedetailsList(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+
+        [HttpPost, Route("InsertCBOApplicationCheckList")]
+        public IActionResult InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.AddUpdateCBOApplicationCheckList(obj);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {

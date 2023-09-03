@@ -5501,7 +5501,57 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<DataTable> InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        public Result<string> GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.SelectResult("cbo.fncrudturnoverfrombusiness", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.SelectResult("cbo.fncrudcboagriculturalproducedetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AddUpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -5527,18 +5577,30 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_rupes", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.rupes));
                 param.Add(_baseRepository.PrepareCommand("@p_isaspercriteriaofcbsturnover", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaspercriteriaofcbsturnover));
-                param.Add(_baseRepository.PrepareCommand("@p_buyernameandcontactdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.buyernameandcontactdetails));
+                if (obj.buyernameandcontactdetails != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_buyernameandcontactdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.buyernameandcontactdetails));
                 param.Add(_baseRepository.PrepareCommand("@p_buyerregardingtrustworthiness", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.buyerregardingtrustworthiness));
-                param.Add(_baseRepository.PrepareCommand("@p_isbuyeroftogethernessagreement", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isbuyeroftogethernessagreement));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase1));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.marketcontactgrowthcase2));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2details", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase2details));
+                if (obj.isbuyeroftogethernessagreement != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_isbuyeroftogethernessagreement", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isbuyeroftogethernessagreement));
+                if (obj.marketcontactgrowthcase1 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase1));
+                if (obj.marketcontactgrowthcase2 != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.marketcontactgrowthcase2));
+                if (obj.marketcontactgrowthcase2details != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2details", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase2details));
                 param.Add(_baseRepository.PrepareCommand("@p_isinstitutiontrueinsenseallofshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinstitutiontrueinsenseallofshareholders));
                 param.Add(_baseRepository.PrepareCommand("@p_regionalvisitbygivingbycbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.regionalvisitbygivingbycbo));
                 param.Add(_baseRepository.PrepareCommand("@p_recommenddoneaccordingtocbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.recommenddoneaccordingtocbo));
                 //param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-
+                if (obj.turnoverfromBusinessModels != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_turnoverfrombusinessdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.turnoverfromBusinessModels)));
+                }
+                if (obj.cboAgriculturalProduceDetailsModels != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_cboagriculturalproducedetailsdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.cboAgriculturalProduceDetailsModels)));
+                }
                 resultList = _resultListDI.InsertUpdateResult("cbo.fncrudcboapplicationchecklist", param);
                 return resultList;
             }
@@ -5550,46 +5612,21 @@ namespace CBOModule.Areas.CBO.Service
             }
         }
 
-        public Result<DataTable> UpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        public Result<string> GetTurnoverfromBusiness(CBOApplicationCheckListModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
-            var resultList = new Result<DataTable>();
+            var resultList = new Result<string>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
-                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-                param.Add(_baseRepository.PrepareCommand("@p_nameofcboaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.nameofcboaddress));
-                param.Add(_baseRepository.PrepareCommand("@p_responsiblepersonname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.responsiblepersonname));
-                param.Add(_baseRepository.PrepareCommand("@p_subprojecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subprojecttype));
-                param.Add(_baseRepository.PrepareCommand("@p_legalregistrationact", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.legalregistrationact));
-                param.Add(_baseRepository.PrepareCommand("@p_cboregistrationnumberanddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboregistrationnumberanddate));
-                param.Add(_baseRepository.PrepareCommand("@p_isaspercriteria", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaspercriteria));
-                param.Add(_baseRepository.PrepareCommand("@p_personalfarmer", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.personalfarmer));
-                param.Add(_baseRepository.PrepareCommand("@p_othersfarmermanufacturer", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.othersfarmermanufacturer));
-                param.Add(_baseRepository.PrepareCommand("@p_savingsgroup", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.savingsgroup));
-                param.Add(_baseRepository.PrepareCommand("@p_isaspercriteriacboshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaspercriteriacboshareholders));
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.year));
-                param.Add(_baseRepository.PrepareCommand("@p_rupes", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.rupes));
-                param.Add(_baseRepository.PrepareCommand("@p_isaspercriteriaofcbsturnover", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaspercriteriaofcbsturnover));
-                param.Add(_baseRepository.PrepareCommand("@p_buyernameandcontactdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.buyernameandcontactdetails));
-                param.Add(_baseRepository.PrepareCommand("@p_buyerregardingtrustworthiness", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.buyerregardingtrustworthiness));
-                param.Add(_baseRepository.PrepareCommand("@p_isbuyeroftogethernessagreement", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isbuyeroftogethernessagreement));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase1", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase1));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.marketcontactgrowthcase2));
-                param.Add(_baseRepository.PrepareCommand("@p_marketcontactgrowthcase2details", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketcontactgrowthcase2details));
-                param.Add(_baseRepository.PrepareCommand("@p_isinstitutiontrueinsenseallofshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinstitutiontrueinsenseallofshareholders));
-                param.Add(_baseRepository.PrepareCommand("@p_regionalvisitbygivingbycbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.regionalvisitbygivingbycbo));
-                param.Add(_baseRepository.PrepareCommand("@p_recommenddoneaccordingtocbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.recommenddoneaccordingtocbo));
-                param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
-                resultList = _resultListDI.InsertUpdateResult("cbo.fncrudcboapplicationchecklist", param);
-                return resultList;
+                resultList = _resultListDI.SelectResult("cbo.fncrudturnoverfrombusiness", param);
             }
             catch (Exception ex)
             {
@@ -5597,7 +5634,9 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
                 return resultList;
             }
+            return resultList;
         }
+
         #endregion
         public Result<string> GetESlipDefaultCBODetails(CBOCommonDetails obj)
         {
