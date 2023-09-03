@@ -937,7 +937,7 @@ namespace TrainingModule.Service
                             EmailContent = EmailContent + "Dear " + participantObj.participantname + "<br/>";
                             EmailContent = EmailContent + "<p>" + "You have been nominated for the event of " + item.eventtitle + " that will be held in " + item.venue + " from " + item.fromdate + " to " + item.todate + ". Kindly find the event details below:-</p>";
                             EmailContent = EmailContent + "<p> Type Of Event: " + item.eventtype + "</p>";
-                            EmailContent = EmailContent + "<p> Reporting Date & Time: " + Convert.ToDateTime(item.reportingdate).ToString("dd/MM/yyyy") + " </p>";
+                            EmailContent = EmailContent + "<p> Reporting Date: " + Convert.ToDateTime(item.reportingdate).ToString("dd/MM/yyyy") + " </p>";
                             EmailContent = EmailContent + "<p> Batch No: " + item.batchno + "</p>";
                             EmailContent = EmailContent + "<p> Faculty wise subject detial: </p>";
                             EmailContent = EmailContent + "</p><table border=" + 1 + "><tr><th>Sr. No.</th><th>Faculty Name</th><th>Faculty Subject</th></tr><tr>";
