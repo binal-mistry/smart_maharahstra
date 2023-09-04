@@ -227,5 +227,29 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateGrievanceMonitoringDetails(GrievanceMonitoringModel obj);
         Result<DataTable> DeleteGrievanceMonitoringDetails(GrievanceMonitoringModel obj);
         #endregion
+
+        #region Partner Financial Institution
+        Result<string> GetPartnerFinancialInstitutionDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatePartnerFinancialInstitutionDetails(PartnerFinancialInstitutionModel obj);
+        Result<DataTable> DeletePartnerFinancialInstitutionDetails(PartnerFinancialInstitutionModel obj);
+        #endregion
+
+        #region CBO Rated Agency
+        Result<string> GetCboRatedAgencyDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCboRatedAgencyDetails(CboRatedAgencyModel obj);
+        Result<DataTable> DeleteCboRatedAgencyDetails(CboRatedAgencyModel obj);
+        #endregion
+
+        #region Feasibility Study Evaluating
+        Result<string> GetFeasibilityStudyEvaluatingDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateFeasibilityStudyEvaluatingDetails(FeasibilityStudyEvaluatingPcgfModel obj);
+        Result<DataTable> DeleteFeasibilityStudyEvaluatingDetails(FeasibilityStudyEvaluatingPcgfModel obj);
+        #endregion
+
+        #region Cloud Tools Digitization Cbo
+        Result<string> GetCloudToolsDigitizationCboDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCloudToolsDigitizationCboDetails(CloudToolsDigitizationCboModel obj);
+        Result<DataTable> DeleteCloudToolsDigitizationCboDetails(CloudToolsDigitizationCboModel obj);
+        #endregion
     }
 }
