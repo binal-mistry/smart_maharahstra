@@ -92,5 +92,6 @@ namespace FinanceModule.Models
         public int ReportType { get; set; }        
         public string FinancialYearStart { get; set; }
         public string FinancialYearEnd { get; set; }
+        public int ReportForm { get; set; }
     }
 }
