@@ -5750,6 +5750,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_billdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.billdocattachment));
                 if (obj.quatationsdocattachment != null)
                     param.Add(_baseRepository.PrepareCommand("@p_quatationsdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.quatationsdocattachment));
+                if (obj.senctiongrantamount != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_senctiongrantamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.senctiongrantamount));
+                if (obj.expensesdetails != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_expensesdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.expensesdetails));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
