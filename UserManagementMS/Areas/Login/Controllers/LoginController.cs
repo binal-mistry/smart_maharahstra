@@ -1076,9 +1076,15 @@ namespace UserManagementMS.Areas.Login.Controllers
                 var loginResponse = await _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
                 if(loginResponse != null)
                 {
-                    return Ok(UtilityHelper.SerializeObject(loginResponse));
+                    //return Ok(UtilityHelper.SerializeObject(loginResponse));
+                    //dynamic customersList = JsonConvert.DeserializeObject(json);
+                    //var data = JsonConvert.SerializeObject(loginResponse);
+                    //dynamic customersList = JsonConvert.DeserializeObject(data);
+                    //return Ok(customersList);
+                    return Ok(loginResponse);
                 }
-                return BadRequest(UtilityHelper.SerializeObject(loginResponse));
+                //return BadRequest(UtilityHelper.SerializeObject(loginResponse));
+                return BadRequest(loginResponse);
             }
             catch (Exception ex)
             {
