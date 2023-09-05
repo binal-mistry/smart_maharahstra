@@ -636,4 +636,61 @@ namespace CBOModule.Areas.CBO.Models
         public int CloseComplaintRequireDay { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class PartnerFinancialInstitutionModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string FinancialInstitutionName { get; set; }
+        public string FinancialInstitutionType { get; set; }
+        public string MOUSignedAsPFI { get; set; }
+        public int NoOfCBORecievedCredit { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class CboRatedAgencyModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string CboName { get; set; }
+        public string PiuType { get; set; }
+        public string CboRating { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class FeasibilityStudyEvaluatingPcgfModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string AppointmentServiceProvider { get; set; }
+        public string ServiceProviderName { get; set; }
+        public string FeasibilityStudyConducted { get; set; }
+        public string StartDate { get; set; }
+        public string EndDate { get; set; }
+        public string FeasibilityReportPCMU { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class CloudToolsDigitizationCboModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string CloudToolsCboEstablish { get; set; }
+        public string OperationalisedDepartment { get; set; }
+        public string StartDate { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
