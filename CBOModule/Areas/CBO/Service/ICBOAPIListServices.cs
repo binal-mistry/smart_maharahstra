@@ -5591,7 +5591,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isinstitutiontrueinsenseallofshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinstitutiontrueinsenseallofshareholders));
                 param.Add(_baseRepository.PrepareCommand("@p_regionalvisitbygivingbycbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.regionalvisitbygivingbycbo));
                 param.Add(_baseRepository.PrepareCommand("@p_recommenddoneaccordingtocbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.recommenddoneaccordingtocbo));
-                //param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
+                param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.turnoverfromBusinessModels != null)
                 {
