@@ -51,5 +51,6 @@ namespace TrainingModule.Models
     {
         public int id { get; set; }
         public string emailid { get; set; }
+        public string contactno { get; set; }
     }
 }

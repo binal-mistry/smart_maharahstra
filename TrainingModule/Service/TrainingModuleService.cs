@@ -869,6 +869,13 @@ namespace TrainingModule.Service
                             resultList.IsSuccess = true;
                         }
 
+                        if (!String.IsNullOrEmpty(item.contactno))
+                        {
+                            string schedulelink = obj.schedulelink.Replace("www.", "");
+                            var flink = "" + schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "";
+                            string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", "+"" +" from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ". Click on the link to fill your feedback form " + flink + ":  SMART_AMNEX";
+                            var d = Constant.smsSettings.SendSMS(strMessage, item.contactno);
+                        }
                     }
                     catch (Exception ex)
                     {

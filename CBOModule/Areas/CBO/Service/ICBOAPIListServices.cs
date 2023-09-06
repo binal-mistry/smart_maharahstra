@@ -16,6 +16,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -23,6 +24,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using ZXing.QrCode;
 using static CBOModule.Areas.CBO.Models.EslipModel;
 
 namespace CBOModule.Areas.CBO.Service
@@ -5591,7 +5593,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isinstitutiontrueinsenseallofshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinstitutiontrueinsenseallofshareholders));
                 param.Add(_baseRepository.PrepareCommand("@p_regionalvisitbygivingbycbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.regionalvisitbygivingbycbo));
                 param.Add(_baseRepository.PrepareCommand("@p_recommenddoneaccordingtocbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.recommenddoneaccordingtocbo));
-                param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
+                if (obj.uploaddocument != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.turnoverfromBusinessModels != null)
                 {
@@ -5798,6 +5801,67 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Bigint, ParameterDirection.Input, obj.id));
                 param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
                 resultList = _resultListDI.SelectResult("cbo.fneslipmastercrud", param);
+
+                if (!string.IsNullOrEmpty(resultList.Data))
+                {
+                    var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
+                    var query = (from dr in data
+                                 select new
+                                 {
+                                     id = dr.id,
+                                     cbonumber = dr.cbonumber,
+                                     cbouserid = dr.cbouserid,
+                                     cboname = dr.cboname,
+                                     districtid = dr.districtid,
+                                     districtname = dr.districtname,
+                                     workstartdate = dr.workstartdate,
+                                     isloancase = dr.isloancase,
+                                     bankname = dr.bankname,
+                                     branchname = dr.branchname,
+                                     loanamount = dr.loanamount,
+                                     currentaccountnumber = dr.currentaccountnumber,
+                                     loanaccountnumber = dr.loanaccountnumber,
+                                     paymentforid = dr.paymentforid,
+                                     paymentforname = dr.paymentforname,
+                                     vendorname = dr.vendorname,
+                                     gstnumber = dr.gstnumber,
+                                     billno = dr.billno,
+                                     billdate = dr.billdate,
+                                     basic = dr.basic,
+                                     gst = dr.gst,
+                                     cgst = dr.cgst,
+                                     sgst = dr.sgst,
+                                     totalbillamount = dr.totalbillamount,
+                                     paymentnature = dr.paymentnature,
+                                     paymenttypename = dr.paymenttypename,
+                                     otherpaymentdescription = dr.otherpaymentdescription,
+                                     tenderid = dr.tenderid,
+                                     tendername = dr.tendername,
+                                     tendercost = dr.tendercost,
+                                     totalcost = dr.totalcost,
+                                     amountspent = dr.amountspent,
+                                     balanceamount = dr.balanceamount,
+                                     sec94j94c = dr.sec94j94c,
+                                     tdsamount = dr.tdsamount,
+                                     labourcess = dr.labourcess,
+                                     royalty = dr.royalty,
+                                     labourinsurance = dr.labourinsurance,
+                                     retentions = dr.retentions,
+                                     other = dr.other,
+                                     otheramount = dr.otheramount,
+                                     netamount = dr.netamount,
+                                     sharegrants = dr.sharegrants,
+                                     sharebcloan = dr.sharebcloan,
+                                     totalbreakupamount = dr.totalbreakupamount,
+                                     statusid = dr.statusid,
+                                     billdocattachment = dr.billdocattachment,
+                                     quatationsdocattachment = dr.quatationsdocattachment,
+                                     senctiongrantamount = dr.senctiongrantamount,
+                                     barcode = BarCodeGenerator(dr.cbonumber)
+                                 }).ToList();
+                    var fd = JsonConvert.SerializeObject(query);
+                    resultList.Data = fd;
+                }
             }
             catch (Exception ex)
             {
@@ -5805,6 +5869,42 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+        public static string BarCodeGenerator(string barcode)
+        {
+            int height = 40;
+            int width = 80;
+            string result = string.Empty;
+            var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
+            {
+                Format = ZXing.BarcodeFormat.CODE_39,
+                Options = new QrCodeEncodingOptions
+                {
+                    Height = height,
+                    Width = width,
+                    Margin = 0
+                }
+            };
+            var pixelData = barcodeWriterPixelData.Write(barcode);
+            using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+                    try
+                    {
+                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+                    }
+                    finally
+                    {
+                        bitmap.UnlockBits(bitmapData);
+                    }
+                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
+
+                    result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
+                }
+                return result;
+            }
         }
     }
 }
