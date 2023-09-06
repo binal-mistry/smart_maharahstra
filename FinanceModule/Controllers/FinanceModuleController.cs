@@ -745,7 +745,7 @@ namespace FinanceModule.Controllers
                                     param.Add(_baseRepository.PrepareCommand("@p_entrytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].entrytype));
                                     param.Add(_baseRepository.PrepareCommand("@p_uniqueid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].uniqueid));
                                     param.Add(_baseRepository.PrepareCommand("@p_ledgername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].ledgername));
-                                    //param.Add(_baseRepository.PrepareCommand("@p_companycode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].companycode));
+                                    param.Add(_baseRepository.PrepareCommand("@p_companycode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financeModuleModels[i].companycode));
 
                                     var output = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawdatanew2", param);
                                     //var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
@@ -781,7 +781,7 @@ namespace FinanceModule.Controllers
                                             response.response = "Fail - Group Code not found";
                                             errors.Add(response);
                                         }
-                                        if (output.Data.Rows[0][0].ToString() == "5")
+                                        else if (output.Data.Rows[0][0].ToString() == "5")
                                         {
                                             //message = "Success";
                                             response.entryno = obj.financeModuleModels[i].entryno;
@@ -791,7 +791,7 @@ namespace FinanceModule.Controllers
                                             response.response = "Fail - Company Code is Blank";
                                             errors.Add(response);
                                         }
-                                        if (output.Data.Rows[0][0].ToString() == "6")
+                                        else if (output.Data.Rows[0][0].ToString() == "6")
                                         {
                                             //message = "Success";
                                             response.entryno = obj.financeModuleModels[i].entryno;

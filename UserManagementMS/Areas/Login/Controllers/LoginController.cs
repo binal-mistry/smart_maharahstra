@@ -1067,12 +1067,21 @@ namespace UserManagementMS.Areas.Login.Controllers
         [HttpPost, Route("GeneratekWebToken")]
         public async Task<IActionResult> GeneratekWebToken(GenerateTokenModel obj)
         {
-            obj.UserName = "smartpcmu.fin@gmail.com";
-            obj.Password = "Pcmu@12345";
+            //obj.UserName = "smartpcmu.fin@gmail.com";
+            //obj.Password = "Pcmu@12345";
             obj.realmid = "Smart_Maharashtra";
 
             try
             {
+                if (obj.UserName == "")
+                {
+                    return BadRequest(new { message = "UserName is Required" });
+                }
+                if (obj.Password == "")
+                {
+                    return BadRequest(new { message = "Password is Required" });
+                }
+
                 var loginResponse = await _ClientConfigurationService.GenerateKeyCloakWebToken(obj.UserName, obj.Password, obj.realmid);
                 if (loginResponse != null)
                 {
