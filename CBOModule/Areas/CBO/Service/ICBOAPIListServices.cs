@@ -5591,7 +5591,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isinstitutiontrueinsenseallofshareholders", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isinstitutiontrueinsenseallofshareholders));
                 param.Add(_baseRepository.PrepareCommand("@p_regionalvisitbygivingbycbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.regionalvisitbygivingbycbo));
                 param.Add(_baseRepository.PrepareCommand("@p_recommenddoneaccordingtocbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.recommenddoneaccordingtocbo));
-                //param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
+                param.Add(_baseRepository.PrepareCommand("@p_uploaddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploaddocument));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.turnoverfromBusinessModels != null)
                 {
@@ -5642,7 +5642,7 @@ namespace CBOModule.Areas.CBO.Service
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
             var resultList = _resultListDI.SelectResult("cbo.fngeteslipdefaultcbodetails", param);
@@ -5750,6 +5750,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_billdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.billdocattachment));
                 if (obj.quatationsdocattachment != null)
                     param.Add(_baseRepository.PrepareCommand("@p_quatationsdocattachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.quatationsdocattachment));
+                if (obj.senctiongrantamount != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_senctiongrantamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.senctiongrantamount));
+                if (obj.expensesdetails != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_expensesdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.expensesdetails));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
