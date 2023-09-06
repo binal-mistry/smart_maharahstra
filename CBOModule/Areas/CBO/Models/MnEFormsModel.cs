@@ -693,4 +693,47 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class SmallRuminantsBackyardPoultryModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public int District { get; set; }
+        public int Taluka { get; set; }
+        public string ActivityDate { get; set; }
+        public string ActivityType { get; set; }
+        public decimal FarmerAttendTrained { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class IndependentInstitutionalMechanismModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string IndependentInstitutionalMechanism { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class TransactionsEmarketPlatformModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public int District { get; set; }
+        public int Taluka { get; set; }
+        public decimal NoOfFarmer { get; set; }
+        public decimal NoOfGinners { get; set; }
+        public decimal NoOfEmpanelledGinners { get; set; }
+        public decimal NoOfGinnerRegistered { get; set; }
+        public decimal NoOfRegisteredGinners { get; set; }
+        public decimal NoOfBuyers { get; set; }
+    }
 }
