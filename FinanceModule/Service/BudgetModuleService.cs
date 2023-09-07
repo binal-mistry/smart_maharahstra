@@ -1067,5 +1067,35 @@ namespace FinanceModule.Service
             }
             return resultList;
         }
+
+        public Result<string> GetFourMonthlyBudgetReportData(BudgetReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearstart", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearStart));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearend", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearEnd));
+                param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ReportType));
+                param.Add(_baseRepository.PrepareCommand("@p_reportform", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ReportForm));
+                if (!string.IsNullOrEmpty(obj.OrgId))
+                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
+
+                resultList = _resultListDI.SelectResult("MasterMs.fngetfourmonthlybudgetreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
