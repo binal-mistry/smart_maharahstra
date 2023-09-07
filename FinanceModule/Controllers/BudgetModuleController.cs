@@ -262,7 +262,7 @@ namespace FinanceModule.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
+        
         [HttpPost, Route("GetFourMonthlyBudgetReportData")]
         public IActionResult GetFourMonthlyBudgetReportData(BudgetReportModel obj)
         {
