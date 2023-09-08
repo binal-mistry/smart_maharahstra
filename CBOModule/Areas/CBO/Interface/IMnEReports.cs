@@ -57,5 +57,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCboRatedAgencyDetails(MnEReportSearchDataModel obj);
         Result<string> GetFeasibilityStudyEvaluatingDetails(MnEReportSearchDataModel obj);
         Result<string> GetCloudToolsDigitizationCboDetails(MnEReportSearchDataModel obj);
+        Result<string> GetSmallRuminantsBackyardPoultryDetails(MnEReportSearchDataModel obj);
+        Result<string> GetIndependentInstitutionalMechanismDetails(MnEReportSearchDataModel obj);
+        Result<string> GetTransactionsEmarketPlatformDetails(MnEReportSearchDataModel obj);
     }
 }

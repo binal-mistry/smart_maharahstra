@@ -251,5 +251,23 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateCloudToolsDigitizationCboDetails(CloudToolsDigitizationCboModel obj);
         Result<DataTable> DeleteCloudToolsDigitizationCboDetails(CloudToolsDigitizationCboModel obj);
         #endregion
+
+        #region Small Ruminants Backyard Poultry
+        Result<string> GetSmallRuminantsBackyardPoultryDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateSmallRuminantsBackyardPoultryDetails(SmallRuminantsBackyardPoultryModel obj);
+        Result<DataTable> DeleteSmallRuminantsBackyardPoultryDetails(SmallRuminantsBackyardPoultryModel obj);
+        #endregion
+
+        #region Independent Institutional Mechanism
+        Result<string> GetIndependentInstitutionalMechanismDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateIndependentInstitutionalMechanismDetails(IndependentInstitutionalMechanismModel obj);
+        Result<DataTable> DeleteIndependentInstitutionalMechanismDetails(IndependentInstitutionalMechanismModel obj);
+        #endregion
+
+        #region Transactions Emarket Platform
+        Result<string> GetTransactionsEmarketPlatformDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateTransactionsEmarketPlatformDetails(TransactionsEmarketPlatformModel obj);
+        Result<DataTable> DeleteTransactionsEmarketPlatformDetails(TransactionsEmarketPlatformModel obj);
+        #endregion
     }
 }
