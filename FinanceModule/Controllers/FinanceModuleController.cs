@@ -781,7 +781,7 @@ namespace FinanceModule.Controllers
                                             response.response = "Fail - Group Code not found";
                                             errors.Add(response);
                                         }
-                                        else if(output.Data.Rows[0][0].ToString() == "5")
+                                        else if (output.Data.Rows[0][0].ToString() == "5")
                                         {
                                             //message = "Success";
                                             response.entryno = obj.financeModuleModels[i].entryno;
@@ -791,7 +791,7 @@ namespace FinanceModule.Controllers
                                             response.response = "Fail - Company Code is Blank";
                                             errors.Add(response);
                                         }
-                                        else if(output.Data.Rows[0][0].ToString() == "6")
+                                        else if (output.Data.Rows[0][0].ToString() == "6")
                                         {
                                             //message = "Success";
                                             response.entryno = obj.financeModuleModels[i].entryno;
