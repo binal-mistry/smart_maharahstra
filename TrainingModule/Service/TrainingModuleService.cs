@@ -859,7 +859,7 @@ namespace TrainingModule.Service
                     try
                     {
                         EmailContent = EmailContent + "Kindly submit your feedback for the event batch no " + obj.batchno + ", " + obj.eventtitle + "that was held in " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ".";
-                        EmailContent = EmailContent + "<p>" + obj.schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
+                        EmailContent = EmailContent + "<p>" + obj.schedulelink + "fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "</p>";
                         EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
                         EmailContent = EmailContent + "<p>Administrator.</p>";
                         var getresponse = Constant.EmailSettings.SendEmail(item.emailid, "", "", EmailContent, EmailSubject);
@@ -871,9 +871,11 @@ namespace TrainingModule.Service
 
                         if (!String.IsNullOrEmpty(item.contactno))
                         {
+                            //obj.schedulelink = "https://www.smart-mh.org/";
                             string schedulelink = obj.schedulelink.Replace("www.", "");
-                            var flink = "" + schedulelink + "feedback/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "";
-                            string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", "+"" +" from " + obj.fromdate + " to " + obj.feedbackgenerateddate + ". Click on the link to fill your feedback form " + flink + ":  SMART_AMNEX";
+                            var flink = ""+schedulelink+"fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "";
+                            string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", "+"" +" from " + obj.fromdate + " to " + obj.feedbackgenerateddate + " . Click on the link to fill your feedback form " + flink + " : SMART_AMNEX";
+                            //string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + " . Click on the link to fill your feedback form " + schedulelink + "fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + " : SMART_AMNEX";
                             var d = Constant.smsSettings.SendSMS(strMessage, item.contactno);
                         }
                     }
