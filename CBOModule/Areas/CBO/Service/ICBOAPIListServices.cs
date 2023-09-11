@@ -1648,7 +1648,7 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken)
         {
-            if (obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant"))
+            if ((obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant")) && obj.form_id != 7)
             {
                 var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
                 var districtList = new List<string>();
