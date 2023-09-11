@@ -255,7 +255,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         public Result<string> GetCBOApplicationCheckList(CBOApplicationCheckListModel obj);
         public Result<string> GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj);
+        public Result<string> DeleteTurnoverfrombusinessList(CBOApplicationCheckListModel obj);
         public Result<string> GetCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj);
+        public Result<string> DeleteCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj);
         public Result<DataTable> AddUpdateCBOApplicationCheckList(CBOApplicationCheckListModel obj);
 
 
