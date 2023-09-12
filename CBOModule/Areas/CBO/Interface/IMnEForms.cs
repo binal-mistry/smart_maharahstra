@@ -269,5 +269,17 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateTransactionsEmarketPlatformDetails(TransactionsEmarketPlatformModel obj);
         Result<DataTable> DeleteTransactionsEmarketPlatformDetails(TransactionsEmarketPlatformModel obj);
         #endregion
+
+        #region Price Differential Farmers
+        Result<string> GetPriceDifferentialFarmersDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdatePriceDifferentialFarmersDetails(PriceDifferentialFarmersModel obj);
+        Result<DataTable> DeletePriceDifferentialFarmersDetails(PriceDifferentialFarmersModel obj);
+        #endregion
+
+        #region Volume Credit Cbo Enterprises
+        Result<string> GetVolumeCreditCboEnterprisesDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateVolumeCreditCboEnterprisesDetails(VolumeCreditCboEnterprisesModel obj);
+        Result<DataTable> DeleteVolumeCreditCboEnterprisesDetails(VolumeCreditCboEnterprisesModel obj);
+        #endregion
     }
 }
