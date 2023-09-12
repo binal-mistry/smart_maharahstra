@@ -81,7 +81,7 @@ namespace TrainingModule.Models
         public List<ParticipantDetail> participantDetails { get; set; }
         public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
         public int? accountcenterid { get; set; }
-        public bool iscbotypeparticipant { get; set; }
+        public bool iscbotypeparticipant { get; set; }        
     }
     public class ParticipantDetail
     {
@@ -92,12 +92,14 @@ namespace TrainingModule.Models
         public int block { get; set; }
         public string gender { get; set; }
         public string employeeid { get; set; }
+        public int designationid { get; set; }
         public string participantname { get; set; }
         public string emailid { get; set; }
         public string contactno { get; set; }
         public int accountcenterid { get; set; }
         public string cbonumber { get; set; }
         public int? bodmasterid { get; set; }
+
     }
     public class EventAccountCeneterDetail
     {
@@ -172,5 +174,13 @@ namespace TrainingModule.Models
     public class ActivityBufferTimeModel
     {
         public string activityname { get; set; }
+    }
+    public class ImplementationwiseDesignationModel
+    {
+        public int implementunitid { get; set; }
+        public int eventid { get; set; }
+        public string userid { get; set; }
+
+        public bool isreplace { get; set; }
     }
 }
