@@ -3735,6 +3735,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StartDate));
                 param.Add(_baseRepository.PrepareCommand("@p_enddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EndDate));
                 param.Add(_baseRepository.PrepareCommand("@p_feasibilityreportpcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FeasibilityReportPCMU));
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.Expenditure)));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 

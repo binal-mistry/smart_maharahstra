@@ -677,6 +677,7 @@ namespace CBOModule.Areas.CBO.Models
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string FeasibilityReportPCMU { get; set; }
+        public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
 
