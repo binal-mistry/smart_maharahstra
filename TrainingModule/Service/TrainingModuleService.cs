@@ -348,16 +348,17 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].district));
                 param.Add(_baseRepository.PrepareCommand("@p_block", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].block));
                 param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].gender));
-                if (obj.participantDetails[0].employeeid != null)
-                {
-                    param.Add(_baseRepository.PrepareCommand("@p_employeeid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].employeeid));
-                }
+                //if (obj.participantDetails[0].employeeid != null)
+                //{
+                //    param.Add(_baseRepository.PrepareCommand("@p_employeeid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].employeeid));
+                //}
                 param.Add(_baseRepository.PrepareCommand("@p_participantname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].participantname));
                 param.Add(_baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].emailid));
                 param.Add(_baseRepository.PrepareCommand("@p_contactno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].contactno));
                 param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].accountcenterid));
                 param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].id));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_designationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].designationid));
 
                 resultList = _resultListDI.InsertUpdateResult("training.fnreplacenominationdetails", param);
             }
@@ -873,8 +874,8 @@ namespace TrainingModule.Service
                         {
                             //obj.schedulelink = "https://www.smart-mh.org/";
                             string schedulelink = obj.schedulelink.Replace("www.", "");
-                            var flink = ""+schedulelink+"fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "";
-                            string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", "+"" +" from " + obj.fromdate + " to " + obj.feedbackgenerateddate + " . Click on the link to fill your feedback form " + flink + " : SMART_AMNEX";
+                            var flink = "" + schedulelink + "fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + "";
+                            string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", " + "" + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + " . Click on the link to fill your feedback form " + flink + " : SMART_AMNEX";
                             //string strMessage = "Dear User, Please provide your feedback for the event of " + obj.batchno + " that was held in " + obj.venue + ", " + obj.venue + " from " + obj.fromdate + " to " + obj.feedbackgenerateddate + " . Click on the link to fill your feedback form " + schedulelink + "fd/" + obj.eventid + "/" + obj.scheduleid + "/" + item.id + " : SMART_AMNEX";
                             var d = Constant.smsSettings.SendSMS(strMessage, item.contactno);
                         }
@@ -1070,6 +1071,33 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_monthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.monthid));
 
                 resultList = _resultListDI.SelectResult("training.fnviewfeedbackdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetImplementationwiseDesignation(ImplementationwiseDesignationModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                if (obj.implementunitid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_implementunitid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementunitid));
+                param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventid));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_isreplace", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isreplace));
+
+                resultList = _resultListDI.SelectResult("Training.fngetImplementationwiseDesignation", param);
             }
             catch (Exception ex)
             {
