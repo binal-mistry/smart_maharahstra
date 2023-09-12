@@ -60,5 +60,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSmallRuminantsBackyardPoultryDetails(MnEReportSearchDataModel obj);
         Result<string> GetIndependentInstitutionalMechanismDetails(MnEReportSearchDataModel obj);
         Result<string> GetTransactionsEmarketPlatformDetails(MnEReportSearchDataModel obj);
+        Result<string> GetPriceDifferentialFarmersDetails(MnEReportSearchDataModel obj);
     }
 }

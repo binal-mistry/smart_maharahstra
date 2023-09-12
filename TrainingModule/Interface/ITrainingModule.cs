@@ -54,5 +54,7 @@ namespace TrainingModule.Interface
         Result<DataTable> AddAttendanceAndPrePostEvaluationDocument(uploadEventDocumentModel obj);
 
         Result<string> GetNominationApprovalTimePeriod(ActivityBufferTimeModel obj);
+
+        public Result<string> GetImplementationwiseDesignation(ImplementationwiseDesignationModel obj);
     }
 }

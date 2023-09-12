@@ -677,6 +677,7 @@ namespace CBOModule.Areas.CBO.Models
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string FeasibilityReportPCMU { get; set; }
+        public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
 
@@ -735,5 +736,52 @@ namespace CBOModule.Areas.CBO.Models
         public decimal NoOfGinnerRegistered { get; set; }
         public decimal NoOfRegisteredGinners { get; set; }
         public decimal NoOfBuyers { get; set; }
+    }
+
+    public class PriceDifferentialFarmersModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public int District { get; set; }
+        public int Taluka { get; set; }
+        public string CboName { get; set; }
+        public string CboSmartCottonInterventions { get; set; }
+        public decimal CottonPriceYearOne { get; set; }
+        public decimal CottonPriceYearThree { get; set; }
+        public decimal MidTermPriceDifference { get; set; }
+        public decimal CottonPriceYearFour { get; set; }
+        public decimal CottonPriceYearSeven { get; set; }
+        public decimal EndTermPriceDifference { get; set; }
+    }
+
+    public class VolumeCreditCboEnterprisesModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public int District { get; set; }
+        public int Taluka { get; set; }
+        public string CboEnterpriseName { get; set; }
+        public string CboType { get; set; }
+        public string Gender { get; set; }
+        public string SocialStatus { get; set; }
+        public string RegistrationNo { get; set; }
+        public string RegistrationDate { get; set; }
+        public string ContactPersonName { get; set; }
+        public string DesignatedOfficer { get; set; }
+        public decimal ShareholdersTotal { get; set; }
+        public string BeneficiaryOpenedReceived { get; set; }
+        public string ProjectGrantRelease { get; set; }
+        public string CreditRatingCbo { get; set; }
+        public string PfiUnderProject { get; set; }
+        public string PartnerFinancialInstituteName { get; set; }
+        public string VolumeOfCreditAccess { get; set; }
+        public string CboEnterpriseAccessCredit { get; set; }
+        public string NameFiBankCreditAccess { get; set; }
     }
 }
