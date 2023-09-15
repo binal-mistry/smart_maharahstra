@@ -784,4 +784,26 @@ namespace CBOModule.Areas.CBO.Models
         public string CboEnterpriseAccessCredit { get; set; }
         public string NameFiBankCreditAccess { get; set; }
     }
+
+    public class AwarenessCampaignBeneficiariesMonitoringModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string AwarenessProgramName { get; set; }
+        public string Date { get; set; }
+        public string Location { get; set; }
+        public decimal NoOfCitizenMale { get; set; }
+        public decimal NoOfCitizenFemale { get; set; }
+        public decimal NoOfVendorMale { get; set; }
+        public decimal NoOfVendorFemale { get; set; }
+        public decimal NoOfParticipantMale { get; set; }
+        public decimal NoOfParticipantFemale { get; set; }
+        public decimal TotalBeneficiaries { get; set; }
+        public decimal TotalFemalesBeneficiaries { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+    }
 }
