@@ -3233,5 +3233,70 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        #region Awareness Campaign Monitoring
+        [HttpPost, Route("GetAwarenessCampaignMonitoringDetails")]
+        public IActionResult GetAwarenessCampaignMonitoringDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.GetAwarenessCampaignMonitoringDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddUpdateAwarenessCampaignMonitoringDetails")]
+        public IActionResult AddUpdateAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.AddUpdateAwarenessCampaignMonitoringDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteAwarenessCampaignMonitoringDetails")]
+        public IActionResult DeleteAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.DeleteAwarenessCampaignMonitoringDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

@@ -190,5 +190,22 @@ namespace FinanceModule.Models
         public string ledgername { get; set; }
         public string response { get; set; }
     }
+    public class ViewExpenditureTallyModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
+        public int? accountcenterid { get; set; }
+        public int? loginuseraccountcenterid { get; set; }
+        public DateTime? fromdate { get; set; }
+        public DateTime? todate { get; set; }
+    }
+    public class AccountCenterListWebFormTallyModel
+    {
+        public int check { get; set; }
+        public string userid { get; set; }
+        public string rolename { get; set; }
+        public int? loginuseraccountcenterid { get; set; }
+    }
     #endregion
 }

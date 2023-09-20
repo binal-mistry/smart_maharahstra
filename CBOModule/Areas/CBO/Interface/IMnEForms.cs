@@ -281,5 +281,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateVolumeCreditCboEnterprisesDetails(VolumeCreditCboEnterprisesModel obj);
         Result<DataTable> DeleteVolumeCreditCboEnterprisesDetails(VolumeCreditCboEnterprisesModel obj);
         #endregion
+
+        #region Awareness Campaign Monitoring
+        Result<string> GetAwarenessCampaignMonitoringDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj);
+        Result<DataTable> DeleteAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj);
+        #endregion
     }
 }
