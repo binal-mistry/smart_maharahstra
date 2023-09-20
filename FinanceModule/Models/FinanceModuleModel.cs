@@ -200,5 +200,12 @@ namespace FinanceModule.Models
         public DateTime? fromdate { get; set; }
         public DateTime? todate { get; set; }
     }
+    public class AccountCenterListWebFormTallyModel
+    {
+        public int check { get; set; }
+        public string userid { get; set; }
+        public string rolename { get; set; }
+        public int? loginuseraccountcenterid { get; set; }
+    }
     #endregion
 }

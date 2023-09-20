@@ -45,6 +45,7 @@ namespace FinanceModule.Interface
         Result<DataTable> InsertUpdateWebformAchievementsDetails(FinanceModuleModelUpdateTelly obj);
         Result<DataTable> GetTallyWebFormData(FinanceModuleModelUpdateTelly obj);
         Result<DataTable> GetViewExpenditureTallyDetails(ViewExpenditureTallyModel obj);
+        Result<DataTable> GetAccountCenterListWebFormTally(AccountCenterListWebFormTallyModel obj);
         #endregion
     }
 }
