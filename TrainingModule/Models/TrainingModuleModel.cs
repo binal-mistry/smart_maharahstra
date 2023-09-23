@@ -138,6 +138,8 @@ namespace TrainingModule.Models
     public class NotificationModel
     {
         public string eventtitle { get; set; }
+        public string eventlink { get; set; }
+        public string eventmode { get; set; }
         public string fromdate { get; set; }
         public string todate { get; set; }
         public string batchno { get; set; }
