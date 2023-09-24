@@ -81,7 +81,7 @@ namespace TrainingModule.Models
         public List<ParticipantDetail> participantDetails { get; set; }
         public List<EventAccountCeneterDetail> eventAccountCeneterDetail { get; set; }
         public int? accountcenterid { get; set; }
-        public bool iscbotypeparticipant { get; set; }        
+        public bool iscbotypeparticipant { get; set; }
     }
     public class ParticipantDetail
     {
