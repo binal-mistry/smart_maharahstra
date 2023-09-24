@@ -943,7 +943,7 @@ namespace TrainingModule.Service
                         try
                         {
                             EmailContent = EmailContent + "Dear " + participantObj.participantname + "<br/>";
-                            EmailContent = EmailContent + "<p>" + "You have been nominated for the event of " + item.eventtitle + " that will be held in " + item.venue + " from " + item.fromdate + " to " + item.todate + ". Kindly find the event details below:-</p>";
+                            EmailContent = EmailContent + "<p>" + "You have been nominated for the event of " + item.eventtitle + " that will be held in " + (item.eventmode.ToLower() == ("online").ToLower() ? item.eventlink : item.venue) + " from " + item.fromdate + " to " + item.todate + ". Kindly find the event details below:-</p>";
                             EmailContent = EmailContent + "<p> Type Of Event: " + item.eventtype + "</p>";
                             EmailContent = EmailContent + "<p> Reporting Date: " + Convert.ToDateTime(item.reportingdate).ToString("dd/MM/yyyy") + " </p>";
                             EmailContent = EmailContent + "<p> Batch No: " + item.batchno + "</p>";
