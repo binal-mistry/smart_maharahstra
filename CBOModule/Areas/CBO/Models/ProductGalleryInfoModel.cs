@@ -63,4 +63,9 @@ namespace CBOModule.Areas.CBO.Models
         public ProductGalleryInfoModel ProductGalleryInfoModel { get; set; }
         public List<productQuantityAvailibility> productQuantityAvailibilities { get; set; }
     }
+    public class ProductGalleryReportModel
+    {
+        public string district { get; set; }
+        public string agencyid { get; set; }
+    }
 }

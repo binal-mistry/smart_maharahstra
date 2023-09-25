@@ -17,5 +17,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProductGalleryInformation(ProductGalleryModel obj);
         Result<DataTable> SaveProductGalleryInformation(ProductGalleryModel obj);
         Result<DataTable> DeleteProductGalleryInfo(ProductGalleryModel obj);
+        Result<string> GetProductGalleryImageList();
+        Result<string> GetProductGalleryReportData(ProductGalleryReportModel obj);
     }
 }
