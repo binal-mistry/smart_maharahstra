@@ -56,5 +56,8 @@ namespace TrainingModule.Interface
         Result<string> GetNominationApprovalTimePeriod(ActivityBufferTimeModel obj);
 
         public Result<string> GetImplementationwiseDesignation(ImplementationwiseDesignationModel obj);
+
+        public Result<string> GetPlaneventReportData(ReportModel obj);
+        public Result<string> GetSchedulePlaneventReportData(ReportModel obj);
     }
 }
