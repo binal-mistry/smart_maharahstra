@@ -817,7 +817,7 @@ namespace TrainingModule.Classes
             }
         }
 
-        
+
         [HttpPost, Route("SendNotificationToParticipantList")]
         public IActionResult SendNotificationToParticipantList(EventWiseNotificationDetail obj)
         {
