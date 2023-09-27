@@ -697,7 +697,13 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             string authToken = Request.Headers["Authorization"].ToString();
             string message = "";
-            var resultList = new Result<List<TallyErrorModel>>();
+            //var resultList = new Result<List<TallyErrorModel>>();
+            var resultList = new Result<TallyResponse>();
+            var responsetally = new TallyResponse
+            {
+                Success = new List<TallyErrorModel>(),
+                Error = new List<TallyErrorModel>()
+            };
             try
             {
                 var data = JsonConvert.SerializeObject(obj);
@@ -730,6 +736,7 @@ namespace FinanceModule.Controllers
                             var output2 = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawjsondata", param1);
 
                             //List<string> errors = new List<string>();
+                            List<TallyErrorModel> successes = new List<TallyErrorModel>();
                             List<TallyErrorModel> errors = new List<TallyErrorModel>();
                             for (var i = 0; i < obj.financeModuleModels.Count; i++)
                             {
@@ -767,7 +774,7 @@ namespace FinanceModule.Controllers
                                             response.ledgername = obj.financeModuleModels[i].ledgername;
                                             response.uniqueid = obj.financeModuleModels[i].uniqueid;
                                             response.response = "Success";
-                                            errors.Add(response);
+                                            successes.Add(response);
                                         }
                                         else if (output.Data.Rows[0][0].ToString() == "3")
                                         {
@@ -835,14 +842,13 @@ namespace FinanceModule.Controllers
                                     return BadRequest(new { result = ex.Message });
                                 }
                             }
+                            responsetally.Success = successes;
+                            responsetally.Error = errors;
                             message = "Response";
-                            //return Ok(JsonConvert.SerializeObject(errors));
-                            //DataTable dt = ToDataTable(errors);
-                            resultList.Data = errors;
+                            //resultList.Data = errors;
+                            resultList.Data = responsetally;
                             resultList.IsSuccess = true;
                             return Ok(new { result = resultList});
-                            //return Ok((resultList));
-                           // return Ok(JsonConvert.SerializeObject(resultList));
                         }
                         else
                         {
@@ -939,7 +945,13 @@ namespace FinanceModule.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             string authToken = Request.Headers["Authorization"].ToString();
             string message = "";
-            var resultList = new Result<List<TallyErrorModel>>();
+            //var resultList = new Result<List<TallyErrorModel>>();
+            var resultList = new Result<TallyResponse>();
+            var responsetally = new TallyResponse
+            {
+                Success = new List<TallyErrorModel>(),
+                Error = new List<TallyErrorModel>()
+            };
             try
             {
                 var data = JsonConvert.SerializeObject(obj);
@@ -972,6 +984,7 @@ namespace FinanceModule.Controllers
                             var output2 = _resultListDI.InsertUpdateResult("masterms.fninsertphysicalfinancialachievements_rawjsondata_qa", param1);
 
                             //List<string> errors = new List<string>();
+                            List<TallyErrorModel> successes= new List<TallyErrorModel>();
                             List<TallyErrorModel> errors = new List<TallyErrorModel>();
                             for (var i = 0; i < obj.financeModuleModels.Count; i++)
                             {
@@ -1009,7 +1022,7 @@ namespace FinanceModule.Controllers
                                             response.ledgername = obj.financeModuleModels[i].ledgername;
                                             response.uniqueid = obj.financeModuleModels[i].uniqueid;
                                             response.response = "Success";
-                                            errors.Add(response);
+                                            successes.Add(response);
                                         }
                                         else if (output.Data.Rows[0][0].ToString() == "3")
                                         {
@@ -1068,8 +1081,6 @@ namespace FinanceModule.Controllers
                                         response.response = "Fail";
                                         errors.Add(response);
                                     }
-                                    //message = "Success";
-                                    //return Ok(JsonConvert.SerializeObject(errors));
                                 }
                                 catch (Exception ex)
                                 {
@@ -1077,14 +1088,13 @@ namespace FinanceModule.Controllers
                                     return BadRequest(new { result = ex.Message });
                                 }
                             }
+                            responsetally.Success = successes;
+                            responsetally.Error = errors;
                             message = "Response";
-                            //return Ok(JsonConvert.SerializeObject(errors));
-                            //DataTable dt = ToDataTable(errors);
-                            resultList.Data = errors;
+                            //resultList.Data = errors;
+                            resultList.Data = responsetally;
                             resultList.IsSuccess = true;
                             return Ok(new { result = resultList });
-                            //return Ok((resultList));
-                            // return Ok(JsonConvert.SerializeObject(resultList));
                         }
                         else
                         {
@@ -1107,6 +1117,26 @@ namespace FinanceModule.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 //return BadRequest(new { message = ex.Message, isException = true });
                 return BadRequest(new { result = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetUnitWiseReportTally")]
+        public IActionResult GetUnitWiseReportTally(ViewPFAchievementModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IFinanceModule.GetUnitWiseReportTally(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
     }
