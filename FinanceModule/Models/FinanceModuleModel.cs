@@ -182,6 +182,12 @@ namespace FinanceModule.Models
         public string groupname { get; set; }
         public string companycode { get; set; }
     }
+
+    public class TallyResponse
+    {
+        public List<TallyErrorModel> Success { get;set; }
+        public List<TallyErrorModel> Error { get;set; }
+    }
     public class TallyErrorModel
     {
         public string groupcode { get; set; }

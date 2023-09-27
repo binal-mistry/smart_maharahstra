@@ -47,5 +47,6 @@ namespace FinanceModule.Interface
         Result<DataTable> GetViewExpenditureTallyDetails(ViewExpenditureTallyModel obj);
         Result<DataTable> GetAccountCenterListWebFormTally(AccountCenterListWebFormTallyModel obj);
         #endregion
+        Result<DataTable> GetUnitWiseReportTally(ViewPFAchievementModel obj);
     }
 }
