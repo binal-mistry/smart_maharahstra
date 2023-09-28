@@ -5964,6 +5964,7 @@ namespace CBOModule.Areas.CBO.Service
             }
         }
 
+        //public async Task<Result<string>> GetDownloadEslipforView(EslipModel obj)
         public string GetDownloadEslipforView(EslipModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
