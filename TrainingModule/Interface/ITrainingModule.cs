@@ -58,7 +58,7 @@ namespace TrainingModule.Interface
         public Result<string> GetImplementationwiseDesignation(ImplementationwiseDesignationModel obj);
 
         public Result<string> GetPlaneventReportData(ReportModel obj);
-        public Result<string> GetSchedulePlaneventReportData(ReportModel obj);
+      
 
     }
 }
