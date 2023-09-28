@@ -4961,12 +4961,13 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         [HttpPost, Route("GetDownloadEslipforView")]
-        public IActionResult GetDownloadEslipforView(EslipModel obj)
+        //public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
+        public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetDownloadEslipforView(obj);
+                var resultList = await _ICBOAPIList.GetDownloadEslipforView(obj);
                 //if (resultList.IsSuccess && resultList.Data != null)
                 //{
                 //    return Ok(JsonConvert.SerializeObject(resultList));

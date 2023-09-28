@@ -5914,7 +5914,7 @@ namespace CBOModule.Areas.CBO.Service
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
                                      barcode = BarCodeGenerator(dr.cbonumber),
-                                     expensesdetails=dr.expensesdetails
+                                     expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
@@ -5965,7 +5965,7 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         //public async Task<Result<string>> GetDownloadEslipforView(EslipModel obj)
-        public string GetDownloadEslipforView(EslipModel obj)
+        public async Task<string> GetDownloadEslipforView(EslipModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -6037,7 +6037,7 @@ namespace CBOModule.Areas.CBO.Service
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
                                      barcode = BarCodeGenerator(dr.cbonumber),
-                                     expensesdetails=dr.expensesdetails
+                                     expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
@@ -6309,7 +6309,7 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                    filenameurlforprint = query[0].cbonumber + "_" + fileName +"";
+                    filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     doc.Save(filenameurl);
 
@@ -6322,7 +6322,8 @@ namespace CBOModule.Areas.CBO.Service
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
             }
-            return filenameurlforprint;
+            //return filenameurlforprint;
+            return await Task.Run(() => filenameurlforprint);
         }
     }
 }
