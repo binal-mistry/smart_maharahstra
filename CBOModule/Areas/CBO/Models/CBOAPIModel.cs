@@ -533,6 +533,7 @@ namespace CBOModule.Areas.CBO.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public string registrationid { get; set; }
+        public bool? isprocurementpendency { get; set; } = false;
     }
     public class CBOReportFilterDetail
     {
