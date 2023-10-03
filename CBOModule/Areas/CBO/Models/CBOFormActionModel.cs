@@ -104,6 +104,7 @@ namespace CBOModule.Areas.CBO.Models
         public string TalukaName { get; set; }
         public int VillageId { get; set; }
         public string VillageName { get; set; }
+        public string tendername { get; set; }
     }
     public class CBOUserModel
     {
