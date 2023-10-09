@@ -213,5 +213,13 @@ namespace FinanceModule.Models
         public string rolename { get; set; }
         public int? loginuseraccountcenterid { get; set; }
     }
+    public class ViewPFAchievementModelTally
+    {
+        public int Check { get; set; }
+        public string UserId { get; set; }
+        public DateTime fromdate { get; set; }
+        public DateTime todate { get; set; }
+        public int? accountcenterid { get; set; }
+    }
     #endregion
 }
