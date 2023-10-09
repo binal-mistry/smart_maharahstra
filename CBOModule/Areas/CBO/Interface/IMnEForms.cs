@@ -287,5 +287,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj);
         Result<DataTable> DeleteAwarenessCampaignMonitoringDetails(AwarenessCampaignBeneficiariesMonitoringModel obj);
         #endregion
+
+        #region E-Parwana License Type District Level Dashboard Data
+        Result<string> GetLicenseTypeStateReportData(DropdownModel obj);
+        #endregion
+
+        #region E-Parwana License Type Taluka Level Dashboard Data
+        Result<string> GetLicenseTypeTalukaReportData(DropdownModel obj);
+        #endregion
     }
 }
