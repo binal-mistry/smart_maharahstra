@@ -17,6 +17,7 @@ namespace CBOModule.Areas.CBO.Service
 {
     public class MnEFormsService : IMnEForms
     {
+        private string agricoopConnectionString = "Server=10.195.202.66;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
         string page = "MnE Forms Services";
         ICustomLogger _customLogger;
 
@@ -4400,7 +4401,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
 
-                resultList = _resultListDI.SelectResult("eparwana.licensetypereportstatelevel", param);
+                resultList = _resultListDI.SelectResultCustom("eparwana.licensetypereportstatelevel", param, agricoopConnectionString);
             }
             catch (Exception ex)
             {
@@ -4426,7 +4427,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
 
-                resultList = _resultListDI.SelectResult("eparwana.licensetypereporttalukalevel", param);
+                resultList = _resultListDI.SelectResultCustom("eparwana.licensetypereporttalukalevel", param, agricoopConnectionString);
             }
             catch (Exception ex)
             {
