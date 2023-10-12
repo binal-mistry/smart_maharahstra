@@ -19,6 +19,7 @@ namespace GrievanceMS.Areas.Classes
             public string naturename { get; set; }
             public string roleid { get; set; }
             public string loginuser { get; set; }
+            public string district { get; set; }
         }
         
         public class CommonGetListModel

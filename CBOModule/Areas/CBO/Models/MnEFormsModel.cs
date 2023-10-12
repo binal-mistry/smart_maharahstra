@@ -11,6 +11,8 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public int? districtid { get; set; }
         public string cbonumber { get; set; }
+        public string district { get; set; }
+        public string taluka { get; set; }
     }
 
     public class MnEFormsModel
