@@ -269,5 +269,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEslipforView(EslipModel obj);
         //string GetDownloadEslipforView(EslipModel obj);
         Task<string> GetDownloadEslipforView(EslipModel obj);
+        Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj);
     }
 }
