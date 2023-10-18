@@ -6319,7 +6319,8 @@ namespace CBOModule.Areas.CBO.Service
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
