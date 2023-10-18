@@ -197,6 +197,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? procurementstagescbomasterid { get; set; }
         public int? businessactivitytableid { get; set; }
         public string attachmentdetails { get; set; }
+        public bool? diuapproval { get; set; }
+        public string diufileattachmentdetails { get; set; }
+        public bool? riuapproval { get; set; }
+        public string riufileattachmentdetails { get; set; }
     }
     public class ProcurementSubDropDownList
     {
