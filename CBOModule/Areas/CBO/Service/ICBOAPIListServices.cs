@@ -5987,8 +5987,9 @@ namespace CBOModule.Areas.CBO.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
             var filenameurl = "";
-            var filenameurlforprint = "test";
+            var filenameurlforprint = "test15";
             string checkPath = "";
+            checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
             try
             {
                 var param = new List<NpgsqlParameter>();
@@ -6062,8 +6063,7 @@ namespace CBOModule.Areas.CBO.Service
                     // read parameters from the webpage
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
-                    filenameurlforprint = "test51";
-                    checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                    filenameurlforprint = "test5";
                     //filenameurlforprint = _hostingEnvironment.WebRootPath;
                     if (!Directory.Exists(checkPath))
                     {
