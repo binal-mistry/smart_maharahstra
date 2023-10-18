@@ -5987,7 +5987,7 @@ namespace CBOModule.Areas.CBO.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
             var filenameurl = "";
-            var filenameurlforprint = "";
+            var filenameurlforprint = "test";
             try
             {
                 var param = new List<NpgsqlParameter>();
@@ -6319,7 +6319,7 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
-                    await Task.Run(() => doc.Save(filenameurl));
+                    await Task.Run(() => doc.Save(filenameurlforprint));
                     // close pdf document
                     //doc.Close();
                     await Task.Run(() => doc.Close());
