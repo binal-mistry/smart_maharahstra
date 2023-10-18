@@ -25,6 +25,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using ZXing.QrCode;
 using static CBOModule.Areas.CBO.Models.EslipModel;
@@ -5631,7 +5632,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_nameofcboaddress", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.nameofcboaddress));
                 param.Add(_baseRepository.PrepareCommand("@p_responsiblepersonname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.responsiblepersonname));
                 param.Add(_baseRepository.PrepareCommand("@p_subprojecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subprojecttype));
-                param.Add(_baseRepository.PrepareCommand("@p_legalregistrationact", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.legalregistrationact));
+                if (obj.legalregistrationact != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_legalregistrationact", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.legalregistrationact));
                 param.Add(_baseRepository.PrepareCommand("@p_cboregistrationnumberanddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboregistrationnumberanddate));
                 param.Add(_baseRepository.PrepareCommand("@p_isaspercriteria", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaspercriteria));
                 param.Add(_baseRepository.PrepareCommand("@p_personalfarmer", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.personalfarmer));
@@ -5666,6 +5668,14 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     param.Add(_baseRepository.PrepareCommand("@p_cboagriculturalproducedetailsdata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.cboAgriculturalProduceDetailsModels)));
                 }
+                if (obj.roccertificatedoc != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_roccertificatedoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roccertificatedoc));
+                if (obj.cscertificatedoc != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cscertificatedoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cscertificatedoc));
+                if (obj.auditreportdoc != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_auditreportdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditreportdoc));
+                if (obj.moucopydoc != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_moucopydoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.moucopydoc));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fncrudcboapplicationchecklist", param);
                 return resultList;
             }
@@ -6311,7 +6321,8 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurl));
                     // close pdf document
-                    doc.Close();
+                    //doc.Close();
+                    await Task.Run(() => doc.Close());
                 }
             }
             catch (Exception ex)
@@ -6321,6 +6332,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
+            Thread.Sleep(1000);
             return filenameurlforprint;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
