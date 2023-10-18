@@ -6063,6 +6063,7 @@ namespace CBOModule.Areas.CBO.Service
                     //string baseUrl = "";
                     string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                     StringBuilder htmlString = new StringBuilder();
+                    filenameurlforprint = "test4";
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
                     htmlString.Append("<head> <style> .col-auto{flex:0 0 auto;width:auto} .ms-auto{margin-left:auto!important} .me-auto{margin-right:auto!important} .mx-0{margin-right:0!important;margin-left:0!important} .mb-5{margin-bottom:3rem!important} .justify-content-between{justify-content:space-between!important} .table thead th{background: #056839;font-size: 13px;color: #FFF;font-weight: 500;} .table tbody th{background: #EEF1F2;font-weight: 500; &.title{color: #056839;background: #D4E5DC;}} </style>");
@@ -6154,7 +6155,7 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("<tr>");
                     htmlString.Append("<th colspan='10' class='text-center title'>Relates to which component of sub-project proposal</th>");
                     htmlString.Append("</tr>");
-                    filenameurlforprint = "test3";
+
                     if (query[0].paymentforid == 1)
                     {
                         htmlString.Append("<tr>");
