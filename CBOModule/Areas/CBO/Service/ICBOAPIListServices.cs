@@ -5999,7 +5999,6 @@ namespace CBOModule.Areas.CBO.Service
 
                 if (!string.IsNullOrEmpty(resultList.Data))
                 {
-                    filenameurlforprint = "test1";
                     var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
                     var query = (from dr in data
                                  select new
@@ -6316,8 +6315,9 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
+                    filenameurlforprint = "test2";
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                    filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
+                    //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurlforprint));
