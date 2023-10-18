@@ -6154,7 +6154,7 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("<tr>");
                     htmlString.Append("<th colspan='10' class='text-center title'>Relates to which component of sub-project proposal</th>");
                     htmlString.Append("</tr>");
-
+                    filenameurlforprint = "test3";
                     if (query[0].paymentforid == 1)
                     {
                         htmlString.Append("<tr>");
@@ -6315,9 +6315,8 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
-                    filenameurlforprint = "test2";
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                    //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
+                    filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurlforprint));
