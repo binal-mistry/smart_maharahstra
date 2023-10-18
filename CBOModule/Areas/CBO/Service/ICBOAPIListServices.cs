@@ -5999,6 +5999,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 if (!string.IsNullOrEmpty(resultList.Data))
                 {
+                    filenameurlforprint = "test1";
                     var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
                     var query = (from dr in data
                                  select new
