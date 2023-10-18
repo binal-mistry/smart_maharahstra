@@ -6061,9 +6061,10 @@ namespace CBOModule.Areas.CBO.Service
                     // read parameters from the webpage
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
+                    filenameurlforprint = "test5";
+                    filenameurlforprint = _hostingEnvironment.WebRootPath;
                     string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                     StringBuilder htmlString = new StringBuilder();
-                    filenameurlforprint = "test4";
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
                     htmlString.Append("<head> <style> .col-auto{flex:0 0 auto;width:auto} .ms-auto{margin-left:auto!important} .me-auto{margin-right:auto!important} .mx-0{margin-right:0!important;margin-left:0!important} .mb-5{margin-bottom:3rem!important} .justify-content-between{justify-content:space-between!important} .table thead th{background: #056839;font-size: 13px;color: #FFF;font-weight: 500;} .table tbody th{background: #EEF1F2;font-weight: 500; &.title{color: #056839;background: #D4E5DC;}} </style>");
