@@ -5988,6 +5988,8 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = new Result<string>();
             var filenameurl = "";
             var filenameurlforprint = "test";
+            string checkPath = "";
+            checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
             try
             {
                 var param = new List<NpgsqlParameter>();
@@ -6062,8 +6064,13 @@ namespace CBOModule.Areas.CBO.Service
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
                     filenameurlforprint = "test5";
-                    filenameurlforprint = _hostingEnvironment.WebRootPath;
-                    string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                    //filenameurlforprint = _hostingEnvironment.WebRootPath;
+                    if (!Directory.Exists(checkPath))
+                    {
+                        DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                    }
+                    filenameurlforprint = "test6";
+                    //string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                     StringBuilder htmlString = new StringBuilder();
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
@@ -6319,7 +6326,9 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
-                    filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
+                    //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
+                    var destinationPath = Path.Combine(checkPath, filenameurlforprint);
+                    //filePath = Path.Combine(destinationPath, fileName);
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurlforprint));
                     // close pdf document
