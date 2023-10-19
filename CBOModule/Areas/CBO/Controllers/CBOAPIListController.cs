@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -28,6 +29,7 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
+using ZXing.QrCode;
 using static CBOModule.Areas.CBO.Models.EslipModel;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
@@ -5028,7 +5030,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 //return Ok(JsonConvert.SerializeObject(resultList));
 
                 var jString = JsonConvert.SerializeObject(obj);
-                string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+                //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
                 var resultList = new Result<string>();
                 var filenameurl = "";
                 
