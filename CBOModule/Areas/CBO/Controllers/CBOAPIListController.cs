@@ -5038,6 +5038,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 //checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                 try
                 {
+                    filenameurlforprint = "testing15";
                     var param = new List<NpgsqlParameter>();
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
@@ -5046,6 +5047,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList = _resultListDI.SelectResult("cbo.fneslipmastercrud", param);
                     if (!string.IsNullOrEmpty(resultList.Data))
                     {
+                        filenameurlforprint = "testing16";
                         var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
                         var query = (from dr in data
                                      select new
