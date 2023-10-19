@@ -41,5 +41,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetApplicationDashboardData(AgriDashboardAPIModel obj);
 
         public Result<string> GetCboUserMandependencyReportDetails(MandependencyReportModel obj, string authToken);
+        Result<string> GetCropNameListData();
     }
 }

@@ -167,6 +167,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Id { get; set; }
         public int? MasterId { get; set; }
         public int ShareholderType { get; set; }
+        public int CropId { get; set; }
         public string CropName { get; set; }
         public string Year1 { get; set; }
         public decimal Area1 { get; set; }
@@ -251,6 +252,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? Id { get; set; }
         public string MasterId { get; set; }
+        public int cropid { get; set; }
         public string cropsname { get; set; }
         public decimal annualpurchase { get; set; }
         public string qualitycriteria { get; set; }
