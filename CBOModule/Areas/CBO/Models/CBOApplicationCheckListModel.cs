@@ -35,6 +35,10 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public List<TurnoverfromBusinessModel> turnoverfromBusinessModels { get; set; }
         public List<CBOAgriculturalProduceDetailsModel> cboAgriculturalProduceDetailsModels { get; set; }
+        public string roccertificatedoc { get; set; }
+        public string cscertificatedoc { get; set; }
+        public string auditreportdoc { get; set; }
+        public string moucopydoc { get; set; }
     }
 
     public class TurnoverfromBusinessModel
