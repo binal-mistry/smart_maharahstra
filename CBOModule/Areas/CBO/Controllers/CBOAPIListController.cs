@@ -1,18 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Text;
 using System.Threading.Tasks;
 using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
 using MasterMS.Areas.Master.Models;
-using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -20,8 +16,6 @@ using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Npgsql;
-using SelectPdf;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
@@ -29,7 +23,6 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
-using ZXing.QrCode;
 using static CBOModule.Areas.CBO.Models.EslipModel;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
@@ -53,9 +46,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IConfiguration Configuration;
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
-        private readonly INpgRepository _baseRepository;
-        private readonly IResultListDI _resultListDI;
-        public CBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public CBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration)
         {
             var AppConfig = new AppSettings();
             Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
@@ -64,8 +55,6 @@ namespace CBOModule.Areas.CBO.Controllers
             _ICBOAPIList = icboapiList;
             _hostingEnvironment = environment;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
-            _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
-            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
         }
 
         [HttpPost, Route("GenerateUniqueCBOCOde")]
@@ -4971,9 +4960,9 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [HttpPost, Route("GetDownloadEslipforView1")]
+        [HttpPost, Route("GetDownloadEslipforView")]
         //public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
-        public async Task<IActionResult> GetDownloadEslipforView1(EslipModel obj)
+        public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -5011,494 +5000,6 @@ namespace CBOModule.Areas.CBO.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
-        }
-        [HttpPost, Route("GetDownloadEslipforView")]
-        //public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
-        public IActionResult GetDownloadEslipforView(EslipModel obj)
-        {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var filenameurlforprint = "test15";
-            try
-            {
-                //var resultList = new Result<string>();
-                //resultList = await _ICBOAPIList.GetDownloadEslipforView(obj);
-                //if (resultList.IsSuccess && resultList.Data != null)
-                //{
-                //    return Ok(JsonConvert.SerializeObject(resultList));
-                //}
-                //return BadRequest(JsonConvert.SerializeObject(resultList));
-                //return Ok(JsonConvert.SerializeObject(resultList));
-
-                var jString = JsonConvert.SerializeObject(obj);
-                //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-                var resultList = new Result<string>();
-                var filenameurl = "";
-                
-                //string checkPath = "";
-                //checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
-                try
-                {
-                    filenameurlforprint = "testing15";
-                    var param = new List<NpgsqlParameter>();
-                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Bigint, ParameterDirection.Input, obj.id));
-                    param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-                    resultList = _resultListDI.SelectResult("cbo.fneslipmastercrud", param);
-                    if (!string.IsNullOrEmpty(resultList.Data))
-                    {
-                        filenameurlforprint = "testing16";
-                        var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
-                        var query = (from dr in data
-                                     select new
-                                     {
-                                         id = dr.id,
-                                         cbonumber = dr.cbonumber,
-                                         cbouserid = dr.cbouserid,
-                                         cboname = dr.cboname,
-                                         districtid = dr.districtid,
-                                         districtname = dr.districtname,
-                                         workstartdate = dr.workstartdate,
-                                         isloancase = dr.isloancase,
-                                         bankname = dr.bankname,
-                                         branchname = dr.branchname,
-                                         loanamount = dr.loanamount,
-                                         currentaccountnumber = dr.currentaccountnumber,
-                                         loanaccountnumber = dr.loanaccountnumber,
-                                         paymentforid = dr.paymentforid,
-                                         paymentforname = dr.paymentforname,
-                                         vendorname = dr.vendorname,
-                                         gstnumber = dr.gstnumber,
-                                         billno = dr.billno,
-                                         billdate = dr.billdate,
-                                         basic = dr.basic,
-                                         gst = dr.gst,
-                                         cgst = dr.cgst,
-                                         sgst = dr.sgst,
-                                         totalbillamount = dr.totalbillamount,
-                                         paymentnature = dr.paymentnature,
-                                         paymenttypename = dr.paymenttypename,
-                                         otherpaymentdescription = dr.otherpaymentdescription,
-                                         tenderid = dr.tenderid,
-                                         tendername = dr.tendername,
-                                         tendercost = dr.tendercost,
-                                         totalcost = dr.totalcost,
-                                         amountspent = dr.amountspent,
-                                         balanceamount = dr.balanceamount,
-                                         sec94j94c = dr.sec94j94c,
-                                         tdsamount = dr.tdsamount,
-                                         labourcess = dr.labourcess,
-                                         royalty = dr.royalty,
-                                         labourinsurance = dr.labourinsurance,
-                                         retentions = dr.retentions,
-                                         other = dr.other,
-                                         otheramount = dr.otheramount,
-                                         netamount = dr.netamount,
-                                         sharegrants = dr.sharegrants,
-                                         sharebcloan = dr.sharebcloan,
-                                         totalbreakupamount = dr.totalbreakupamount,
-                                         statusid = dr.statusid,
-                                         billdocattachment = dr.billdocattachment,
-                                         quatationsdocattachment = dr.quatationsdocattachment,
-                                         senctiongrantamount = dr.senctiongrantamount,
-                                         barcode = BarCodeGenerator(dr.cbonumber),
-                                         expensesdetails = dr.expensesdetails
-                                     }).ToList();
-                        var fd = JsonConvert.SerializeObject(query);
-                        resultList.Data = fd;
-
-                        // read parameters from the webpage
-                        //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
-                        //string baseUrl = "";
-                        filenameurlforprint = "test5";
-                        //filenameurlforprint = _hostingEnvironment.WebRootPath;
-                        //if (!Directory.Exists(checkPath))
-                        //{
-                        //    DirectoryInfo di = Directory.CreateDirectory(checkPath);
-                        //}
-                        filenameurlforprint = "test6";
-                        //string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
-                        StringBuilder htmlString = new StringBuilder();
-                        htmlString.Append("<html>");
-                        //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
-                        htmlString.Append("<head> <style> .col-auto{flex:0 0 auto;width:auto} .ms-auto{margin-left:auto!important} .me-auto{margin-right:auto!important} .mx-0{margin-right:0!important;margin-left:0!important} .mb-5{margin-bottom:3rem!important} .justify-content-between{justify-content:space-between!important} .table thead th{background: #056839;font-size: 13px;color: #FFF;font-weight: 500;} .table tbody th{background: #EEF1F2;font-weight: 500; &.title{color: #056839;background: #D4E5DC;}} </style>");
-                        //htmlString.Append("<style>");
-                        htmlString.Append("<link rel='stylesheet' type='text/css' media='all' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css'>");
-                        htmlString.Append("<link rel='stylesheet' type='text/css' media='all' href='https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css'>");
-                        //htmlString.Append("</style>");
-                        htmlString.Append("</head>");
-                        htmlString.Append("<body>");
-                        htmlString.Append("<table class='table table-responsive table-bordered' style='margin-bottom:14%;'> ");
-                        htmlString.Append("<thead>");
-                        htmlString.Append("<tr><th colspan='10' class='text-center'>Bank Payment Requisition Form</th></tr>");
-                        htmlString.Append("</thead>");
-                        htmlString.Append("<tbody>");
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Name of the CBO</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].cboname + "</td>");
-                        htmlString.Append("<th colspan='2'>District</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].districtname + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>E-slip Generation</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
-                        htmlString.Append("<th colspan='2'>Loan/ No Loan case</th>");
-                        var isloancase = query[0].isloancase == true ? "Yes" : "No";
-                        htmlString.Append("<td colspan='3'>" + isloancase + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='text-center title'>Loan taken from</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Name of the Bank</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].bankname + "</td>");
-                        htmlString.Append("<th colspan='2'>Name of the branch</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].branchname + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Amount of loan taken</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].loanamount + "</td>");
-                        htmlString.Append("<th colspan='2'>Current Account No.</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].currentaccountnumber + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Loan account No.</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].loanaccountnumber + "</td>");
-                        htmlString.Append("<th colspan='2'>Payment for</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].paymentforname + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='text-center title'>Payment details(Optional) / Bill Details(Multi selection)</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th rowspan='2'>Name of the vendor</th>");
-                        htmlString.Append("<th rowspan='2'>GST number (optional)</th>");
-                        htmlString.Append("<th rowspan='2'>Bill No.</th>");
-                        htmlString.Append("<th rowspan='2'>Bill Date</th>");
-                        htmlString.Append("<th colspan='5'>Bill Amount</th>");
-                        htmlString.Append("<th rowspan='2'>Nature of payment</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th>Basic</th>");
-                        htmlString.Append("<th>IGST</th>");
-                        htmlString.Append("<th>CGST</th>");
-                        htmlString.Append("<th>SGST</th>");
-                        htmlString.Append("<th>Total</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<td>" + query[0].vendorname + "</td>");
-                        htmlString.Append("<td>" + query[0].gstnumber + "</td>");
-                        htmlString.Append("<td>" + query[0].billno + "</td>");
-                        htmlString.Append("<td>" + query[0].billdate?.ToString("dd/MM/yyyy") + "</td>");
-                        htmlString.Append("<td>" + query[0].basic + "</td>");
-                        htmlString.Append("<td>" + query[0].gst + "</td>");
-                        htmlString.Append("<td>" + query[0].cgst + "</td>");
-                        htmlString.Append("<td>" + query[0].sgst + "</td>");
-                        htmlString.Append("<td>" + query[0].totalbillamount + "</td>");
-                        htmlString.Append("<td>" + query[0].paymenttypename + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='text-center title'>Relates to which component of sub-project proposal</th>");
-                        htmlString.Append("</tr>");
-
-                        if (query[0].paymentforid == 1)
-                        {
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<th colspan='5' rowspan='2'>Tender Name</th>");
-                            htmlString.Append("<th colspan='2' rowspan='2'>Tender Cost</th>");
-                            htmlString.Append("<th colspan='3' class='text-center'>Total Sub-Project Amount</th>");
-                            htmlString.Append("</tr>");
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<th>Total cost</th>");
-                            htmlString.Append("<th>Amount spent till date</th>");
-                            htmlString.Append("<th>Balance amount as per the component</th>");
-                            htmlString.Append("</tr>");
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<td colspan='5'>" + query[0].tendername + "</td>");
-                            htmlString.Append("<td colspan='2'>" + query[0].tendercost + "</td>");
-                            htmlString.Append("<td>" + query[0].totalcost + "</td>");
-                            htmlString.Append("<td>" + query[0].amountspent + "</td>");
-                            htmlString.Append("<td>" + query[0].balanceamount + "</td>");
-                            htmlString.Append("</tr>");
-                        }
-                        else
-                        {
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<th colspan='5' rowspan='2'>Expense Details</th>");
-                            htmlString.Append("<th colspan='2' rowspan='2'>Sention Grant Amount</th>");
-                            htmlString.Append("<th colspan='3' class='text-center'>Total Sub-Project Amount</th>");
-                            htmlString.Append("</tr>");
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<th>Total cost</th>");
-                            htmlString.Append("<th>Amount spent till date</th>");
-                            htmlString.Append("<th>Balance amount as per the component</th>");
-                            htmlString.Append("</tr>");
-                            htmlString.Append("<tr>");
-                            htmlString.Append("<td colspan='5'>" + query[0].expensesdetails + "</td>");
-                            htmlString.Append("<td colspan='2'>" + query[0].senctiongrantamount + "</td>");
-                            htmlString.Append("<td>" + query[0].totalcost + "</td>");
-                            htmlString.Append("<td>" + query[0].amountspent + "</td>");
-                            htmlString.Append("<td>" + query[0].balanceamount + "</td>");
-                            htmlString.Append("</tr>");
-                        }
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='text-center title'>Deductions</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='title bg-white'>Income Tax</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Sec 94J/94C</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].sec94j94c + "</td>");
-                        htmlString.Append("<th colspan='2'>TDS amount</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].tdsamount + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10' class='title bg-white'>(If Construction work)</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Labour cess</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].labourcess + "</td>");
-                        htmlString.Append("<th colspan='2'>Royalty (optional)</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].royalty + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Labour Insurance (optional)</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].labourinsurance + "</td>");
-                        htmlString.Append("<th colspan='2'>Retentions</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].retentions + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Other (Please specify)</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].other + "</td>");
-                        htmlString.Append("<th colspan='2'>Amount</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].otheramount + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1' class='title bg-white'>Net amount payable</th>");
-                        htmlString.Append("<td colspan='8' class='title bg-white'>" + query[0].netamount + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='10'>Breakup of payment</th>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Share from Grants</th>");
-                        htmlString.Append("<td colspan='4'>" + query[0].sharegrants + "</td>");
-                        htmlString.Append("<th colspan='2'>Share from BC/Loan</th>");
-                        htmlString.Append("<td colspan='3'>" + query[0].sharebcloan + "</td>");
-                        htmlString.Append("</tr>");
-
-                        htmlString.Append("<tr>");
-                        htmlString.Append("<th colspan='1'>Total</th>");
-                        htmlString.Append("<td colspan='8'>" + query[0].totalbreakupamount + "</td>");
-                        htmlString.Append("</tr>");
-
-                        //htmlString.Append("<tr>");
-                        //htmlString.Append("<th colspan='10' class='title bg-white'>Document to be Uploaded</th>");
-                        //htmlString.Append("</tr>");
-
-                        htmlString.Append("</tbody>");
-                        htmlString.Append("</table>");
-
-                        htmlString.Append("<span style='margin-top:10%;'><h5>Declaration</h5></span>");
-                        htmlString.Append("<p>We declare that above information given and documents uploaded are true and correct. If any discrepancy found then we are responsible to refund the amount claimed due to this incorrect information and documents provided.</p>");
-
-                        htmlString.Append("<div class='row justify-content-between mb-5 mx-0'>");
-                        htmlString.Append("<div class='col-auto me-auto'>");
-                        htmlString.Append("<h5>CBO Authorised Signatory 1</h5>");
-                        htmlString.Append("</div>");
-                        htmlString.Append("<div class='col-auto ms-auto'>");
-                        htmlString.Append("<h5>CBO Authorised Signatory 2</h5>");
-                        htmlString.Append("</div>");
-                        htmlString.Append("</div>");
-
-                        htmlString.Append("<div class='row justify-content-between mb-5 mx-0'>");
-                        htmlString.Append("<img style='height:30%; width: 30%;' src=" + query[0].barcode + "/>");
-                        htmlString.Append("</div>");
-                        htmlString.Append("</body>");
-                        htmlString.Append("</html>");
-
-                        string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                        filenameurl = query[0].cbonumber + "_" + fileName + "";
-                        filenameurlforprint = "test19";
-                        filenameurlforprint = SaveFileInFolderEslip(htmlString.ToString(), filenameurlforprint, filenameurl, _hostingEnvironment.WebRootPath);
-
-                        //string pdf_page_size = "1";
-                        //PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
-                        ////string pdf_orientation = DdlPageOrientation.SelectedValue;
-                        ////PdfPageOrientation pdfOrientation =
-                        ////    (PdfPageOrientation)Enum.Parse(typeof(PdfPageOrientation),
-                        ////    pdf_orientation, true);
-                        //int webPageWidth = 1024;
-                        //try
-                        //{
-                        //    webPageWidth = Convert.ToInt32(webPageWidth);
-                        //}
-                        //catch { }
-
-                        //int webPageHeight = 0;
-                        //try
-                        //{
-                        //    webPageHeight = Convert.ToInt32(webPageHeight);
-                        //}
-                        //catch { }
-
-                        //// instantiate a html to pdf converter object
-                        //HtmlToPdf converter = new HtmlToPdf();
-                        //// set converter options
-                        //converter.Options.PdfPageSize = pageSize;
-                        ////converter.Options.PdfPageOrientation = pdfOrientation;
-                        //converter.Options.WebPageWidth = webPageWidth;
-                        //converter.Options.WebPageHeight = webPageHeight;
-                        //// create a new pdf document converting an url
-                        ////PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
-                        //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
-                        //// save pdf document
-                        ////doc.Save(Response, false, "Sample.pdf");
-                        ////doc.Save("Sample.pdf");
-                        ////doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
-                        //string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                        //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
-                        ////filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
-                        //var destinationPath = Path.Combine(checkPath, filenameurlforprint);
-                        ////filePath = Path.Combine(destinationPath, fileName);
-                        ////doc.Save(filenameurl);
-                        //await Task.Run(() => doc.Save(filenameurlforprint));
-                        //// close pdf document
-                        ////doc.Close();
-                        //await Task.Run(() => doc.Close());
-                    }
-                }
-                catch (Exception ex)
-                {
-                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                    resultList.Message = ex.Message;
-                }
-
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
-                //return BadRequest(new { message = ex.Message, isException = true });
-            }
-            return Ok(JsonConvert.SerializeObject(filenameurlforprint));
-            //return filenameurlforprint;
-        }
-        public static string BarCodeGenerator(string barcode)
-        {
-            int height = 40;
-            int width = 80;
-            string result = string.Empty;
-            var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
-            {
-                Format = ZXing.BarcodeFormat.CODE_39,
-                Options = new QrCodeEncodingOptions
-                {
-                    Height = height,
-                    Width = width,
-                    Margin = 0
-                }
-            };
-            var pixelData = barcodeWriterPixelData.Write(barcode);
-            using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
-            {
-                using (var memoryStream = new MemoryStream())
-                {
-                    var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
-                    try
-                    {
-                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
-                    }
-                    finally
-                    {
-                        bitmap.UnlockBits(bitmapData);
-                    }
-                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
-
-                    result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
-                }
-                return result;
-            }
-        }
-        private string SaveFileInFolderEslip(string htmlString, string fileName,string Ofilename, string WebRootPath)
-        {
-            string filePath = "";
-            if (!string.IsNullOrEmpty(fileName))
-            {
-                string checkPath = "";
-                checkPath = Path.Combine(WebRootPath, "CBOAttachments");
-
-                // var checkPath = Path.Combine(contentRootPath, Constant.folderList.VehicleDocs);
-                if (!Directory.Exists(checkPath))
-                {
-                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
-                }
-
-                // var fileNameWithType = fileName.Split('.')[0] + '_' + DateTime.Now.Ticks.ToString() + '.' + fileName.Split('.')[1];
-
-                //var destinationPath = Path.Combine(checkPath, fileName);
-                //filePath = Path.Combine(checkPath, fileName);
-                //System.IO.File.WriteAllBytes(destinationPath, file);
-
-                string pdf_page_size = "1";
-                PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
-                int webPageWidth = 1024;
-                try
-                {
-                    webPageWidth = Convert.ToInt32(webPageWidth);
-                }
-                catch { }
-
-                int webPageHeight = 0;
-                try
-                {
-                    webPageHeight = Convert.ToInt32(webPageHeight);
-                }
-                catch { }
-
-                // instantiate a html to pdf converter object
-                HtmlToPdf converter = new HtmlToPdf();
-                // set converter options
-                converter.Options.PdfPageSize = pageSize;   
-                converter.Options.WebPageWidth = webPageWidth;
-                converter.Options.WebPageHeight = webPageHeight;
-                // create a new pdf document converting an url
-                PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
-                // save pdf document
-                //doc.Save(Response, false, "Sample.pdf");
-                //doc.Save("Sample.pdf");
-                //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
-                //string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
-                filePath = Ofilename;
-                //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
-                doc.Save(htmlString);
-                //await Task.Run(() => doc.Save(filenameurlforprint));
-                // close pdf document
-                doc.Close();
-                //await Task.Run(() => doc.Close());
-            }
-            return filePath;
         }
     }
 }
