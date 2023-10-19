@@ -5014,7 +5014,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
         [HttpPost, Route("GetDownloadEslipforView")]
         //public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
-        public async Task<IActionResult> GetDownloadEslipforView(EslipModel obj)
+        public IActionResult GetDownloadEslipforView(EslipModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var filenameurlforprint = "test15";
@@ -5034,8 +5034,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = new Result<string>();
                 var filenameurl = "";
                 
-                string checkPath = "";
-                checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                //string checkPath = "";
+                //checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                 try
                 {
                     var param = new List<NpgsqlParameter>();
@@ -5110,10 +5110,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         //string baseUrl = "";
                         filenameurlforprint = "test5";
                         //filenameurlforprint = _hostingEnvironment.WebRootPath;
-                        if (!Directory.Exists(checkPath))
-                        {
-                            DirectoryInfo di = Directory.CreateDirectory(checkPath);
-                        }
+                        //if (!Directory.Exists(checkPath))
+                        //{
+                        //    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                        //}
                         filenameurlforprint = "test6";
                         //string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                         StringBuilder htmlString = new StringBuilder();
@@ -5336,50 +5336,55 @@ namespace CBOModule.Areas.CBO.Controllers
                         htmlString.Append("</body>");
                         htmlString.Append("</html>");
 
-                        string pdf_page_size = "1";
-                        PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
-                        //string pdf_orientation = DdlPageOrientation.SelectedValue;
-                        //PdfPageOrientation pdfOrientation =
-                        //    (PdfPageOrientation)Enum.Parse(typeof(PdfPageOrientation),
-                        //    pdf_orientation, true);
-                        int webPageWidth = 1024;
-                        try
-                        {
-                            webPageWidth = Convert.ToInt32(webPageWidth);
-                        }
-                        catch { }
-
-                        int webPageHeight = 0;
-                        try
-                        {
-                            webPageHeight = Convert.ToInt32(webPageHeight);
-                        }
-                        catch { }
-
-                        // instantiate a html to pdf converter object
-                        HtmlToPdf converter = new HtmlToPdf();
-                        // set converter options
-                        converter.Options.PdfPageSize = pageSize;
-                        //converter.Options.PdfPageOrientation = pdfOrientation;
-                        converter.Options.WebPageWidth = webPageWidth;
-                        converter.Options.WebPageHeight = webPageHeight;
-                        // create a new pdf document converting an url
-                        //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
-                        PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
-                        // save pdf document
-                        //doc.Save(Response, false, "Sample.pdf");
-                        //doc.Save("Sample.pdf");
-                        //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
                         string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
-                        filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
-                        //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
-                        var destinationPath = Path.Combine(checkPath, filenameurlforprint);
-                        //filePath = Path.Combine(destinationPath, fileName);
-                        //doc.Save(filenameurl);
-                        await Task.Run(() => doc.Save(filenameurlforprint));
-                        // close pdf document
-                        //doc.Close();
-                        await Task.Run(() => doc.Close());
+                        filenameurl = query[0].cbonumber + "_" + fileName + "";
+                        filenameurlforprint = "test19";
+                        filenameurlforprint = SaveFileInFolderEslip(htmlString.ToString(), filenameurlforprint, filenameurl, _hostingEnvironment.WebRootPath);
+
+                        //string pdf_page_size = "1";
+                        //PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
+                        ////string pdf_orientation = DdlPageOrientation.SelectedValue;
+                        ////PdfPageOrientation pdfOrientation =
+                        ////    (PdfPageOrientation)Enum.Parse(typeof(PdfPageOrientation),
+                        ////    pdf_orientation, true);
+                        //int webPageWidth = 1024;
+                        //try
+                        //{
+                        //    webPageWidth = Convert.ToInt32(webPageWidth);
+                        //}
+                        //catch { }
+
+                        //int webPageHeight = 0;
+                        //try
+                        //{
+                        //    webPageHeight = Convert.ToInt32(webPageHeight);
+                        //}
+                        //catch { }
+
+                        //// instantiate a html to pdf converter object
+                        //HtmlToPdf converter = new HtmlToPdf();
+                        //// set converter options
+                        //converter.Options.PdfPageSize = pageSize;
+                        ////converter.Options.PdfPageOrientation = pdfOrientation;
+                        //converter.Options.WebPageWidth = webPageWidth;
+                        //converter.Options.WebPageHeight = webPageHeight;
+                        //// create a new pdf document converting an url
+                        ////PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                        //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
+                        //// save pdf document
+                        ////doc.Save(Response, false, "Sample.pdf");
+                        ////doc.Save("Sample.pdf");
+                        ////doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
+                        //string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
+                        //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
+                        ////filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
+                        //var destinationPath = Path.Combine(checkPath, filenameurlforprint);
+                        ////filePath = Path.Combine(destinationPath, fileName);
+                        ////doc.Save(filenameurl);
+                        //await Task.Run(() => doc.Save(filenameurlforprint));
+                        //// close pdf document
+                        ////doc.Close();
+                        //await Task.Run(() => doc.Close());
                     }
                 }
                 catch (Exception ex)
@@ -5392,9 +5397,10 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
-                return BadRequest(new { message = ex.Message, isException = true });
+                //return BadRequest(new { message = ex.Message, isException = true });
             }
             return Ok(JsonConvert.SerializeObject(filenameurlforprint));
+            //return filenameurlforprint;
         }
         public static string BarCodeGenerator(string barcode)
         {
@@ -5431,6 +5437,66 @@ namespace CBOModule.Areas.CBO.Controllers
                 }
                 return result;
             }
+        }
+        private string SaveFileInFolderEslip(string htmlString, string fileName,string Ofilename, string WebRootPath)
+        {
+            string filePath = "";
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                string checkPath = "";
+                checkPath = Path.Combine(WebRootPath, "CBOAttachments");
+
+                // var checkPath = Path.Combine(contentRootPath, Constant.folderList.VehicleDocs);
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+
+                // var fileNameWithType = fileName.Split('.')[0] + '_' + DateTime.Now.Ticks.ToString() + '.' + fileName.Split('.')[1];
+
+                //var destinationPath = Path.Combine(checkPath, fileName);
+                //filePath = Path.Combine(checkPath, fileName);
+                //System.IO.File.WriteAllBytes(destinationPath, file);
+
+                string pdf_page_size = "1";
+                PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
+                int webPageWidth = 1024;
+                try
+                {
+                    webPageWidth = Convert.ToInt32(webPageWidth);
+                }
+                catch { }
+
+                int webPageHeight = 0;
+                try
+                {
+                    webPageHeight = Convert.ToInt32(webPageHeight);
+                }
+                catch { }
+
+                // instantiate a html to pdf converter object
+                HtmlToPdf converter = new HtmlToPdf();
+                // set converter options
+                converter.Options.PdfPageSize = pageSize;   
+                converter.Options.WebPageWidth = webPageWidth;
+                converter.Options.WebPageHeight = webPageHeight;
+                // create a new pdf document converting an url
+                PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
+                // save pdf document
+                //doc.Save(Response, false, "Sample.pdf");
+                //doc.Save("Sample.pdf");
+                //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
+                //string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
+                //filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
+                filePath = Ofilename;
+                //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
+                doc.Save(htmlString);
+                //await Task.Run(() => doc.Save(filenameurlforprint));
+                // close pdf document
+                doc.Close();
+                //await Task.Run(() => doc.Close());
+            }
+            return filePath;
         }
     }
 }
