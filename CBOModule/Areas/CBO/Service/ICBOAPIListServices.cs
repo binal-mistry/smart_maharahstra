@@ -5987,9 +5987,7 @@ namespace CBOModule.Areas.CBO.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
             var filenameurl = "";
-            var filenameurlforprint = "test15";
-            string checkPath = "";
-            checkPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+            var filenameurlforprint = "";
             try
             {
                 var param = new List<NpgsqlParameter>();
@@ -6063,14 +6061,7 @@ namespace CBOModule.Areas.CBO.Service
                     // read parameters from the webpage
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
-                    filenameurlforprint = "test5";
-                    //filenameurlforprint = _hostingEnvironment.WebRootPath;
-                    if (!Directory.Exists(checkPath))
-                    {
-                        DirectoryInfo di = Directory.CreateDirectory(checkPath);
-                    }
-                    filenameurlforprint = "test6";
-                    //string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                    string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
                     StringBuilder htmlString = new StringBuilder();
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
@@ -6319,17 +6310,14 @@ namespace CBOModule.Areas.CBO.Service
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
                     // create a new pdf document converting an url
-                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), checkPath);
+                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
-                    //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
-                    var destinationPath = Path.Combine(checkPath, filenameurlforprint);
-                    //filePath = Path.Combine(destinationPath, fileName);
+                    filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurlforprint));
                     // close pdf document
