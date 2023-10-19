@@ -185,4 +185,10 @@ namespace TrainingModule.Models
 
         public bool isreplace { get; set; }
     }
+    public class ReportModel
+    {
+        public int chk { get; set; }
+        public string financialyear { get; set; }
+        public string userid { get; set; }
+    }
 }

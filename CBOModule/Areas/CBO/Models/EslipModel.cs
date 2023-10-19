@@ -14,7 +14,7 @@ namespace CBOModule.Areas.CBO.Models
         public int districtid { get; set; }
         public string districtname { get; set; }
         public DateTime? workstartdate { get; set; }
-        public bool? isloancase { get; set; }
+        public bool isloancase { get; set; } = false;
         public string bankname { get; set; }
         public string branchname { get; set; }
         public decimal? loanamount { get; set; }

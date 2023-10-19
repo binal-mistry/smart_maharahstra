@@ -182,6 +182,12 @@ namespace FinanceModule.Models
         public string groupname { get; set; }
         public string companycode { get; set; }
     }
+
+    public class TallyResponse
+    {
+        public List<TallyErrorModel> Success { get;set; }
+        public List<TallyErrorModel> Error { get;set; }
+    }
     public class TallyErrorModel
     {
         public string groupcode { get; set; }
@@ -206,6 +212,14 @@ namespace FinanceModule.Models
         public string userid { get; set; }
         public string rolename { get; set; }
         public int? loginuseraccountcenterid { get; set; }
+    }
+    public class ViewPFAchievementModelTally
+    {
+        public int Check { get; set; }
+        public string UserId { get; set; }
+        public DateTime fromdate { get; set; }
+        public DateTime todate { get; set; }
+        public int? accountcenterid { get; set; }
     }
     #endregion
 }

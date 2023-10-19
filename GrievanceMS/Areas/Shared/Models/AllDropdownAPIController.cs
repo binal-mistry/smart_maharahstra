@@ -89,7 +89,7 @@ namespace GrievanceMS.Areas.Shared
 
                 param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                if(!string.IsNullOrEmpty(obj.userid))
+                if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(baseRepository.PrepareCommand("@p_stateid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.stateid));
 
@@ -118,7 +118,7 @@ namespace GrievanceMS.Areas.Shared
 
                 param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                if(!string.IsNullOrEmpty(obj.userid))
+                if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
 
@@ -205,11 +205,11 @@ namespace GrievanceMS.Areas.Shared
                 param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.userid)));
-                
-                if(!string.IsNullOrEmpty(obj.mobileno))
+
+                if (!string.IsNullOrEmpty(obj.mobileno))
                     param.Add(baseRepository.PrepareCommand("@p_mobileno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.mobileno));
-                
-                if(!string.IsNullOrEmpty(obj.emailid))
+
+                if (!string.IsNullOrEmpty(obj.emailid))
                     param.Add(baseRepository.PrepareCommand("@p_emailid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.emailid));
 
                 param.Add(baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.otpcode));
@@ -217,7 +217,7 @@ namespace GrievanceMS.Areas.Shared
                 var resultList = ResultList.InsertUpdateResult("Grievance.FnGetVerifyOTP", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    if(obj.check == 1)
+                    if (obj.check == 1)
                     {
                         //string strMessage = resultList.Data.Rows[0]["mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
                         string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_otpcode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
@@ -286,7 +286,7 @@ namespace GrievanceMS.Areas.Shared
                             v_AssignUsers = string.Join(",", properties);
                             //v_AssignUsersName = string.Join(",", properties, Names);
 
-                            if(menus.Count > 0)
+                            if (menus.Count > 0)
                             {
                                 var finalresult = (from m in menus
                                                        //from rp in ResultData.Where(rp => m.id == rp.expertid).DefaultIfEmpty()
@@ -300,7 +300,7 @@ namespace GrievanceMS.Areas.Shared
 
                                 return Ok(JsonConvert.SerializeObject(resultList));
                             }
-                            
+
 
                             //if (!string.IsNullOrEmpty(v_AssignUsers))
                             //{
@@ -574,7 +574,7 @@ namespace GrievanceMS.Areas.Shared
 
             var ToEmailIds = Data.Rows[0]["p_emailid"].ToString();
 
-            var EmailSubject = "Smart Maharashtra :: OTP Verification" ;
+            var EmailSubject = "Smart Maharashtra :: OTP Verification";
 
             var EmailContent = "";
             EmailContent = "<HTML><BODY>Dear <b>" + Name + ",</b>";
@@ -841,7 +841,9 @@ namespace GrievanceMS.Areas.Shared
                 param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                
+                if (obj.loginuser != null)
+                    param.Add(baseRepository.PrepareCommand("@p_username", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.loginuser));
+
                 var resultList = ResultList.SelectResult("masterms.fngetalldropdownlist", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -855,7 +857,33 @@ namespace GrievanceMS.Areas.Shared
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+            
+        [HttpPost, Route("GetTalukaListByDistrictName")]
+        public IActionResult GetTalukaListByDistrictName(DropdownModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var param = new List<NpgsqlParameter>();
 
+                param.Add(baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 18));
+                param.Add(baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+
+                var resultList = ResultList.SelectResult("CBO.FnGetAllDropdownList", param);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         //[HttpGet, Route("GetCodefromAuditCenter")]
         //public IActionResult GetCodefromAuditCenter(int auditcenterid)
         //{
