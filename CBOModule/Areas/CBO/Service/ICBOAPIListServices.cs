@@ -6061,7 +6061,9 @@ namespace CBOModule.Areas.CBO.Service
                     // read parameters from the webpage
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
+                    filenameurlforprint = "test31";
                     string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                    filenameurlforprint = "test32";
                     StringBuilder htmlString = new StringBuilder();
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
@@ -6333,7 +6335,8 @@ namespace CBOModule.Areas.CBO.Service
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
             Thread.Sleep(3000);
-            return filenameurlforprint;
+            //return filenameurlforprint;
+            return await Task.Run(() => filenameurlforprint);
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
