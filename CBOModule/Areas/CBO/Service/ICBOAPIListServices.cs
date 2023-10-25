@@ -6327,8 +6327,8 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(filenameurl);
                     await Task.Run(() => doc.Save(filenameurlforprint));
                     // close pdf document
-                    doc.Close();
-                    //await Task.Run(() => doc.Close());
+                    //doc.Close();
+                    await Task.Run(() => doc.Close());
                 }
             }
             catch (Exception ex)
@@ -6339,9 +6339,9 @@ namespace CBOModule.Areas.CBO.Service
             }
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
-            Thread.Sleep(3000);
-            return filenameurlforprint;
-            //return await Task.Run(() => filenameurlforprint);
+            //Thread.Sleep(3000);
+            //return filenameurlforprint;
+            return await Task.Run(() => filenameurlforprint);
             //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
