@@ -6287,7 +6287,7 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</div>");
                     htmlString.Append("</body>");
                     htmlString.Append("</html>");
-
+                    filenameurlforprint = "test33";
                     string pdf_page_size = "1";
                     PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize),pdf_page_size, true);
                     //string pdf_orientation = DdlPageOrientation.SelectedValue;
@@ -6307,7 +6307,7 @@ namespace CBOModule.Areas.CBO.Service
                         webPageHeight = Convert.ToInt32(webPageHeight);
                     }
                     catch { }
-
+                    filenameurlforprint = "test34";
                     // instantiate a html to pdf converter object
                     HtmlToPdf converter = new HtmlToPdf();
                     // set converter options
@@ -6321,6 +6321,7 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
+                    filenameurlforprint = "test35";
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
