@@ -5987,18 +5987,20 @@ namespace CBOModule.Areas.CBO.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
             var filenameurl = "";
-            var filenameurlforprint = "";
+            var filenameurlforprint = "test";
             try
             {
+                filenameurlforprint = "test1";
                 var param = new List<NpgsqlParameter>();
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Bigint, ParameterDirection.Input, obj.id));
                 param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
                 resultList = _resultListDI.SelectResult("cbo.fneslipmastercrud", param);
-
+                filenameurlforprint = "test2";
                 if (!string.IsNullOrEmpty(resultList.Data))
                 {
+                    filenameurlforprint = "test3";
                     var data = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data);
                     var query = (from dr in data
                                  select new
@@ -6061,7 +6063,9 @@ namespace CBOModule.Areas.CBO.Service
                     // read parameters from the webpage
                     //string htmlString = "<html><head><style> .textcolor{color:yellow;}</style></head><body><p class='textcolor'>Hello World from selectpdf.com.</p></body></html>";
                     //string baseUrl = "";
+                    filenameurlforprint = "test31";
                     string baseUrl = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments");
+                    filenameurlforprint = "test32";
                     StringBuilder htmlString = new StringBuilder();
                     htmlString.Append("<html>");
                     //htmlString.Append("<head> <style> .table { font-size: 13px; thead { th { background: #056839;font-size: 15px;color: #FFF;font-weight: 500;}} tbody{ th{ background: #EEF1F2; font-weight: 500; &.title{ color: #056839; background: #D4E5DC;}}}}   </style>");
@@ -6326,14 +6330,17 @@ namespace CBOModule.Areas.CBO.Service
                 }
             }
             catch (Exception ex)
-            {
+            {                
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
+                //throw ex;
             }
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
             Thread.Sleep(3000);
-            return filenameurlforprint;
+            //return filenameurlforprint;
+            //return await Task.Run(() => filenameurlforprint);
+            return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {

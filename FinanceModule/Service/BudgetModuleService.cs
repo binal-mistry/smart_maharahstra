@@ -1097,5 +1097,51 @@ namespace FinanceModule.Service
             }
             return resultList;
         }
+
+        public Result<string> GetUnitWiseYearlyBudgetReportData(BudgetReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearstart", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearStart));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearend", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearEnd));
+
+                resultList = _resultListDI.SelectResult("MasterMs.fngetyearlyunitwisebudgetreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetObjectWiseYearlyBudgetReportData(BudgetReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearstart", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearStart));
+                param.Add(_baseRepository.PrepareCommand("@p_financialyearend", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FinancialYearEnd));
+
+                resultList = _resultListDI.SelectResult("MasterMs.fngetyearlyobjectwisebudgetreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
