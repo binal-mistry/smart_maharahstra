@@ -18,7 +18,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
+//using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -5929,7 +5929,8 @@ namespace CBOModule.Areas.CBO.Service
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = BarCodeGenerator(dr.cbonumber),
+                                     barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
@@ -5943,42 +5944,42 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public static string BarCodeGenerator(string barcode)
-        {
-            int height = 40;
-            int width = 80;
-            string result = string.Empty;
-            var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
-            {
-                Format = ZXing.BarcodeFormat.CODE_39,
-                Options = new QrCodeEncodingOptions
-                {
-                    Height = height,
-                    Width = width,
-                    Margin = 0
-                }
-            };
-            var pixelData = barcodeWriterPixelData.Write(barcode);
-            using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
-            {
-                using (var memoryStream = new MemoryStream())
-                {
-                    var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
-                    try
-                    {
-                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
-                    }
-                    finally
-                    {
-                        bitmap.UnlockBits(bitmapData);
-                    }
-                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
+        //public static string BarCodeGenerator(string barcode)
+        //{
+        //    int height = 40;
+        //    int width = 80;
+        //    string result = string.Empty;
+        //    var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
+        //    {
+        //        Format = ZXing.BarcodeFormat.CODE_39,
+        //        Options = new QrCodeEncodingOptions
+        //        {
+        //            Height = height,
+        //            Width = width,
+        //            Margin = 0
+        //        }
+        //    };
+        //    var pixelData = barcodeWriterPixelData.Write(barcode);
+        //    using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+        //    {
+        //        using (var memoryStream = new MemoryStream())
+        //        {
+        //            var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+        //            try
+        //            {
+        //                System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+        //            }
+        //            finally
+        //            {
+        //                bitmap.UnlockBits(bitmapData);
+        //            }
+        //            bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
 
-                    result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
-                }
-                return result;
-            }
-        }
+        //            result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
+        //        }
+        //        return result;
+        //    }
+        //}
 
         //public async Task<Result<string>> GetDownloadEslipforView(EslipModel obj)
         public async Task<string> GetDownloadEslipforView(EslipModel obj)
@@ -6054,7 +6055,8 @@ namespace CBOModule.Areas.CBO.Service
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = BarCodeGenerator(dr.cbonumber),
+                                     barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
@@ -6285,7 +6287,7 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</div>");
                     htmlString.Append("</body>");
                     htmlString.Append("</html>");
-
+                    filenameurlforprint = "test33";
                     string pdf_page_size = "1";
                     PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize),pdf_page_size, true);
                     //string pdf_orientation = DdlPageOrientation.SelectedValue;
@@ -6305,7 +6307,7 @@ namespace CBOModule.Areas.CBO.Service
                         webPageHeight = Convert.ToInt32(webPageHeight);
                     }
                     catch { }
-
+                    filenameurlforprint = "test34";
                     // instantiate a html to pdf converter object
                     HtmlToPdf converter = new HtmlToPdf();
                     // set converter options
@@ -6319,6 +6321,7 @@ namespace CBOModule.Areas.CBO.Service
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
                     //doc.Save(baseUrl + "/"+ query[0].cbonumber + "_" + DateTime.Now +".pdf");
+                    filenameurlforprint = "test35";
                     string fileName = new Random().Next(100000, 1000000).ToString() + ".Pdf";
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
@@ -6337,7 +6340,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
-            Thread.Sleep(3000);
+            //Thread.Sleep(3000);
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
             return resultList.Message;
