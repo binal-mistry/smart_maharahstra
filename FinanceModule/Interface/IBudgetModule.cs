@@ -26,6 +26,7 @@ namespace FinanceModule.Interface
         Result<string> GetFourMonthlyBudgetReportData(BudgetReportModel obj);
         Result<string> GetUnitWiseYearlyBudgetReportData(BudgetReportModel obj);
         Result<string> GetObjectWiseYearlyBudgetReportData(BudgetReportModel obj);
+        Result<string> GetActivityWiseYearlyBudgetReportData(BudgetReportModel obj);
 
     }
 }
