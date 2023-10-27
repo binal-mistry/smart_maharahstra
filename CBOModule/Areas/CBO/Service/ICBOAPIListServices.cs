@@ -6342,8 +6342,8 @@ namespace CBOModule.Areas.CBO.Service
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
             //return filenameurlforprint;
-            //return await Task.Run(() => filenameurlforprint);
-            return resultList.Message;
+            return await Task.Run(() => filenameurlforprint);
+            //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
