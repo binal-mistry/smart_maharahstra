@@ -105,12 +105,18 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_externaltechagnhired", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnHired));
                 param.Add(_baseRepository.PrepareCommand("@p_externaltechagnname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnName));
                 param.Add(_baseRepository.PrepareCommand("@p_capaasdoaprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoAPrepared));
-                param.Add(_baseRepository.PrepareCommand("@p_inplanningefftrackingsys", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InPlanningEffTrackingSys));
-                param.Add(_baseRepository.PrepareCommand("@p_strengthcapfunctionalareas", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StrengthCapFunctionalAreas));
-                param.Add(_baseRepository.PrepareCommand("@p_staffcapacityenhancementplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StaffCapacityEnhancementPlan));
-                param.Add(_baseRepository.PrepareCommand("@p_adminaspectsdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdminAspectsDoA));
-                param.Add(_baseRepository.PrepareCommand("@p_rptcapaassessmentshareddoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RptCapaAssessmentSharedDoA));
-                param.Add(_baseRepository.PrepareCommand("@p_datesubmissionofdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DateSubmissionOfDoA));
+                if (!string.IsNullOrEmpty(obj.InPlanningEffTrackingSys))
+                    param.Add(_baseRepository.PrepareCommand("@p_inplanningefftrackingsys", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InPlanningEffTrackingSys));
+                if (!string.IsNullOrEmpty(obj.StrengthCapFunctionalAreas))
+                    param.Add(_baseRepository.PrepareCommand("@p_strengthcapfunctionalareas", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StrengthCapFunctionalAreas));
+                if (!string.IsNullOrEmpty(obj.StaffCapacityEnhancementPlan))
+                    param.Add(_baseRepository.PrepareCommand("@p_staffcapacityenhancementplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StaffCapacityEnhancementPlan));
+                if (!string.IsNullOrEmpty(obj.AdminAspectsDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_adminaspectsdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdminAspectsDoA));
+                if (!string.IsNullOrEmpty(obj.RptCapaAssessmentSharedDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_rptcapaassessmentshareddoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RptCapaAssessmentSharedDoA));
+                if (!string.IsNullOrEmpty(obj.DateSubmissionOfDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_datesubmissionofdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DateSubmissionOfDoA));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -195,12 +201,18 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_externaltechagnhired", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnHired));
                 param.Add(_baseRepository.PrepareCommand("@p_externaltechagnname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnName));
                 param.Add(_baseRepository.PrepareCommand("@p_capaasdoaprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoAPrepared));
-                param.Add(_baseRepository.PrepareCommand("@p_inplanningefftrackingsys", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InPlanningEffTrackingSys));
-                param.Add(_baseRepository.PrepareCommand("@p_strengthcapfunctionalareas", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StrengthCapFunctionalAreas));
-                param.Add(_baseRepository.PrepareCommand("@p_staffcapacityenhancementplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StaffCapacityEnhancementPlan));
-                param.Add(_baseRepository.PrepareCommand("@p_adminaspectsdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdminAspectsDoA));
-                param.Add(_baseRepository.PrepareCommand("@p_rptcapaassessmentshareddoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RptCapaAssessmentSharedDoA));
-                param.Add(_baseRepository.PrepareCommand("@p_datesubmissionofdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DateSubmissionOfDoA));
+                if (!string.IsNullOrEmpty(obj.InPlanningEffTrackingSys))
+                    param.Add(_baseRepository.PrepareCommand("@p_inplanningefftrackingsys", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.InPlanningEffTrackingSys));
+                if (!string.IsNullOrEmpty(obj.StrengthCapFunctionalAreas))
+                    param.Add(_baseRepository.PrepareCommand("@p_strengthcapfunctionalareas", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StrengthCapFunctionalAreas));
+                if (!string.IsNullOrEmpty(obj.StaffCapacityEnhancementPlan))
+                    param.Add(_baseRepository.PrepareCommand("@p_staffcapacityenhancementplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StaffCapacityEnhancementPlan));
+                if (!string.IsNullOrEmpty(obj.AdminAspectsDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_adminaspectsdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdminAspectsDoA));
+                if (!string.IsNullOrEmpty(obj.RptCapaAssessmentSharedDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_rptcapaassessmentshareddoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RptCapaAssessmentSharedDoA));
+                if (!string.IsNullOrEmpty(obj.DateSubmissionOfDoA))
+                    param.Add(_baseRepository.PrepareCommand("@p_datesubmissionofdoa", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DateSubmissionOfDoA));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -624,10 +636,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_conductedtheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ConductedTheme));
                 param.Add(_baseRepository.PrepareCommand("@p_conducteddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ConductedDate));
                 param.Add(_baseRepository.PrepareCommand("@p_reportprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportPrepared));
-                param.Add(_baseRepository.PrepareCommand("@p_reportshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportShared));
-                param.Add(_baseRepository.PrepareCommand("@p_sharingreportdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharingReportDate));
-                param.Add(_baseRepository.PrepareCommand("@p_advisoryprogov", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdvisoryProGov));
-                param.Add(_baseRepository.PrepareCommand("@p_sharingadvisorydate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharingAdvisoryDate));
+                if (!string.IsNullOrEmpty(obj.ReportShared))
+                    param.Add(_baseRepository.PrepareCommand("@p_reportshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportShared));
+                if (!string.IsNullOrEmpty(obj.SharingReportDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_sharingreportdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharingReportDate));
+                if (!string.IsNullOrEmpty(obj.AdvisoryProGov))
+                    param.Add(_baseRepository.PrepareCommand("@p_advisoryprogov", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdvisoryProGov));
+                if (!string.IsNullOrEmpty(obj.SharingAdvisoryDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_sharingadvisorydate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharingAdvisoryDate));
                 param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
@@ -714,8 +730,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_conductedstudytheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ConductedStudyTheme));
                 param.Add(_baseRepository.PrepareCommand("@p_conductedstudydate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ConductedStudyDate));
                 param.Add(_baseRepository.PrepareCommand("@p_reportprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportPrepared));
-                param.Add(_baseRepository.PrepareCommand("@p_reportshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportShared));
-                param.Add(_baseRepository.PrepareCommand("@p_reportsharingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportSharingDate));
+                if (!string.IsNullOrEmpty(obj.ReportShared))
+                    param.Add(_baseRepository.PrepareCommand("@p_reportshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportShared));
+                if (!string.IsNullOrEmpty(obj.ReportSharingDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_reportsharingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportSharingDate));
                 param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
@@ -798,9 +816,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_halfyearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.HalfYearly));
                 param.Add(_baseRepository.PrepareCommand("@p_externaltechagnhired", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnHired));
-                param.Add(_baseRepository.PrepareCommand("@p_externaltechagnname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnName));
-                param.Add(_baseRepository.PrepareCommand("@p_capaasdomprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoMPrepared));
-                param.Add(_baseRepository.PrepareCommand("@p_capaasdomshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoMShared));
+                if (!string.IsNullOrEmpty(obj.ExternalTechAgnName))
+                    param.Add(_baseRepository.PrepareCommand("@p_externaltechagnname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ExternalTechAgnName));
+                if (!string.IsNullOrEmpty(obj.CapaAsDoMPrepared))
+                    param.Add(_baseRepository.PrepareCommand("@p_capaasdomprepared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoMPrepared));
+                if (!string.IsNullOrEmpty(obj.CapaAsDoMShared))
+                    param.Add(_baseRepository.PrepareCommand("@p_capaasdomshared", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CapaAsDoMShared));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -1392,7 +1413,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_halfyearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.HalfYearly));
                 param.Add(_baseRepository.PrepareCommand("@p_livestockmasterplan", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevlopmentLivestockMasterplan));
-                param.Add(_baseRepository.PrepareCommand("@p_effectivestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EffectiveStartDateofImplementation));
+                if (!string.IsNullOrEmpty(obj.EffectiveStartDateofImplementation))
+                    param.Add(_baseRepository.PrepareCommand("@p_effectivestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EffectiveStartDateofImplementation));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -1668,10 +1690,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quateryearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.quateryearly));
                 param.Add(_baseRepository.PrepareCommand("@p_isengagementagencyundertakestudy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isengagementagencyundertakestudy));
-                param.Add(_baseRepository.PrepareCommand("@p_studystartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.studystartdate));
-                param.Add(_baseRepository.PrepareCommand("@p_studyenddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.studyenddate));
-                param.Add(_baseRepository.PrepareCommand("@p_completionstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.completionstatus));
-                param.Add(_baseRepository.PrepareCommand("@p_isreportsubmitted", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isreportsubmitted));
+                if (!string.IsNullOrEmpty(obj.studystartdate))
+                    param.Add(_baseRepository.PrepareCommand("@p_studystartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.studystartdate));
+                if (!string.IsNullOrEmpty(obj.studyenddate))
+                    param.Add(_baseRepository.PrepareCommand("@p_studyenddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.studyenddate));
+                if (!string.IsNullOrEmpty(obj.completionstatus))
+                    param.Add(_baseRepository.PrepareCommand("@p_completionstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.completionstatus));
+                if (!string.IsNullOrEmpty(obj.isreportsubmitted))
+                    param.Add(_baseRepository.PrepareCommand("@p_isreportsubmitted", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.isreportsubmitted));
                 if (!string.IsNullOrEmpty(obj.remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
 
@@ -1752,10 +1778,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_halfyearly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.HalfYearly));
                 param.Add(_baseRepository.PrepareCommand("@p_engagementknowledgepartner", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EngagementKnowledgePartner));
-                param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportStartDate));
-                param.Add(_baseRepository.PrepareCommand("@p_enddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportEndDate));
-                param.Add(_baseRepository.PrepareCommand("@p_reportstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportStatus));
-                param.Add(_baseRepository.PrepareCommand("@p_submissionto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SubmissionTo));
+                if (!string.IsNullOrEmpty(obj.ReportStartDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportStartDate));
+                if (!string.IsNullOrEmpty(obj.ReportEndDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_enddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportEndDate));
+                if (!string.IsNullOrEmpty(obj.ReportStatus))
+                    param.Add(_baseRepository.PrepareCommand("@p_reportstatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportStatus));
+                if (!string.IsNullOrEmpty(obj.SubmissionTo))
+                    param.Add(_baseRepository.PrepareCommand("@p_submissionto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SubmissionTo));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -2282,8 +2312,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_reportsuggestionhr", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportSuggestiontoHR));
-                param.Add(_baseRepository.PrepareCommand("@p_nameofhr", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.NameofHR));
-                param.Add(_baseRepository.PrepareCommand("@p_statusofadoption", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StatusofAdoption));
+                if (!string.IsNullOrEmpty(obj.NameofHR))
+                    param.Add(_baseRepository.PrepareCommand("@p_nameofhr", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.NameofHR));
+                if (!string.IsNullOrEmpty(obj.StatusofAdoption))
+                    param.Add(_baseRepository.PrepareCommand("@p_statusofadoption", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StatusofAdoption));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -2366,9 +2398,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_plandeveloped", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlanDeveloped));
-                param.Add(_baseRepository.PrepareCommand("@p_developmentprocessappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentProcessAppraisal));
-                param.Add(_baseRepository.PrepareCommand("@p_developmentsystemtracking", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentSystemTracking));
-                param.Add(_baseRepository.PrepareCommand("@p_plansharedworldbank", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlanSharedWorldBank));
+                if (!string.IsNullOrEmpty(obj.DevelopmentProcessAppraisal))
+                    param.Add(_baseRepository.PrepareCommand("@p_developmentprocessappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentProcessAppraisal));
+                if (!string.IsNullOrEmpty(obj.DevelopmentSystemTracking))
+                    param.Add(_baseRepository.PrepareCommand("@p_developmentsystemtracking", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentSystemTracking));
+                if (!string.IsNullOrEmpty(obj.PlanSharedWorldBank))
+                    param.Add(_baseRepository.PrepareCommand("@p_plansharedworldbank", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlanSharedWorldBank));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -2538,8 +2573,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_outgoals", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OutcomeGoals));
                 param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Status));
-                param.Add(_baseRepository.PrepareCommand("@p_worldbankreported", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.WorldBankReported));
-                param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportingDate));
+                if (!string.IsNullOrEmpty(obj.WorldBankReported))
+                    param.Add(_baseRepository.PrepareCommand("@p_worldbankreported", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.WorldBankReported));
+                if (!string.IsNullOrEmpty(obj.ReportingDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_reportingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ReportingDate));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
@@ -2620,8 +2657,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_infrastructureestablish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ITInfrastructureEstablish));
-                param.Add(_baseRepository.PrepareCommand("@p_statewarehouse", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StateWarehousingGrid));
-                param.Add(_baseRepository.PrepareCommand("@p_integrationdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IntegrationDate));
+                if (!string.IsNullOrEmpty(obj.StateWarehousingGrid))
+                    param.Add(_baseRepository.PrepareCommand("@p_statewarehouse", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StateWarehousingGrid));
+                if (!string.IsNullOrEmpty(obj.IntegrationDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_integrationdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IntegrationDate));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
@@ -2787,9 +2826,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_markethealthindicator", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MarketHealthIndicator));
                 param.Add(_baseRepository.PrepareCommand("@p_disseminationannualrankings", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisseminationAnnualRankings));
-                param.Add(_baseRepository.PrepareCommand("@p_frommonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FromMonth));
-                param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ToMonth));
-                param.Add(_baseRepository.PrepareCommand("@p_annualrankingsofmarketpublished", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MarketPublishedAnnualRankings));
+                if (!string.IsNullOrEmpty(obj.FromMonth))
+                    param.Add(_baseRepository.PrepareCommand("@p_frommonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FromMonth));
+                if (!string.IsNullOrEmpty(obj.ToMonth))
+                    param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ToMonth));
+                if (!string.IsNullOrEmpty(obj.MarketPublishedAnnualRankings))
+                    param.Add(_baseRepository.PrepareCommand("@p_annualrankingsofmarketpublished", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MarketPublishedAnnualRankings));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -2872,8 +2914,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_staffmanagementplandeveloped", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StaffManagementPlanDeveloped));
-                param.Add(_baseRepository.PrepareCommand("@p_performancemanagementsystem", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PerformanceManagementSystem));
-                param.Add(_baseRepository.PrepareCommand("@p_sharedwithworldbank", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharedWithWorldBank));
+                if (!string.IsNullOrEmpty(obj.PerformanceManagementSystem))
+                    param.Add(_baseRepository.PrepareCommand("@p_performancemanagementsystem", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PerformanceManagementSystem));
+                if (!string.IsNullOrEmpty(obj.SharedWithWorldBank))
+                    param.Add(_baseRepository.PrepareCommand("@p_sharedwithworldbank", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharedWithWorldBank));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -2957,8 +3001,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_trackingoutcomegoal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TrackingOutcomeGoal));
                 param.Add(_baseRepository.PrepareCommand("@p_issystemimplemented", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IsSystemImplmented));
-                param.Add(_baseRepository.PrepareCommand("@p_issystemfunctional", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IsSystemFunctional));
-                param.Add(_baseRepository.PrepareCommand("@p_monthlyreviewreportbymis", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MonthlyReviewReportByMIS));
+                if (!string.IsNullOrEmpty(obj.IsSystemFunctional))
+                    param.Add(_baseRepository.PrepareCommand("@p_issystemfunctional", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IsSystemFunctional));
+                if (!string.IsNullOrEmpty(obj.MonthlyReviewReportByMIS))
+                    param.Add(_baseRepository.PrepareCommand("@p_monthlyreviewreportbymis", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.MonthlyReviewReportByMIS));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -3043,7 +3089,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_developmentannualappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentAnnualAppraisal));
                 param.Add(_baseRepository.PrepareCommand("@p_developmentprogressappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DevelopmentProgressAppraisal));
                 param.Add(_baseRepository.PrepareCommand("@p_conductionannualappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ConductionAnnualAppraisal));
-                param.Add(_baseRepository.PrepareCommand("@p_annualreviewstaffappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AnnualReviewStaffAppraisal));
+                if (!string.IsNullOrEmpty(obj.AnnualReviewStaffAppraisal))
+                    param.Add(_baseRepository.PrepareCommand("@p_annualreviewstaffappraisal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AnnualReviewStaffAppraisal));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -3299,12 +3346,18 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_disputeresolutioncentreestablish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisputeResolutionCentreEstablish));
-                param.Add(_baseRepository.PrepareCommand("@p_disputecentreoperational", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisputeCentreOperational));
-                param.Add(_baseRepository.PrepareCommand("@p_callcentretiming", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTiming));
-                param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.LanguageAvailable));
-                param.Add(_baseRepository.PrepareCommand("@p_servicestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceStartDate));
-                param.Add(_baseRepository.PrepareCommand("@p_noofdisputereported", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeReported));
-                param.Add(_baseRepository.PrepareCommand("@p_noofdisputeresolved", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeResolved));
+                if (!string.IsNullOrEmpty(obj.DisputeCentreOperational))
+                    param.Add(_baseRepository.PrepareCommand("@p_disputecentreoperational", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DisputeCentreOperational));
+                if (!string.IsNullOrEmpty(obj.CallCentreTiming))
+                    param.Add(_baseRepository.PrepareCommand("@p_callcentretiming", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CallCentreTiming));
+                //if (!string.IsNullOrEmpty(obj.LanguageAvailable))
+                    param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.LanguageAvailable));
+                if (!string.IsNullOrEmpty(obj.ServiceStartDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_servicestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceStartDate));
+                //if (!string.IsNullOrEmpty(obj.NoOfDisputeReported))
+                    param.Add(_baseRepository.PrepareCommand("@p_noofdisputereported", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeReported));
+                //if (!string.IsNullOrEmpty(obj.NoOfDisputeResolved))
+                    param.Add(_baseRepository.PrepareCommand("@p_noofdisputeresolved", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfDisputeResolved));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -3389,9 +3442,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_technicalcellestablish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TechnicalCellEstablish));
                 param.Add(_baseRepository.PrepareCommand("@p_serviceproviderappoint", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceProviderAppoint));
                 param.Add(_baseRepository.PrepareCommand("@p_researchstudiesinitiation", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResearchStudiesInitiation));
-                param.Add(_baseRepository.PrepareCommand("@p_researchstudytheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResearchStudyTheme));
-                param.Add(_baseRepository.PrepareCommand("@p_studystatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StudyStatus));
-                param.Add(_baseRepository.PrepareCommand("@p_researchstudypublish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResearchStudyPublish));
+                if (!string.IsNullOrEmpty(obj.ResearchStudyTheme))
+                    param.Add(_baseRepository.PrepareCommand("@p_researchstudytheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResearchStudyTheme));
+                if (!string.IsNullOrEmpty(obj.StudyStatus))
+                    param.Add(_baseRepository.PrepareCommand("@p_studystatus", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StudyStatus));
+                if (!string.IsNullOrEmpty(obj.ResearchStudyPublish))
+                    param.Add(_baseRepository.PrepareCommand("@p_researchstudypublish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ResearchStudyPublish));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -3732,10 +3788,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_appointmentserviceprovider", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AppointmentServiceProvider));
                 param.Add(_baseRepository.PrepareCommand("@p_serviceprovidername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceProviderName));
-                param.Add(_baseRepository.PrepareCommand("@p_feasibilitystudyconduct", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FeasibilityStudyConducted));
-                param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StartDate));
-                param.Add(_baseRepository.PrepareCommand("@p_enddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EndDate));
-                param.Add(_baseRepository.PrepareCommand("@p_feasibilityreportpcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FeasibilityReportPCMU));
+                if (!string.IsNullOrEmpty(obj.FeasibilityStudyConducted))
+                    param.Add(_baseRepository.PrepareCommand("@p_feasibilitystudyconduct", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FeasibilityStudyConducted));
+                if (!string.IsNullOrEmpty(obj.StartDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StartDate));
+                if (!string.IsNullOrEmpty(obj.EndDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_enddate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.EndDate));
+                if (!string.IsNullOrEmpty(obj.FeasibilityReportPCMU))
+                    param.Add(_baseRepository.PrepareCommand("@p_feasibilityreportpcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FeasibilityReportPCMU));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.Expenditure)));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -3818,8 +3878,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
                 param.Add(_baseRepository.PrepareCommand("@p_cloudtoolscboestablish", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CloudToolsCboEstablish));
-                param.Add(_baseRepository.PrepareCommand("@p_operationaliseddepartment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OperationalisedDepartment));
-                param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StartDate));
+                if (!string.IsNullOrEmpty(obj.OperationalisedDepartment))
+                    param.Add(_baseRepository.PrepareCommand("@p_operationaliseddepartment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OperationalisedDepartment));
+                if (!string.IsNullOrEmpty(obj.StartDate))
+                    param.Add(_baseRepository.PrepareCommand("@p_startdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.StartDate));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
