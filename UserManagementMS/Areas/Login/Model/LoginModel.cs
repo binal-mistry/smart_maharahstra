@@ -73,6 +73,7 @@ namespace UserManagementMS.Areas.Login.Models
     {
         public bool ReturnStatus { get; set; }
         public string ReturnMessage { get; set; }
+        public int ResponseCode { get; set; }
         public object data { get; set; }
     }
     public class LoginResponseView : TransactionStatusforalldata
