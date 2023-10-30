@@ -5,8 +5,8 @@
 
 FROM mcr.microsoft.com/dotnet/aspnet:3.1 AS base
 WORKDIR /app
-EXPOSE 5011
-ENV ASPNETCORE_URLS=http://*:5011
+EXPOSE 5009
+ENV ASPNETCORE_URLS=http://*:5009
 
 FROM mcr.microsoft.com/dotnet/sdk:3.1 AS build
 WORKDIR /src
