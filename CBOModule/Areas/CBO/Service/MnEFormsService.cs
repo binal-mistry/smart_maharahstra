@@ -644,7 +644,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_advisoryprogov", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AdvisoryProGov));
                 if (!string.IsNullOrEmpty(obj.SharingAdvisoryDate))
                     param.Add(_baseRepository.PrepareCommand("@p_sharingadvisorydate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.SharingAdvisoryDate));
-                param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
