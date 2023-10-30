@@ -343,6 +343,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //response = Ok(new { message = "Invalid Credentials" });
                                 response.ReturnStatus = false;
                                 response.ReturnMessage = "Invalid Credentials";
+                                response.ResponseCode = (int)HttpStatusCode.Unauthorized;
                                 return Unauthorized(response);
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Locked))
@@ -350,6 +351,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //response = Ok(new { message = "User Locked" });
                                 response.ReturnStatus = false;
                                 response.ReturnMessage = "User Locked";
+                                response.ResponseCode = (int)HttpStatusCode.Locked;
                                 return BadRequest(response);
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.InternalServerError))
@@ -357,6 +359,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //response = Ok(new { message = "Server Error" });
                                 response.ReturnStatus = false;
                                 response.ReturnMessage = "Server Error";
+                                response.ResponseCode = (int)HttpStatusCode.InternalServerError;
                                 return BadRequest(response);
                             }
                         }
@@ -365,6 +368,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             //response = Ok(new { message = "Error" });
                             response.ReturnStatus = false;
                             response.ReturnMessage = "Error";
+                            response.ResponseCode = (int)HttpStatusCode.InternalServerError;
                             return BadRequest(response);
                         }
                     }
@@ -373,6 +377,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                         //response = Ok(new { message = "Invalid Credentials" });
                         response.ReturnStatus = false;
                         response.ReturnMessage = "Invalid Credentials";
+                        response.ResponseCode = (int)HttpStatusCode.Unauthorized;
                         return Unauthorized(response);
                     }
                     else
@@ -380,6 +385,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                         //response = BadRequest(new { message = "Error" });
                         response.ReturnStatus = false;
                         response.ReturnMessage = "Error";
+                        response.ResponseCode = (int)HttpStatusCode.InternalServerError;
                         _customLogger.Errorlog(page, "", "", operation, userRealmDataJson.ToString());
                         return BadRequest(response);
                     }
@@ -388,6 +394,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                 //return Request.CreateResponse<LoginResponse>(HttpStatusCode.OK, response);
                 response.ReturnStatus = true;
                 response.ReturnMessage = "Success";
+                response.ResponseCode = (int)HttpStatusCode.OK;
                 //return CreatedAtRoute("data", new { id = newEmployeeId }, user);
                 return Ok(response);
             }
@@ -398,6 +405,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                 //return BadRequest();
                 response.ReturnStatus = false;
                 response.ReturnMessage = "Error";
+                response.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(response);
             }
         }
