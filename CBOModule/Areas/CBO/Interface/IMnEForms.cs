@@ -295,5 +295,17 @@ namespace CBOModule.Areas.CBO.Interface
         #region E-Parwana License Type Taluka Level Dashboard Data
         Result<string> GetLicenseTypeTalukaReportData(DropdownModel obj);
         #endregion
+
+        #region Project Enterprises & Incremental Investments Details
+        Result<string> GetProjectEnterpriseIncrementalInvestmentDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateProjectEnterpriseIncrementalInvestmentDetails(ProjectEnterpriseIncrementalInvestmentModel obj);
+        Result<DataTable> DeleteProjectEnterpriseIncrementalInvestmentDetails(ProjectEnterpriseIncrementalInvestmentModel obj);
+        #endregion
+
+        #region Partner Financial Institution
+        Result<string> GetAccessToFinanceDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateAccessToFinanceDetails(AccessToFinanceModel obj);
+        Result<DataTable> DeleteAccessToFinanceDetails(AccessToFinanceModel obj);
+        #endregion
     }
 }
