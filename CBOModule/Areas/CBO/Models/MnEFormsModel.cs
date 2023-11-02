@@ -808,4 +808,36 @@ namespace CBOModule.Areas.CBO.Models
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
+
+    public class ProjectEnterpriseIncrementalInvestmentModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public int District { get; set; }
+        public int Taluka { get; set; }
+        public string EntreprenuerName { get; set; }
+        public string Gender { get; set; }
+        public string SocialStatus { get; set; }
+        public string BusinessServiceProvider { get; set; }
+        public string BusinesDevelopmentsService { get; set; }
+        public string MentoringSupport { get; set; }
+        public string Remarks { get; set; }
+    }
+
+    public class AccessToFinanceModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string FinancialInstitutionName { get; set; }
+        public string FinancialInstitutionType { get; set; }
+        public string MOUSignedAsPFI { get; set; }
+        public int NoOfCBORecievedCredit { get; set; }
+        public string Remarks { get; set; }
+    }
 }
