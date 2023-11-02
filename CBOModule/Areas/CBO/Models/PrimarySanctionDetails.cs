@@ -5,8 +5,9 @@ using System.Threading.Tasks;
 
 namespace CBOModule.Areas.CBO.Models
 {
-    public class PrimarySanctionDetails: TransactionStatusforalldata
+    public class PrimarySanctionDetails
     {
+        public string cbotypemastername { get; set; }
         public Format1Details Format1Details { get; set; }
         public Format2Details Format2Details { get; set; }
         public Format3Details Format3Details { get; set; }
@@ -20,7 +21,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool ReturnStatus { get; set; }
         public string ReturnMessage { get; set; }
         public int ResponseCode { get; set; }
-        //public object data { get; set; }
+        public object data { get; set; }
     }
     public class Format1Details
     {
