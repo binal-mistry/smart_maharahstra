@@ -1,0 +1,161 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class PrimarySanctionDetails: TransactionStatusforalldata
+    {
+        public Format1Details Format1Details { get; set; }
+        public Format2Details Format2Details { get; set; }
+        public Format3Details Format3Details { get; set; }
+    }
+    public class RootObject
+    {
+        public List<PrimarySanctionDetails> PrimarySanctionDetails { get; set; }
+    }
+    public class TransactionStatusforalldata
+    {
+        public bool ReturnStatus { get; set; }
+        public string ReturnMessage { get; set; }
+        public int ResponseCode { get; set; }
+        //public object data { get; set; }
+    }
+    public class Format1Details
+    {
+        public int basicdetailid { get; set; }
+        public int masterid { get; set; }
+        public string cbonumber { get; set; }
+        public int cbomastertypeid { get; set; }
+        //public int format1status { get; set; }
+        public string cboname { get; set; }
+        //public int cbotype { get; set; }
+        public string cbotypename { get; set; }
+        //public int promotedby { get; set; }
+        public string promotedbyname { get; set; }
+        public string communicationaddress { get; set; }
+        //public int comdistrictid { get; set; }
+        public string districtname { get; set; }
+        //public int comtalukaid { get; set; }
+        public string talukaname { get; set; }
+        //public int comvillageid { get; set; }
+        public string villagename { get; set; }
+        public string compincode { get; set; }
+        //public object addressperregistration { get; set; }
+        //public int regdistrictid { get; set; }
+        //public int regtalukaid { get; set; }
+        //public int regvillageid { get; set; }
+        public string regpincode { get; set; }
+        public string rdfirstname { get; set; }
+        public string rdmiddlename { get; set; }
+        public string rdlastname { get; set; }
+        public string rdaddress { get; set; }
+        public int rddistrictid { get; set; }
+        public int rdvillageid { get; set; }
+        public int rdtalukaid { get; set; }
+        public string rdpincode { get; set; }
+        public string rdmobileno { get; set; }
+        public string rdemailid { get; set; }
+        //public object ceofirstname { get; set; }
+        //public object ceomiddelname { get; set; }
+        //public object ceolastname { get; set; }
+        //public object ceoaddress { get; set; }
+        //public int ceodistrictid { get; set; }
+        //public int ceovillageid { get; set; }
+        //public int ceotalukaid { get; set; }
+        //public object ceopincode { get; set; }
+        //public object ceomobileno { get; set; }
+        //public object ceoemailid { get; set; }
+        public int registeredcommunityorg { get; set; }
+        public string CommunityName { get; set; }
+        //public object govagencyid { get; set; }
+        public DateTime registrationdate { get; set; }
+        public string registrationno { get; set; }
+        //public object registrationcertificate { get; set; }
+        public double? sharecapital { get; set; }
+        //public object productionchallengeproblem { get; set; }
+        //public object postproductionchallengeproblem { get; set; }
+        //public object marketchallengeproblem { get; set; }
+        //public object financechallengeproblem { get; set; }
+        public bool f1providedinfostatus { get; set; }
+        public bool v_isnewcbo { get; set; }
+        //public object shareholderslisttable { get; set; }
+        //public object shareholdersdetailtable { get; set; }
+        //public object nonshareholdersdetailtable { get; set; }
+        //public object cboboardofdirectordetails { get; set; }
+        //public object cbofinancialdetails { get; set; }
+        public List<Cbofinancialdetails> cbofinancialdetails { get; set; }
+        //public dynamic cbofinancialdetails { get; set; }
+        //public object annualgeneralmeeting { get; set; }
+        //public object cbocropproductionshareholdersdetail { get; set; }
+        public List<Cbocropproductionshareholdersdetail> cbocropproductionshareholdersdetail { get; set; }
+    }
+    public class Format2Details
+    {
+        public int f2detailid { get; set; }
+        public string buyername { get; set; }
+        public string regunderact { get; set; }
+        public string f2registrationno { get; set; }
+        public string responsibleperson { get; set; }
+        public string mobileno { get; set; }
+        //public string website { get; set; }
+        //public string emailid { get; set; }
+        public string aboutbuyer { get; set; }
+        public bool f2providedinfostatus { get; set; }
+        public string address { get; set; }
+        //public object infrastructuredetails { get; set; }
+        public List<Infrastructuredetails> infrastructuredetails { get; set; }
+    }
+    public class Format3Details
+    {
+        public string subprojectobjectives { get; set; }
+        public string subprojectexpectedbenefits { get; set; }
+        public string expectedincreaseincome { get; set; }
+        //public bool f4providedinfostatus { get; set; }
+        public int f4detailid { get; set; }
+        //public object proposedinterventionssubproject { get; set; }
+        public List<Proposedinterventionssubproject> proposedinterventionssubproject { get; set; }
+        public string proposedfinancedetails { get; set; }
+        public double noofshareholders { get; set; }
+    }
+
+    public class Cbofinancialdetails {
+        public int cbofinancialdetails { get; set; }
+        public int Srno { get; set; }
+        public string FinancialYear { get; set; }
+        public decimal? TurnoverInLakh { get; set; }
+        public string AuditReportBalanceSheet { get; set; }
+    }
+    public class Cbocropproductionshareholdersdetail
+    {
+        public int Id { get; set; }
+        public int ShareholderType { get; set; }
+        public string CropName { get; set; }
+        public string Year1 { get; set; }
+        public string Area1 { get; set; }
+        public string Productivity1 { get; set; }
+        public string Production1 { get; set; }
+        public bool isActive { get; set; }
+    }
+    public class Infrastructuredetails
+    {
+        public int Id { get; set; }
+        public int Srno { get; set; }
+        public string cropsname { get; set; }
+        public decimal? annualpurchase { get; set; }
+        public string qualitycriteria { get; set; }
+        public string rateanalysis { get; set; }
+        public bool isActive { get; set; }
+    }
+    public class Proposedinterventionssubproject
+    {
+        public int Id { get; set; }
+        public int Srno { get; set; }
+        public string ProposedInterventions { get; set; }
+        public int? Unit { get; set; }
+        public decimal? UnitCost { get; set; }
+        public decimal? TotalEstimatedCost { get; set; }
+        public bool isActive { get; set; }
+    }
+}
