@@ -119,6 +119,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? capacityid { get; set; }
         public string scheme{ get; set; }
         public string loginUserId { get; set; }
+        public int? componentcategoryid { get; set; }
+        public string componentcategoryname { get; set; }
 
     }
     public class FPPSectionThreeCommonDetails

@@ -101,6 +101,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             registrationdate = output[0].registrationdate,
                             registrationno = output[0].registrationno,
                             sharecapital = output[0].sharecapital,
+                            noofshareholders = Convert.ToInt32(output[0].noofshareholders),
                             cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString()),
                             cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString()),
                         });
