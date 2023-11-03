@@ -12,6 +12,7 @@ namespace AgriDataConnectModuleAPI.Interface
         Result<string> GetInputtypeDetails(SchemeDesignModel obj);
         Result<string> GetSchemeDesignmasterDetails(SchemeDesignModel obj);
         Result<string> GetSchemetemplteDesignmasterDetails(SchemeDesignModel obj);
+        Result<string> GetSchemetemDistrictList(SchemeDesignModel obj);
         Result<DataTable> AddUpdateSchemeDesign(SchemeDesignModel obj);
         Result<DataTable> DeleteSchemeDesign(SchemeDesignModel obj);
 
@@ -19,6 +20,6 @@ namespace AgriDataConnectModuleAPI.Interface
 
         Result<string> GetSchemeDesignedTemplateData(SchemeDesignModel obj);
 
-        Result<DataTable> AddUpdateSchemeTemplatedata(SchemeTemplatedataModel obj);        
+        Result<DataTable> AddUpdateSchemeTemplatedata(SchemeTemplatedataModel obj);
     }
 }
