@@ -58,4 +58,15 @@ namespace AgriDataConnectModuleAPI
         //public bool status { get; set; }
         public int sequence { get; set; }
     }
+    public class SchemeModel
+    {
+        public int id { get; set; }
+        public int chk { get; set; }
+        public int schemedesignmasterid { get; set; }
+        public string assigntousers { get; set; }
+        public string startdate { get; set; }
+        public string enddate { get; set; }
+        public string userid { get; set; }
+        public bool isactive { get; set; }
+    }
 }

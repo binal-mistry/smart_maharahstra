@@ -21,5 +21,11 @@ namespace AgriDataConnectModuleAPI.Interface
         Result<string> GetSchemeDesignedTemplateData(SchemeDesignModel obj);
 
         Result<DataTable> AddUpdateSchemeTemplatedata(SchemeTemplatedataModel obj);
+
+        Result<string> GetSchemeMasterDetails(SchemeModel obj);
+
+        Result<string> GetSchemeDesignMasterList(SchemeModel obj);
+        Result<DataTable> AddUpdateSchemeMasterDetails(SchemeModel obj);
+        Result<DataTable> DeleteSchemeMasterDetails(SchemeModel obj);
     }
 }
