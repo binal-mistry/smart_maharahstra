@@ -677,7 +677,15 @@ namespace UserManagementMS.Areas.Login.Service
             }
             return resultList;
         }
+        public Result<string> GetcbouserRegistrationDetails(string userid)
+        {
+            var param = new List<NpgsqlParameter>();
 
-
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userid));
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboregistrationdetails", param);
+            return resultList;
+        }
     }
 }

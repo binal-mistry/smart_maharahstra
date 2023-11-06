@@ -222,6 +222,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             //response = Unauthorized();
             //LoginResponse response = new LoginResponse();
             //LoginResponseView response = new LoginResponseView();
+            var cbonumber = "";
             TransactionStatusforalldata response = new TransactionStatusforalldata();
             try
             {
@@ -316,7 +317,15 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //    //logindatetime = logindatetime,
                                 //    IPAddress = GetIPAddress()
                                 //});
-
+                                if (tokenParams.sub != null)
+                                {
+                                    var resultList = _ILoginUserService.GetcbouserRegistrationDetails(tokenParams.sub);
+                                    if (resultList.IsSuccess && resultList.Data != null)
+                                    {
+                                        var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+                                        cbonumber = output[0].cbonumber;
+                                    }
+                                }
                                 response.data = (new
                                 {
                                     token = loginResponse.Result.Data.accessToken,
@@ -336,7 +345,8 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     masterrole = masterRole,
                                     rolename = roleName,
                                     //logindatetime = logindatetime,
-                                    IPAddress = GetIPAddress()
+                                    IPAddress = GetIPAddress(),
+                                    cbonumber = cbonumber,
                                 });
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Unauthorized))

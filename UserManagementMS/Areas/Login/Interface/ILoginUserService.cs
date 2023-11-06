@@ -19,5 +19,6 @@ namespace UserManagementMS.Areas.Login.Interface
         Result<DataTable> CreatecbouserotpDetails(otpModel obj);
         Result<DataTable> VerifiedotpDetails(otpModel obj);
         Result<DataTable> ResetUserPassword(otpModel obj);
+        Result<string> GetcbouserRegistrationDetails(string userid);
     }
 }
