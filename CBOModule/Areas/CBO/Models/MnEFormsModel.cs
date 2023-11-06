@@ -172,6 +172,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CallCentreEstablished { get; set; }
         public string DisbursementInfoMode { get; set; }
         public string CallCentreTimings { get; set; }
+        public string ToTiming { get; set; }
         public string AvailableLang { get; set; }
         public string ServicStartDate { get; set; }
         public string Expenditure { get; set; }
@@ -591,12 +592,13 @@ namespace CBOModule.Areas.CBO.Models
         public string DisputeResolutionCentreEstablish { get; set; }
         public string DisputeCentreOperational { get; set; }
         public string CallCentreTiming { get; set; }
-        public decimal LanguageAvailable { get; set; }
+        public string LanguageAvailable { get; set; }
         public string ServiceStartDate { get; set; }
         public decimal NoOfDisputeReported { get; set; }
         public decimal NoOfDisputeResolved { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public string ToTiming { get; set; }
     }
 
     public class InitiationResearchStudiesReformUnitModel
@@ -782,7 +784,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CreditRatingCbo { get; set; }
         public string PfiUnderProject { get; set; }
         public string PartnerFinancialInstituteName { get; set; }
-        public string VolumeOfCreditAccess { get; set; }
+        public decimal VolumeOfCreditAccess { get; set; }
         public string CboEnterpriseAccessCredit { get; set; }
         public string NameFiBankCreditAccess { get; set; }
     }

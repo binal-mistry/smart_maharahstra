@@ -90,6 +90,7 @@ namespace CBOModule.Areas.CBO.Models
         //public dynamic cbofinancialdetails { get; set; }
         //public object annualgeneralmeeting { get; set; }
         //public object cbocropproductionshareholdersdetail { get; set; }
+        public int? noofshareholders { get; set; }
         public List<Cbocropproductionshareholdersdetail> cbocropproductionshareholdersdetail { get; set; }
     }
     public class Format2Details
@@ -118,7 +119,6 @@ namespace CBOModule.Areas.CBO.Models
         //public object proposedinterventionssubproject { get; set; }
         public List<Proposedinterventionssubproject> proposedinterventionssubproject { get; set; }
         public string proposedfinancedetails { get; set; }
-        public double noofshareholders { get; set; }
     }
 
     public class Cbofinancialdetails {
