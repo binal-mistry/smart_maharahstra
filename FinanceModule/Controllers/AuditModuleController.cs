@@ -1006,7 +1006,7 @@ namespace FinanceModule.Controllers
                                         }
                                         else
                                         {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditsection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[5]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_auditsection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Replace(" ","")));
                                         }
 
                                         if (dtAuditParaRecords.Rows[i].ItemArray[6].ToString().Length == 0)
