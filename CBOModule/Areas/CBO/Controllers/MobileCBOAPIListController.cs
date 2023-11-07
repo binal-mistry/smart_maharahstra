@@ -97,7 +97,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             rdpincode = output[0].rdpincode,
                             rdmobileno = output[0].rdmobileno,
                             rdemailid = output[0].rdemailid,
-                            CommunityName = output[0].CommunityName,
+                            communityname = output[0].communityname,
                             registrationdate = output[0].registrationdate,
                             registrationno = output[0].registrationno,
                             sharecapital = output[0].sharecapital,
