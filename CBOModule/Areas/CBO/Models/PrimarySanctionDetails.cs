@@ -69,7 +69,7 @@ namespace CBOModule.Areas.CBO.Models
         //public object ceomobileno { get; set; }
         //public object ceoemailid { get; set; }
         public int registeredcommunityorg { get; set; }
-        public string CommunityName { get; set; }
+        public string communityname { get; set; }
         //public object govagencyid { get; set; }
         public DateTime registrationdate { get; set; }
         public string registrationno { get; set; }
