@@ -13,6 +13,9 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber { get; set; }
         public string district { get; set; }
         public string taluka { get; set; }
+        public string fertilizergradename { get; set; }
+        public string companyName { get; set; }
+        public string marketerFertilizerName { get; set; }
     }
 
     public class MnEFormsModel
