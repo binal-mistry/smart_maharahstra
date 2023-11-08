@@ -272,5 +272,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj);
         Result<string> GetCropWiseReport(CBOAPIModel obj);
         Result<string> GetComponentCategoryList();
+        Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
     }
 }
