@@ -14,12 +14,14 @@ namespace CBOModule.Areas.CBO.Models
         public string cboname { get; set; }
         public string cbonumber { get; set; }
         public string cbouserid { get; set; }
-        public int agencyid { get; set; }
+        public int? agencyid { get; set; }
         public string piuname { get; set; }
-        public int districtid { get; set; }
+        public int? districtid { get; set; }
         public string districtname { get; set; }
-        public int talukaid { get; set; }
-        public String talukaname { get; set; }
+        public int? talukaid { get; set; }
+        public string talukaname { get; set; }
+        public decimal? villagelatitude { get; set; }
+        public decimal? villagelongitude { get; set; }
         public string cboaddress { get; set; }
         public string typeofproject { get; set; }
         public string landstatus { get; set; }
@@ -58,17 +60,17 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class FarmerMembers
     {
-        public int male { get; set; }
-        public int female { get; set; }
-        public int sc { get; set; }
-        public int st { get; set; }
-        public int small { get; set; }
-        public int marginal { get; set; }
-        public int other { get; set; }
+        public int? male { get; set; }
+        public int? female { get; set; }
+        public int? sc { get; set; }
+        public int? st { get; set; }
+        public int? small { get; set; }
+        public int? marginal { get; set; }
+        public int? other { get; set; }
     }
     public class ApprovedSubComponentDetails
     {
-        public int Srno { get; set; }
+        public int? Srno { get; set; }
         public string subcomponent { get; set; }
         public string unit { get; set; }
         public decimal? perunit { get; set; }
@@ -78,8 +80,8 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class ProductGalleryDetails
     {
-        public int srno { get; set; }
-        public int id { get; set; }
+        public int? srno { get; set; }
+        public int? id { get; set; }
         public string cbonumber { get; set; }
         public string cropname { get; set; }
         public string unitname { get; set; }
@@ -90,8 +92,8 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class TenderDetails
     {
-        public int srno { get; set; }
-        public int id { get; set; }
+        public int? srno { get; set; }
+        public int? id { get; set; }
         public string cbonumber { get; set; }
         public string tendername { get; set; }
         public string typeofwork { get; set; }
