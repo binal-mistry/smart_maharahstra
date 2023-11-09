@@ -159,4 +159,24 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? TotalEstimatedCost { get; set; }
         public bool isActive { get; set; }
     }
+    public class FPPSectionDetailsResponse
+    {
+        public FPPSection1DetailsResponse fppsection1detailsresponse { get; set; }
+        //FPPSectionDetailsResponse()
+        //{
+        //    fppsection1detailsresponse = new FPPSection1DetailsResponse();
+        //}
+    }
+    public class FPPSection1DetailsResponse
+    {
+        public GeneralinformationModel generalinformation { get; set; }
+        public AboutRegistrationOrganizationModel aboutregistrationorganizationmodel { get; set; }
+        //public ShareholdersDetailsCBOModelList shareholdersdetailscbomodel { get; set; }
+        public List<shareholdersdetailscbomaster> shareholdersdetailscbomodel { get; set; }
+        public List<DetailsBoardMemebersdatalist> detailsBoardMemebersdatalists { get; set; }
+        public List<LicensesObtainedCBODetailslist> licensesObtainedCBODetailslists { get; set; }
+    }
+    public class ShareholdersDetailsCBOModelList {
+        public List<shareholdersdetailscbomaster> shareholdersdetailscbomaster { get; set; }
+    }
 }
