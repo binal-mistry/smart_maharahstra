@@ -275,5 +275,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
         Result<string> GetCBOProfileDetails(cbodetails obj);
         Result<string> GetCBOStatusList(cbodetails obj);
+        Result<DataTable> GetCBODetailsForCBOProfile(CbodashboarddataModel obj, string authToken);
     }
 }
