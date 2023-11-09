@@ -1,0 +1,102 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class CBOProfileDetailsresponse
+    {
+        public CBOProfileDetails CBOProfileDetails { get; set; }
+    }
+    public class CBOProfileDetails
+    {
+        public string cboname { get; set; }
+        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
+        public int agencyid { get; set; }
+        public string piuname { get; set; }
+        public int districtid { get; set; }
+        public string districtname { get; set; }
+        public int talukaid { get; set; }
+        public String talukaname { get; set; }
+        public string cboaddress { get; set; }
+        public string typeofproject { get; set; }
+        public string landstatus { get; set; }
+        public string contactpersonnumber { get; set; }
+        public decimal? paidupcapital { get; set; }
+        public string buyername { get; set; }
+        public string buyeraddress { get; set; }
+        public string buyercontactnumber { get; set; }
+        public decimal? roec { get; set; }
+        public decimal? npv { get; set; }
+        public decimal? irr { get; set; }
+        public string projectequity { get; set; }
+        public string bep { get; set; }
+        public string dscr { get; set; }
+        public string sensitivityanalysis { get; set; }
+        public List<FarmerMembers> farmermembers { get; set; }
+        public string nameofproject { get; set; }
+        public decimal? proposalcost { get; set; }
+        public decimal? approvedcost { get; set; }
+        public decimal? projetgrant { get; set; }
+        public decimal? cboshare { get; set; }
+        public string nameofbank { get; set; }
+        public string bankloan { get; set; }
+        public string loanamount { get; set; }
+        public string tranche1amount { get; set; }
+        public DateTime? tranche1date { get; set; }
+        public string tranche2amount { get; set; }
+        public DateTime? tranche2date { get; set; }
+        public string tranche3amount { get; set; }
+        public DateTime? tranche3date { get; set; }
+        public string tranche4amount { get; set; }
+        public DateTime? tranche4date { get; set; }
+        public List<ApprovedSubComponentDetails> approvedsubcomponentlist { get; set; }
+        public List<ProductGalleryDetails> productgallerydetails { get; set; }
+        public List<TenderDetails> tenderdetails { get; set; }
+    }
+    public class FarmerMembers
+    {
+        public int male { get; set; }
+        public int female { get; set; }
+        public int sc { get; set; }
+        public int st { get; set; }
+        public int small { get; set; }
+        public int marginal { get; set; }
+        public int other { get; set; }
+    }
+    public class ApprovedSubComponentDetails
+    {
+        public int Srno { get; set; }
+        public string subcomponent { get; set; }
+        public string unit { get; set; }
+        public decimal? perunit { get; set; }
+        public decimal? proposedcost { get; set; }
+        public decimal? approvedcost { get; set; }
+        public string scheme { get; set; }
+    }
+    public class ProductGalleryDetails
+    {
+        public int srno { get; set; }
+        public int id { get; set; }
+        public string cbonumber { get; set; }
+        public string cropname { get; set; }
+        public string unitname { get; set; }
+        public int? availableqty { get; set; }
+        public string producttype { get; set; }
+        public string referencename { get; set; }
+        public string contactdetail { get; set; }
+    }
+    public class TenderDetails
+    {
+        public int srno { get; set; }
+        public int id { get; set; }
+        public string cbonumber { get; set; }
+        public string tendername { get; set; }
+        public string typeofwork { get; set; }
+        public decimal? estimatedcost { get; set; }
+        public decimal? awardcost { get; set; }
+        public string remarks { get; set; }
+    }
+}

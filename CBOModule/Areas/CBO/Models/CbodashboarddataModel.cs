@@ -23,6 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? riuid { get; set; }
         public string cbonumber { get; set; }
         public int? districtid { get; set; }
+        public string statusid { get; set; }
     }
     public class ProcurementDistrictWiseCBOReport
     {
