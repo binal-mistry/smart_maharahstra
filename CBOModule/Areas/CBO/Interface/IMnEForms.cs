@@ -313,6 +313,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFertilizerGradeLicenseData(DropdownModel obj);
         Result<string> GetCompanyNameListData(DropdownModel obj);
         Result<string> GetMarketerCompanyData(DropdownModel obj);
+        Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
         #endregion
     }
 }
