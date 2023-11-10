@@ -5088,6 +5088,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         districtname = output[0].districtname,
                         talukaid = output[0].talukaid,
                         talukaname = output[0].talukaname,
+                        villagename = output[0].villagename,
                         villagelatitude = output[0].villagelatitude,
                         villagelongitude = output[0].villagelongitude,
                         cboaddress = output[0].cboaddress,
@@ -5122,9 +5123,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         tranche3date = output[0].tranche3date,
                         tranche4amount = output[0].tranche4amount,
                         tranche4date = output[0].tranche4date,
-                        approvedsubcomponentlist = output[0].approvedsubcomponentlist != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentlist.ToString()):null,
+                        approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()):null,
                         productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()):null,
                         tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
+                        progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
                     });
                     //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                     result1.data = result;
