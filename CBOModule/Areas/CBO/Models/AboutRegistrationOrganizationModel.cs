@@ -21,5 +21,6 @@ namespace CBOModule.Areas.CBO
         public bool isactive { get; set; }
         public string userid { get; set; }
         public string createdon { get; set; }
+        public string organizationtype { get; set; }
     }
 }

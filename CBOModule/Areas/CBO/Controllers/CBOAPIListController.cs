@@ -5127,6 +5127,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()):null,
                         tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
                         progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
+                        cropnamedetails = output[0].cropnamedetails != null ? JsonConvert.DeserializeObject<List<CropNameDetails>>(output[0].cropnamedetails.ToString()) : null,
                     });
                     //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                     result1.data = result;
