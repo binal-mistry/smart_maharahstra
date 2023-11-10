@@ -59,6 +59,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProductGalleryDetails> productgallerydetails { get; set; }
         public List<TenderDetails> tenderdetails { get; set; }
         public List<ProgressReportDetails> progressreportdetails { get; set; }
+        public List<CropNameDetails> cropnamedetails { get; set; }
     }
     public class FarmerMembers
     {
@@ -117,5 +118,14 @@ namespace CBOModule.Areas.CBO.Models
         public string fiftyp { get; set; }
         public string hundredp { get; set; }
         public decimal? totalexpenditure { get; set; }
+    }
+    public class CropNameDetails
+    {
+        public string cbonumber { get; set; }
+        public string crop1 { get; set; }
+        public string crop2 { get; set; }
+        public string crop3 { get; set; }
+        public string crop4 { get; set; }
+        public string crop5 { get; set; }
     }
 }

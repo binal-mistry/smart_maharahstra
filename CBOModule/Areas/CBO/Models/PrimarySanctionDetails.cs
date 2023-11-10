@@ -162,6 +162,8 @@ namespace CBOModule.Areas.CBO.Models
     public class FPPSectionDetailsResponse
     {
         public FPPSection1DetailsResponse fppsection1detailsresponse { get; set; }
+        public FPPSection2DetailsResponse fppsection2detailsresponse { get; set; }
+        public FPPSection3DetailsResponse fppsection3detailsresponse { get; set; }
         //FPPSectionDetailsResponse()
         //{
         //    fppsection1detailsresponse = new FPPSection1DetailsResponse();
@@ -178,5 +180,26 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class ShareholdersDetailsCBOModelList {
         public List<shareholdersdetailscbomaster> shareholdersdetailscbomaster { get; set; }
+    }
+    public class FPPSection2DetailsResponse
+    {
+        public List<MajorCropsDetailsSelectedsubProjectModel> majorcropsdetailsselectedsubprojectmodel { get; set; }
+    }
+    public class FPPSection3DetailsResponse
+    {
+        public string proposedsubprojectname { get; set; }
+        public string decidedpriceofcommodity { get; set; }
+        public int? proposedsubjecttypeid { get; set; }
+        public string proposedsubjecttypename { get; set; }
+        public InfrastructureDetails InfrastructureDetails { get; set; }
+        public BuyersDetails BuyersDetails { get; set; }
+        public List<QualityofAgriProduceModel> QualityofAgriProduceModel { get; set; }
+        public List<ProposedobjectiveModel> ProposedobjectiveModel { get; set; }
+        public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
+        public FPPSectionThreeCommonDetails FPPSectionThreeCommonDetails { get; set; }
+        public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
+        public int? fincancialyearid { get; set; }
+        public string financialyear { get; set; }
+        public KeyComponentMasterApprovalDetails KeyComponentMasterApprovalDetails { get; set; }
     }
 }
