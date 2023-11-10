@@ -14,12 +14,15 @@ namespace CBOModule.Areas.CBO.Models
         public string cboname { get; set; }
         public string cbonumber { get; set; }
         public string cbouserid { get; set; }
-        public int agencyid { get; set; }
+        public int? agencyid { get; set; }
         public string piuname { get; set; }
-        public int districtid { get; set; }
+        public int? districtid { get; set; }
         public string districtname { get; set; }
-        public int talukaid { get; set; }
-        public String talukaname { get; set; }
+        public int? talukaid { get; set; }
+        public string talukaname { get; set; }
+        public string villagename { get; set; }
+        public decimal? villagelatitude { get; set; }
+        public decimal? villagelongitude { get; set; }
         public string cboaddress { get; set; }
         public string typeofproject { get; set; }
         public string landstatus { get; set; }
@@ -52,23 +55,24 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? tranche3date { get; set; }
         public string tranche4amount { get; set; }
         public DateTime? tranche4date { get; set; }
-        public List<ApprovedSubComponentDetails> approvedsubcomponentlist { get; set; }
+        public List<ApprovedSubComponentDetails> approvedsubcomponentdetails { get; set; }
         public List<ProductGalleryDetails> productgallerydetails { get; set; }
         public List<TenderDetails> tenderdetails { get; set; }
+        public List<ProgressReportDetails> progressreportdetails { get; set; }
     }
     public class FarmerMembers
     {
-        public int male { get; set; }
-        public int female { get; set; }
-        public int sc { get; set; }
-        public int st { get; set; }
-        public int small { get; set; }
-        public int marginal { get; set; }
-        public int other { get; set; }
+        public int? male { get; set; }
+        public int? female { get; set; }
+        public int? sc { get; set; }
+        public int? st { get; set; }
+        public int? small { get; set; }
+        public int? marginal { get; set; }
+        public int? other { get; set; }
     }
     public class ApprovedSubComponentDetails
     {
-        public int Srno { get; set; }
+        public int? Srno { get; set; }
         public string subcomponent { get; set; }
         public string unit { get; set; }
         public decimal? perunit { get; set; }
@@ -78,8 +82,8 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class ProductGalleryDetails
     {
-        public int srno { get; set; }
-        public int id { get; set; }
+        public int? srno { get; set; }
+        public int? id { get; set; }
         public string cbonumber { get; set; }
         public string cropname { get; set; }
         public string unitname { get; set; }
@@ -90,13 +94,28 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class TenderDetails
     {
-        public int srno { get; set; }
-        public int id { get; set; }
+        public int? srno { get; set; }
+        public int? id { get; set; }
         public string cbonumber { get; set; }
         public string tendername { get; set; }
         public string typeofwork { get; set; }
         public decimal? estimatedcost { get; set; }
         public decimal? awardcost { get; set; }
         public string remarks { get; set; }
+    }
+    public class ProgressReportDetails
+    {
+        public int? srno { get; set; }
+        public int? id { get; set; }
+        public string cbonumber { get; set; }
+        public string tendername { get; set; }
+        public string nameofcontractor { get; set; }
+        public decimal? estimatedcost { get; set; }
+        public string zerop { get; set; }
+        public string fifteenp { get; set; }
+        public string twentyfivep { get; set; }
+        public string fiftyp { get; set; }
+        public string hundredp { get; set; }
+        public decimal? totalexpenditure { get; set; }
     }
 }

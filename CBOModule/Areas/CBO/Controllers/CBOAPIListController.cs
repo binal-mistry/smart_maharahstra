@@ -5088,6 +5088,9 @@ namespace CBOModule.Areas.CBO.Controllers
                         districtname = output[0].districtname,
                         talukaid = output[0].talukaid,
                         talukaname = output[0].talukaname,
+                        villagename = output[0].villagename,
+                        villagelatitude = output[0].villagelatitude,
+                        villagelongitude = output[0].villagelongitude,
                         cboaddress = output[0].cboaddress,
                         typeofproject = output[0].typeofproject,
                         landstatus = output[0].landstatus,
@@ -5103,7 +5106,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         bep = output[0].bep,
                         dscr = output[0].dscr,
                         sensitivityanalysis = output[0].sensitivityanalysis,
-                        farmermembers = JsonConvert.DeserializeObject<List<FarmerMembers>>(output[0].farmermembers.ToString()),
+                        farmermembers = output[0].farmermembers != null ? JsonConvert.DeserializeObject<List<FarmerMembers>>(output[0].farmermembers.ToString()) : null,
                         nameofproject = output[0].nameofproject,
                         proposalcost = output[0].proposalcost,
                         approvedcost = output[0].approvedcost,
@@ -5120,9 +5123,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         tranche3date = output[0].tranche3date,
                         tranche4amount = output[0].tranche4amount,
                         tranche4date = output[0].tranche4date,
-                        approvedsubcomponentlist = JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentlist.ToString()),
-                        productgallerydetails = JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()),
-                        tenderdetails = JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()),
+                        approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()):null,
+                        productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()):null,
+                        tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
+                        progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
                     });
                     //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                     result1.data = result;
@@ -5165,6 +5169,26 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCBODetailsForCBOProfile")]
+        public IActionResult GetCBODetailsForCBOProfile(CbodashboarddataModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsForCBOProfile(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
