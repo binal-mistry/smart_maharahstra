@@ -20,6 +20,7 @@ namespace CBOModule.Areas.CBO.Models
         public string districtname { get; set; }
         public int? talukaid { get; set; }
         public string talukaname { get; set; }
+        public string villagename { get; set; }
         public decimal? villagelatitude { get; set; }
         public decimal? villagelongitude { get; set; }
         public string cboaddress { get; set; }
@@ -54,9 +55,10 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? tranche3date { get; set; }
         public string tranche4amount { get; set; }
         public DateTime? tranche4date { get; set; }
-        public List<ApprovedSubComponentDetails> approvedsubcomponentlist { get; set; }
+        public List<ApprovedSubComponentDetails> approvedsubcomponentdetails { get; set; }
         public List<ProductGalleryDetails> productgallerydetails { get; set; }
         public List<TenderDetails> tenderdetails { get; set; }
+        public List<ProgressReportDetails> progressreportdetails { get; set; }
     }
     public class FarmerMembers
     {
@@ -100,5 +102,20 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? estimatedcost { get; set; }
         public decimal? awardcost { get; set; }
         public string remarks { get; set; }
+    }
+    public class ProgressReportDetails
+    {
+        public int? srno { get; set; }
+        public int? id { get; set; }
+        public string cbonumber { get; set; }
+        public string tendername { get; set; }
+        public string nameofcontractor { get; set; }
+        public decimal? estimatedcost { get; set; }
+        public string zerop { get; set; }
+        public string fifteenp { get; set; }
+        public string twentyfivep { get; set; }
+        public string fiftyp { get; set; }
+        public string hundredp { get; set; }
+        public decimal? totalexpenditure { get; set; }
     }
 }
