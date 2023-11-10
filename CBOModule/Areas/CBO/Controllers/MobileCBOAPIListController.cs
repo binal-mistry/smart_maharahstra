@@ -167,6 +167,8 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             FPPSectionDetailsResponse result = new FPPSectionDetailsResponse();
             FPPSection1DetailsResponse result2 = new FPPSection1DetailsResponse();
+            FPPSection2DetailsResponse result3 = new FPPSection2DetailsResponse();
+            FPPSection3DetailsResponse result4 = new FPPSection3DetailsResponse();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -175,6 +177,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 obj1.cbonumber = obj.cbonumber;
                 var resultList = _ICBOFPPAPIList.GetGeneralinformationMasterData(obj1);
                 result.fppsection1detailsresponse = new FPPSection1DetailsResponse();
+                result.fppsection2detailsresponse = new FPPSection2DetailsResponse();
+                result.fppsection3detailsresponse = new FPPSection3DetailsResponse();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     //var data = JsonConvert.SerializeObject(resultList.Data);
@@ -250,6 +254,94 @@ namespace CBOModule.Areas.CBO.Controllers
                     result.fppsection1detailsresponse.licensesObtainedCBODetailslists = new List<LicensesObtainedCBODetailslist>();
                     result.fppsection1detailsresponse.licensesObtainedCBODetailslists = result2.licensesObtainedCBODetailslists;
                 }
+
+                MajorCropsDetailsSelectedsubProjectModel obj6 = new MajorCropsDetailsSelectedsubProjectModel();
+                obj6.userid = obj.userid;
+                obj6.cbonumber = obj.cbonumber;
+                var resultList5 = _ICBOFPPAPIList.GetMajorCropsDetailsSelectedsubProjectMasterData(obj6);
+                if (resultList5.IsSuccess && resultList5.Data != null)
+                {
+                    result3.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    result3.majorcropsdetailsselectedsubprojectmodel = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModel>>(resultList5.Data);
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                }
+
+                FPPSectionThree obj7 = new FPPSectionThree();
+                obj7.UserId = obj.userid;
+                obj7.CBONumber = obj.cbonumber;
+                var resultList6 = _ICBOAPIList.getFPPSectionThreeDetails(obj7);
+                if (resultList6.IsSuccess && resultList6.Data != null)
+                {
+                    //result4.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList6.Data);
+                    result.fppsection3detailsresponse.proposedsubprojectname = resultdata[0].proposedsubjectname;
+                    result.fppsection3detailsresponse.decidedpriceofcommodity = resultdata[0].decidedpriceofcommodity;
+                    result.fppsection3detailsresponse.proposedsubjecttypeid = resultdata[0].proposedsubjecttypeid;
+                    result.fppsection3detailsresponse.proposedsubjecttypename = resultdata[0].proposedsubjecttypename;
+                    result.fppsection3detailsresponse.fincancialyearid = resultdata[0].fincancialyearid;
+                    result.fppsection3detailsresponse.financialyear = resultdata[0].financialyear;
+                    //result.fppsection3detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                }
+
+                var resultList7 = _ICBOAPIList.getFPPSectionThreeInfraStrtuctureDetails(obj7);
+                if (resultList7.IsSuccess && resultList7.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<InfrastructureDetails>>(resultList7.Data);
+                    result4.InfrastructureDetails = new InfrastructureDetails();
+                    result4.InfrastructureDetails = output[0];
+                    //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
+                    result.fppsection3detailsresponse.InfrastructureDetails = new InfrastructureDetails();
+                    result.fppsection3detailsresponse.InfrastructureDetails = result4.InfrastructureDetails;
+                }
+                
+                var resultList8 = _ICBOAPIList.getFPPSectionThreeBuyerDetails(obj7);
+                if (resultList8.IsSuccess && resultList8.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<BuyersDetails>>(resultList8.Data);
+                    result4.BuyersDetails = new BuyersDetails();
+                    result4.BuyersDetails = output[0];
+                    //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
+                    result.fppsection3detailsresponse.BuyersDetails = new BuyersDetails();
+                    result.fppsection3detailsresponse.BuyersDetails = result4.BuyersDetails;
+                }
+
+                var resultList9 = _ICBOAPIList.getFPPSectionThreeQualityofAgriProduceDetails(obj7);
+                if (resultList9.IsSuccess && resultList9.Data != null)
+                {
+                    result4.QualityofAgriProduceModel = new List<QualityofAgriProduceModel>();
+                    result4.QualityofAgriProduceModel = JsonConvert.DeserializeObject<List<QualityofAgriProduceModel>>(resultList9.Data);
+                    result.fppsection3detailsresponse.QualityofAgriProduceModel = new List<QualityofAgriProduceModel>();
+                    result.fppsection3detailsresponse.QualityofAgriProduceModel = result4.QualityofAgriProduceModel;
+                }
+
+                var resultList10 = _ICBOAPIList.getFPPSectionThreeProposedObjectivesDetails(obj7);
+                if (resultList10.IsSuccess && resultList10.Data != null)
+                {
+                    result4.ProposedobjectiveModel = new List<ProposedobjectiveModel>();
+                    result4.ProposedobjectiveModel = JsonConvert.DeserializeObject<List<ProposedobjectiveModel>>(resultList10.Data);
+                    result.fppsection3detailsresponse.ProposedobjectiveModel = new List<ProposedobjectiveModel>();
+                    result.fppsection3detailsresponse.ProposedobjectiveModel = result4.ProposedobjectiveModel;
+                }
+
+                var resultList11 = _ICBOAPIList.getFPPSectionThreeAgriProduceAggregationsDetails(obj7);
+                if (resultList11.IsSuccess && resultList11.Data != null)
+                {
+                    result4.AgriProduceAggregationModel = new List<AgriProduceAggregationModel>();
+                    result4.AgriProduceAggregationModel = JsonConvert.DeserializeObject<List<AgriProduceAggregationModel>>(resultList11.Data);
+                    result.fppsection3detailsresponse.AgriProduceAggregationModel = new List<AgriProduceAggregationModel>();
+                    result.fppsection3detailsresponse.AgriProduceAggregationModel = result4.AgriProduceAggregationModel;
+                }
+
+                var resultList12 = _ICBOAPIList.getFPPSectionThreeKeyComponenetsDetails(obj7);
+                if (resultList12.IsSuccess && resultList12.Data != null)
+                {
+                    result4.BusinessActivitiesComponenets = new List<BusinessActivitiesComponenetsModel>();
+                    result4.BusinessActivitiesComponenets = JsonConvert.DeserializeObject<List<BusinessActivitiesComponenetsModel>>(resultList12.Data);
+                    result.fppsection3detailsresponse.BusinessActivitiesComponenets = new List<BusinessActivitiesComponenetsModel>();
+                    result.fppsection3detailsresponse.BusinessActivitiesComponenets = result4.BusinessActivitiesComponenets;
+                }
+
                 result1.data = result;
                 result1.ReturnStatus = true;
                 result1.ReturnMessage = "Success";
