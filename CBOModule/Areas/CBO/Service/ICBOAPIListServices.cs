@@ -678,8 +678,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_dateofloansaction", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateofloansaction)));
             if (obj.insertedbyanotheruser != null && obj.insertedbyanotheruser != string.Empty)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
-            if (obj.grantagreementdate != null) 
-            param.Add(_baseRepository.PrepareCommand("@p_grantagreementdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.grantagreementdate)));
+            if (obj.grantagreementdate != null)
+                param.Add(_baseRepository.PrepareCommand("@p_grantagreementdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.grantagreementdate)));
             param.Add(_baseRepository.PrepareCommand("@p_firstinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.firstinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_isaifcaseapproval", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaifcaseapproval));
 
@@ -2746,6 +2746,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
             if (obj.isprocurementpendency != null)
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
+            if (obj.statusid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
@@ -2866,6 +2868,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
             if (obj.isprocurementpendency != null)
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
+            if (obj.statusid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
@@ -3376,7 +3380,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
             if (obj.fromformid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_fromformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromformid));
-            if (obj.statusid!= null)
+            if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
@@ -4440,6 +4444,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
                 if (obj.formid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
+                if (obj.statusid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
             }
@@ -6293,7 +6299,7 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</html>");
                     filenameurlforprint = "test33";
                     string pdf_page_size = "1";
-                    PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize),pdf_page_size, true);
+                    PdfPageSize pageSize = (PdfPageSize)Enum.Parse(typeof(PdfPageSize), pdf_page_size, true);
                     //string pdf_orientation = DdlPageOrientation.SelectedValue;
                     //PdfPageOrientation pdfOrientation =
                     //    (PdfPageOrientation)Enum.Parse(typeof(PdfPageOrientation),
@@ -6337,7 +6343,7 @@ namespace CBOModule.Areas.CBO.Service
                 }
             }
             catch (Exception ex)
-            {                
+            {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
                 //throw ex;

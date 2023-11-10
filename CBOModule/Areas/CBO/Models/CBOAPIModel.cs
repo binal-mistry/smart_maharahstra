@@ -536,6 +536,7 @@ namespace CBOModule.Areas.CBO.Models
         public string todate { get; set; }
         public string registrationid { get; set; }
         public bool? isprocurementpendency { get; set; } = false;
+        public string statusid { get; set; }
     }
     public class CBOReportFilterDetail
     {
@@ -592,6 +593,7 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public string districtid { get; set; }
         public string cbonumber { get; set; }
+
         public string userid { get; set; }
     }
 }
