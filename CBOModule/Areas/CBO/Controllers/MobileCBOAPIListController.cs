@@ -261,10 +261,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList5 = _ICBOFPPAPIList.GetMajorCropsDetailsSelectedsubProjectMasterData(obj6);
                 if (resultList5.IsSuccess && resultList5.Data != null)
                 {
-                    result3.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModellist>();
-                    result3.majorcropsdetailsselectedsubprojectmodel = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModellist>>(resultList5.Data);
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModellist>();
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                    result3.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result3.majorcropsdetailsselectedsubprojectmodellist = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModellist>>(resultList5.Data);
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = result3.majorcropsdetailsselectedsubprojectmodellist;
                 }
 
                 FPPSectionThree obj7 = new FPPSectionThree();

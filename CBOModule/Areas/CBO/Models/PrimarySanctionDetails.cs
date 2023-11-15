@@ -184,7 +184,7 @@ namespace CBOModule.Areas.CBO.Models
     public class FPPSection2DetailsResponse
     {
         //public List<MajorCropsDetailsSelectedsubProjectModel> majorcropsdetailsselectedsubprojectmodel { get; set; }
-        public List<MajorCropsDetailsSelectedsubProjectModellist> majorcropsdetailsselectedsubprojectmodel { get; set; }
+        public List<MajorCropsDetailsSelectedsubProjectModellist> majorcropsdetailsselectedsubprojectmodellist { get; set; }
     }
     public class FPPSection3DetailsResponse
     {
