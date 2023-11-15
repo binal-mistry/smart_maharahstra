@@ -276,5 +276,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOProfileDetails(cbodetails obj);
         Result<string> GetCBOStatusList(cbodetails obj);
         Result<DataTable> GetCBODetailsForCBOProfile(CbodashboarddataModel obj, string authToken);
+        Result<DataTable> UpdateLatLongFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj);
     }
 }

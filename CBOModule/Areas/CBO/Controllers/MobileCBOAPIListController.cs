@@ -358,5 +358,59 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+        [HttpPost, Route("UpdateLatLongFPPSectionThreePhase2Details")]
+        public IActionResult UpdateLatLongFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.UpdateLatLongFPPSectionThreePhase2Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnMessage = "Latitude Longitude Updated Successfully";
+                        result1.ReturnStatus = true;
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        result1.ReturnMessage = "Latitude Longitude Updated Successfully";
+                        result1.ReturnStatus = true;
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        result1.ReturnMessage = "Record Not Found";
+                        result1.ReturnStatus = false;
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return NotFound(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnMessage = "Error while updating Latitude Longitude";
+                        result1.ReturnStatus = false;
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return BadRequest(result1);
+                    }
+                }
+                result1.ReturnMessage = "Error while updating Latitude Longitude";
+                result1.ReturnStatus = false;
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnMessage = "Error while updating Latitude Longitude";
+                result1.ReturnStatus = false;
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
     }
 }
