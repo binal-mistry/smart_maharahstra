@@ -904,189 +904,193 @@ namespace FinanceModule.Controllers
                                 DataRow row1 = dtAuditParaRecords.Rows[2];
                                 dtAuditParaRecords.Rows.Remove(row);
                                 dtAuditParaRecords.Rows.Remove(row1);
-
+                          
                                 for (var i = 1; i < dtAuditParaRecords.Rows.Count; i++)
                                 {
                                     try
                                     {
-                                        int cntr = 0;
-                                        List<string> errors = new List<string>();
-                                        string concat = null;
-                                        var param = new List<NpgsqlParameter>();
-
-                                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                                        param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, auditpara.AccountingCenterId));
-                                        param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
-                                        param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
-                                        param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
-
-                                        //if(fileSizeInMB < 1)
-                                        //{
-                                        //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInKB_New));
-                                        //}
-                                        //else
-                                        //{
-                                        //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInMB_New));
-                                        //}
-
-                                        //  if (!(dtAuditParaRecords.Rows[0].ItemArray[1] is DBNull) && dtAuditParaRecords.Rows[0].ItemArray[1] != null)
-                                        if (dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Length == 0)
+                                        var isEmpty = dtAuditParaRecords.Rows[i].ItemArray.All(c => c is DBNull);
+                                        if(!isEmpty)
                                         {
-                                            cntr += 1;
-                                            errors.Add("Enter Valid Audit Reference No");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Trim()));
-                                        }
+                                            int cntr = 0;
+                                            List<string> errors = new List<string>();
+                                            string concat = null;
+                                            var param = new List<NpgsqlParameter>();
 
-                                        //if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))
-                                        //{
-                                        //    cntr += 1;
-                                        //    errors.Add("Enter Valid Bill No");
-                                        //    concat = string.Join(",", errors);
-                                        //}
-                                        //else
-                                        //{
+                                            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                                            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                                            param.Add(_baseRepository.PrepareCommand("@p_accountingcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, auditpara.AccountingCenterId));
+                                            param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
+                                            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                                            param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
+
+                                            //if(fileSizeInMB < 1)
+                                            //{
+                                            //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInKB_New));
+                                            //}
+                                            //else
+                                            //{
+                                            //    param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileSizeInMB_New));
+                                            //}
+
+                                            //  if (!(dtAuditParaRecords.Rows[0].ItemArray[1] is DBNull) && dtAuditParaRecords.Rows[0].ItemArray[1] != null)
+                                            if (dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Enter Valid Audit Reference No");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_auditrefno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[0].ItemArray[1].ToString().Trim()));
+                                            }
+
+                                            //if (dtAuditParaRecords.Rows[i].ItemArray[0].ToString().GetType() != typeof(string))
+                                            //{
+                                            //    cntr += 1;
+                                            //    errors.Add("Enter Valid Bill No");
+                                            //    concat = string.Join(",", errors);
+                                            //}
+                                            //else
+                                            //{
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0]));
-                                        //}
+                                            //}
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Enter Valid Bill Date");
-                                            concat = string.Join(",", errors);
-                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1].ToString()));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Enter Valid Bill Date");
+                                                concat = string.Join(",", errors);
+                                                param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1]));
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1].ToString()));
+                                            }
 
-                                        //if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
-                                        //{
-                                        //    cntr += 1;
-                                        //    errors.Add("Enter Valid Audit PFMS No");
-                                        //    concat = string.Join(",", errors);
-                                        //}
-                                        //else
-                                        //{
+                                            //if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
+                                            //{
+                                            //    cntr += 1;
+                                            //    errors.Add("Enter Valid Audit PFMS No");
+                                            //    concat = string.Join(",", errors);
+                                            //}
+                                            //else
+                                            //{
                                             param.Add(_baseRepository.PrepareCommand("@p_pfmsno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[2]));
-                                        //}
+                                            //}
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[3].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Para No is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[3]));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[3].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Para No is Mendatory");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_parano", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[3]));
+                                            }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[4].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Audit Category is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[4]));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[4].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Audit Category is Mendatory");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_auditcategory", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[4]));
+                                            }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Audit Section is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditsection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Replace(" ","")));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Audit Section is Mendatory");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_auditsection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[5].ToString().Replace(" ", "")));
+                                            }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[6].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Audit Title is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditparatitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[6]));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[6].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Audit Title is Mendatory");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_auditparatitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[6]));
+                                            }
 
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[7].ToString().Length == 0)
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Audit Description is Mendatory");
-                                            concat = string.Join(",", errors);
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[7]));
-                                        }
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[7].ToString().Length == 0)
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Audit Description is Mendatory");
+                                                concat = string.Join(",", errors);
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[7]));
+                                            }
 
-                                        //if (dtAuditParaRecords.Rows[i].ItemArray[8].ToString().Length == 0)
-                                        //{
-                                        //    cntr += 1;
-                                        //    errors.Add("Severity is Mendatory");
-                                        //    concat = string.Join(",", errors);
-                                        //}
-                                        //else
-                                        //{
-                                        param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
-                                        //}
+                                            //if (dtAuditParaRecords.Rows[i].ItemArray[8].ToString().Length == 0)
+                                            //{
+                                            //    cntr += 1;
+                                            //    errors.Add("Severity is Mendatory");
+                                            //    concat = string.Join(",", errors);
+                                            //}
+                                            //else
+                                            //{
+                                            param.Add(_baseRepository.PrepareCommand("@p_severity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[8]));
+                                            //}
 
-                                        //if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
-                                        //{
-                                        //    cntr += 1;
-                                        //    errors.Add("Para Amount is Mendatory");
-                                        //    concat = string.Join(",", errors);
-                                        //}
-                                        if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
-                                        {
-                                            cntr += 1;
-                                            errors.Add("Enter Valid Para Amount");
-                                            concat = string.Join(",", errors);
-                                            //param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
-                                        }
-                                        else
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
-                                        }
+                                            //if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length == 0)
+                                            //{
+                                            //    cntr += 1;
+                                            //    errors.Add("Para Amount is Mendatory");
+                                            //    concat = string.Join(",", errors);
+                                            //}
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[9].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[9].GetType() != typeof(Double))
+                                            {
+                                                cntr += 1;
+                                                errors.Add("Enter Valid Para Amount");
+                                                concat = string.Join(",", errors);
+                                                //param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
+                                            }
+                                            else
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
+                                            }
 
-                                        if (cntr == 0)
-                                        {
-                                            var status = "success";
-                                            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status));
-                                        }
-                                        else
-                                        {
-                                            var status1 = "fail";
-                                            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status1));
-                                        }
+                                            if (cntr == 0)
+                                            {
+                                                var status = "success";
+                                                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status));
+                                            }
+                                            else
+                                            {
+                                                var status1 = "fail";
+                                                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, status1));
+                                            }
 
-                                        if (errors.Count != 0)
-                                        {
-                                            param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, concat));
-                                        }
+                                            if (errors.Count != 0)
+                                            {
+                                                param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, concat));
+                                            }
 
-                                        var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
+                                            var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
 
-                                        if (output.Data.Rows[0][0].ToString() == "1")
-                                        {
-                                            message = "Audit Para Uploaded Successfully";
-                                            //return Created("", UtilityHelper.SerializeObject(message));
-                                        }
-                                        else
-                                        {
-                                            message = "Something Went Wrong!, The Excel file uploaded has failed.";
-                                            //return BadRequest(JsonConvert.SerializeObject(message));
+                                            if (output.Data.Rows[0][0].ToString() == "1")
+                                            {
+                                                message = "Audit Para Uploaded Successfully";
+                                                //return Created("", UtilityHelper.SerializeObject(message));
+                                            }
+                                            else
+                                            {
+                                                message = "Something Went Wrong!, The Excel file uploaded has failed.";
+                                                //return BadRequest(JsonConvert.SerializeObject(message));
+                                            }
                                         }
                                     }
                                     catch (Exception ex)
