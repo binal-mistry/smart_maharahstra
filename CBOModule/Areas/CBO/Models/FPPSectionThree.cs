@@ -53,6 +53,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? Iselectriccitysupply { get; set; }
         public string Electriccityconnectionholdername { get; set; }
         public int? Powerconnectiontypeid { get; set; }
+        public string powerconnectiontype { get; set; }
         public string Capacity { get; set; }
         public bool? Iswaterrequired { get; set; }
         public string Waterdetailsoffacilities { get; set; }
