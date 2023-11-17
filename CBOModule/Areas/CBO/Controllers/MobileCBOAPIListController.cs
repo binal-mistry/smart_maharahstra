@@ -78,35 +78,74 @@ namespace CBOModule.Areas.CBO.Controllers
                     if (output[0].v_isnewcbo == false)
                     {
                         result.cbotypemastername = output[0].cbotypemastername;
-                        result.Format1Details = (new Format1Details()
+                        result.Format1Details = new Format1Details();
+                        result.Format1Details.basicdetailid = output[0].basicdetailid;
+                        result.Format1Details.masterid = output[0].masterid;
+                        result.Format1Details.cbonumber = output[0].cbonumber;
+                        result.Format1Details.cboname = output[0].cboname;
+                        result.Format1Details.cbofinancialdetails = new List<Cbofinancialdetails>();
+                        //result.Format1Details.cbofinancialdetails = new List<AuditReportBalanceSheetDetails>();
+                        //var rpc = output[0].cbofinancialdetails.AuditReportBalanceSheet.ToString()
+                        result.Format1Details.cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString());
+                        for(int i=0;i< result.Format1Details.cbofinancialdetails.Count; i++)
                         {
-                            basicdetailid = output[0].basicdetailid,
-                            masterid = output[0].masterid,
-                            cbonumber = output[0].cbonumber,
-                            cboname = output[0].cboname,
-                            cbotypename = output[0].cbotypename,
-                            promotedbyname = output[0].promotedbyname,
-                            communicationaddress = output[0].communicationaddress,
-                            districtname = output[0].districtname,
-                            talukaname = output[0].talukaname,
-                            villagename = output[0].villagename,
-                            compincode = output[0].compincode,
-                            regpincode = output[0].regpincode,
-                            rdfirstname = output[0].rdfirstname,
-                            rdmiddlename = output[0].rdmiddlename,
-                            rdlastname = output[0].rdlastname,
-                            rdaddress = output[0].rdaddress,
-                            rdpincode = output[0].rdpincode,
-                            rdmobileno = output[0].rdmobileno,
-                            rdemailid = output[0].rdemailid,
-                            communityname = output[0].communityname,
-                            registrationdate = output[0].registrationdate,
-                            registrationno = output[0].registrationno,
-                            sharecapital = output[0].sharecapital,
-                            noofshareholders = Convert.ToInt32(output[0].noofshareholders),
-                            cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString()),
-                            cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString()),
-                        });
+                            result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = new List<dynamic>();
+                            if(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
+                            {
+                                result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = JsonConvert.DeserializeObject<List<dynamic>>(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet.ToString());
+                            }
+                        }
+                        result.Format1Details.cbotypename = output[0].cbotypename;
+                        result.Format1Details.promotedbyname = output[0].promotedbyname;
+                        result.Format1Details.communicationaddress = output[0].communicationaddress;
+                        result.Format1Details.districtname = output[0].districtname;
+                        result.Format1Details.talukaname = output[0].talukaname;
+                        result.Format1Details.villagename = output[0].villagename;
+                        result.Format1Details.compincode = output[0].compincode;
+                        result.Format1Details.regpincode = output[0].regpincode;
+                        result.Format1Details.rdfirstname = output[0].rdfirstname;
+                        result.Format1Details.rdmiddlename = output[0].rdmiddlename;
+                        result.Format1Details.rdlastname = output[0].rdlastname;
+                        result.Format1Details.rdaddress = output[0].rdaddress;
+                        result.Format1Details.rdpincode = output[0].rdpincode;
+                        result.Format1Details.rdmobileno = output[0].rdmobileno;
+                        result.Format1Details.rdemailid = output[0].rdemailid;
+                        result.Format1Details.communityname = output[0].communityname;
+                        result.Format1Details.registrationdate = output[0].registrationdate;
+                        result.Format1Details.registrationno = output[0].registrationno;
+                        result.Format1Details.sharecapital = output[0].sharecapital;
+                        result.Format1Details.noofshareholders = Convert.ToInt32(output[0].noofshareholders);
+                        result.Format1Details.cbocropproductionshareholdersdetail = new List<Cbocropproductionshareholdersdetail>();
+                        result.Format1Details.cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString());
+                        //result.Format1Details = (new Format1Details()
+                        //{
+                        //    basicdetailid = output[0].basicdetailid,
+                        //    masterid = output[0].masterid,
+                        //    cbonumber = output[0].cbonumber,
+                        //    cboname = output[0].cboname,
+                        //    cbotypename = output[0].cbotypename,
+                        //    promotedbyname = output[0].promotedbyname,
+                        //    communicationaddress = output[0].communicationaddress,
+                        //    districtname = output[0].districtname,
+                        //    talukaname = output[0].talukaname,
+                        //    villagename = output[0].villagename,
+                        //    compincode = output[0].compincode,
+                        //    regpincode = output[0].regpincode,
+                        //    rdfirstname = output[0].rdfirstname,
+                        //    rdmiddlename = output[0].rdmiddlename,
+                        //    rdlastname = output[0].rdlastname,
+                        //    rdaddress = output[0].rdaddress,
+                        //    rdpincode = output[0].rdpincode,
+                        //    rdmobileno = output[0].rdmobileno,
+                        //    rdemailid = output[0].rdemailid,
+                        //    communityname = output[0].communityname,
+                        //    registrationdate = output[0].registrationdate,
+                        //    registrationno = output[0].registrationno,
+                        //    sharecapital = output[0].sharecapital,
+                        //    noofshareholders = Convert.ToInt32(output[0].noofshareholders),
+                        //    cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "").ToString()),
+                        //    cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString()),
+                        //});
                         //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                         result.Format2Details = (new Format2Details()
                         {
@@ -261,10 +300,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList5 = _ICBOFPPAPIList.GetMajorCropsDetailsSelectedsubProjectMasterData(obj6);
                 if (resultList5.IsSuccess && resultList5.Data != null)
                 {
-                    result3.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
-                    result3.majorcropsdetailsselectedsubprojectmodel = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModel>>(resultList5.Data);
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                    result3.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result3.majorcropsdetailsselectedsubprojectmodellist = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModellist>>(resultList5.Data);
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = result3.majorcropsdetailsselectedsubprojectmodellist;
                 }
 
                 FPPSectionThree obj7 = new FPPSectionThree();
@@ -294,7 +333,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     result.fppsection3detailsresponse.InfrastructureDetails = new InfrastructureDetails();
                     result.fppsection3detailsresponse.InfrastructureDetails = result4.InfrastructureDetails;
                 }
-                
+
                 var resultList8 = _ICBOAPIList.getFPPSectionThreeBuyerDetails(obj7);
                 if (resultList8.IsSuccess && resultList8.Data != null)
                 {
