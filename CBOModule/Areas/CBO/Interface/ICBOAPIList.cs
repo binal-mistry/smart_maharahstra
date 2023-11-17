@@ -273,5 +273,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCropWiseReport(CBOAPIModel obj);
         Result<string> GetComponentCategoryList();
         Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
+        Result<string> GetProcurementStatusReport(ProcurementStatusRequestModel obj);
+        Result<string> GetOrgStructureList();
     }
 }
