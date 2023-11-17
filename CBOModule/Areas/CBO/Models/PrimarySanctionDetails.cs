@@ -121,12 +121,19 @@ namespace CBOModule.Areas.CBO.Models
         public string proposedfinancedetails { get; set; }
     }
 
-    public class Cbofinancialdetails {
+    public class Cbofinancialdetails
+    {
         public int cbofinancialdetails { get; set; }
         public int Srno { get; set; }
         public string FinancialYear { get; set; }
         public decimal? TurnoverInLakh { get; set; }
         public string AuditReportBalanceSheet { get; set; }
+        public List<dynamic> AuditReportBalanceSheetDetails { get; set; }
+        //public string[] AuditReportBalanceSheet { get; set; }
+    }
+    public class AuditReportBalanceSheetDetails
+    {
+        //public string name { get; set; }
     }
     public class Cbocropproductionshareholdersdetail
     {
@@ -178,7 +185,8 @@ namespace CBOModule.Areas.CBO.Models
         public List<DetailsBoardMemebersdatalist> detailsBoardMemebersdatalists { get; set; }
         public List<LicensesObtainedCBODetailslist> licensesObtainedCBODetailslists { get; set; }
     }
-    public class ShareholdersDetailsCBOModelList {
+    public class ShareholdersDetailsCBOModelList
+    {
         public List<shareholdersdetailscbomaster> shareholdersdetailscbomaster { get; set; }
     }
     public class FPPSection2DetailsResponse
