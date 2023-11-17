@@ -307,5 +307,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateAccessToFinanceDetails(AccessToFinanceModel obj);
         Result<DataTable> DeleteAccessToFinanceDetails(AccessToFinanceModel obj);
         #endregion
+
+        #region E-Parwana Fertilizer Grade Dropdown Data
+        Result<string> GetFertilizerGradeListData(DropdownModel obj);
+        Result<string> GetFertilizerGradeLicenseData(DropdownModel obj);
+        Result<string> GetCompanyNameListData(DropdownModel obj);
+        Result<string> GetMarketerCompanyData(DropdownModel obj);
+        Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
+        #endregion
     }
 }

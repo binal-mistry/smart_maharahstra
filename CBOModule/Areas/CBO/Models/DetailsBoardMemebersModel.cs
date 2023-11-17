@@ -29,5 +29,6 @@ namespace CBOModule.Areas.CBO
         public string contactnumber { get; set; }
         public bool isactive { get; set; }
         public string cbonumber { get; set; }
+        public string socialcategory { get; set; }
     }
 }

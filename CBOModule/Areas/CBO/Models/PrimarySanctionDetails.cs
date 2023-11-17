@@ -69,7 +69,7 @@ namespace CBOModule.Areas.CBO.Models
         //public object ceomobileno { get; set; }
         //public object ceoemailid { get; set; }
         public int registeredcommunityorg { get; set; }
-        public string CommunityName { get; set; }
+        public string communityname { get; set; }
         //public object govagencyid { get; set; }
         public DateTime registrationdate { get; set; }
         public string registrationno { get; set; }
@@ -158,5 +158,48 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? UnitCost { get; set; }
         public decimal? TotalEstimatedCost { get; set; }
         public bool isActive { get; set; }
+    }
+    public class FPPSectionDetailsResponse
+    {
+        public FPPSection1DetailsResponse fppsection1detailsresponse { get; set; }
+        public FPPSection2DetailsResponse fppsection2detailsresponse { get; set; }
+        public FPPSection3DetailsResponse fppsection3detailsresponse { get; set; }
+        //FPPSectionDetailsResponse()
+        //{
+        //    fppsection1detailsresponse = new FPPSection1DetailsResponse();
+        //}
+    }
+    public class FPPSection1DetailsResponse
+    {
+        public GeneralinformationModel generalinformation { get; set; }
+        public AboutRegistrationOrganizationModel aboutregistrationorganizationmodel { get; set; }
+        //public ShareholdersDetailsCBOModelList shareholdersdetailscbomodel { get; set; }
+        public List<shareholdersdetailscbomaster> shareholdersdetailscbomodel { get; set; }
+        public List<DetailsBoardMemebersdatalist> detailsBoardMemebersdatalists { get; set; }
+        public List<LicensesObtainedCBODetailslist> licensesObtainedCBODetailslists { get; set; }
+    }
+    public class ShareholdersDetailsCBOModelList {
+        public List<shareholdersdetailscbomaster> shareholdersdetailscbomaster { get; set; }
+    }
+    public class FPPSection2DetailsResponse
+    {
+        public List<MajorCropsDetailsSelectedsubProjectModel> majorcropsdetailsselectedsubprojectmodel { get; set; }
+    }
+    public class FPPSection3DetailsResponse
+    {
+        public string proposedsubprojectname { get; set; }
+        public string decidedpriceofcommodity { get; set; }
+        public int? proposedsubjecttypeid { get; set; }
+        public string proposedsubjecttypename { get; set; }
+        public InfrastructureDetails InfrastructureDetails { get; set; }
+        public BuyersDetails BuyersDetails { get; set; }
+        public List<QualityofAgriProduceModel> QualityofAgriProduceModel { get; set; }
+        public List<ProposedobjectiveModel> ProposedobjectiveModel { get; set; }
+        public List<BusinessActivitiesComponenetsModel> BusinessActivitiesComponenets { get; set; }
+        public FPPSectionThreeCommonDetails FPPSectionThreeCommonDetails { get; set; }
+        public List<AgriProduceAggregationModel> AgriProduceAggregationModel { get; set; }
+        public int? fincancialyearid { get; set; }
+        public string financialyear { get; set; }
+        public KeyComponentMasterApprovalDetails KeyComponentMasterApprovalDetails { get; set; }
     }
 }

@@ -40,6 +40,7 @@ namespace CBOModule.Areas.CBO.Controllers
         //}
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICBOAPIList _ICBOAPIList;
+        private readonly ICBOFPPAPIList _ICBOFPPAPIList;
         ICustomLogger _customLogger;
         string page = "CBO API List";
         private IHostingEnvironment _hostingEnvironment;
@@ -50,7 +51,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IConfiguration Configuration;
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
-        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration)
+        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, ICBOFPPAPIList icboFPPAPIList)
         {
             var AppConfig = new AppSettings();
             Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
@@ -58,6 +59,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _ICBOAPIList = icboapiList;
             _hostingEnvironment = environment;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
+            _ICBOFPPAPIList = icboFPPAPIList;
         }
         [HttpPost, Route("GetPrimarySanctionDetails")]
         public IActionResult GetPrimarySanctionDetails(CBOAPIModel obj)
@@ -97,7 +99,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             rdpincode = output[0].rdpincode,
                             rdmobileno = output[0].rdmobileno,
                             rdemailid = output[0].rdemailid,
-                            CommunityName = output[0].CommunityName,
+                            communityname = output[0].communityname,
                             registrationdate = output[0].registrationdate,
                             registrationno = output[0].registrationno,
                             sharecapital = output[0].sharecapital,
@@ -155,6 +157,258 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetFPPSectionDetails")]
+        public IActionResult GetFPPSectionDetails(cbodetails obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            FPPSectionDetailsResponse result = new FPPSectionDetailsResponse();
+            FPPSection1DetailsResponse result2 = new FPPSection1DetailsResponse();
+            FPPSection2DetailsResponse result3 = new FPPSection2DetailsResponse();
+            FPPSection3DetailsResponse result4 = new FPPSection3DetailsResponse();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                GeneralinformationModel obj1 = new GeneralinformationModel();
+                obj1.userId = obj.userid;
+                obj1.cbonumber = obj.cbonumber;
+                var resultList = _ICBOFPPAPIList.GetGeneralinformationMasterData(obj1);
+                result.fppsection1detailsresponse = new FPPSection1DetailsResponse();
+                result.fppsection2detailsresponse = new FPPSection2DetailsResponse();
+                result.fppsection3detailsresponse = new FPPSection3DetailsResponse();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //var data = JsonConvert.SerializeObject(resultList.Data);
+                    var output = JsonConvert.DeserializeObject<List<GeneralinformationModel>>(resultList.Data);
+                    result2.generalinformation = output[0];
+                    //result2.generalinformation = (new GeneralinformationModel()
+                    //{
+                    //    id = output[0].id,
+                    //    cbonumber = output[0].cbonumber,
+                    //    communitybasedorganizationname = output[0].communitybasedorganizationname,
+                    //    address = output[0].address,
+                    //    name = output[0].name,
+                    //    designation = output[0].designation,
+                    //    mobilenumber = output[0].mobilenumber,
+                    //    email = output[0].email,
+                    //    isactive = output[0].isactive,
+                    //    userId = "test",
+                    //    createdon = "test"
+                    //});
+                    result.fppsection1detailsresponse.generalinformation = new GeneralinformationModel();
+                    result.fppsection1detailsresponse.generalinformation = result2.generalinformation;
+                    //result1.data = result;
+                    //result1.ReturnStatus = true;
+                    //result1.ReturnMessage = "Success";
+                    //result1.ResponseCode = (int)HttpStatusCode.OK;
+                    //return Ok(result1);
+                }
+
+                AboutRegistrationOrganizationModel obj2 = new AboutRegistrationOrganizationModel();
+                obj2.userid = obj.userid;
+                obj2.cbonumber = obj.cbonumber;
+                var resultList1 = _ICBOFPPAPIList.GetAboutRegistrationOrganizationMasterData(obj2);
+                if (resultList1.IsSuccess && resultList1.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<AboutRegistrationOrganizationModel>>(resultList1.Data);
+                    result2.aboutregistrationorganizationmodel = output[0];
+                    result.fppsection1detailsresponse.aboutregistrationorganizationmodel = new AboutRegistrationOrganizationModel();
+                    result.fppsection1detailsresponse.aboutregistrationorganizationmodel = result2.aboutregistrationorganizationmodel;
+                }
+
+                ShareholdersDetailsCBOModel obj3 = new ShareholdersDetailsCBOModel();
+                obj3.userid = obj.userid;
+                obj3.cbonumber = obj.cbonumber;
+                var resultList2 = _ICBOFPPAPIList.GetShareholdersDetailsCBOMasterData(obj3);
+                if (resultList2.IsSuccess && resultList2.Data != null)
+                {
+                    result2.shareholdersdetailscbomodel = new List<shareholdersdetailscbomaster>();
+                    result2.shareholdersdetailscbomodel = JsonConvert.DeserializeObject<List<shareholdersdetailscbomaster>>(resultList2.Data);
+                    result.fppsection1detailsresponse.shareholdersdetailscbomodel = new List<shareholdersdetailscbomaster>();
+                    result.fppsection1detailsresponse.shareholdersdetailscbomodel = result2.shareholdersdetailscbomodel;
+                }
+
+                DetailsBoardMemebersModel obj4 = new DetailsBoardMemebersModel();
+                obj4.userid = obj.userid;
+                obj4.cbonumber = obj.cbonumber;
+                var resultList3 = _ICBOFPPAPIList.GetDetailsBoardMemebersMasterData(obj4);
+                if (resultList3.IsSuccess && resultList3.Data != null)
+                {
+                    result2.detailsBoardMemebersdatalists = new List<DetailsBoardMemebersdatalist>();
+                    result2.detailsBoardMemebersdatalists = JsonConvert.DeserializeObject<List<DetailsBoardMemebersdatalist>>(resultList3.Data);
+                    result.fppsection1detailsresponse.detailsBoardMemebersdatalists = new List<DetailsBoardMemebersdatalist>();
+                    result.fppsection1detailsresponse.detailsBoardMemebersdatalists = result2.detailsBoardMemebersdatalists;
+                }
+
+                LicensesObtainedCBODetailsModel obj5 = new LicensesObtainedCBODetailsModel();
+                obj5.userid = obj.userid;
+                obj5.cbonumber = obj.cbonumber;
+                var resultList4 = _ICBOFPPAPIList.GetLicensesObtainedCBODetailsMasterData(obj5);
+                if (resultList4.IsSuccess && resultList4.Data != null)
+                {
+                    result2.licensesObtainedCBODetailslists = new List<LicensesObtainedCBODetailslist>();
+                    result2.licensesObtainedCBODetailslists = JsonConvert.DeserializeObject<List<LicensesObtainedCBODetailslist>>(resultList4.Data);
+                    result.fppsection1detailsresponse.licensesObtainedCBODetailslists = new List<LicensesObtainedCBODetailslist>();
+                    result.fppsection1detailsresponse.licensesObtainedCBODetailslists = result2.licensesObtainedCBODetailslists;
+                }
+
+                MajorCropsDetailsSelectedsubProjectModel obj6 = new MajorCropsDetailsSelectedsubProjectModel();
+                obj6.userid = obj.userid;
+                obj6.cbonumber = obj.cbonumber;
+                var resultList5 = _ICBOFPPAPIList.GetMajorCropsDetailsSelectedsubProjectMasterData(obj6);
+                if (resultList5.IsSuccess && resultList5.Data != null)
+                {
+                    result3.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    result3.majorcropsdetailsselectedsubprojectmodel = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModel>>(resultList5.Data);
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                }
+
+                FPPSectionThree obj7 = new FPPSectionThree();
+                obj7.UserId = obj.userid;
+                obj7.CBONumber = obj.cbonumber;
+                var resultList6 = _ICBOAPIList.getFPPSectionThreeDetails(obj7);
+                if (resultList6.IsSuccess && resultList6.Data != null)
+                {
+                    //result4.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
+                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList6.Data);
+                    result.fppsection3detailsresponse.proposedsubprojectname = resultdata[0].proposedsubjectname;
+                    result.fppsection3detailsresponse.decidedpriceofcommodity = resultdata[0].decidedpriceofcommodity;
+                    result.fppsection3detailsresponse.proposedsubjecttypeid = resultdata[0].proposedsubjecttypeid;
+                    result.fppsection3detailsresponse.proposedsubjecttypename = resultdata[0].proposedsubjecttypename;
+                    result.fppsection3detailsresponse.fincancialyearid = resultdata[0].fincancialyearid;
+                    result.fppsection3detailsresponse.financialyear = resultdata[0].financialyear;
+                    //result.fppsection3detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                }
+
+                var resultList7 = _ICBOAPIList.getFPPSectionThreeInfraStrtuctureDetails(obj7);
+                if (resultList7.IsSuccess && resultList7.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<InfrastructureDetails>>(resultList7.Data);
+                    result4.InfrastructureDetails = new InfrastructureDetails();
+                    result4.InfrastructureDetails = output[0];
+                    //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
+                    result.fppsection3detailsresponse.InfrastructureDetails = new InfrastructureDetails();
+                    result.fppsection3detailsresponse.InfrastructureDetails = result4.InfrastructureDetails;
+                }
+                
+                var resultList8 = _ICBOAPIList.getFPPSectionThreeBuyerDetails(obj7);
+                if (resultList8.IsSuccess && resultList8.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<BuyersDetails>>(resultList8.Data);
+                    result4.BuyersDetails = new BuyersDetails();
+                    result4.BuyersDetails = output[0];
+                    //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
+                    result.fppsection3detailsresponse.BuyersDetails = new BuyersDetails();
+                    result.fppsection3detailsresponse.BuyersDetails = result4.BuyersDetails;
+                }
+
+                var resultList9 = _ICBOAPIList.getFPPSectionThreeQualityofAgriProduceDetails(obj7);
+                if (resultList9.IsSuccess && resultList9.Data != null)
+                {
+                    result4.QualityofAgriProduceModel = new List<QualityofAgriProduceModel>();
+                    result4.QualityofAgriProduceModel = JsonConvert.DeserializeObject<List<QualityofAgriProduceModel>>(resultList9.Data);
+                    result.fppsection3detailsresponse.QualityofAgriProduceModel = new List<QualityofAgriProduceModel>();
+                    result.fppsection3detailsresponse.QualityofAgriProduceModel = result4.QualityofAgriProduceModel;
+                }
+
+                var resultList10 = _ICBOAPIList.getFPPSectionThreeProposedObjectivesDetails(obj7);
+                if (resultList10.IsSuccess && resultList10.Data != null)
+                {
+                    result4.ProposedobjectiveModel = new List<ProposedobjectiveModel>();
+                    result4.ProposedobjectiveModel = JsonConvert.DeserializeObject<List<ProposedobjectiveModel>>(resultList10.Data);
+                    result.fppsection3detailsresponse.ProposedobjectiveModel = new List<ProposedobjectiveModel>();
+                    result.fppsection3detailsresponse.ProposedobjectiveModel = result4.ProposedobjectiveModel;
+                }
+
+                var resultList11 = _ICBOAPIList.getFPPSectionThreeAgriProduceAggregationsDetails(obj7);
+                if (resultList11.IsSuccess && resultList11.Data != null)
+                {
+                    result4.AgriProduceAggregationModel = new List<AgriProduceAggregationModel>();
+                    result4.AgriProduceAggregationModel = JsonConvert.DeserializeObject<List<AgriProduceAggregationModel>>(resultList11.Data);
+                    result.fppsection3detailsresponse.AgriProduceAggregationModel = new List<AgriProduceAggregationModel>();
+                    result.fppsection3detailsresponse.AgriProduceAggregationModel = result4.AgriProduceAggregationModel;
+                }
+
+                var resultList12 = _ICBOAPIList.getFPPSectionThreeKeyComponenetsDetails(obj7);
+                if (resultList12.IsSuccess && resultList12.Data != null)
+                {
+                    result4.BusinessActivitiesComponenets = new List<BusinessActivitiesComponenetsModel>();
+                    result4.BusinessActivitiesComponenets = JsonConvert.DeserializeObject<List<BusinessActivitiesComponenetsModel>>(resultList12.Data);
+                    result.fppsection3detailsresponse.BusinessActivitiesComponenets = new List<BusinessActivitiesComponenetsModel>();
+                    result.fppsection3detailsresponse.BusinessActivitiesComponenets = result4.BusinessActivitiesComponenets;
+                }
+
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("UpdateLatLongFPPSectionThreePhase2Details")]
+        public IActionResult UpdateLatLongFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.UpdateLatLongFPPSectionThreePhase2Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnMessage = "Latitude Longitude Updated Successfully";
+                        result1.ReturnStatus = true;
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        result1.ReturnMessage = "Latitude Longitude Updated Successfully";
+                        result1.ReturnStatus = true;
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        result1.ReturnMessage = "Record Not Found";
+                        result1.ReturnStatus = false;
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return NotFound(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnMessage = "Error while updating Latitude Longitude";
+                        result1.ReturnStatus = false;
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return BadRequest(result1);
+                    }
+                }
+                result1.ReturnMessage = "Error while updating Latitude Longitude";
+                result1.ReturnStatus = false;
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnMessage = "Error while updating Latitude Longitude";
+                result1.ReturnStatus = false;
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(result1);
             }
         }

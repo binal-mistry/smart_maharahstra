@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
@@ -5061,15 +5062,105 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
-        [HttpPost, Route("GetProcurementStatusReport")]
-        public IActionResult GetProcurementStatusReport(ProcurementStatusRequestModel obj)
+        [HttpPost, Route("GetCBOProfileDetails")]
+        public IActionResult GetCBOProfileDetails(cbodetails obj)
         {
-            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            CBOProfileDetailsresponse result = new CBOProfileDetailsresponse();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOProfileDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //var data = JsonConvert.SerializeObject(resultList.Data);
+                    var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+                    //result.cbotypemastername = output[0].cbotypemastername;
+                    result.CBOProfileDetails = (new CBOProfileDetails()
+                    {
+                        cboname = output[0].cboname,
+                        cbonumber = output[0].cbonumber,
+                        cbouserid = output[0].cbouserid,
+                        agencyid = output[0].agencyid,
+                        piuname = output[0].piuname,
+                        districtid = output[0].districtid,
+                        districtname = output[0].districtname,
+                        talukaid = output[0].talukaid,
+                        talukaname = output[0].talukaname,
+                        villagename = output[0].villagename,
+                        villagelatitude = output[0].villagelatitude,
+                        villagelongitude = output[0].villagelongitude,
+                        cboaddress = output[0].cboaddress,
+                        typeofproject = output[0].typeofproject,
+                        landstatus = output[0].landstatus,
+                        contactpersonnumber = output[0].contactpersonnumber,
+                        paidupcapital = output[0].paidupcapital,
+                        buyername = output[0].buyername,
+                        buyeraddress = output[0].buyeraddress,
+                        buyercontactnumber = output[0].buyercontactnumber,
+                        roec = output[0].roec,
+                        npv = output[0].npv,
+                        irr = output[0].irr,
+                        projectequity = output[0].projectequity,
+                        bep = output[0].bep,
+                        dscr = output[0].dscr,
+                        sensitivityanalysis = output[0].sensitivityanalysis,
+                        farmermembers = output[0].farmermembers != null ? JsonConvert.DeserializeObject<List<FarmerMembers>>(output[0].farmermembers.ToString()) : null,
+                        nameofproject = output[0].nameofproject,
+                        proposalcost = output[0].proposalcost,
+                        approvedcost = output[0].approvedcost,
+                        projetgrant = output[0].projetgrant,
+                        cboshare = output[0].cboshare,
+                        nameofbank = output[0].nameofbank,
+                        bankloan = output[0].bankloan,
+                        loanamount = output[0].loanamount,
+                        tranche1amount = output[0].tranche1amount,
+                        tranche1date = output[0].tranche1date,
+                        tranche2amount = output[0].tranche2amount,
+                        tranche2date = output[0].tranche2date,
+                        tranche3amount = output[0].tranche3amount,
+                        tranche3date = output[0].tranche3date,
+                        tranche4amount = output[0].tranche4amount,
+                        tranche4date = output[0].tranche4date,
+                        approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()):null,
+                        productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()):null,
+                        tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
+                        progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
+                        cropnamedetails = output[0].cropnamedetails != null ? JsonConvert.DeserializeObject<List<CropNameDetails>>(output[0].cropnamedetails.ToString()) : null,
+                    });
+                    //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCBOStatusList")]
+        public IActionResult GetCBOStatusList(cbodetails obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetProcurementStatusReport(obj);
+                var resultList = _ICBOAPIList.GetCBOStatusList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -5078,7 +5169,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get procurement status");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCBODetailsForCBOProfile")]
+        public IActionResult GetCBODetailsForCBOProfile(CbodashboarddataModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsForCBOProfile(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
@@ -5103,5 +5214,26 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetProcurementStatusReport")]
+        public IActionResult GetProcurementStatusReport(ProcurementStatusRequestModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementStatusReport(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get procurement status");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

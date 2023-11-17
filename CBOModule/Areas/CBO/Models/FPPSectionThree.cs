@@ -58,6 +58,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Waterdetailsoffacilities { get; set; }
         public int? Wateravailablemonth { get; set; }
         public bool? Isroadconnectivity { get; set; }
+        public string socialcategoryname { get; set; }
     }
 
     public class BuyersDetails
@@ -74,6 +75,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Buyerorganizationid { get; set; }
         public Double? Buyerannualproduce { get; set; }
         public string Registrationno { get; set; }
+        public string buyerorganizationtypename { get; set; }
     }
 
     public class QualityofAgriProduceModel
