@@ -6563,5 +6563,46 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList1;
         }
+        public Result<string> GetProcurementStatusReport(ProcurementStatusRequestModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                param.Add(_baseRepository.PrepareCommand("@p_typeofworkid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofworkid));
+                resultList = _resultListDI.SelectResult("cbo.fngetprocurementstatus", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get procurement status");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<string> GetOrgStructureList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                resultList = _resultListDI.SelectResult("usermanagement.fngetorgstructurelist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
