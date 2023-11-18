@@ -23,8 +23,8 @@ namespace CBOModule.Areas.CBO.Models
       public string mbrecordfilename { get; set; }
       public int? check { get; set; }
       public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
+      //public List<dynamic> ProgressReportBillDetailApp { get; set; }
     }
-
     public class ProgressReportBillDetailModel
     {
         public int? id { get; set; }
@@ -49,6 +49,51 @@ namespace CBOModule.Areas.CBO.Models
         public string thirdfilename { get; set; }
         public string fourthfilename { get; set; }
         public string finalfilename { get; set; }
+        public string mbrecordfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel1
+    {
+        public int? id { get; set; }
+        public int? firstamount { get; set; }
+        public string firstdate { get; set; }
+        public string firstremark { get; set; }
+        public string firstfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel2
+    {
+        public int? id { get; set; }
+        public int? secondamount { get; set; }
+        public string seconddate { get; set; }
+        public string secondremark { get; set; }
+        public string secondfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel3
+    {
+        public int? id { get; set; }
+        public int? thirdamount { get; set; }
+        public string thirddate { get; set; }
+        public string thirdremark { get; set; }
+        public string thirdfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel4
+    {
+        public int? id { get; set; }
+        public int? fourthamount { get; set; }
+        public string fourthdate { get; set; }
+        public string fourthremark { get; set; }
+        public string fourthfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel5
+    {
+        public int? id { get; set; }
+        public int? finalamount { get; set; }
+        public string finaldate { get; set; }
+        public string finalremark { get; set; }
+        public string finalfilename { get; set; }
+    }
+    public class ProgressReportBillDetailModel6
+    {
+        public int? id { get; set; }
         public string mbrecordfilename { get; set; }
     }
 }

@@ -211,4 +211,53 @@ namespace CBOModule.Areas.CBO.Models
         public string financialyear { get; set; }
         public KeyComponentMasterApprovalDetails KeyComponentMasterApprovalDetails { get; set; }
     }
+    public class ProgressReportDefaultDropDownDetails
+    {
+        public List<ProgressReportWorkTypeList> progressreportworktypelist { get; set; }
+        public List<ProgressReportTenderList> progressreporttenderlist { get; set; }
+    }
+    public class ProgressReportWorkTypeList
+    {
+        public int worktypeid { get; set; }
+        public string worktypename { get; set; }
+    }
+    public class ProgressReportTenderList
+    {
+        public int id { get; set; }
+        public string tendername { get; set; }
+    }
+    public class ProgressReportLabelListDetails
+    {
+        public List<ProgressReportLabelList> progressreportlabellist { get; set; }
+    }
+    public class ProgressReportLabelList
+    {
+        public int id { get; set; }
+        public string percentageworkcomplete { get; set; }
+        public int worktypeid { get; set; }
+        public string workdescription { get; set; }
+    }
+    public class ProgressReportDetailList
+    {
+        public List<Progressreportdetaillistdetails> progressreportdetaillistdetails { get; set; }
+    }
+    public class Progressreportdetaillistdetails
+    {
+        public int? id { get; set; }
+        public int? tenderid { get; set; }
+        public int? worktypeid { get; set; }
+        public DateTime? progressdate { get; set; }
+        public int? progressreportworkcompletemasterid { get; set; }
+        public string filename { get; set; }
+        public List<dynamic> filenames { get; set; }
+        public string remark { get; set; }
+        public string tendername { get; set; }
+        public string percentageworkcomplete { get; set; }
+        public string workdescription { get; set; }
+        public string worktypename { get; set; }
+        public int? statusid { get; set; }
+        public string statusname { get; set; }
+        public string approvalremark { get; set; }
+        public string assigneduserid { get; set; }
+    }
 }

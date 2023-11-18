@@ -279,5 +279,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateLatLongFPPSectionThreePhase2Details(FPPSectionThreePhase2Save obj);
         Result<string> GetProcurementStatusReport(ProcurementStatusRequestModel obj);
         Result<string> GetOrgStructureList();
+        Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj);
     }
 }
