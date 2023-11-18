@@ -2800,6 +2800,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
             if (obj.isprocurementpendency != null)
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
+            if (obj.statusid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
