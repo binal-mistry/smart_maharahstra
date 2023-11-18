@@ -451,5 +451,262 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+        [HttpPost, Route("GetProgressReportDefaultDetails")]
+        public IActionResult GetProgressReportDefaultDetails(DropdownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProgressReportDefaultDropDownDetails result = new ProgressReportDefaultDropDownDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                obj.check = 12;
+                var resultList = _ICBOAPIList.GetProgressReportWorkType(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportworktypelist = new List<ProgressReportWorkTypeList>();
+                    result.progressreportworktypelist = JsonConvert.DeserializeObject<List<ProgressReportWorkTypeList>>(resultList.Data);
+                }
+                obj.check = 13;
+                var resultList1 = _ICBOAPIList.GetProgressReportTenderListData(obj);
+                if (resultList1.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreporttenderlist = new List<ProgressReportTenderList>();
+                    result.progressreporttenderlist = JsonConvert.DeserializeObject<List<ProgressReportTenderList>>(resultList1.Data);
+                }
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportLabelList")]
+        public IActionResult GetProgressReportLabelList(ProgressReportModel obj)
+        {
+            ProgressReportLabelListDetails result = new ProgressReportLabelListDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportLabelList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportlabellist = new List<ProgressReportLabelList>();
+                    result.progressreportlabellist = JsonConvert.DeserializeObject<List<ProgressReportLabelList>>(resultList.Data);
+                }
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("InsertProgressReportDetail")]
+        public IActionResult InsertProgressReportDetail(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.InsertProgressReportDetailApp(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportDetailList")]
+        public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProgressReportDetailList result = new ProgressReportDetailList();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportdetaillistdetails = new List<Progressreportdetaillistdetails>();
+                    result.progressreportdetaillistdetails = JsonConvert.DeserializeObject<List<Progressreportdetaillistdetails>>(resultList.Data);
+                    for (int i = 0; i < result.progressreportdetaillistdetails.Count; i++)
+                    {
+                        result.progressreportdetaillistdetails[i].filenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].filename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].filename.ToString());
+                        }
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportDataByID")]
+        public IActionResult GetProgressReportDataByID(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDataByID(obj);
+                ProgressReportModel obj1 = new ProgressReportModel();
+                obj1.ProgressReportBillDetail = new List<ProgressReportBillDetailModel>();
+                TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+                ProgressReportBillDetailModel request1 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request2 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request3 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request4 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request5 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request6 = new ProgressReportBillDetailModel();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    //result = JsonConvert.DeserializeObject<ProgressReportModel>(resultList.Data);
+                    var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if(output[i].billdetailid == 1)
+                        {
+                            obj1.id = output[i].id;
+                            obj1.cboNumber = output[i].cbonumber;
+                            obj1.UserId = output[i].userid;
+                            obj1.tenderid = output[i].tenderid;
+                            obj1.worktypeid = output[i].worktypeid;
+                            obj1.progressdate = output[i].progressdate;
+                            obj1.workcompleteid = output[i].workcompleteid;
+                            obj1.workfilename = output[i].workfilename;
+                            obj1.remark = output[i].remark;
+                            obj1.amount = output[i].amount;
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstamount = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondamount = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdamount = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthamount = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalamount = output[i].finalrabilldetail;
+                            if (output[i].mbrecord != null)
+                                request6.totalexpediture = output[i].mbrecord;
+                        }
+                        if (output[i].billdetailid == 2)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstdate = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.seconddate = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirddate = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthdate = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finaldate = output[i].finalrabilldetail;
+                        }
+                        if (output[i].billdetailid == 3)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstremark = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondremark = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdremark = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthremark = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalremark = output[i].finalrabilldetail;
+                        }
+                        if (output[i].billdetailid == 4)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstfilename = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondfilename = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdfilename = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthfilename = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalfilename = output[i].finalrabilldetail;
+                            if (output[i].mbrecord != null)
+                                request6.mbrecordfilename = output[i].mbrecord;
+                        }
+                    }
+                    request1.id = 1;
+                    obj1.ProgressReportBillDetail.Add(request1);
+                    request2.id = 2;
+                    obj1.ProgressReportBillDetail.Add(request2);
+                    request3.id = 3;
+                    obj1.ProgressReportBillDetail.Add(request3);
+                    request4.id = 4;
+                    obj1.ProgressReportBillDetail.Add(request4);
+                    request5.id = 5;
+                    obj1.ProgressReportBillDetail.Add(request5);
+                    request6.id = 6;
+                    obj1.ProgressReportBillDetail.Add(request6);
+
+                    result1.data = obj1;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

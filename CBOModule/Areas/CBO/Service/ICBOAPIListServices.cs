@@ -6604,5 +6604,133 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+        public Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
+            try
+            {
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (obj.id != null && obj.id != 0)
+                    param1.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                if (obj.cboNumber != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
+                param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param1.Add(_baseRepository.PrepareCommand("@p_tenderid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderid));
+                param1.Add(_baseRepository.PrepareCommand("@p_worktypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktypeid));
+                param1.Add(_baseRepository.PrepareCommand("@p_progressdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.progressdate));
+                param1.Add(_baseRepository.PrepareCommand("@p_workcompleteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.workcompleteid)));
+                param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workfilename));
+                param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+                resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
+
+                ProgressReportModel obj1 = new ProgressReportModel();
+                obj1.ProgressReportBillDetail = new List<ProgressReportBillDetailModel>();
+                ProgressReportBillDetailModel request1 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request2 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request3 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request4 = new ProgressReportBillDetailModel();
+                for (int i = 0; i < obj.ProgressReportBillDetail.Count; i++)
+                {
+                    //if (obj.ProgressReportBillDetail[i].id == 1)
+                    //{
+                    //request1.id = 1;
+                    if (obj.ProgressReportBillDetail[i].firstamount != null)
+                        request1.firstamount = obj.ProgressReportBillDetail[i].firstamount;
+                    if (obj.ProgressReportBillDetail[i].secondamount != null)
+                        request1.secondamount = obj.ProgressReportBillDetail[i].secondamount;
+                    if (obj.ProgressReportBillDetail[i].thirdamount != null)
+                        request1.thirdamount = obj.ProgressReportBillDetail[i].thirdamount;
+                    if (obj.ProgressReportBillDetail[i].fourthamount != null)
+                        request1.fourthamount = obj.ProgressReportBillDetail[i].fourthamount;
+                    if (obj.ProgressReportBillDetail[i].finalamount != null)
+                        request1.finalamount = obj.ProgressReportBillDetail[i].finalamount;
+                    if (obj.ProgressReportBillDetail[i].totalexpediture != null)
+                        request1.totalexpediture = obj.ProgressReportBillDetail[i].totalexpediture;
+                    //}
+                    //if (obj.ProgressReportBillDetail[i].id == 2)
+                    //{
+                    //request2.id = 2;
+                    if (obj.ProgressReportBillDetail[i].firstdate != null)
+                        request2.firstdate = obj.ProgressReportBillDetail[i].firstdate;
+                    if (obj.ProgressReportBillDetail[i].seconddate != null)
+                        request2.seconddate = obj.ProgressReportBillDetail[i].seconddate;
+                    if (obj.ProgressReportBillDetail[i].thirddate != null)
+                        request2.thirddate = obj.ProgressReportBillDetail[i].thirddate;
+                    if (obj.ProgressReportBillDetail[i].fourthdate != null)
+                        request2.fourthdate = obj.ProgressReportBillDetail[i].fourthdate;
+                    if (obj.ProgressReportBillDetail[i].finaldate != null)
+                        request2.finaldate = obj.ProgressReportBillDetail[i].finaldate;
+                    //}
+                    //if (obj.ProgressReportBillDetail[i].id == 3)
+                    //{
+                    //request3.id = 3;
+                    if (obj.ProgressReportBillDetail[i].firstremark != null)
+                        request3.firstremark = obj.ProgressReportBillDetail[i].firstremark;
+                    if (obj.ProgressReportBillDetail[i].secondremark != null)
+                        request3.secondremark = obj.ProgressReportBillDetail[i].secondremark;
+                    if (obj.ProgressReportBillDetail[i].thirdremark != null)
+                        request3.thirdremark = obj.ProgressReportBillDetail[i].thirdremark;
+                    if (obj.ProgressReportBillDetail[i].fourthremark != null)
+                        request3.fourthremark = obj.ProgressReportBillDetail[i].fourthremark;
+                    if (obj.ProgressReportBillDetail[i].finalremark != null)
+                        request3.finalremark = obj.ProgressReportBillDetail[i].finalremark;
+                    //}
+                    //if (obj.ProgressReportBillDetail[i].id == 4)
+                    //{
+                    //request4.id = 4;
+                    if (obj.ProgressReportBillDetail[i].firstfilename != null)
+                        request4.firstfilename = obj.ProgressReportBillDetail[i].firstfilename;
+                    if (obj.ProgressReportBillDetail[i].secondfilename != null)
+                        request4.secondfilename = obj.ProgressReportBillDetail[i].secondfilename;
+                    if (obj.ProgressReportBillDetail[i].thirdfilename != null)
+                        request4.thirdfilename = obj.ProgressReportBillDetail[i].thirdfilename;
+                    if (obj.ProgressReportBillDetail[i].fourthfilename != null)
+                        request4.fourthfilename = obj.ProgressReportBillDetail[i].fourthfilename;
+                    if (obj.ProgressReportBillDetail[i].finalfilename != null)
+                        request4.finalfilename = obj.ProgressReportBillDetail[i].finalfilename;
+                    if (obj.ProgressReportBillDetail[i].mbrecordfilename != null)
+                        request4.mbrecordfilename = obj.ProgressReportBillDetail[i].mbrecordfilename;
+                    //}
+                }
+                request1.id = 1;
+                obj1.ProgressReportBillDetail.Add(request1);
+                request2.id = 2;
+                obj1.ProgressReportBillDetail.Add(request2);
+                request3.id = 3;
+                obj1.ProgressReportBillDetail.Add(request3);
+                request4.id = 4;
+                obj1.ProgressReportBillDetail.Add(request4);
+
+                if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj1.ProgressReportBillDetail != null)
+                {
+                    int procurementcommonmasterid = Convert.ToInt32(resultList1.Data.Rows[0][0]);
+                    //var ProgressReportBillData = JsonConvert.SerializeObject(obj.ProgressReportBillDetail);
+                    var ProgressReportBillData = JsonConvert.SerializeObject(obj1.ProgressReportBillDetail);
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                    param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_progressreportbilldata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ProgressReportBillData));
+                    //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_progressreportworkcompletemasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, procurementcommonmasterid));
+
+                    resultList = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param);
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList1;
+        }
     }
 }
