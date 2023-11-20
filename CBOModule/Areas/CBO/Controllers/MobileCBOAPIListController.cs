@@ -679,6 +679,31 @@ namespace CBOModule.Areas.CBO.Controllers
                                 request5.finalfilename = output[i].finalrabilldetail;
                             if (output[i].mbrecord != null)
                                 request6.mbrecordfilename = output[i].mbrecord;
+
+                            //if (output[i].firstlatitude != null)
+                            //    request1.firstlatitude = output[i].firstlatitude;
+                            //if (output[i].firstlongitude != null)
+                            //    request1.firstlongitude = output[i].firstlongitude;
+                            //if (output[i].secondlatitude != null)
+                            //    request2.secondlatitude = output[i].secondlatitude;
+                            //if (output[i].secondlongitude != null)
+                            //    request2.secondlongitude = output[i].secondlongitude;
+                            //if (output[i].thirdlatitude != null)
+                            //    request3.thirdlatitude = output[i].thirdlatitude;
+                            //if (output[i].thirdlongitude != null)
+                            //    request3.thirdlongitude = output[i].thirdlongitude;
+                            //if (output[i].fourthlatitude != null)
+                            //    request4.fourthlatitude = output[i].fourthlatitude;
+                            //if (output[i].fourthlongitude != null)
+                            //    request4.fourthlongitude = output[i].fourthlongitude;
+                            //if (output[i].mbrecordlatitude != null)
+                            //    request6.mbrecordlatitude = output[i].mbrecordlatitude;
+                            //if (output[i].mbrecordlongitude != null)
+                            //    request6.mbrecordlongitude = output[i].mbrecordlongitude;
+                            //if (output[i].finallatitude != null)
+                            //    request5.finallatitude = output[i].finallatitude;
+                            //if (output[i].finallongitude != null)
+                            //    request5.finallongitude = output[i].finallongitude;
                         }
                     }
                     request1.id = 1;
