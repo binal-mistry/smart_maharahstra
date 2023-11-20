@@ -316,22 +316,24 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
         #endregion
 
-        #region MCDC/RMF/C2/3
-        Result<string> GetMCDCrmfc23Details(MCDCrmfc23Model obj);
-        Result<DataTable> AddUpdateMCDCrmfc23Details(MCDCrmfc23Model obj);
-        Result<DataTable> DeleteMCDCrmfc23Details(MCDCrmfc23Model obj);
+      
+
+        #region MCDC/PMF/C2/1
+        Result<string> GetMCDCpmfc21Details(MCDCpmfc21Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc21Details(MCDCpmfc21Model obj);
+        Result<DataTable> DeleteMCDCpmfc21Details(MCDCpmfc21Model obj);
         #endregion
 
-        #region MCDC/RMF/C2/1
-        Result<string> GetMCDCrmfc21Details(MCDCrmfc21Model obj);
-        Result<DataTable> AddUpdateMCDCrmfc21Details(MCDCrmfc21Model obj);
-        Result<DataTable> DeleteMCDCrmfc21Details(MCDCrmfc21Model obj);
+        #region MCDC/PMF/C2/2
+        Result<string> GetMCDCpmfc22Details(MCDCpmfc22Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc22Details(MCDCpmfc22Model obj);
+        Result<DataTable> DeleteMCDCpmfc22Details(MCDCpmfc22Model obj);
         #endregion
 
-        #region MCDC/RMF/C2/2
-        Result<string> GetMCDCrmfc22Details(MCDCrmfc22Model obj);
-        Result<DataTable> AddUpdateMCDCrmfc22Details(MCDCrmfc22Model obj);
-        Result<DataTable> DeleteMCDCrmfc22Details(MCDCrmfc22Model obj);
+        #region MCDC/PMF/C2/3
+        Result<string> GetMCDCpmfc23Details(MCDCpmfc23Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc23Details(MCDCpmfc23Model obj);
+        Result<DataTable> DeleteMCDCpmfc23Details(MCDCpmfc23Model obj);
         #endregion
     }
 }

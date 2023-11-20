@@ -3583,15 +3583,17 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
 
-        #region MCDC/RMF/C2/3
-        [HttpPost, Route("GetMCDCrmfc23Details")]
-        public IActionResult GetMCDCrmfc23Details(MCDCrmfc23Model obj)
+      
+
+        #region MCDC/PMF/C2/1
+        [HttpPost, Route("GetMCDCpmfc21Details")]
+        public IActionResult GetMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.GetMCDCrmfc23Details(obj);
+                var resultList = _IMnEForms.GetMCDCpmfc21Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -3605,14 +3607,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("AddUpdateMCDCrmfc23Details")]
-        public IActionResult AddUpdateMCDCrmfc23Details(MCDCrmfc23Model obj)
+        [HttpPost, Route("AddUpdateMCDCpmfc21Details")]
+        public IActionResult AddUpdateMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.AddUpdateMCDCrmfc23Details(obj);
+                var resultList = _IMnEForms.AddUpdateMCDCpmfc21Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -3626,79 +3628,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("DeleteMCDCrmfc23Details")]
-        public IActionResult DeleteMCDCrmfc23Details(MCDCrmfc23Model obj)
+        [HttpPost, Route("DeleteMCDCpmfc21Details")]
+        public IActionResult DeleteMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.DeleteMCDCrmfc23Details(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-        #endregion
-
-        #region MCDC/RMF/C2/1
-        [HttpPost, Route("GetMCDCrmfc21Details")]
-        public IActionResult GetMCDCrmfc21Details(MCDCrmfc21Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _IMnEForms.GetMCDCrmfc21Details(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-
-        [HttpPost, Route("AddUpdateMCDCrmfc21Details")]
-        public IActionResult AddUpdateMCDCrmfc21Details(MCDCrmfc21Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _IMnEForms.AddUpdateMCDCrmfc21Details(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
-                {
-                    return Ok(JsonConvert.SerializeObject(resultList));
-                }
-                return BadRequest(JsonConvert.SerializeObject(resultList));
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                return BadRequest(new { message = ex.Message, isException = true });
-            }
-        }
-
-        [HttpPost, Route("DeleteMCDCrmfc21Details")]
-        public IActionResult DeleteMCDCrmfc21Details(MCDCrmfc21Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            try
-            {
-                var resultList = _IMnEForms.DeleteMCDCrmfc21Details(obj);
+                var resultList = _IMnEForms.DeleteMCDCpmfc21Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -3713,15 +3650,15 @@ namespace CBOModule.Areas.CBO.Controllers
         }
         #endregion
 
-        #region MCDC/RMF/C2/2
-        [HttpPost, Route("GetMCDCrmfc22Details")]
-        public IActionResult GetMCDCrmfc22Details(MCDCrmfc22Model obj)
+        #region MCDC/PMF/C2/2
+        [HttpPost, Route("GetMCDCpmfc22Details")]
+        public IActionResult GetMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.GetMCDCrmfc22Details(obj);
+                var resultList = _IMnEForms.GetMCDCpmfc22Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -3735,14 +3672,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("AddUpdateMCDCrmfc22Details")]
-        public IActionResult AddUpdateMCDCrmfc22Details(MCDCrmfc22Model obj)
+        [HttpPost, Route("AddUpdateMCDCpmfc22Details")]
+        public IActionResult AddUpdateMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.AddUpdateMCDCrmfc22Details(obj);
+                var resultList = _IMnEForms.AddUpdateMCDCpmfc22Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -3756,14 +3693,79 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("DeleteMCDCrmfc22Details")]
-        public IActionResult DeleteMCDCrmfc22Details(MCDCrmfc22Model obj)
+        [HttpPost, Route("DeleteMCDCpmfc22Details")]
+        public IActionResult DeleteMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEForms.DeleteMCDCrmfc22Details(obj);
+                var resultList = _IMnEForms.DeleteMCDCpmfc22Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region MCDC/PMF/C2/3
+        [HttpPost, Route("GetMCDCpmfc23Details")]
+        public IActionResult GetMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.GetMCDCpmfc23Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddUpdateMCDCpmfc23Details")]
+        public IActionResult AddUpdateMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.AddUpdateMCDCpmfc23Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteMCDCpmfc23Details")]
+        public IActionResult DeleteMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.DeleteMCDCpmfc23Details(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
