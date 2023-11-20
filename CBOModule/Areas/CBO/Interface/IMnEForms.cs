@@ -77,7 +77,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Creation of Livestock Masterpan
-        Result<string> GetLivestockMasterPlanDetails(MnEFormsModel obj);        
+        Result<string> GetLivestockMasterPlanDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         #endregion
@@ -96,7 +96,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         #region Operational Integrated facility to MSAMB
         Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
-        
+
         Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
         Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
 
@@ -314,6 +314,24 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCompanyNameListData(DropdownModel obj);
         Result<string> GetMarketerCompanyData(DropdownModel obj);
         Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
+        #endregion
+
+        #region MCDC/RMF/C2/3
+        Result<string> GetMCDCrmfc23Details(MCDCrmfc23Model obj);
+        Result<DataTable> AddUpdateMCDCrmfc23Details(MCDCrmfc23Model obj);
+        Result<DataTable> DeleteMCDCrmfc23Details(MCDCrmfc23Model obj);
+        #endregion
+
+        #region MCDC/RMF/C2/1
+        Result<string> GetMCDCrmfc21Details(MCDCrmfc21Model obj);
+        Result<DataTable> AddUpdateMCDCrmfc21Details(MCDCrmfc21Model obj);
+        Result<DataTable> DeleteMCDCrmfc21Details(MCDCrmfc21Model obj);
+        #endregion
+
+        #region MCDC/RMF/C2/2
+        Result<string> GetMCDCrmfc22Details(MCDCrmfc22Model obj);
+        Result<DataTable> AddUpdateMCDCrmfc22Details(MCDCrmfc22Model obj);
+        Result<DataTable> DeleteMCDCrmfc22Details(MCDCrmfc22Model obj);
         #endregion
     }
 }
