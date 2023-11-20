@@ -50,6 +50,18 @@ namespace CBOModule.Areas.CBO.Models
         public string fourthfilename { get; set; }
         public string finalfilename { get; set; }
         public string mbrecordfilename { get; set; }
+        public decimal? firstlatitude { get; set; }
+        public decimal? firstlongitude { get; set; }
+        public decimal? secondlatitude { get; set; }
+        public decimal? secondlongitude { get; set; }
+        public decimal? thirdlatitude { get; set; }
+        public decimal? thirdlongitude { get; set; }
+        public decimal? fourthlatitude { get; set; }
+        public decimal? fourthlongitude { get; set; }
+        public decimal? mbrecordlatitude { get; set; }
+        public decimal? mbrecordlongitude { get; set; }
+        public decimal? finallatitude { get; set; }
+        public decimal? finallongitude { get; set; }
     }
     public class ProgressReportBillDetailModel1
     {

@@ -77,7 +77,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
 
         #region Creation of Livestock Masterpan
-        Result<string> GetLivestockMasterPlanDetails(MnEFormsModel obj);        
+        Result<string> GetLivestockMasterPlanDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         Result<DataTable> DeleteLivestockMasterPlanDetails(LivestockMasterPlanModel obj);
         #endregion
@@ -96,7 +96,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         #region Operational Integrated facility to MSAMB
         Result<string> GetOperationalIntegratedFacilityToMSAMBDetails(OperationalIntegratedFacilityTOMSAMB obj);
-        
+
         Result<DataTable> AddUpdateOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
         Result<DataTable> DeleteOperationalIntegratedFacilityDetails(OperationalIntegratedFacilityTOMSAMB obj);
 
@@ -314,6 +314,26 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCompanyNameListData(DropdownModel obj);
         Result<string> GetMarketerCompanyData(DropdownModel obj);
         Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
+        #endregion
+
+      
+
+        #region MCDC/PMF/C2/1
+        Result<string> GetMCDCpmfc21Details(MCDCpmfc21Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc21Details(MCDCpmfc21Model obj);
+        Result<DataTable> DeleteMCDCpmfc21Details(MCDCpmfc21Model obj);
+        #endregion
+
+        #region MCDC/PMF/C2/2
+        Result<string> GetMCDCpmfc22Details(MCDCpmfc22Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc22Details(MCDCpmfc22Model obj);
+        Result<DataTable> DeleteMCDCpmfc22Details(MCDCpmfc22Model obj);
+        #endregion
+
+        #region MCDC/PMF/C2/3
+        Result<string> GetMCDCpmfc23Details(MCDCpmfc23Model obj);
+        Result<DataTable> AddUpdateMCDCpmfc23Details(MCDCpmfc23Model obj);
+        Result<DataTable> DeleteMCDCpmfc23Details(MCDCpmfc23Model obj);
         #endregion
     }
 }
