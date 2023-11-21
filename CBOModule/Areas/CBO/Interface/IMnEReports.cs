@@ -64,5 +64,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProjectIncrementalInvestmentDetails(MnEReportSearchDataModel obj);
         Result<string> GetAccessToFinanceDataDetails(MnEReportSearchDataModel obj);
         Result<string> GetAwarenessCampaignMonitoringDataDetails(MnEReportSearchDataModel obj);
+        Result<string> GetOutcomeIndicatorData(MnEReportModel obj);
     }
 }
