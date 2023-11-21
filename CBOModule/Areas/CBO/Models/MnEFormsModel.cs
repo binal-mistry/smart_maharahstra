@@ -845,24 +845,8 @@ namespace CBOModule.Areas.CBO.Models
         public int NoOfCBORecievedCredit { get; set; }
         public string Remarks { get; set; }
     }
-    public class MCDCrmfc23Model
-    {
-        public int check { get; set; }
-        public int id { get; set; }
-        public string year { get; set; }
-        public int quertlyid { get; set; }
-        public int districtid { get; set; }
-        public string pacsname { get; set; }
-        public double nooffarmer { get; set; }
-        public double nooffemalebeneficiries { get; set; }
-        public double noofbeneficiariesbelongingtoscstsocialcategory { get; set; }
-        public double totalnoofbeneficiaries { get; set; }
-        public double numberoffarmersgettingpledgefinanceusingnwr { get; set; }
-        public double numberoffarmerswhosold { get; set; }
-        public string remarks { get; set; }
-        public string userid { get; set; }
-    }
-    public class MCDCrmfc21Model
+    
+    public class MCDCpmfc21Model
     {
         public int check { get; set; }
         public int id { get; set; }
@@ -878,7 +862,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
     }
 
-    public class MCDCrmfc22Model
+    public class MCDCpmfc22Model
     {
         public int check { get; set; }
         public int id { get; set; }
@@ -891,5 +875,24 @@ namespace CBOModule.Areas.CBO.Models
         public double newlyconstructed { get; set; }      
         public string remarks { get; set; }
         public string userid { get; set; }
+    }
+
+    public class MCDCpmfc23Model
+    {
+        public int check { get; set; }
+        public int id { get; set; }
+        public string year { get; set; }
+        public int quertlyid { get; set; }
+        public int districtid { get; set; }
+        public string pacsname { get; set; }
+        public double nooffarmer { get; set; }
+        public double nooffemalebeneficiries { get; set; }
+        public double noofbeneficiariesbelongingtoscstsocialcategory { get; set; }
+        public double totalnoofbeneficiaries { get; set; }
+        public double numberoffarmersgettingpledgefinanceusingnwr { get; set; }
+        public double numberoffarmerswhosold { get; set; }
+        public string remarks { get; set; }
+        public string userid { get; set; }
+        public bool ispmf { get; set; }
     }
 }

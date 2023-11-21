@@ -4811,93 +4811,10 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
-        #region MCDC/RMF/C2/3
-        public Result<string> GetMCDCrmfc23Details(MCDCrmfc23Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+       
 
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-
-                resultList = _resultListDI.SelectResult("mne.fnmcdcrmfc23crud", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-        public Result<DataTable> AddUpdateMCDCrmfc23Details(MCDCrmfc23Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<DataTable>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
-                param.Add(_baseRepository.PrepareCommand("@p_quertlyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.quertlyid));
-                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
-                param.Add(_baseRepository.PrepareCommand("@p_pacsname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.pacsname));
-                param.Add(_baseRepository.PrepareCommand("@p_nooffarmer", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.nooffarmer));
-                param.Add(_baseRepository.PrepareCommand("@p_nooffemalebeneficiries", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.nooffemalebeneficiries));
-                param.Add(_baseRepository.PrepareCommand("@p_noofbeneficiariesbelongingtoscstsocialcategory", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.noofbeneficiariesbelongingtoscstsocialcategory));
-                param.Add(_baseRepository.PrepareCommand("@p_totalnoofbeneficiaries", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalnoofbeneficiaries));
-                param.Add(_baseRepository.PrepareCommand("@p_numberoffarmersgettingpledgefinanceusingnwr", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.numberoffarmersgettingpledgefinanceusingnwr));
-                param.Add(_baseRepository.PrepareCommand("@p_numberoffarmerswhosold", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.numberoffarmerswhosold));
-                param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-
-                resultList = _resultListDI.InsertUpdateResult("mne.fnmcdcrmfc23crud", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-        public Result<DataTable> DeleteMCDCrmfc23Details(MCDCrmfc23Model obj)
-        {
-            var jString = JsonConvert.SerializeObject(obj);
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-
-            var param = new List<NpgsqlParameter>();
-            var resultList = new Result<DataTable>();
-
-            try
-            {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-
-                resultList = _resultListDI.InsertUpdateResult("mne.fnmcdcrmfc23crud", param);
-            }
-            catch (Exception ex)
-            {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                resultList.Message = ex.Message;
-            }
-            return resultList;
-        }
-        #endregion
-
-        #region MCDC/RMF/C2/1
-        public Result<string> GetMCDCrmfc21Details(MCDCrmfc21Model obj)
+        #region MCDC/PMF/C2/1
+        public Result<string> GetMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -4920,7 +4837,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<DataTable> AddUpdateMCDCrmfc21Details(MCDCrmfc21Model obj)
+        public Result<DataTable> AddUpdateMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -4953,7 +4870,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<DataTable> DeleteMCDCrmfc21Details(MCDCrmfc21Model obj)
+        public Result<DataTable> DeleteMCDCpmfc21Details(MCDCpmfc21Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -4979,8 +4896,8 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
-        #region MCDC/RMF/C2/2
-        public Result<string> GetMCDCrmfc22Details(MCDCrmfc22Model obj)
+        #region MCDC/PMF/C2/2
+        public Result<string> GetMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -5003,7 +4920,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<DataTable> AddUpdateMCDCrmfc22Details(MCDCrmfc22Model obj)
+        public Result<DataTable> AddUpdateMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -5035,7 +4952,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<DataTable> DeleteMCDCrmfc22Details(MCDCrmfc22Model obj)
+        public Result<DataTable> DeleteMCDCpmfc22Details(MCDCpmfc22Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -5061,6 +4978,93 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
+        #region MCDC/PMF/C2/3
+        public Result<string> GetMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_ispmf", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispmf));
+
+                resultList = _resultListDI.SelectResult("mne.fnmcdcrmfc23crud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddUpdateMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_quertlyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.quertlyid));
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                param.Add(_baseRepository.PrepareCommand("@p_pacsname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.pacsname));
+                param.Add(_baseRepository.PrepareCommand("@p_nooffarmer", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.nooffarmer));
+                param.Add(_baseRepository.PrepareCommand("@p_nooffemalebeneficiries", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.nooffemalebeneficiries));
+                param.Add(_baseRepository.PrepareCommand("@p_noofbeneficiariesbelongingtoscstsocialcategory", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.noofbeneficiariesbelongingtoscstsocialcategory));
+                param.Add(_baseRepository.PrepareCommand("@p_totalnoofbeneficiaries", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalnoofbeneficiaries));
+                param.Add(_baseRepository.PrepareCommand("@p_numberoffarmersgettingpledgefinanceusingnwr", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.numberoffarmersgettingpledgefinanceusingnwr));
+                param.Add(_baseRepository.PrepareCommand("@p_numberoffarmerswhosold", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.numberoffarmerswhosold));
+                param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_ispmf", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispmf));
+
+                resultList = _resultListDI.InsertUpdateResult("mne.fnmcdcrmfc23crud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> DeleteMCDCpmfc23Details(MCDCpmfc23Model obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_ispmf", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ispmf));
+
+                resultList = _resultListDI.InsertUpdateResult("mne.fnmcdcrmfc23crud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion
 
     }
 }

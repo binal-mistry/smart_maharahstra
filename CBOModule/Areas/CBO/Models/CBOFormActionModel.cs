@@ -105,6 +105,8 @@ namespace CBOModule.Areas.CBO.Models
         public int VillageId { get; set; }
         public string VillageName { get; set; }
         public string tendername { get; set; }
+        public string typeofwork { get; set; }
+        public decimal? estimatedcost { get; set; }
     }
     public class CBOUserModel
     {
