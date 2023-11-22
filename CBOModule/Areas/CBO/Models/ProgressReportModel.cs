@@ -7,23 +7,24 @@ namespace CBOModule.Areas.CBO.Models
 {
     public class ProgressReportModel
     {
-      public int? id { get; set; }
-      public string cboNumber { get; set; }
-      public string UserId { get; set; }
-      public int? tenderid { get; set; }
-      public int? worktypeid { get; set; }
-      public string progressdate { get; set; }
-      public string workcompleteid { get; set; }
-      public string workfilename { get; set; }
-      public string remark { get; set; }
-      public string amount { get; set; }
-      public string date { get; set; }
-      public string billdetailremark { get; set; }
-      public string billdetailfilename { get; set; }
-      public string mbrecordfilename { get; set; }
-      public int? check { get; set; }
-      public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
-      //public List<dynamic> ProgressReportBillDetailApp { get; set; }
+        public int? id { get; set; }
+        public string cboNumber { get; set; }
+        public string UserId { get; set; }
+        public int? tenderid { get; set; }
+        public int? worktypeid { get; set; }
+        public string progressdate { get; set; }
+        public string workcompleteid { get; set; }
+        public string workfilename { get; set; }
+        public string remark { get; set; }
+        public string amount { get; set; }
+        public string date { get; set; }
+        public string billdetailremark { get; set; }
+        public string billdetailfilename { get; set; }
+        public string mbrecordfilename { get; set; }
+        public int? check { get; set; }
+        public string latlong { get; set; }
+        public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
+        //public List<dynamic> ProgressReportBillDetailApp { get; set; }
     }
     public class ProgressReportBillDetailModel
     {
@@ -50,18 +51,18 @@ namespace CBOModule.Areas.CBO.Models
         public string fourthfilename { get; set; }
         public string finalfilename { get; set; }
         public string mbrecordfilename { get; set; }
-        public decimal? firstlatitude { get; set; }
-        public decimal? firstlongitude { get; set; }
-        public decimal? secondlatitude { get; set; }
-        public decimal? secondlongitude { get; set; }
-        public decimal? thirdlatitude { get; set; }
-        public decimal? thirdlongitude { get; set; }
-        public decimal? fourthlatitude { get; set; }
-        public decimal? fourthlongitude { get; set; }
-        public decimal? mbrecordlatitude { get; set; }
-        public decimal? mbrecordlongitude { get; set; }
-        public decimal? finallatitude { get; set; }
-        public decimal? finallongitude { get; set; }
+        //public decimal? firstlatitude { get; set; }
+        //public decimal? firstlongitude { get; set; }
+        //public decimal? secondlatitude { get; set; }
+        //public decimal? secondlongitude { get; set; }
+        //public decimal? thirdlatitude { get; set; }
+        //public decimal? thirdlongitude { get; set; }
+        //public decimal? fourthlatitude { get; set; }
+        //public decimal? fourthlongitude { get; set; }
+        //public decimal? mbrecordlatitude { get; set; }
+        //public decimal? mbrecordlongitude { get; set; }
+        //public decimal? finallatitude { get; set; }
+        //public decimal? finallongitude { get; set; }
     }
     public class ProgressReportBillDetailModel1
     {
