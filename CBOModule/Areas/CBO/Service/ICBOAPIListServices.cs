@@ -2748,6 +2748,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
@@ -2802,6 +2804,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
@@ -2872,6 +2876,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
@@ -3384,6 +3390,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_fromformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromformid));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
             return resultList;
@@ -4448,6 +4456,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
                 if (obj.statusid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+                if (obj.implementingagencyid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
             }
