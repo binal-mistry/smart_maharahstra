@@ -13,7 +13,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMAHACOTPMF2ReportData(MnEMahacotReportModel obj);
 
         Result<string> GetOperationalIntegratedFacilityReport(MnEReportSearchDataModel obj);
-        Result<string> GetOutputIndicatorData(MnEReportModel obj);
+        Result<string> GetOutputIndicatorData(MnEReportModel obj, string authToken);
         Result<string> GetLivestockMasterPlanDetails(MnEReportSearchDataModel obj);
         Result<string> GetKnowledgePartnerInterventionDetails(MnEReportSearchDataModel obj);
         Result<string> GetServiceTrainingStaffGAHPReportData(MnEReportSearchDataModel obj);
@@ -64,6 +64,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProjectIncrementalInvestmentDetails(MnEReportSearchDataModel obj);
         Result<string> GetAccessToFinanceDataDetails(MnEReportSearchDataModel obj);
         Result<string> GetAwarenessCampaignMonitoringDataDetails(MnEReportSearchDataModel obj);
-        Result<string> GetOutcomeIndicatorData(MnEReportModel obj);
+        Result<string> GetOutcomeIndicatorData(MnEReportModel obj, string authToken);
     }
 }

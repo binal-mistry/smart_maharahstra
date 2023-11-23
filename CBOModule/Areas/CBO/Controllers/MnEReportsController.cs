@@ -513,11 +513,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetOutputIndicatorData")]
         public IActionResult GetOutputIndicatorData(MnEReportModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEReports.GetOutputIndicatorData(obj);
+                var resultList = _IMnEReports.GetOutputIndicatorData(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -1226,11 +1227,12 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetOutcomeIndicatorData")]
         public IActionResult GetOutcomeIndicatorData(MnEReportModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IMnEReports.GetOutcomeIndicatorData(obj);
+                var resultList = _IMnEReports.GetOutcomeIndicatorData(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
