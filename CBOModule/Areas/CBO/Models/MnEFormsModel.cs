@@ -845,7 +845,7 @@ namespace CBOModule.Areas.CBO.Models
         public int NoOfCBORecievedCredit { get; set; }
         public string Remarks { get; set; }
     }
-    
+
     public class MCDCpmfc21Model
     {
         public int check { get; set; }
@@ -857,10 +857,16 @@ namespace CBOModule.Areas.CBO.Models
         public double totalnumberofshareholder { get; set; }
         public string nameofcrop { get; set; }
         public string hasmoubeensigned { get; set; }
-        public string cmaname { get; set; }        
+        public string cmaname { get; set; }
         public string remarks { get; set; }
         public string userid { get; set; }
+        //search parameter
+        public int fromyear { get; set; }
+        public int frommonth { get; set; }
+        public int toyear { get; set; }
+        public int tomonth { get; set; }
     }
+
 
     public class MCDCpmfc22Model
     {

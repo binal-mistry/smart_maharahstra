@@ -2748,6 +2748,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
@@ -2802,6 +2804,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
@@ -2872,6 +2876,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isprocurementpendency", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isprocurementpendency));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
@@ -3384,6 +3390,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_fromformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromformid));
             if (obj.statusid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+            if (obj.implementingagencyid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
             return resultList;
@@ -4448,6 +4456,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
                 if (obj.statusid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
+                if (obj.implementingagencyid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
             }
@@ -6700,30 +6710,30 @@ namespace CBOModule.Areas.CBO.Service
                     if (obj.ProgressReportBillDetail[i].mbrecordfilename != null)
                         request4.mbrecordfilename = obj.ProgressReportBillDetail[i].mbrecordfilename;
 
-                    if (obj.ProgressReportBillDetail[i].firstlatitude != null)
-                        request4.firstlatitude = obj.ProgressReportBillDetail[i].firstlatitude;
-                    if (obj.ProgressReportBillDetail[i].firstlongitude != null)
-                        request4.firstlongitude = obj.ProgressReportBillDetail[i].firstlongitude;
-                    if (obj.ProgressReportBillDetail[i].secondlatitude != null)
-                        request4.secondlatitude = obj.ProgressReportBillDetail[i].secondlatitude;
-                    if (obj.ProgressReportBillDetail[i].secondlongitude != null)
-                        request4.secondlongitude = obj.ProgressReportBillDetail[i].secondlongitude;
-                    if (obj.ProgressReportBillDetail[i].thirdlatitude != null)
-                        request4.thirdlatitude = obj.ProgressReportBillDetail[i].thirdlatitude;
-                    if (obj.ProgressReportBillDetail[i].thirdlongitude != null)
-                        request4.thirdlongitude = obj.ProgressReportBillDetail[i].thirdlongitude;
-                    if (obj.ProgressReportBillDetail[i].fourthlatitude != null)
-                        request4.fourthlatitude = obj.ProgressReportBillDetail[i].fourthlatitude;
-                    if (obj.ProgressReportBillDetail[i].fourthlongitude != null)
-                        request4.fourthlongitude = obj.ProgressReportBillDetail[i].fourthlongitude;
-                    if (obj.ProgressReportBillDetail[i].finallatitude != null)
-                        request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
-                    if (obj.ProgressReportBillDetail[i].finallatitude != null)
-                        request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
-                    if (obj.ProgressReportBillDetail[i].finallatitude != null)
-                        request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
-                    if (obj.ProgressReportBillDetail[i].finallatitude != null)
-                        request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
+                    //if (obj.ProgressReportBillDetail[i].firstlatitude != null)
+                    //    request4.firstlatitude = obj.ProgressReportBillDetail[i].firstlatitude;
+                    //if (obj.ProgressReportBillDetail[i].firstlongitude != null)
+                    //    request4.firstlongitude = obj.ProgressReportBillDetail[i].firstlongitude;
+                    //if (obj.ProgressReportBillDetail[i].secondlatitude != null)
+                    //    request4.secondlatitude = obj.ProgressReportBillDetail[i].secondlatitude;
+                    //if (obj.ProgressReportBillDetail[i].secondlongitude != null)
+                    //    request4.secondlongitude = obj.ProgressReportBillDetail[i].secondlongitude;
+                    //if (obj.ProgressReportBillDetail[i].thirdlatitude != null)
+                    //    request4.thirdlatitude = obj.ProgressReportBillDetail[i].thirdlatitude;
+                    //if (obj.ProgressReportBillDetail[i].thirdlongitude != null)
+                    //    request4.thirdlongitude = obj.ProgressReportBillDetail[i].thirdlongitude;
+                    //if (obj.ProgressReportBillDetail[i].fourthlatitude != null)
+                    //    request4.fourthlatitude = obj.ProgressReportBillDetail[i].fourthlatitude;
+                    //if (obj.ProgressReportBillDetail[i].fourthlongitude != null)
+                    //    request4.fourthlongitude = obj.ProgressReportBillDetail[i].fourthlongitude;
+                    //if (obj.ProgressReportBillDetail[i].finallatitude != null)
+                    //    request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
+                    //if (obj.ProgressReportBillDetail[i].finallatitude != null)
+                    //    request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
+                    //if (obj.ProgressReportBillDetail[i].finallatitude != null)
+                    //    request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
+                    //if (obj.ProgressReportBillDetail[i].finallatitude != null)
+                    //    request4.finallatitude = obj.ProgressReportBillDetail[i].finallatitude;
                     //}
                 }
                 request1.id = 1;
