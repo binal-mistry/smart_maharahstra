@@ -23,6 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public string mbrecordfilename { get; set; }
         public int? check { get; set; }
         public string latlong { get; set; }
+        public string imageSize { get; set; }
         public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
         //public List<dynamic> ProgressReportBillDetailApp { get; set; }
     }
@@ -63,6 +64,12 @@ namespace CBOModule.Areas.CBO.Models
         //public decimal? mbrecordlongitude { get; set; }
         //public decimal? finallatitude { get; set; }
         //public decimal? finallongitude { get; set; }
+        public string firstfilesize { get; set; }
+        public string secondfilesize { get; set; }
+        public string thirdfilesize { get; set; }
+        public string fourthfilesize { get; set; }
+        public string mbrecordfilesize { get; set; }
+        public string finalfilesize { get; set; }
     }
     public class ProgressReportBillDetailModel1
     {
