@@ -6620,7 +6620,12 @@ namespace CBOModule.Areas.CBO.Service
                 var workfilenameformat = String.Empty;
                 if (obj.workfilename != null || obj.workfilename != "")
                 {
+                    var file = obj.workfilename.ToString();
                     workfilenameformat = obj.workfilename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                    //workfilenameformat = file.Replace("\"['", "['");
+                    //workfilenameformat = file.Replace("['", "");
+                    //workfilenameformat = obj.workfilename.Replace("\"", "\\\"");
+                    var data = workfilenameformat;
                 }
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
@@ -6674,7 +6679,7 @@ namespace CBOModule.Areas.CBO.Service
                     if (obj.ProgressReportBillDetail[i].fourthdate != null)
                         request2.fourthdate = obj.ProgressReportBillDetail[i].fourthdate;
                     if (obj.ProgressReportBillDetail[i].finaldate != null)
-                        request2.finaldate = obj.ProgressReportBillDetail[i].finaldate;
+                        request2.finaldate = obj.ProgressReportBillDetail[i].finaldate; 
                     //}
                     //if (obj.ProgressReportBillDetail[i].id == 3)
                     //{
@@ -6705,6 +6710,19 @@ namespace CBOModule.Areas.CBO.Service
                         request4.finalfilename = obj.ProgressReportBillDetail[i].finalfilename;
                     if (obj.ProgressReportBillDetail[i].mbrecordfilename != null)
                         request4.mbrecordfilename = obj.ProgressReportBillDetail[i].mbrecordfilename;
+
+                    if (obj.ProgressReportBillDetail[i].firstfilesize != null)
+                        request4.firstfilesize = obj.ProgressReportBillDetail[i].firstfilesize;
+                    if (obj.ProgressReportBillDetail[i].secondfilesize != null)
+                        request4.secondfilesize = obj.ProgressReportBillDetail[i].secondfilesize;
+                    if (obj.ProgressReportBillDetail[i].thirdfilesize != null)
+                        request4.thirdfilesize = obj.ProgressReportBillDetail[i].thirdfilesize;
+                    if (obj.ProgressReportBillDetail[i].fourthfilesize != null)
+                        request4.fourthfilesize = obj.ProgressReportBillDetail[i].fourthfilesize;
+                    if (obj.ProgressReportBillDetail[i].mbrecordfilesize != null)
+                        request4.mbrecordfilesize = obj.ProgressReportBillDetail[i].mbrecordfilesize;
+                    if (obj.ProgressReportBillDetail[i].finalfilesize != null)
+                        request4.finalfilesize = obj.ProgressReportBillDetail[i].finalfilesize;
 
                     //if (obj.ProgressReportBillDetail[i].firstlatitude != null)
                     //    request4.firstlatitude = obj.ProgressReportBillDetail[i].firstlatitude;
