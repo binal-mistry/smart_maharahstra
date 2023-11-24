@@ -68,5 +68,6 @@ namespace CBOModule.Areas.CBO.Interface
         #region MCDC/PMF,RMF/C2/1
         public Result<string> GetMCDCpmfcReportDataDetails(MCDCpmfc21Model obj);
         #endregion
+        Result<string> GetEstablishmentAgricultureStewardshipDetails(MnEReportSearchDataModel obj);
     }
 }

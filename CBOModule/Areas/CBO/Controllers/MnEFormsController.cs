@@ -3581,9 +3581,9 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+           
 
 
-      
 
         #region MCDC/PMF/C2/1
         [HttpPost, Route("GetMCDCpmfc21Details")]
@@ -3766,6 +3766,71 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _IMnEForms.DeleteMCDCpmfc23Details(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Functional Agriculture Stewardship Councils established (number)
+        [HttpPost, Route("GetEstablishmentAgricultureStewardshipDetails")]
+        public IActionResult GetEstablishmentAgricultureStewardshipDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.GetEstablishmentAgricultureStewardshipDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("AddUpdateEstablishmentAgricultureStewardshipDetails")]
+        public IActionResult AddUpdateEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.AddUpdateEstablishmentAgricultureStewardshipDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteEstablishmentAgricultureStewardshipDetails")]
+        public IActionResult DeleteEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEForms.DeleteEstablishmentAgricultureStewardshipDetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

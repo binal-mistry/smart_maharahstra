@@ -316,7 +316,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLicenseCountByTalukaData(DropdownModel obj);
         #endregion
 
-      
+
 
         #region MCDC/PMF/C2/1
         Result<string> GetMCDCpmfc21Details(MCDCpmfc21Model obj);
@@ -334,6 +334,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMCDCpmfc23Details(MCDCpmfc23Model obj);
         Result<DataTable> AddUpdateMCDCpmfc23Details(MCDCpmfc23Model obj);
         Result<DataTable> DeleteMCDCpmfc23Details(MCDCpmfc23Model obj);
+        #endregion
+
+        #region Functional Agriculture Stewardship Councils established (number)
+        Result<string> GetEstablishmentAgricultureStewardshipDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj);
+        Result<DataTable> DeleteEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj);
         #endregion
     }
 }
