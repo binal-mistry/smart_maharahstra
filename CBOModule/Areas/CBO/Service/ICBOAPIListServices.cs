@@ -6638,7 +6638,8 @@ namespace CBOModule.Areas.CBO.Service
                     var data = workfilenameformat;
                 }
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                //param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
                 if (obj.id != null && obj.id != 0)
                     param1.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
                 if (obj.cboNumber != null)
@@ -6651,6 +6652,8 @@ namespace CBOModule.Areas.CBO.Service
                 //param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workfilename));
                 param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, workfilenameformat));
                 param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+                param1.Add(_baseRepository.PrepareCommand("@p_latlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.latlong));
+                param1.Add(_baseRepository.PrepareCommand("@p_imagesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.imagesize));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
                 ProgressReportModel obj1 = new ProgressReportModel();
@@ -6775,7 +6778,8 @@ namespace CBOModule.Areas.CBO.Service
                     //var ProgressReportBillData = JsonConvert.SerializeObject(obj.ProgressReportBillDetail);
                     var ProgressReportBillData = JsonConvert.SerializeObject(obj1.ProgressReportBillDetail);
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                    //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
                     param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                     param.Add(_baseRepository.PrepareCommand("@p_progressreportbilldata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ProgressReportBillData));

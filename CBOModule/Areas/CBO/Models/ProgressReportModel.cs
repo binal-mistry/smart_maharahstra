@@ -23,7 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public string mbrecordfilename { get; set; }
         public int? check { get; set; }
         public string latlong { get; set; }
-        public string imageSize { get; set; }
+        public string imagesize { get; set; }
         public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
         //public List<dynamic> ProgressReportBillDetailApp { get; set; }
     }

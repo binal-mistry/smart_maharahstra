@@ -626,6 +626,8 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.workfilename = output[i].workfilename;
                             obj1.remark = output[i].remark;
                             obj1.amount = output[i].amount;
+                            obj1.latlong = output[i].amount;
+                            obj1.imagesize = output[i].imagesize;
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
                             if (output[i].secondrabilldetail != null)
@@ -679,6 +681,19 @@ namespace CBOModule.Areas.CBO.Controllers
                                 request5.finalfilename = output[i].finalrabilldetail;
                             if (output[i].mbrecord != null)
                                 request6.mbrecordfilename = output[i].mbrecord;
+
+                            if (output[i].firstfilesize != null)
+                                request1.firstfilesize = output[i].firstfilesize;
+                            if (output[i].secondfilesize != null)
+                                request2.secondfilesize = output[i].secondfilesize;
+                            if (output[i].thirdfilesize != null)
+                                request3.thirdfilesize = output[i].thirdfilesize;
+                            if (output[i].fourthfilesize != null)
+                                request4.fourthfilesize = output[i].fourthfilesize;
+                            if (output[i].finalfilesize != null)
+                                request5.finalfilesize = output[i].finalfilesize;
+                            if (output[i].mbrecordfilesize != null)
+                                request6.mbrecordfilesize = output[i].mbrecordfilesize;
 
                             //if (output[i].firstlatitude != null)
                             //    request1.firstlatitude = output[i].firstlatitude;
