@@ -1126,6 +1126,7 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 //param.Add(_baseRepository.PrepareCommand("@p_achievement", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Achievement));
                 resultList = _resultListDI.InsertUpdateResult("masterms.fngetcumulativeprogressreporttally", param);
+                //resultList = _resultListDI.InsertUpdateResult("masterms.fngetcumulativeprogressreporttally_old21112023", param);
             }
             catch (Exception ex)
             {
