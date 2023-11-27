@@ -6618,14 +6618,25 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 var workfilenameformat = String.Empty;
+                var latlongformat = String.Empty;
+                var imagesizeformat = String.Empty;
                 if (obj.workfilename != null || obj.workfilename != "")
                 {
                     var file = obj.workfilename.ToString();
+                    //workfilenameformat = obj.workfilename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                     workfilenameformat = obj.workfilename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                     //workfilenameformat = file.Replace("\"['", "['");
                     //workfilenameformat = file.Replace("['", "");
                     //workfilenameformat = obj.workfilename.Replace("\"", "\\\"");
                     var data = workfilenameformat;
+                }
+                if (obj.latlong != null || obj.latlong != "")
+                {
+                    latlongformat = obj.latlong.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.imagesize != null || obj.imagesize != "")
+                {
+                    imagesizeformat = obj.imagesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                 }
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 //param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
@@ -6642,8 +6653,8 @@ namespace CBOModule.Areas.CBO.Service
                 //param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workfilename));
                 param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, workfilenameformat));
                 param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
-                param1.Add(_baseRepository.PrepareCommand("@p_latlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.latlong));
-                param1.Add(_baseRepository.PrepareCommand("@p_imagesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.imagesize));
+                param1.Add(_baseRepository.PrepareCommand("@p_latlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, latlongformat));
+                param1.Add(_baseRepository.PrepareCommand("@p_imagesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, imagesizeformat));
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
                 ProgressReportModel obj1 = new ProgressReportModel();
