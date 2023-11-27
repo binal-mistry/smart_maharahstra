@@ -15,6 +15,7 @@ namespace CBOModule.Areas.CBO.Models
         public string progressdate { get; set; }
         public string workcompleteid { get; set; }
         public string workfilename { get; set; }
+        public List<dynamic> workfilenames { get; set; }
         public string remark { get; set; }
         public string amount { get; set; }
         public string date { get; set; }
@@ -23,7 +24,9 @@ namespace CBOModule.Areas.CBO.Models
         public string mbrecordfilename { get; set; }
         public int? check { get; set; }
         public string latlong { get; set; }
+        public List<dynamic> latlongs { get; set; }
         public string imagesize { get; set; }
+        public List<dynamic> imagesizes { get; set; }
         public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
         //public List<dynamic> ProgressReportBillDetailApp { get; set; }
     }
