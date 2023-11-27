@@ -624,10 +624,23 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.progressdate = output[i].progressdate;
                             obj1.workcompleteid = output[i].workcompleteid;
                             obj1.workfilename = output[i].workfilename;
+                            obj1.workfilenames = new List<dynamic>();
+                            if (obj1.workfilename != null)
+                            {
+                                obj1.workfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workfilename.ToString());
+                            }
                             obj1.remark = output[i].remark;
                             obj1.amount = output[i].amount;
                             obj1.latlong = output[i].latlong;
+                            if (obj1.latlong != null)
+                            {
+                                obj1.latlongs = JsonConvert.DeserializeObject<List<dynamic>>(obj1.latlong.ToString());
+                            }
                             obj1.imagesize = output[i].imagesize;
+                            if (obj1.imagesize != null)
+                            {
+                                obj1.imagesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.imagesize.ToString());
+                            }
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
                             if (output[i].secondrabilldetail != null)
