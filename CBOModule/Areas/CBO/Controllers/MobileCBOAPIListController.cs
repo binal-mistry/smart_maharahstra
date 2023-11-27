@@ -626,7 +626,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.workfilename = output[i].workfilename;
                             obj1.remark = output[i].remark;
                             obj1.amount = output[i].amount;
-                            obj1.latlong = output[i].amount;
+                            obj1.latlong = output[i].latlong;
                             obj1.imagesize = output[i].imagesize;
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
