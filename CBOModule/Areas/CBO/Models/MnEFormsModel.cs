@@ -303,7 +303,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal numberofginnersempanelled { get; set; }
         public decimal numberofempanelledginnersselling { get; set; }
         public decimal noofginnersregisteredtosellself { get; set; }
-        public decimal noofregisteredginnerssellingself { get; set; }        
+        public decimal noofregisteredginnerssellingself { get; set; }
         public decimal numberofbuyers { get; set; }
         public decimal averagemonthlypriceonine { get; set; }
         public decimal averagemonthlypricenearbygov { get; set; }
@@ -844,5 +844,61 @@ namespace CBOModule.Areas.CBO.Models
         public string MOUSignedAsPFI { get; set; }
         public int NoOfCBORecievedCredit { get; set; }
         public string Remarks { get; set; }
+    }
+
+    public class MCDCpmfc21Model
+    {
+        public int check { get; set; }
+        public int id { get; set; }
+        public string year { get; set; }
+        public int quertlyid { get; set; }
+        public int districtid { get; set; }
+        public string pacsname { get; set; }
+        public double totalnumberofshareholder { get; set; }
+        public string nameofcrop { get; set; }
+        public string hasmoubeensigned { get; set; }
+        public string cmaname { get; set; }
+        public string remarks { get; set; }
+        public string userid { get; set; }
+        //search parameter
+        public int fromyear { get; set; }
+        public int frommonth { get; set; }
+        public int toyear { get; set; }
+        public int tomonth { get; set; }
+    }
+
+
+    public class MCDCpmfc22Model
+    {
+        public int check { get; set; }
+        public int id { get; set; }
+        public string year { get; set; }
+        public int quertlyid { get; set; }
+        public int districtid { get; set; }
+        public string pacsname { get; set; }
+        public double existingstoragecapacity { get; set; }
+        public double warehousingcapacity { get; set; }
+        public double newlyconstructed { get; set; }      
+        public string remarks { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class MCDCpmfc23Model
+    {
+        public int check { get; set; }
+        public int id { get; set; }
+        public string year { get; set; }
+        public int quertlyid { get; set; }
+        public int districtid { get; set; }
+        public string pacsname { get; set; }
+        public double nooffarmer { get; set; }
+        public double nooffemalebeneficiries { get; set; }
+        public double noofbeneficiariesbelongingtoscstsocialcategory { get; set; }
+        public double totalnoofbeneficiaries { get; set; }
+        public double numberoffarmersgettingpledgefinanceusingnwr { get; set; }
+        public double numberoffarmerswhosold { get; set; }
+        public string remarks { get; set; }
+        public string userid { get; set; }
+        public bool ispmf { get; set; }
     }
 }

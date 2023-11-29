@@ -78,35 +78,74 @@ namespace CBOModule.Areas.CBO.Controllers
                     if (output[0].v_isnewcbo == false)
                     {
                         result.cbotypemastername = output[0].cbotypemastername;
-                        result.Format1Details = (new Format1Details()
+                        result.Format1Details = new Format1Details();
+                        result.Format1Details.basicdetailid = output[0].basicdetailid;
+                        result.Format1Details.masterid = output[0].masterid;
+                        result.Format1Details.cbonumber = output[0].cbonumber;
+                        result.Format1Details.cboname = output[0].cboname;
+                        result.Format1Details.cbofinancialdetails = new List<Cbofinancialdetails>();
+                        //result.Format1Details.cbofinancialdetails = new List<AuditReportBalanceSheetDetails>();
+                        //var rpc = output[0].cbofinancialdetails.AuditReportBalanceSheet.ToString()
+                        result.Format1Details.cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString());
+                        for(int i=0;i< result.Format1Details.cbofinancialdetails.Count; i++)
                         {
-                            basicdetailid = output[0].basicdetailid,
-                            masterid = output[0].masterid,
-                            cbonumber = output[0].cbonumber,
-                            cboname = output[0].cboname,
-                            cbotypename = output[0].cbotypename,
-                            promotedbyname = output[0].promotedbyname,
-                            communicationaddress = output[0].communicationaddress,
-                            districtname = output[0].districtname,
-                            talukaname = output[0].talukaname,
-                            villagename = output[0].villagename,
-                            compincode = output[0].compincode,
-                            regpincode = output[0].regpincode,
-                            rdfirstname = output[0].rdfirstname,
-                            rdmiddlename = output[0].rdmiddlename,
-                            rdlastname = output[0].rdlastname,
-                            rdaddress = output[0].rdaddress,
-                            rdpincode = output[0].rdpincode,
-                            rdmobileno = output[0].rdmobileno,
-                            rdemailid = output[0].rdemailid,
-                            communityname = output[0].communityname,
-                            registrationdate = output[0].registrationdate,
-                            registrationno = output[0].registrationno,
-                            sharecapital = output[0].sharecapital,
-                            noofshareholders = Convert.ToInt32(output[0].noofshareholders),
-                            cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString()),
-                            cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString()),
-                        });
+                            result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = new List<dynamic>();
+                            if(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
+                            {
+                                result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = JsonConvert.DeserializeObject<List<dynamic>>(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet.ToString());
+                            }
+                        }
+                        result.Format1Details.cbotypename = output[0].cbotypename;
+                        result.Format1Details.promotedbyname = output[0].promotedbyname;
+                        result.Format1Details.communicationaddress = output[0].communicationaddress;
+                        result.Format1Details.districtname = output[0].districtname;
+                        result.Format1Details.talukaname = output[0].talukaname;
+                        result.Format1Details.villagename = output[0].villagename;
+                        result.Format1Details.compincode = output[0].compincode;
+                        result.Format1Details.regpincode = output[0].regpincode;
+                        result.Format1Details.rdfirstname = output[0].rdfirstname;
+                        result.Format1Details.rdmiddlename = output[0].rdmiddlename;
+                        result.Format1Details.rdlastname = output[0].rdlastname;
+                        result.Format1Details.rdaddress = output[0].rdaddress;
+                        result.Format1Details.rdpincode = output[0].rdpincode;
+                        result.Format1Details.rdmobileno = output[0].rdmobileno;
+                        result.Format1Details.rdemailid = output[0].rdemailid;
+                        result.Format1Details.communityname = output[0].communityname;
+                        result.Format1Details.registrationdate = output[0].registrationdate;
+                        result.Format1Details.registrationno = output[0].registrationno;
+                        result.Format1Details.sharecapital = output[0].sharecapital;
+                        result.Format1Details.noofshareholders = Convert.ToInt32(output[0].noofshareholders);
+                        result.Format1Details.cbocropproductionshareholdersdetail = new List<Cbocropproductionshareholdersdetail>();
+                        result.Format1Details.cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString());
+                        //result.Format1Details = (new Format1Details()
+                        //{
+                        //    basicdetailid = output[0].basicdetailid,
+                        //    masterid = output[0].masterid,
+                        //    cbonumber = output[0].cbonumber,
+                        //    cboname = output[0].cboname,
+                        //    cbotypename = output[0].cbotypename,
+                        //    promotedbyname = output[0].promotedbyname,
+                        //    communicationaddress = output[0].communicationaddress,
+                        //    districtname = output[0].districtname,
+                        //    talukaname = output[0].talukaname,
+                        //    villagename = output[0].villagename,
+                        //    compincode = output[0].compincode,
+                        //    regpincode = output[0].regpincode,
+                        //    rdfirstname = output[0].rdfirstname,
+                        //    rdmiddlename = output[0].rdmiddlename,
+                        //    rdlastname = output[0].rdlastname,
+                        //    rdaddress = output[0].rdaddress,
+                        //    rdpincode = output[0].rdpincode,
+                        //    rdmobileno = output[0].rdmobileno,
+                        //    rdemailid = output[0].rdemailid,
+                        //    communityname = output[0].communityname,
+                        //    registrationdate = output[0].registrationdate,
+                        //    registrationno = output[0].registrationno,
+                        //    sharecapital = output[0].sharecapital,
+                        //    noofshareholders = Convert.ToInt32(output[0].noofshareholders),
+                        //    cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "").ToString()),
+                        //    cbocropproductionshareholdersdetail = JsonConvert.DeserializeObject<List<Cbocropproductionshareholdersdetail>>(output[0].cbocropproductionshareholdersdetail.ToString()),
+                        //});
                         //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                         result.Format2Details = (new Format2Details()
                         {
@@ -261,10 +300,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList5 = _ICBOFPPAPIList.GetMajorCropsDetailsSelectedsubProjectMasterData(obj6);
                 if (resultList5.IsSuccess && resultList5.Data != null)
                 {
-                    result3.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
-                    result3.majorcropsdetailsselectedsubprojectmodel = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModel>>(resultList5.Data);
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
-                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
+                    result3.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result3.majorcropsdetailsselectedsubprojectmodellist = JsonConvert.DeserializeObject<List<MajorCropsDetailsSelectedsubProjectModellist>>(resultList5.Data);
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = new List<MajorCropsDetailsSelectedsubProjectModellist>();
+                    result.fppsection2detailsresponse.majorcropsdetailsselectedsubprojectmodellist = result3.majorcropsdetailsselectedsubprojectmodellist;
                 }
 
                 FPPSectionThree obj7 = new FPPSectionThree();
@@ -294,7 +333,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     result.fppsection3detailsresponse.InfrastructureDetails = new InfrastructureDetails();
                     result.fppsection3detailsresponse.InfrastructureDetails = result4.InfrastructureDetails;
                 }
-                
+
                 var resultList8 = _ICBOAPIList.getFPPSectionThreeBuyerDetails(obj7);
                 if (resultList8.IsSuccess && resultList8.Data != null)
                 {
@@ -411,6 +450,380 @@ namespace CBOModule.Areas.CBO.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(result1);
             }
+        }
+        [HttpPost, Route("GetProgressReportDefaultDetails")]
+        public IActionResult GetProgressReportDefaultDetails(DropdownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProgressReportDefaultDropDownDetails result = new ProgressReportDefaultDropDownDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                obj.check = 12;
+                var resultList = _ICBOAPIList.GetProgressReportWorkType(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportworktypelist = new List<ProgressReportWorkTypeList>();
+                    result.progressreportworktypelist = JsonConvert.DeserializeObject<List<ProgressReportWorkTypeList>>(resultList.Data);
+                }
+                obj.check = 13;
+                var resultList1 = _ICBOAPIList.GetProgressReportTenderListData(obj);
+                if (resultList1.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreporttenderlist = new List<ProgressReportTenderList>();
+                    result.progressreporttenderlist = JsonConvert.DeserializeObject<List<ProgressReportTenderList>>(resultList1.Data);
+                }
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportLabelList")]
+        public IActionResult GetProgressReportLabelList(ProgressReportModel obj)
+        {
+            ProgressReportLabelListDetails result = new ProgressReportLabelListDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportLabelList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportlabellist = new List<ProgressReportLabelList>();
+                    result.progressreportlabellist = JsonConvert.DeserializeObject<List<ProgressReportLabelList>>(resultList.Data);
+                }
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("InsertProgressReportDetail")]
+        public IActionResult InsertProgressReportDetail(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.InsertProgressReportDetailApp(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportDetailList")]
+        public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProgressReportDetailList result = new ProgressReportDetailList();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportdetaillistdetails = new List<Progressreportdetaillistdetails>();
+                    result.progressreportdetaillistdetails = JsonConvert.DeserializeObject<List<Progressreportdetaillistdetails>>(resultList.Data);
+                    for (int i = 0; i < result.progressreportdetaillistdetails.Count; i++)
+                    {
+                        result.progressreportdetaillistdetails[i].filenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].filename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].filename.ToString());
+                        }
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetProgressReportDataByID")]
+        public IActionResult GetProgressReportDataByID(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDataByID(obj);
+                ProgressReportModel obj1 = new ProgressReportModel();
+                obj1.ProgressReportBillDetail = new List<ProgressReportBillDetailModel>();
+                TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+                ProgressReportBillDetailModel request1 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request2 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request3 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request4 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request5 = new ProgressReportBillDetailModel();
+                ProgressReportBillDetailModel request6 = new ProgressReportBillDetailModel();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    //result = JsonConvert.DeserializeObject<ProgressReportModel>(resultList.Data);
+                    var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if(output[i].billdetailid == 1)
+                        {
+                            obj1.id = output[i].id;
+                            obj1.cboNumber = output[i].cbonumber;
+                            obj1.UserId = output[i].userid;
+                            obj1.tenderid = output[i].tenderid;
+                            obj1.worktypeid = output[i].worktypeid;
+                            obj1.progressdate = output[i].progressdate;
+                            obj1.workcompleteid = output[i].workcompleteid;
+                            obj1.workfilename = output[i].workfilename;
+                            obj1.workfilenames = new List<dynamic>();
+                            if (obj1.workfilename != null)
+                            {
+                                obj1.workfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workfilename.ToString());
+                            }
+                            obj1.remark = output[i].remark;
+                            obj1.amount = output[i].amount;
+                            obj1.latlong = output[i].latlong;
+                            if (obj1.latlong != null)
+                            {
+                                obj1.latlongs = JsonConvert.DeserializeObject<List<dynamic>>(obj1.latlong.ToString());
+                            }
+                            obj1.imagesize = output[i].imagesize;
+                            if (obj1.imagesize != null)
+                            {
+                                obj1.imagesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.imagesize.ToString());
+                            }
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstamount = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondamount = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdamount = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthamount = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalamount = output[i].finalrabilldetail;
+                            if (output[i].mbrecord != null)
+                                request6.totalexpediture = output[i].mbrecord;
+                        }
+                        if (output[i].billdetailid == 2)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstdate = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.seconddate = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirddate = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthdate = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finaldate = output[i].finalrabilldetail;
+                        }
+                        if (output[i].billdetailid == 3)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstremark = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondremark = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdremark = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthremark = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalremark = output[i].finalrabilldetail;
+                        }
+                        if (output[i].billdetailid == 4)
+                        {
+                            if (output[i].firstrabilldetail != null)
+                                request1.firstfilename = output[i].firstrabilldetail;
+                            if (output[i].secondrabilldetail != null)
+                                request2.secondfilename = output[i].secondrabilldetail;
+                            if (output[i].thirdrabilldetail != null)
+                                request3.thirdfilename = output[i].thirdrabilldetail;
+                            if (output[i].fourthrabilldetail != null)
+                                request4.fourthfilename = output[i].fourthrabilldetail;
+                            if (output[i].finalrabilldetail != null)
+                                request5.finalfilename = output[i].finalrabilldetail;
+                            if (output[i].mbrecord != null)
+                                request6.mbrecordfilename = output[i].mbrecord;
+
+                            if (output[i].firstfilesize != null)
+                                request1.firstfilesize = output[i].firstfilesize;
+                            if (output[i].secondfilesize != null)
+                                request2.secondfilesize = output[i].secondfilesize;
+                            if (output[i].thirdfilesize != null)
+                                request3.thirdfilesize = output[i].thirdfilesize;
+                            if (output[i].fourthfilesize != null)
+                                request4.fourthfilesize = output[i].fourthfilesize;
+                            if (output[i].finalfilesize != null)
+                                request5.finalfilesize = output[i].finalfilesize;
+                            if (output[i].mbrecordfilesize != null)
+                                request6.mbrecordfilesize = output[i].mbrecordfilesize;
+
+                            //if (output[i].firstlatitude != null)
+                            //    request1.firstlatitude = output[i].firstlatitude;
+                            //if (output[i].firstlongitude != null)
+                            //    request1.firstlongitude = output[i].firstlongitude;
+                            //if (output[i].secondlatitude != null)
+                            //    request2.secondlatitude = output[i].secondlatitude;
+                            //if (output[i].secondlongitude != null)
+                            //    request2.secondlongitude = output[i].secondlongitude;
+                            //if (output[i].thirdlatitude != null)
+                            //    request3.thirdlatitude = output[i].thirdlatitude;
+                            //if (output[i].thirdlongitude != null)
+                            //    request3.thirdlongitude = output[i].thirdlongitude;
+                            //if (output[i].fourthlatitude != null)
+                            //    request4.fourthlatitude = output[i].fourthlatitude;
+                            //if (output[i].fourthlongitude != null)
+                            //    request4.fourthlongitude = output[i].fourthlongitude;
+                            //if (output[i].mbrecordlatitude != null)
+                            //    request6.mbrecordlatitude = output[i].mbrecordlatitude;
+                            //if (output[i].mbrecordlongitude != null)
+                            //    request6.mbrecordlongitude = output[i].mbrecordlongitude;
+                            //if (output[i].finallatitude != null)
+                            //    request5.finallatitude = output[i].finallatitude;
+                            //if (output[i].finallongitude != null)
+                            //    request5.finallongitude = output[i].finallongitude;
+                        }
+                    }
+                    request1.id = 1;
+                    obj1.ProgressReportBillDetail.Add(request1);
+                    request2.id = 2;
+                    obj1.ProgressReportBillDetail.Add(request2);
+                    request3.id = 3;
+                    obj1.ProgressReportBillDetail.Add(request3);
+                    request4.id = 4;
+                    obj1.ProgressReportBillDetail.Add(request4);
+                    request5.id = 5;
+                    obj1.ProgressReportBillDetail.Add(request5);
+                    request6.id = 6;
+                    obj1.ProgressReportBillDetail.Add(request6);
+
+                    result1.data = obj1;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("UploadAttchments")]
+        //public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
+        public IActionResult UploadAttchments(IFormCollection data)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string path = "";
+            string filename = "";
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+                            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            filename = FullFileName;
+                        }
+                    }
+                }
+                //return Ok(JsonConvert.SerializeObject(filename));
+                result1.data = filename;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        private string SaveFileInFolder(byte[] file, string fileName, string WebRootPath)
+        {
+            string filePath = "";
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                string checkPath = "";
+                checkPath = Path.Combine(WebRootPath, "CBOAttachments");
+                // var checkPath = Path.Combine(contentRootPath, Constant.folderList.VehicleDocs);
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+                // var fileNameWithType = fileName.Split('.')[0] + '_' + DateTime.Now.Ticks.ToString() + '.' + fileName.Split('.')[1];
+                var destinationPath = Path.Combine(checkPath, fileName);
+                filePath = Path.Combine(checkPath, fileName);
+                System.IO.File.WriteAllBytes(destinationPath, file);
+            }
+            return filePath;
         }
     }
 }
