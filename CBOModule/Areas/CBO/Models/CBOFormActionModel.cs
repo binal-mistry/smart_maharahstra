@@ -79,12 +79,12 @@ namespace CBOModule.Areas.CBO.Models
         public int Id { get; set; }
         public Int16 FormId { get; set; }
         public int Count { get; set; }
-        public DateTime Createdon { get; set; }
+        public DateTime? Createdon { get; set; }
         public string ActionTaken { get; set; }
         public string DeskName { get; set; }
         public int LevelId { get; set; }
         public string Level { get; set; }
-        public DateTime ActionTakenDate { get; set; }
+        public DateTime? ActionTakenDate { get; set; }
         public string RegistrationId { get; set; }
         public string ResponsibleDesignatedOfficer { get; set; }
         public string ResponsibleDesignatedOfficerName { get; set; }
