@@ -24,6 +24,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
         public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
         public string loginuserid { get; set; }
+        public bool? isquarterly { get; set; }
     }
     public class MarketLinkageMapDetail
     {
