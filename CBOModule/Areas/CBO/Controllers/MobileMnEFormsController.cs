@@ -2,6 +2,7 @@
 using CBOModule.Areas.CBO.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
@@ -23,13 +24,19 @@ namespace CBOModule.Areas.CBO.Controllers
         private IHostingEnvironment _hostingEnvironment;
         private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
+        private readonly IConfiguration Configuration;
+        private string UserManagementUrl = string.Empty;
         string page = "MnEFormsController";
         public MobileMnEFormsController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration)
         {
+            var AppConfig = new AppSettings();
+            Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
             _customLogger = customLogger;
             _hostingEnvironment = environment;
             _ICBOAPIList = icboapiList;
             _ICBOregistration = iCBOregistration;
+            UserManagementUrl = AppConfig.UserManagementAPIUrl;
+
         }
         [HttpPost, Route("GetMarketLinkageMapDetail")]
         public IActionResult GetMarketLinkageMapDetail(PostImplementationModel obj)
@@ -235,7 +242,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var yearOutput= JsonConvert.DeserializeObject<List<MnEYearMonthData>>(yearresultList.Data);
                     MnEFormsResult.MnEYearData = yearOutput;
-
+      
                     if(monthresultList.IsSuccess && monthresultList.Data != null)
                     {
                         var monthOutput = JsonConvert.DeserializeObject<List<MnEYearMonthData>>(monthresultList.Data);
