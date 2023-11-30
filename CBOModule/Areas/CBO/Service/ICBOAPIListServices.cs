@@ -6352,7 +6352,8 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
-                    await Task.Run(() => doc.Save(filenameurlforprint));
+                    var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
+                    await Task.Run(() => doc.Save(destinationPath));
                     // close pdf document
                     //doc.Close();
                     await Task.Run(() => doc.Close());
@@ -6368,8 +6369,8 @@ namespace CBOModule.Areas.CBO.Service
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
             //return filenameurlforprint;
-            //return await Task.Run(() => filenameurlforprint);
-            return resultList.Message;
+            return await Task.Run(() => filenameurlforprint);
+            //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
