@@ -1,9 +1,0 @@
-{
-  "runtimeOptions": {
-    "additionalProbingPaths": [
-      "C:\\Users\\jaykumar.chandarana\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\jaykumar.chandarana\\.nuget\\packages",
-      "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-    ]
-  }
-}
