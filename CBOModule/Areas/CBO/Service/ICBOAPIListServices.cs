@@ -6100,24 +6100,25 @@ namespace CBOModule.Areas.CBO.Service
                     //htmlString.Append("</style>");
                     htmlString.Append("</head>");
                     htmlString.Append("<body>");
-                    htmlString.Append("<table class='table table-responsive table-bordered' style='margin-bottom:14%;'> ");
+                    //htmlString.Append("<table class='table table-responsive table-bordered' style='margin-bottom:14%;width:100%;'> ");
+                    htmlString.Append("<table class='table table-responsive table-bordered' style='width:100%;'> ");
                     htmlString.Append("<thead>");
                     htmlString.Append("<tr><th colspan='10' class='text-center'>Bank Payment Requisition Form</th></tr>");
                     htmlString.Append("</thead>");
                     htmlString.Append("<tbody>");
-                    htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Name of the CBO</th>");
-                    htmlString.Append("<td colspan='4'>" + query[0].cboname + "</td>");
-                    htmlString.Append("<th colspan='2'>District</th>");
-                    htmlString.Append("<td colspan='3'>" + query[0].districtname + "</td>");
+                    htmlString.Append("<tr style='width:50%;'>");
+                    htmlString.Append("<th colspan='1' style='width:12%;'>Name of the CBO</th>");
+                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].cboname + "</td>");
+                    htmlString.Append("<th colspan='2' style='width:13%;'>District</th>");
+                    htmlString.Append("<td colspan='3' style='width:12%;'>" + query[0].districtname + "</td>");
                     htmlString.Append("</tr>");
 
-                    htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>E-slip Generation</th>");
-                    htmlString.Append("<td colspan='4'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
-                    htmlString.Append("<th colspan='2'>Loan/ No Loan case</th>");
+                    htmlString.Append("<tr style='width:50%;'>");
+                    htmlString.Append("<th colspan='1' style='width:12%;'>E-slip Generation</th>");
+                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
+                    htmlString.Append("<th colspan='2' style='width:13%;'>Loan/ No Loan case</th>");
                     var isloancase = query[0].isloancase == true ? "Yes" : "No";
-                    htmlString.Append("<td colspan='3'>" + isloancase + "</td>");
+                    htmlString.Append("<td colspan='3' style='width:12%;'>" + isloancase + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
@@ -6125,16 +6126,16 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Name of the Bank</th>");
+                    htmlString.Append("<th colspan='1'>Bank Name</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].bankname + "</td>");
-                    htmlString.Append("<th colspan='2'>Name of the branch</th>");
+                    htmlString.Append("<th colspan='2'>Branch Name</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].branchname + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Amount of loan taken</th>");
+                    htmlString.Append("<th colspan='1'>Loan Amount</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].loanamount + "</td>");
-                    htmlString.Append("<th colspan='2'>Current Account No.</th>");
+                    htmlString.Append("<th colspan='2'>Curr Account No.</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].currentaccountnumber + "</td>");
                     htmlString.Append("</tr>");
 
@@ -6251,14 +6252,16 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Labour Insurance (optional)</th>");
+                    //htmlString.Append("<th colspan='1'>Labour Insurance (optional)</th>");
+                    htmlString.Append("<th colspan='1'>Labour Insurance</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].labourinsurance + "</td>");
                     htmlString.Append("<th colspan='2'>Retentions</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].retentions + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Other (Please specify)</th>");
+                    //htmlString.Append("<th colspan='1'>Other (Please specify)</th>");
+                    htmlString.Append("<th colspan='1'>Other</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].other + "</td>");
                     htmlString.Append("<th colspan='2'>Amount</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].otheramount + "</td>");
@@ -6292,7 +6295,8 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tbody>");
                     htmlString.Append("</table>");
 
-                    htmlString.Append("<span style='margin-top:10%;'><h5>Declaration</h5></span>");
+                    //htmlString.Append("<span style='margin-top:10%;'><h5>Declaration</h5></span>");
+                    htmlString.Append("<span><h5>Declaration</h5></span>");
                     htmlString.Append("<p>We declare that above information given and documents uploaded are true and correct. If any discrepancy found then we are responsible to refund the amount claimed due to this incorrect information and documents provided.</p>");
 
                     htmlString.Append("<div class='row justify-content-between mb-5 mx-0'>");
@@ -6364,8 +6368,8 @@ namespace CBOModule.Areas.CBO.Service
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
             //return filenameurlforprint;
-            return await Task.Run(() => filenameurlforprint);
-            //return resultList.Message;
+            //return await Task.Run(() => filenameurlforprint);
+            return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
