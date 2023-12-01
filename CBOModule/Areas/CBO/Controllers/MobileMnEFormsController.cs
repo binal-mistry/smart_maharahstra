@@ -52,7 +52,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageMapDetails>>(resultList.Data);
-                    MnEFormsResult.MarketLinkageMapDetail = output;
+                    Dictionary<string, string> marketLinkageMapData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.MarketLinkageMapDetail = marketLinkageMapData;
                     
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -90,8 +91,9 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FinanceDetails>>(resultList.Data);
-                    MnEFormsResult.FinanceDetails = output;
-
+                    Dictionary<string, string> financeData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.FinanceDetails = financeData;
+                    
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
@@ -127,7 +129,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FarmerReachDetails>>(resultList.Data);
-                    MnEFormsResult.FarmerReachDetails = output;
+                    
+                    Dictionary<string, string> farmerReachData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "Marginal (less than 1 ha)"
+                                                                                           || k.description == "Small (1 to 2 ha)" || k.description == "Large (more than 2 ha)")
+                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    MnEFormsResult.FarmerReachDetails = farmerReachData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -165,7 +172,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageCMADetails>>(resultList.Data);
-                    MnEFormsResult.MarketLinkageCMADetails = output;
+                    Dictionary<string, string> marketLinkageCMAData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.MarketLinkageCMADetails = marketLinkageCMAData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -203,7 +211,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<EmploymentGenerationDetails>>(resultList.Data);
-                    MnEFormsResult.EmploymentGenerationDetails = output;
+                    Dictionary<string, string> employementGenerationData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "No of Working Days in an year\n"
+                                                                                           || k.description == "No of Working Days in an year" || k.description == "No of Hours per day"
+                                                                                           || k.description == "Skilled" || k.description == "Unskilled")
+                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    MnEFormsResult.EmploymentGenerationDetails = employementGenerationData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
