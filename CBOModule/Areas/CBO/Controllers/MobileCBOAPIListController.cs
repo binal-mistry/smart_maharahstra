@@ -624,6 +624,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.progressdate = output[i].progressdate;
                             obj1.workcompleteid = output[i].workcompleteid;
                             obj1.workfilename = output[i].workfilename;
+                            obj1.worktypename = output[i].worktypename;
+                            obj1.percentageworkcomplete = output[i].percentageworkcomplete;
+                            obj1.tendername = output[i].tendername;
                             obj1.workfilenames = new List<dynamic>();
                             if (obj1.workfilename != null)
                             {
