@@ -7,11 +7,11 @@ namespace CBOModule.Areas.CBO.Models
 {
     public class MnEFormsDetails
     {
-        public List<MarketLinkageMapDetails> MarketLinkageMapDetail { get; set; }
-        public List<FinanceDetails> FinanceDetails { get; set; }
-        public List<FarmerReachDetails> FarmerReachDetails { get; set; }
-        public List<MarketLinkageCMADetails> MarketLinkageCMADetails { get; set; }
-        public List<EmploymentGenerationDetails> EmploymentGenerationDetails { get; set; }
+        public Dictionary<string, string> MarketLinkageMapDetail { get; set; }
+        public Dictionary<string, string> FinanceDetails { get; set; }
+        public Dictionary<string, string> FarmerReachDetails { get; set; }
+        public Dictionary<string, string> MarketLinkageCMADetails { get; set; }
+        public Dictionary<string, string> EmploymentGenerationDetails { get; set; }
         public List<MnEYearMonthData> MnEYearData { get; set; }
         public List<MnEYearMonthData> MnEMonthData { get; set; }
         public List<CSATechnologyDetails> CSATechnologyDetails { get; set; }
