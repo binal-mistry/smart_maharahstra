@@ -279,17 +279,17 @@ namespace CBOModule.Areas.CBO.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            CSATechnologyMasterDetails CSATechnologyMasterDetails = new CSATechnologyMasterDetails();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetCSATechnologyDetail(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (resultList.IsSuccess && resultList.Data != "[]")
                 {
                     var output = JsonConvert.DeserializeObject<List<CSATechnologyDetails>>(resultList.Data);
-                    MnEFormsResult.CSATechnologyDetails = output;
+                    CSATechnologyMasterDetails.CSATechnologyDetails = output;
 
-                    result1.data = MnEFormsResult;
+                    result1.data = CSATechnologyMasterDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -298,7 +298,6 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Record Not Found!";
                 result1.ResponseCode = (int)HttpStatusCode.NotFound;
-                //return BadRequest(JsonConvert.SerializeObject(resultList));
                 return NotFound(result1);
             }
             catch (Exception ex)
@@ -307,7 +306,42 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnMessage = "Fail";
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetRenewableEnergySourceInfrastDetail")]
+        public IActionResult GetRenewableEnergySourceInfrastDetail(RnewableenergysourceinfrastModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            RenewableEnergySourceMasterDetails RenewableEnergySourceMasterDetails = new RenewableEnergySourceMasterDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOregistration.GetRenewableenergysourceinfrastDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<RenewableEnergySourceInfrastDetails>>(resultList.Data);
+                    RenewableEnergySourceMasterDetails.RenewableEnergySourceInfrastDetails = output;
+
+                    result1.data = RenewableEnergySourceMasterDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(result1);
             }
         }
