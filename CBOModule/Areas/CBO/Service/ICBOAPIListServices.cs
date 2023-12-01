@@ -6359,8 +6359,11 @@ namespace CBOModule.Areas.CBO.Service
                     ////doc.Close();
                     //await Task.Run(() => doc.Close());
 
-                    byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
-                    System.IO.File.WriteAllBytes(destinationPath, bytes);
+                    //byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
+                    var datastringhtml = htmlString.Replace("{<html>", "<html>").Replace("</html>}", "</html>");
+                    byte[] bytes = Encoding.ASCII.GetBytes(datastringhtml.ToString());
+                    var fileBytes = bytes.ToArray();
+                    System.IO.File.WriteAllBytes(destinationPath, fileBytes);
 
                 }
             }
