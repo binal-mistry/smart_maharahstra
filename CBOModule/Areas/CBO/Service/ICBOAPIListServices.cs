@@ -6343,7 +6343,7 @@ namespace CBOModule.Areas.CBO.Service
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
@@ -6354,10 +6354,17 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
                     var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
-                    await Task.Run(() => doc.Save(destinationPath));
-                    // close pdf document
-                    //doc.Close();
-                    await Task.Run(() => doc.Close());
+                    //await Task.Run(() => doc.Save(destinationPath));
+                    //// close pdf document
+                    ////doc.Close();
+                    //await Task.Run(() => doc.Close());
+
+                    //byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
+                    var datastringhtml = htmlString.Replace("{<html>", "<html>").Replace("</html>}", "</html>");
+                    byte[] bytes = Encoding.ASCII.GetBytes(datastringhtml.ToString());
+                    var fileBytes = bytes.ToArray();
+                    System.IO.File.WriteAllBytes(destinationPath, fileBytes);
+
                 }
             }
             catch (Exception ex)
@@ -6370,8 +6377,8 @@ namespace CBOModule.Areas.CBO.Service
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
             //return filenameurlforprint;
-            //return await Task.Run(() => filenameurlforprint);
-            return resultList.Message;
+            return await Task.Run(() => filenameurlforprint);
+            //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
