@@ -6343,6 +6343,9 @@ namespace CBOModule.Areas.CBO.Service
                     //converter.Options.PdfPageOrientation = pdfOrientation;
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
+
+                    StringReader htmlString1 = new StringReader(htmlString.ToString());
+
                     // create a new pdf document converting an url
                     PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
