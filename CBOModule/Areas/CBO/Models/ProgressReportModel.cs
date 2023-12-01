@@ -12,6 +12,9 @@ namespace CBOModule.Areas.CBO.Models
         public string UserId { get; set; }
         public int? tenderid { get; set; }
         public int? worktypeid { get; set; }
+        public string worktypename { get; set; }
+        public string percentageworkcomplete { get; set; }
+        public string tendername { get; set; }
         public string progressdate { get; set; }
         public string workcompleteid { get; set; }
         public string workfilename { get; set; }

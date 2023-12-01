@@ -32,6 +32,7 @@ using UserManagementMS.Areas.Login.Model;
 //using UserManagementMS.Areas.Login.Model;
 using UserManagementMS.Areas.Login.Models;
 using UserManagementMS.Areas.Master.Models;
+using System.Net;
 
 namespace UserManagementMS.Areas.Login.Controllers
 {
@@ -565,6 +566,278 @@ namespace UserManagementMS.Areas.Login.Controllers
             }
             current.children = childs;
             return childs;
+        }
+
+        [HttpPost, Route("forgotpasswordotp")]
+        public IActionResult CreateotpDetails(string emailid, string mobileno, bool iscbouser)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(emailid);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                if (!iscbouser)
+                {
+                    var resultList = _ILoginUserService.CreateotpDetails(new otpModel { email = emailid });
+
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "OTP Send successfully";
+                            result.data = resultList.Data;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                            return Ok(result);
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "OTP already sent.";
+                            resultList.IsSuccess = false;
+                            result.data = null;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                            return Ok(result);
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            result.data = null;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                            return Ok(result);
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            result.data = null;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                            return Ok(result);
+                        }
+                    }
+                    resultList.Message = "User not found.";
+                    result.data = resultList.Data;
+                    result.ReturnMessage = resultList.Message;
+                    result.ReturnStatus = false;
+                    result.ResponseCode = Convert.ToInt32(HttpStatusCode.NotFound);
+                    return Ok(result);
+                }
+                else
+                {
+                    var resultList = _ILoginUserService.CreatecbouserotpDetails(new otpModel { mobileno = mobileno });
+
+                    if (resultList.IsSuccess && resultList.Data != null)
+                    {
+                        if (resultList.Data.Rows[0][0].ToString() == "1")
+                        {
+                            resultList.Message = "OTP Send successfully";
+                            resultList.IsSuccess = true;
+
+                            result.data = resultList.Data;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                            return Ok(result);
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "2")
+                        {
+                            resultList.Message = "OTP already sent.";
+                            resultList.IsSuccess = false;
+
+                            result.data = resultList.Data;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                            return Ok(result);
+                        }
+                        else if (resultList.Data.Rows[0][0].ToString() == "3")
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            resultList.IsSuccess = false;
+
+                            result.data = resultList.Data;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                            return Ok(result);
+                        }
+                        else
+                        {
+                            resultList.Message = "Error while Send OTP.";
+                            resultList.IsSuccess = false;
+
+                            result.data = resultList.Data;
+                            result.ReturnMessage = resultList.Message;
+                            result.ReturnStatus = resultList.IsSuccess;
+                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                            return Ok(result);
+                        }
+                    }
+                    resultList.Message = "User not found.";
+
+                    result.data = null;
+                    result.ReturnMessage = resultList.Message;
+                    result.ReturnStatus = resultList.IsSuccess;
+                    result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                    return Ok(result);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+
+        [HttpPost, Route("VerifiedotpDetails")]
+        public IActionResult VerifiedotpDetails(otpModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ILoginUserService.VerifiedotpDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "OTP Verified successfully";
+
+                        result.data = resultList.Data;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Invalid OTP.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while OTP Verified.";
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while OTP Verified.";
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                }
+                resultList.Message = "User not found.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpPost, Route("ResetUserPassword")]
+        public IActionResult ResetUserPassword(otpModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _ILoginUserService.ResetUserPassword(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Password Reset successfully";
+
+                        result.data = resultList.Data;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Invalid OTP.";
+                        resultList.IsSuccess = false;
+
+                        result.data = resultList.Data;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while Reset Password.";
+                        result.data = resultList.Data;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Reset Password.";
+                        result.data = resultList.Data;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                    }
+                }
+                resultList.Message = "User not found.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
         }
     }
 }

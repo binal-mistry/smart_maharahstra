@@ -597,4 +597,38 @@ namespace CBOModule.Areas.CBO.Models
 
         public string userid { get; set; }
     }
+
+    #region Trance 1 to 4 MOBILE API MODELS
+    public class TrancheDetailsRequest
+    {
+        public string userid { get; set; }
+    }
+    public class TrancheDetailsResponse
+    {
+        public Tranche1DetailMobileModel tranche1detailsresponse { get; set; }
+        public Tranche2DetailMobileModel tranche2detailsresponse { get; set; }
+        public Tranche3DetailMobileModel tranche3detailsresponse { get; set; }
+        public Tranche4DetailMobileModel tranche4detailsresponse { get; set; }
+    }
+    public class Tranche1DetailMobileModel
+    {
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+    }
+    public class Tranche2DetailMobileModel
+    {
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+    }
+    public class Tranche3DetailMobileModel
+    {
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+    }
+    public class Tranche4DetailMobileModel
+    {
+        public string amountdisbursed { get; set; }
+        public string date { get; set; }
+    }
+    #endregion
 }

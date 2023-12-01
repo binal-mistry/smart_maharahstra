@@ -9,6 +9,7 @@ using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
 using SelectPdf;
+//using SelectPdf;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Enums.General;
 using SmartMaharashtra.Business.Logger.ELK;
@@ -18,7 +19,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
-//using System.Drawing;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -6100,24 +6101,25 @@ namespace CBOModule.Areas.CBO.Service
                     //htmlString.Append("</style>");
                     htmlString.Append("</head>");
                     htmlString.Append("<body>");
-                    htmlString.Append("<table class='table table-responsive table-bordered' style='margin-bottom:14%;'> ");
+                    //htmlString.Append("<table class='table table-responsive table-bordered' style='margin-bottom:14%;width:100%;'> ");
+                    htmlString.Append("<table class='table table-responsive table-bordered' style='width:100%;'> ");
                     htmlString.Append("<thead>");
                     htmlString.Append("<tr><th colspan='10' class='text-center'>Bank Payment Requisition Form</th></tr>");
                     htmlString.Append("</thead>");
                     htmlString.Append("<tbody>");
-                    htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Name of the CBO</th>");
-                    htmlString.Append("<td colspan='4'>" + query[0].cboname + "</td>");
-                    htmlString.Append("<th colspan='2'>District</th>");
-                    htmlString.Append("<td colspan='3'>" + query[0].districtname + "</td>");
+                    htmlString.Append("<tr style='width:50%;'>");
+                    htmlString.Append("<th colspan='1' style='width:12%;'>Name of the CBO</th>");
+                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].cboname + "</td>");
+                    htmlString.Append("<th colspan='2' style='width:13%;'>District</th>");
+                    htmlString.Append("<td colspan='3' style='width:12%;'>" + query[0].districtname + "</td>");
                     htmlString.Append("</tr>");
 
-                    htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>E-slip Generation</th>");
-                    htmlString.Append("<td colspan='4'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
-                    htmlString.Append("<th colspan='2'>Loan/ No Loan case</th>");
+                    htmlString.Append("<tr style='width:50%;'>");
+                    htmlString.Append("<th colspan='1' style='width:12%;'>E-slip Generation</th>");
+                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
+                    htmlString.Append("<th colspan='2' style='width:13%;'>Loan/ No Loan case</th>");
                     var isloancase = query[0].isloancase == true ? "Yes" : "No";
-                    htmlString.Append("<td colspan='3'>" + isloancase + "</td>");
+                    htmlString.Append("<td colspan='3' style='width:12%;'>" + isloancase + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
@@ -6125,16 +6127,16 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Name of the Bank</th>");
+                    htmlString.Append("<th colspan='1'>Bank Name</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].bankname + "</td>");
-                    htmlString.Append("<th colspan='2'>Name of the branch</th>");
+                    htmlString.Append("<th colspan='2'>Branch Name</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].branchname + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Amount of loan taken</th>");
+                    htmlString.Append("<th colspan='1'>Loan Amount</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].loanamount + "</td>");
-                    htmlString.Append("<th colspan='2'>Current Account No.</th>");
+                    htmlString.Append("<th colspan='2'>Curr Account No.</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].currentaccountnumber + "</td>");
                     htmlString.Append("</tr>");
 
@@ -6251,14 +6253,16 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Labour Insurance (optional)</th>");
+                    //htmlString.Append("<th colspan='1'>Labour Insurance (optional)</th>");
+                    htmlString.Append("<th colspan='1'>Labour Insurance</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].labourinsurance + "</td>");
                     htmlString.Append("<th colspan='2'>Retentions</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].retentions + "</td>");
                     htmlString.Append("</tr>");
 
                     htmlString.Append("<tr>");
-                    htmlString.Append("<th colspan='1'>Other (Please specify)</th>");
+                    //htmlString.Append("<th colspan='1'>Other (Please specify)</th>");
+                    htmlString.Append("<th colspan='1'>Other</th>");
                     htmlString.Append("<td colspan='4'>" + query[0].other + "</td>");
                     htmlString.Append("<th colspan='2'>Amount</th>");
                     htmlString.Append("<td colspan='3'>" + query[0].otheramount + "</td>");
@@ -6292,7 +6296,8 @@ namespace CBOModule.Areas.CBO.Service
                     htmlString.Append("</tbody>");
                     htmlString.Append("</table>");
 
-                    htmlString.Append("<span style='margin-top:10%;'><h5>Declaration</h5></span>");
+                    //htmlString.Append("<span style='margin-top:10%;'><h5>Declaration</h5></span>");
+                    htmlString.Append("<span><h5>Declaration</h5></span>");
                     htmlString.Append("<p>We declare that above information given and documents uploaded are true and correct. If any discrepancy found then we are responsible to refund the amount claimed due to this incorrect information and documents provided.</p>");
 
                     htmlString.Append("<div class='row justify-content-between mb-5 mx-0'>");
@@ -6338,7 +6343,7 @@ namespace CBOModule.Areas.CBO.Service
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
@@ -6348,10 +6353,18 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
-                    await Task.Run(() => doc.Save(filenameurlforprint));
-                    // close pdf document
-                    //doc.Close();
-                    await Task.Run(() => doc.Close());
+                    var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
+                    //await Task.Run(() => doc.Save(destinationPath));
+                    //// close pdf document
+                    ////doc.Close();
+                    //await Task.Run(() => doc.Close());
+
+                    //byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
+                    var datastringhtml = htmlString.Replace("{<html>", "<html>").Replace("</html>}", "</html>");
+                    byte[] bytes = Encoding.ASCII.GetBytes(datastringhtml.ToString());
+                    var fileBytes = bytes.ToArray();
+                    System.IO.File.WriteAllBytes(destinationPath, fileBytes);
+
                 }
             }
             catch (Exception ex)
@@ -6807,6 +6820,36 @@ namespace CBOModule.Areas.CBO.Service
                 return resultList;
             }
             return resultList1;
+        }
+
+        public Result<string> GetProcurementReportData(ProcurementReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if(!string.IsNullOrEmpty(obj.riu))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+                if (!string.IsNullOrEmpty(obj.diu))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+                if (!string.IsNullOrEmpty(obj.piu))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                if (obj.typeofworkid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_typeofworkid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofworkid));
+                
+                resultList = _resultListDI.SelectResult("cbo.fngetprocurementtenderprocessreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
         }
     }
 }

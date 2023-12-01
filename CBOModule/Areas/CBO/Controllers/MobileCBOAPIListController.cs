@@ -624,6 +624,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.progressdate = output[i].progressdate;
                             obj1.workcompleteid = output[i].workcompleteid;
                             obj1.workfilename = output[i].workfilename;
+                            obj1.worktypename = output[i].worktypename;
+                            obj1.percentageworkcomplete = output[i].percentageworkcomplete;
+                            obj1.tendername = output[i].tendername;
                             obj1.workfilenames = new List<dynamic>();
                             if (obj1.workfilename != null)
                             {
@@ -761,6 +764,76 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("GetTrancheDetails")]
+        public IActionResult GetTrancheDetails(TrancheDetailsRequest obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TrancheDetailsResponse result = new TrancheDetailsResponse();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                Tranche1Model obj2 = new Tranche1Model();
+                obj2.userid = obj.userid;
+                var resultList1 = _ICBOAPIList.fatchTranche1Details(obj2);
+                if (resultList1.IsSuccess && resultList1.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<dynamic>(resultList1.Data);
+                    result.tranche1detailsresponse = new Tranche1DetailMobileModel();
+                    result.tranche1detailsresponse.amountdisbursed =output[0].amountdisbursed;
+                    result.tranche1detailsresponse.date = output[0].date;
+                }
+
+                Tranche2Model obj3 = new Tranche2Model();
+                obj3.userid = obj.userid;
+                var resultList2 = _ICBOAPIList.fatchTranche2Details(obj3);
+                if (resultList2.IsSuccess && resultList2.Data != null)
+                {
+                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList2.Data);
+                    result.tranche2detailsresponse = new Tranche2DetailMobileModel();
+                    result.tranche2detailsresponse.amountdisbursed = resultdata[0].amountdisbursed;
+                    result.tranche2detailsresponse.date = resultdata[0].date;
+                }
+
+                Tranche3Model obj4 = new Tranche3Model();
+                obj4.userid = obj.userid;
+                var resultList3 = _ICBOAPIList.fatchTranche3Details(obj4);
+                if (resultList3.IsSuccess && resultList3.Data != null)
+                {
+                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList3.Data);
+                    result.tranche3detailsresponse = new Tranche3DetailMobileModel();
+                    result.tranche3detailsresponse.amountdisbursed = resultdata[0].amountdisbursed;
+                    result.tranche3detailsresponse.date = resultdata[0].date;
+                }
+
+                Tranche4Model obj5 = new Tranche4Model();
+                obj5.userid = obj.userid;
+                var resultList4 = _ICBOAPIList.fatchTranche4Details(obj5);
+                if (resultList4.IsSuccess && resultList4.Data != null)
+                {
+                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList4.Data);
+                    result.tranche4detailsresponse = new Tranche4DetailMobileModel();
+                    result.tranche4detailsresponse.amountdisbursed = resultdata[0].amountdisbursed;
+                    result.tranche4detailsresponse.date = resultdata[0].date;
+                }
+
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
         [HttpPost, Route("UploadAttchments")]
         //public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
         public IActionResult UploadAttchments(IFormCollection data)

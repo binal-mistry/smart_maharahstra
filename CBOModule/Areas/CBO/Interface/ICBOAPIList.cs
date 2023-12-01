@@ -280,5 +280,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProcurementStatusReport(ProcurementStatusRequestModel obj);
         Result<string> GetOrgStructureList();
         Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj);
+        Result<string> GetProcurementReportData(ProcurementReportModel obj);
+
     }
 }
