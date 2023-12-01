@@ -6343,7 +6343,7 @@ namespace CBOModule.Areas.CBO.Service
                     converter.Options.WebPageWidth = webPageWidth;
                     converter.Options.WebPageHeight = webPageHeight;
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
@@ -6354,10 +6354,14 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
                     var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
-                    await Task.Run(() => doc.Save(destinationPath));
-                    // close pdf document
-                    //doc.Close();
-                    await Task.Run(() => doc.Close());
+                    //await Task.Run(() => doc.Save(destinationPath));
+                    //// close pdf document
+                    ////doc.Close();
+                    //await Task.Run(() => doc.Close());
+
+                    byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
+                    System.IO.File.WriteAllBytes(destinationPath, bytes);
+
                 }
             }
             catch (Exception ex)
