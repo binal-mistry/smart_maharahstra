@@ -777,18 +777,18 @@ namespace CBOModule.Areas.CBO.Controllers
                 Tranche1Model obj2 = new Tranche1Model();
                 obj2.userid = obj.userid;
                 var resultList1 = _ICBOAPIList.fatchTranche1Details(obj2);
-                if (resultList1.IsSuccess && resultList1.Data != null)
+                if (resultList1.IsSuccess && resultList1.Data != "[]")
                 {
                     var output = JsonConvert.DeserializeObject<dynamic>(resultList1.Data);
                     result.tranche1detailsresponse = new Tranche1DetailMobileModel();
-                    result.tranche1detailsresponse.amountdisbursed =output[0].amountdisbursed;
+                    result.tranche1detailsresponse.amountdisbursed = output[0].amountdisbursed;
                     result.tranche1detailsresponse.date = output[0].date;
                 }
 
                 Tranche2Model obj3 = new Tranche2Model();
                 obj3.userid = obj.userid;
                 var resultList2 = _ICBOAPIList.fatchTranche2Details(obj3);
-                if (resultList2.IsSuccess && resultList2.Data != null)
+                if (resultList2.IsSuccess && resultList2.Data != "[]")
                 {
                     var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList2.Data);
                     result.tranche2detailsresponse = new Tranche2DetailMobileModel();
@@ -799,7 +799,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 Tranche3Model obj4 = new Tranche3Model();
                 obj4.userid = obj.userid;
                 var resultList3 = _ICBOAPIList.fatchTranche3Details(obj4);
-                if (resultList3.IsSuccess && resultList3.Data != null)
+                if (resultList3.IsSuccess && resultList3.Data != "[]")
                 {
                     var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList3.Data);
                     result.tranche3detailsresponse = new Tranche3DetailMobileModel();
@@ -810,7 +810,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 Tranche4Model obj5 = new Tranche4Model();
                 obj5.userid = obj.userid;
                 var resultList4 = _ICBOAPIList.fatchTranche4Details(obj5);
-                if (resultList4.IsSuccess && resultList4.Data != null)
+                if (resultList4.IsSuccess && resultList4.Data != "[]")
                 {
                     var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList4.Data);
                     result.tranche4detailsresponse = new Tranche4DetailMobileModel();

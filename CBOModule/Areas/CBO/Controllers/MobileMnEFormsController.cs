@@ -24,10 +24,11 @@ namespace CBOModule.Areas.CBO.Controllers
         private IHostingEnvironment _hostingEnvironment;
         private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
-        private readonly IConfiguration Configuration;
+        private readonly IConfiguration _Configuration;
         private string UserManagementUrl = string.Empty;
         string page = "MnEFormsController";
-        public MobileMnEFormsController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration)
+        public MobileMnEFormsController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
+)
         {
             var AppConfig = new AppSettings();
             Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
@@ -36,7 +37,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _ICBOAPIList = icboapiList;
             _ICBOregistration = iCBOregistration;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
-
+            _Configuration = Configuration;
         }
         [HttpPost, Route("GetMarketLinkageMapDetail")]
         public IActionResult GetMarketLinkageMapDetail(PostImplementationModel obj)
@@ -271,6 +272,44 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
 
+        }
+
+        [HttpPost, Route("GetCSATechnologyDetail")]
+        public IActionResult GetCSATechnologyDetail(CSATechnologyDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCSATechnologyDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<CSATechnologyDetails>>(resultList.Data);
+                    MnEFormsResult.CSATechnologyDetails = output;
+
+                    result1.data = MnEFormsResult;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
         }
     }
 }
