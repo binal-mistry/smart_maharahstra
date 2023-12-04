@@ -633,15 +633,16 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                     if (resultList.IsSuccess && resultList.Data != null)
                     {
+                        var output = resultList.Data.Rows[0][1];
                         if (resultList.Data.Rows[0][0].ToString() == "1")
                         {
                             resultList.Message = "OTP Send successfully";
                             resultList.IsSuccess = true;
 
-                            result.data = resultList.Data;
+                            result.data = (new { output });
                             result.ReturnMessage = resultList.Message;
                             result.ReturnStatus = resultList.IsSuccess;
-                            result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                            result.ResponseCode = 200;
                             return Ok(result);
                         }
                         else if (resultList.Data.Rows[0][0].ToString() == "2")
@@ -649,7 +650,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             resultList.Message = "OTP already sent.";
                             resultList.IsSuccess = false;
 
-                            result.data = resultList.Data;
+                            result.data = null;
                             result.ReturnMessage = resultList.Message;
                             result.ReturnStatus = resultList.IsSuccess;
                             result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
@@ -660,7 +661,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             resultList.Message = "Error while Send OTP.";
                             resultList.IsSuccess = false;
 
-                            result.data = resultList.Data;
+                            result.data = null;
                             result.ReturnMessage = resultList.Message;
                             result.ReturnStatus = resultList.IsSuccess;
                             result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
@@ -671,7 +672,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             resultList.Message = "Error while Send OTP.";
                             resultList.IsSuccess = false;
 
-                            result.data = resultList.Data;
+                            result.data = null;
                             result.ReturnMessage = resultList.Message;
                             result.ReturnStatus = resultList.IsSuccess;
                             result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
@@ -717,7 +718,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                     {
                         resultList.Message = "OTP Verified successfully";
 
-                        result.data = resultList.Data;
+                        result.data = null;
                         result.ReturnMessage = resultList.Message;
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
@@ -787,7 +788,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                     {
                         resultList.Message = "Password Reset successfully";
 
-                        result.data = resultList.Data;
+                        result.data = null;
                         result.ReturnMessage = resultList.Message;
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
@@ -798,7 +799,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                         resultList.Message = "Invalid OTP.";
                         resultList.IsSuccess = false;
 
-                        result.data = resultList.Data;
+                        result.data = null;
                         result.ReturnMessage = resultList.Message;
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
@@ -807,7 +808,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
                         resultList.Message = "Error while Reset Password.";
-                        result.data = resultList.Data;
+                        result.data = null;
                         result.ReturnMessage = resultList.Message;
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
@@ -815,7 +816,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                     else
                     {
                         resultList.Message = "Error while Reset Password.";
-                        result.data = resultList.Data;
+                        result.data = null;
                         result.ReturnMessage = resultList.Message;
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
