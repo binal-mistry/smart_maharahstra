@@ -25,6 +25,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using static CBOModule.Areas.CBO.Models.EslipModel;
 using System.Dynamic;
 using System.Net;
+using System.Data;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -627,6 +628,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.worktypename = output[i].worktypename;
                             obj1.percentageworkcomplete = output[i].percentageworkcomplete;
                             obj1.tendername = output[i].tendername;
+                            obj1.workdescription = output[i].workdescription;
                             obj1.workfilenames = new List<dynamic>();
                             if (obj1.workfilename != null)
                             {
@@ -897,6 +899,85 @@ namespace CBOModule.Areas.CBO.Controllers
                 System.IO.File.WriteAllBytes(destinationPath, file);
             }
             return filePath;
+        }
+        [HttpPost, Route("GetProcurementTenderList")]
+        public IActionResult GetProcurementTenderList(ProcurementtendorlistModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProcurementListModel result = new ProcurementListModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementTenderList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    result.procurementlist = new List<ProcurementList>();
+                    //result.procurementlist = JsonConvert.DeserializeObject<List<ProcurementList>>(JSONString);
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        ProcurementList prcc = new ProcurementList();
+                        prcc.srno = Convert.ToInt32(row["srno"]);
+                        prcc.id = Convert.ToInt32(row["id"]);
+                        prcc.cbonumber = Convert.ToString(row["cbonumber"]);
+                        prcc.typeofworkid = Convert.ToInt32(row["typeofworkid"]);
+                        prcc.typeofworkname = Convert.ToString(row["typeofworkname"]);
+                        prcc.approvedcost = Convert.ToDecimal(row["approvedcost"]);
+                        prcc.estimatedcost = Convert.ToDecimal(row["estimatedcost"]);
+                        prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
+                        prcc.planneddate = Convert.ToDateTime(row["planneddate"]);
+                        prcc.tendername = Convert.ToString(row["tendername"]);
+                        prcc.statusid = Convert.ToInt32(row["statusid"]);
+                        prcc.statusname = Convert.ToString(row["statusname"]);
+                        prcc.levelid = Convert.ToInt32(row["levelid"]);
+                        prcc.assigneduserid = Convert.ToString(row["assigneduserid"]);
+                        result.procurementlist.Add(prcc);
+                    }
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("ProcurementApprovedSubComponentDropDownList")]
+        public IActionResult ProcurementApprovedSubComponentDropDownList(ProcurementApprovedSubComponentDropDownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(obj);
+            try
+            {
+                var resultList = _ICBOAPIList.ProcurementApprovedSubComponentDropDownList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
         }
     }
 }

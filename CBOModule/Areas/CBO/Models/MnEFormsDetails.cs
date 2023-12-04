@@ -7,11 +7,11 @@ namespace CBOModule.Areas.CBO.Models
 {
     public class MnEFormsDetails
     {
-        public List<MarketLinkageMapDetails> MarketLinkageMapDetail { get; set; }
-        public List<FinanceDetails> FinanceDetails { get; set; }
-        public List<FarmerReachDetails> FarmerReachDetails { get; set; }
-        public List<MarketLinkageCMADetails> MarketLinkageCMADetails { get; set; }
-        public List<EmploymentGenerationDetails> EmploymentGenerationDetails { get; set; }
+        public Dictionary<string, string> MarketLinkageMapDetail { get; set; }
+        public Dictionary<string, string> FinanceDetails { get; set; }
+        public Dictionary<string, string> FarmerReachDetails { get; set; }
+        public Dictionary<string, string> MarketLinkageCMADetails { get; set; }
+        public Dictionary<string, string> EmploymentGenerationDetails { get; set; }
         public List<MnEYearMonthData> MnEYearData { get; set; }
         public List<MnEYearMonthData> MnEMonthData { get; set; }
         public List<CSATechnologyDetails> CSATechnologyDetails { get; set; }
@@ -92,20 +92,38 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isactive { get; set; }
     }
 
+    public class CSATechnologyMasterDetails
+    {
+        public List<CSATechnologyDetails> CSATechnologyDetails { get; set; }
+    }
+
     public class CSATechnologyDetails
     {
-        public int id { get; set; }
-        public int? month { get; set; }
-        public string year { get; set; }
-        public string date { get; set; }
         public string description { get; set; }
-        public int? empgenerationdetailid { get; set; }
-        public bool? isparent { get; set; }
-        public int? parentid { get; set; }
-        public string monthremark { get; set; }
-        public string descriptionlocal { get; set; }
         public string response { get; set; }
-        public int? categoryid { get; set; }
-        public int? subcategoryid { get; set; }
+    }
+
+    public class RenewableEnergySourceMasterDetails
+    {
+        public List<RenewableEnergySourceInfrastDetails> RenewableEnergySourceInfrastDetails { get; set; }
+    }
+
+    public class RenewableEnergySourceInfrastDetails
+    {
+        public int nameofpiu { get; set; }
+        public string piuname { get; set; }
+        public int approvedsubjectid { get; set; }
+        public string approvedname { get; set; }
+        public string nameofcbo { get; set; }
+        public int typeofcbo { get; set; }
+        public string typename { get; set; }
+        public string categoryinfrastructurename { get; set; }
+        public string typeofconstructionname { get; set; }
+        public decimal electricityconsumerbillnocbo { get; set; }
+        public decimal monthlyelectricityconsumption { get; set; }
+        public decimal capacityofsolarpanel { get; set; }
+        public decimal monthlysolarenergyconsumption { get; set; }
+        public decimal surpluselectricitygeneratedthroughsolarpanels { get; set; }
+        public decimal approxcostsavedthroughsolargeneration { get; set; }
     }
 }

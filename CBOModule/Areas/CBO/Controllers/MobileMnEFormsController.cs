@@ -52,7 +52,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageMapDetails>>(resultList.Data);
-                    MnEFormsResult.MarketLinkageMapDetail = output;
+                    Dictionary<string, string> marketLinkageMapData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.MarketLinkageMapDetail = marketLinkageMapData;
                     
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -90,8 +91,9 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FinanceDetails>>(resultList.Data);
-                    MnEFormsResult.FinanceDetails = output;
-
+                    Dictionary<string, string> financeData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.FinanceDetails = financeData;
+                    
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
@@ -127,7 +129,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FarmerReachDetails>>(resultList.Data);
-                    MnEFormsResult.FarmerReachDetails = output;
+                    
+                    Dictionary<string, string> farmerReachData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "Marginal (less than 1 ha)"
+                                                                                           || k.description == "Small (1 to 2 ha)" || k.description == "Large (more than 2 ha)")
+                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    MnEFormsResult.FarmerReachDetails = farmerReachData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -165,7 +172,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageCMADetails>>(resultList.Data);
-                    MnEFormsResult.MarketLinkageCMADetails = output;
+                    Dictionary<string, string> marketLinkageCMAData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    MnEFormsResult.MarketLinkageCMADetails = marketLinkageCMAData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -203,7 +211,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<EmploymentGenerationDetails>>(resultList.Data);
-                    MnEFormsResult.EmploymentGenerationDetails = output;
+                    Dictionary<string, string> employementGenerationData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "No of Working Days in an year\n"
+                                                                                           || k.description == "No of Working Days in an year" || k.description == "No of Hours per day"
+                                                                                           || k.description == "Skilled" || k.description == "Unskilled")
+                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    MnEFormsResult.EmploymentGenerationDetails = employementGenerationData;
 
                     result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
@@ -279,17 +292,17 @@ namespace CBOModule.Areas.CBO.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            CSATechnologyMasterDetails CSATechnologyMasterDetails = new CSATechnologyMasterDetails();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetCSATechnologyDetail(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (resultList.IsSuccess && resultList.Data != "[]")
                 {
                     var output = JsonConvert.DeserializeObject<List<CSATechnologyDetails>>(resultList.Data);
-                    MnEFormsResult.CSATechnologyDetails = output;
+                    CSATechnologyMasterDetails.CSATechnologyDetails = output;
 
-                    result1.data = MnEFormsResult;
+                    result1.data = CSATechnologyMasterDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -298,7 +311,6 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Record Not Found!";
                 result1.ResponseCode = (int)HttpStatusCode.NotFound;
-                //return BadRequest(JsonConvert.SerializeObject(resultList));
                 return NotFound(result1);
             }
             catch (Exception ex)
@@ -307,7 +319,42 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnMessage = "Fail";
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
-                //return BadRequest(new { message = ex.Message, isException = true });
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetRenewableEnergySourceInfrastDetail")]
+        public IActionResult GetRenewableEnergySourceInfrastDetail(RnewableenergysourceinfrastModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            RenewableEnergySourceMasterDetails RenewableEnergySourceMasterDetails = new RenewableEnergySourceMasterDetails();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOregistration.GetRenewableenergysourceinfrastDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<RenewableEnergySourceInfrastDetails>>(resultList.Data);
+                    RenewableEnergySourceMasterDetails.RenewableEnergySourceInfrastDetails = output;
+
+                    result1.data = RenewableEnergySourceMasterDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(result1);
             }
         }
