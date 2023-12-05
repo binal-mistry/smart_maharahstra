@@ -409,7 +409,10 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetGHGgoatRearingdetails(obj);
-                data = JsonConvert.DeserializeObject<List<GHGgoatRearingdetails>>(resultList.Data);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<GHGgoatRearingdetails>>(resultList.Data);
+                }
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result.data = data;
