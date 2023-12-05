@@ -45,6 +45,7 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            marketLinkageMapData marketLinkageMapDataObj = new marketLinkageMapData();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -52,10 +53,125 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageMapDetails>>(resultList.Data);
-                    Dictionary<string, string> marketLinkageMapData = output.ToDictionary(k => k.description, v => v.monthremark);
-                    MnEFormsResult.MarketLinkageMapDetail = marketLinkageMapData;
-                    
-                    result1.data = MnEFormsResult;
+                    var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
+                  
+                    //Dictionary<string, string> marketLinkageMapData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    // MnEFormsResult.MarketLinkageMapDetail = marketLinkageMapData;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if(output[i].id == 1 )
+                        {
+                            marketLinkageMapDataObj.piuname = output[i].monthremark;
+                        }
+                        if (output[i].id == 2)
+                        {
+                            if(cboDetail != null && cboDetail.Data.Length > 0){
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                marketLinkageMapDataObj.approvedsubproject = CBOData.Find(x=>x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                            }
+                        }
+                        if (output[i].id == 3)
+                        {
+                            marketLinkageMapDataObj.cboname = output[i].monthremark;
+                        }
+                        if (output[i].id == 4)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
+                                marketLinkageMapDataObj.cbotype = approvedsubproject;
+                            }
+                        }
+                        if (output[i].id == 5)
+                        {
+                            marketLinkageMapDataObj.noofshareholder = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 6)
+                        {
+                            marketLinkageMapDataObj.targetcropname = output[i].monthremark;
+                        }
+                        if (output[i].id == 7)
+                        {
+                            var marketLinkageTypeList=_ICBOAPIList.GetMarketLinkageType();
+                            var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
+                            if(resultLinkageType != null && resultLinkageType.Count > 0)
+                            {
+                                var marketLinkageTypeName = resultLinkageType.Find(x => x.Value == Convert.ToInt32(output[i].monthremark)).Text;
+                                marketLinkageMapDataObj.marketlinkagetype = marketLinkageTypeName;
+                            }
+                        }
+                        if (output[i].id == 8)
+                        {
+                            marketLinkageMapDataObj.marketlinkagetypename = output[i].monthremark;
+                        }
+                        if (output[i].id == 9)
+                        {
+                           marketLinkageMapDataObj.totalvolumeofcbo = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 10)
+                        {
+                            marketLinkageMapDataObj.totalvolumeofsubproject = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 11)
+                        {
+                            marketLinkageMapDataObj.memberpercentage = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 12)
+                        {
+                           marketLinkageMapDataObj.availibilityofagrimarket = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 13)
+                        {
+                            marketLinkageMapDataObj.nooffarmeragriproduct = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 14)
+                        {
+                            marketLinkageMapDataObj.nooffarmer = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 15)
+                        {
+                            marketLinkageMapDataObj.collectedagriproduct = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 16)
+                        {
+                            marketLinkageMapDataObj.nonmemberfarmer = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 17)
+                        {
+                            marketLinkageMapDataObj.nonmembergriproduce = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 18)
+                        {
+                            marketLinkageMapDataObj.totalcbomembersold = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 19)
+                        {
+                            marketLinkageMapDataObj.totalnonmembersold = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 20)
+                        {
+                            marketLinkageMapDataObj.purchageprice = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 21)
+                        {
+                            marketLinkageMapDataObj.buyerpurchagerate = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 22)
+                        {
+                            marketLinkageMapDataObj.cbosaving = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 23)
+                        {
+                            marketLinkageMapDataObj.cboincreasedrate = Convert.ToDecimal(output[1].monthremark);
+                        }
+                        if (output[i].id == 24)
+                        {
+                            marketLinkageMapDataObj.cbonetprofit = Convert.ToDecimal(output[1].monthremark);
+                        }
+
+                }
+                result1.data = marketLinkageMapDataObj;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
