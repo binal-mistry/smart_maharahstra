@@ -581,6 +581,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? appliedtendercost { get; set; }
         public string userid { get; set; }
         public decimal? extraamount { get; set; }
+        public string equipment { get; set; }
     }
     public class ProcurementTenderComponentDetails
     {
