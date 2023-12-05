@@ -15,7 +15,8 @@ using System.Threading.Tasks;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
-    
+    [Route("api/[controller]")]
+    [ApiController]
     public class MobileProductGalleryInfoController : Controller
     {
         private readonly IBaseRepository baseRepository = new BaseRepository();
@@ -36,7 +37,7 @@ namespace CBOModule.Areas.CBO.Controllers
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
             _IProductGalleryInfo = IProductGalleryInfo;
         }
-        [HttpPost, Route("GetProductCropList")]
+        [HttpGet, Route("GetProductCropList")]
         public IActionResult GetProductCropList()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -73,7 +74,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("GetProductTypeList")]
+        [HttpGet, Route("GetProductTypeList")]
         public IActionResult GetProductTypeList()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -110,7 +111,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("GetProductUnitList")]
+        [HttpGet, Route("GetProductUnitList")]
         public IActionResult GetProductUnitList()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -147,7 +148,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("GetProductCertificateList")]
+        [HttpGet, Route("GetProductCertificateList")]
         public IActionResult GetProductCertificateList()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
