@@ -358,5 +358,81 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+
+        [HttpPost, Route("GetGHGEmissionsAgriValueChainDetails")]
+        public IActionResult GetGHGEmissionsAgriValueChainDetails(GHGEmissionsAgriValueChainModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            List<GHGEmissionsAgriValueChainDetails> data = new List<GHGEmissionsAgriValueChainDetails>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOregistration.GetGHGEmissionsAgriValueChainDetails(obj);
+                //var output = resultList.Data;
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<GHGEmissionsAgriValueChainDetails>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.data = data;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = data;
+                result.ReturnStatus = true;
+                result.ReturnMessage = "";
+                result.ResponseCode = (int)HttpStatusCode.BadRequest;
+                return BadRequest(result);
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result.data = data;
+                result.ReturnStatus = true;
+                result.ReturnMessage = ex.Message;
+                result.ResponseCode = (int)HttpStatusCode.BadRequest;
+                return BadRequest(result);
+            }
+        }
+        [HttpPost, Route("GetGHGgoatRearingdetails")]
+        public IActionResult GetGHGgoatRearingdetails(PostImplementationModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            string authToken = Request.Headers["authToken"].ToString();
+            List<GHGgoatRearingdetails> data = new List<GHGgoatRearingdetails>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetGHGgoatRearingdetails(obj);
+                data = JsonConvert.DeserializeObject<List<GHGgoatRearingdetails>>(resultList.Data);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.data = data;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = data;
+                result.ReturnStatus = true;
+                result.ReturnMessage = "";
+                result.ResponseCode = (int)HttpStatusCode.BadRequest;
+                return BadRequest(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result.data = data;
+                result.ReturnStatus = true;
+                result.ReturnMessage = ex.Message;
+                result.ResponseCode = (int)HttpStatusCode.BadRequest;
+                return BadRequest(result);
+            }
+        }
     }
 }
