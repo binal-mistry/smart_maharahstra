@@ -161,4 +161,24 @@ namespace CBOModule.Areas.CBO.Models
         public int cbodetailsid { get; set; }
         public string detailstypename { get; set; }
     }
+
+    public class FinanceDataModel
+    {
+        public string piuname { get; set; }
+        public string approvedsubproject { get; set; }
+        public string cboname { get; set; }
+        public string buyerexportername { get; set; }
+        public decimal? totalinvestment { get; set; }
+        public string bankname { get; set; }
+        public string isloanapproved { get; set; }
+        public string isloanproposalapproved { get; set; }
+        public string notapprovedreason { get; set; }
+        public decimal? approvedloanamt { get; set; }
+        public string isloanamtsactioned { get; set; }
+        public decimal? amtsactioned { get; set; }
+        public string isfinancemobilized { get; set; }
+        public string csrentityname { get; set; }
+        public int? investmentamt { get; set; }
+        public decimal? totalfinancemobilized { get; set; }
+    }
 }

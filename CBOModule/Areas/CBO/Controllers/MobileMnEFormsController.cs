@@ -67,7 +67,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             if(cboDetail != null && cboDetail.Data.Length > 0){
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                if (output[i].monthremark != null)
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                     marketLinkageMapDataObj.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
                                 else
                                     marketLinkageMapDataObj.approvedsubproject = null;
@@ -82,7 +82,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             if (cboDetail != null && cboDetail.Data.Length > 0)
                             {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                if(output[i].monthremark != null)
+                                if(output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                 {
                                     var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
                                     marketLinkageMapDataObj.cbotype = approvedsubproject;
@@ -106,7 +106,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
                             if(resultLinkageType != null && resultLinkageType.Count > 0)
                             {
-                                if(output[i].monthremark != null)
+                                if(output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                 {
                                     var marketLinkageTypeName = resultLinkageType.Find(x => x.Value == Convert.ToInt32(output[i].monthremark)).Text;
                                     marketLinkageMapDataObj.marketlinkagetype = marketLinkageTypeName;
@@ -217,17 +217,93 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            FinanceDataModel financeDetail = new FinanceDataModel();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetFinanceDetail(obj);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FinanceDetails>>(resultList.Data);
                     Dictionary<string, string> financeData = output.ToDictionary(k => k.description, v => v.monthremark);
                     MnEFormsResult.FinanceDetails = financeData;
-                    
-                    result1.data = MnEFormsResult;
+
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            financeDetail.piuname = output[i].monthremark;
+                        }
+                        if (output[i].id == 2)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                    financeDetail.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                else
+                                    financeDetail.approvedsubproject = null;
+                            }
+                        }
+                        if (output[i].id == 3)
+                        {
+                            financeDetail.cboname = output[i].monthremark;
+                        }
+                        if (output[i].id == 4)
+                        {
+                            financeDetail.buyerexportername = output[i].monthremark;
+                        }
+                        if (output[i].id == 5)
+                        {
+                            financeDetail.totalinvestment = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 6)
+                        {
+                            financeDetail.bankname = output[i].monthremark;
+                        }
+                        if (output[i].id == 7)
+                        {
+                            financeDetail.isloanapproved = output[i].monthremark;
+                        }
+                        if (output[i].id == 8)
+                        {
+                            financeDetail.isloanproposalapproved = output[i].monthremark;
+                        }
+                        if (output[i].id == 9)
+                        {
+                            financeDetail.notapprovedreason = output[i].monthremark;
+                        }
+                        if (output[i].id == 10)
+                        {
+                            financeDetail.approvedloanamt = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 11)
+                        {
+                            financeDetail.isloanamtsactioned = output[i].monthremark;
+                        }
+                        if (output[i].id == 12)
+                        {
+                            financeDetail.amtsactioned = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 13)
+                        {
+                            financeDetail.isfinancemobilized = output[i].monthremark;
+                        }
+                        if (output[i].id == 14)
+                        {
+                            financeDetail.csrentityname = output[i].monthremark;
+                        }
+                        if (output[i].id == 15)
+                        {
+                            financeDetail.investmentamt = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 16)
+                        {
+                            financeDetail.totalfinancemobilized = Convert.ToInt32(output[i].monthremark);
+                        }
+                    }
+                        result1.data = MnEFormsResult;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;

@@ -647,4 +647,23 @@ namespace CBOModule.Areas.CBO.Models
         //public List<CBOProcurementAddedComponentDetails> cboprocurementaddedcomponentdetails { get; set; }
         public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
     }
+    public class eslipdata
+    {
+        public long? eslipid { get; set; }
+        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
+        public string cboname { get; set; }
+        public string districtname { get; set; }
+        public DateTime? workstartdate { get; set; }
+        public int? statusid { get; set; }
+        public bool? isloancase { get; set; }
+        public string loancase { get; set; }
+        public decimal? sharegrants { get; set; }
+        public decimal? sharebcloan { get; set; }
+        public decimal? totalbreakupamount { get; set; }
+    }
+    public class eslipdatalist
+    {
+        public List<eslipdata> eslipdata { get; set; }
+    }
 }

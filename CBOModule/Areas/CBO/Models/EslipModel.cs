@@ -107,4 +107,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber { get; set; }
         public string cbouserid { get; set; }
     }
+    public class EslipModelView
+    {
+        public List<EslipModel> eslipmodel { get; set; }
+    }
 }
