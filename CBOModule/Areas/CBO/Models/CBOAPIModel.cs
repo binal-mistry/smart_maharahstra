@@ -631,4 +631,19 @@ namespace CBOModule.Areas.CBO.Models
         public string date { get; set; }
     }
     #endregion
+    public class CBOProcurementAddedComponentDetails
+    {
+        public int? keycomponentmasterid { get; set; }
+        public string equipment { get; set; }
+        public decimal? approvalcost { get; set; }
+        public decimal? totalamount { get; set; }
+        public decimal? usedtendercost { get; set; }
+        public decimal? appliedtendercost { get; set; }
+        public decimal? extraamount { get; set; }
+    }
+    public class CBOProcurementAddedComponentDetailsList
+    {
+        //public List<CBOProcurementAddedComponentDetails> cboprocurementaddedcomponentdetails { get; set; }
+        public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
+    }
 }
