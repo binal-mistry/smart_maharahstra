@@ -67,7 +67,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             if(cboDetail != null && cboDetail.Data.Length > 0){
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                marketLinkageMapDataObj.approvedsubproject = CBOData.Find(x=>x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                if (output[i].monthremark != null)
+                                    marketLinkageMapDataObj.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                else
+                                    marketLinkageMapDataObj.approvedsubproject = null;
                             }
                         }
                         if (output[i].id == 3)
@@ -79,8 +82,14 @@ namespace CBOModule.Areas.CBO.Controllers
                             if (cboDetail != null && cboDetail.Data.Length > 0)
                             {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
-                                marketLinkageMapDataObj.cbotype = approvedsubproject;
+                                if(output[i].monthremark != null)
+                                {
+                                    var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
+                                    marketLinkageMapDataObj.cbotype = approvedsubproject;
+                                }
+                                else
+                                    marketLinkageMapDataObj.cbotype = null;
+                                
                             }
                         }
                         if (output[i].id == 5)
@@ -97,8 +106,16 @@ namespace CBOModule.Areas.CBO.Controllers
                             var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
                             if(resultLinkageType != null && resultLinkageType.Count > 0)
                             {
-                                var marketLinkageTypeName = resultLinkageType.Find(x => x.Value == Convert.ToInt32(output[i].monthremark)).Text;
-                                marketLinkageMapDataObj.marketlinkagetype = marketLinkageTypeName;
+                                if(output[i].monthremark != null)
+                                {
+                                    var marketLinkageTypeName = resultLinkageType.Find(x => x.Value == Convert.ToInt32(output[i].monthremark)).Text;
+                                    marketLinkageMapDataObj.marketlinkagetype = marketLinkageTypeName;
+                                }
+                                else
+                                {
+                                    marketLinkageMapDataObj.marketlinkagetype = null;
+                                }
+
                             }
                         }
                         if (output[i].id == 8)
