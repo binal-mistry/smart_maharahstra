@@ -181,4 +181,123 @@ namespace CBOModule.Areas.CBO.Models
         public int? investmentamt { get; set; }
         public decimal? totalfinancemobilized { get; set; }
     }
-}
+    public class FarmerReachDataModel
+    {
+        public string piuname { get; set; }
+        public string approvedsubproject { get; set; }
+        public string cboname { get; set; }
+        public int noofmember { get; set; }
+        public string targetcrop { get; set; }
+        public string assetname { get; set; }
+        public int? noofassetmale { get; set; }
+        public int? noofassetfemale { get; set; }
+        public int? assetmalefemaletotal { get; set; }
+        public int? noofassetscst{ get; set; }
+        public int? noofassetother{ get; set; }
+        public int? assetscstothertotal{ get; set; }
+        public int? noofassetmarginal{ get; set; }
+        public int? noofassetsmall{ get; set; }
+        public int? noofassetlarge{ get; set; }
+        public int? assettotal{ get; set; }
+        public string servicename { get; set; }
+        public int? noofservicemale { get; set; }
+        public int? noofservicefemale { get; set; }
+        public int? servicemalefemaletotal { get; set; }
+        public int? noofservicescst { get; set; }
+        public int? noofserviceother { get; set; }
+        public int? servicescstothertotal { get; set; }
+        public int? servicemarginal { get; set; }
+        public int? servicesmall { get; set; }
+        public int? servicelarge { get; set; }
+        public int? servicetotal { get; set; }
+    }
+    public class MarketLinkageCMADataModel
+    {
+        public string piuname { get; set; }
+        public string approvedsubproject { get; set; }
+        public string cboname { get; set; }
+        public string cbotype { get; set; }
+        public int? noofshareholder { get; set; }
+        public string cropname { get; set; }
+        public string ismousigned { get; set; }
+        public string cmaname { get; set; }
+        public decimal? storagecapacity { get; set; }
+        public decimal? warehousecapacity { get; set; }
+        public decimal? newwarehouseconstructed { get; set; }
+        public decimal? nooffarmers { get; set; }
+        public decimal? noofwarehousereciept { get; set; }
+        public int? noofwarehousefarmer { get; set; }
+        public int? malefarmer { get; set; }
+        public int? femalefarmer { get; set; }
+        public int? socialcategory { get; set; }
+        public decimal? availibilityofstorablefarm { get; set; }
+        public decimal? agriproduceprice { get; set; }
+        public decimal? agriproducecost { get; set; }
+        public decimal? noofsoldeproducefarmer { get; set; }
+        public string Accreditation { get; set; }
+        public int? noofpledgedfarmer { get; set; }
+        public decimal? loansactioned { get; set; }
+        public decimal? increasedrate { get; set; }
+        public decimal? netprofit { get; set; }
+
+    }
+    public class EmployementGenerationDataModel
+    {
+        public string piuname { get; set; }
+        public string approvedsubproject { get; set; }
+        public string entitytype { get; set; }
+        public string cboname { get; set; }
+        public int? fulltimemaletotal { get; set; }
+        public int? fulltimemalescst { get; set; }
+        public int? fulltimemaleothers { get; set; }
+        public int? fulltimemaleskill { get; set; }
+        public int? fulltimemaleunskill { get; set; }
+        public int? fulltimefemaletotal { get; set; }
+        public int? fulltimefemalescst { get; set; }
+        public int? fulltimefemaleother { get; set; }
+        public int? fulltimefemaleskill { get; set; }
+        public int? fulltimefemaleunskill { get; set; }
+        public int? manpowermaletotal { get; set; }
+        public int? manpowermalescst { get; set; }
+        public int? manpowermaleother { get; set; }
+        public int? manpowermaleskill { get; set; }
+        public int? manpowermaleunskill { get; set; }
+        public int? manpowerfemaletotal { get; set; }
+        public int? manpowerfemalescst { get; set; }
+        public int? manpowerfemaleother { get; set; }
+        public int? manpowerfemaleskill { get; set; }
+        public int? manpowerfemaleunskill { get; set; }
+        public int? noofmalepermanenttotal { get; set; }
+        public int? noofmalepermanentscst { get; set; }
+        public int? noofmalepermanentother { get; set; }
+        public int? noofpermanentempworkingdays { get; set; }
+        public int? noofpermanentemphours { get; set; }
+        public int? nooffemalepermanenttotal { get; set; }
+        public int? nooffemalepermanentscst { get; set; }
+        public int? nooffemalepermanentother { get; set; }
+        public int? nooffemalepermanentempworkingdays { get; set; }
+        public int? nooffemalepermanenthours { get; set; }
+        public int? noofskillpermanentemp { get; set; }
+        public int? noofskillworkingdays { get; set; }
+        public int? noofskillhours { get; set; }
+        public int? noofunskillpermanentemp { get; set; }
+        public int? noofunskillworkingdays{ get; set; }
+        public int? noofunskillhours{ get; set; }
+        public int? totalpermanentemp{ get; set; }
+        public int? noofmalecontractualemptotal{ get; set; }
+        public int? noofmalecontractualworkingdays{ get; set; }
+        public int? noofmalecontractualhours { get; set; }
+        public int? nooffemalecontractualemptotal { get; set; }
+        public int? nooffemalecontractualempscst { get; set; }
+        public int? nooffemalecontractualempothers { get; set; }
+        public int? nooffemalecontractualworkingdays { get; set; }
+        public int? nooffemalecontractualhours { get; set; }
+        public int? noofskillcontractualemp { get; set; }
+        public int? noofskillcontractualworkingdays { get; set; }
+        public int? noofskillcontractualhours { get; set; }
+        public int? noofunskillcontractualemp { get; set; }
+        public int? noofunskillcontractualworkingdays { get; set; }
+        public int? noofunskillcontractualhours { get; set; }
+        public int? totalcontractualemp { get; set; }
+    }
+   }
