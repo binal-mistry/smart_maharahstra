@@ -326,6 +326,7 @@ namespace CBOModule.Areas.CBO.Models
         public string actualdate { get; set; }
         public string attachmentdetails { get; set; }
         public decimal? tendercost { get; set; }
+        public bool? isdate { get; set; }
     }
     public class ProcurementStagesDataList
     {

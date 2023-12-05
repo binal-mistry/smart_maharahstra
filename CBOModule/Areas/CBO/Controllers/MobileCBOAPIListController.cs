@@ -1023,7 +1023,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
-                        }else if (Convert.ToDecimal(row["tendercost"]) > 20000 && Convert.ToDecimal(row["tendercost"]) <= 300000)
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                        }
+                        else if (Convert.ToDecimal(row["tendercost"]) > 20000 && Convert.ToDecimal(row["tendercost"]) <= 300000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1033,7 +1035,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
-                        }else if (Convert.ToDecimal(row["tendercost"]) > 300000 && Convert.ToDecimal(row["tendercost"]) <= 1000000)
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                        }
+                        else if (Convert.ToDecimal(row["tendercost"]) > 300000 && Convert.ToDecimal(row["tendercost"]) <= 1000000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1043,7 +1047,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
-                        }else if (Convert.ToDecimal(row["tendercost"]) > 1000000 && Convert.ToDecimal(row["tendercost"]) <= 4000000)
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                        }
+                        else if (Convert.ToDecimal(row["tendercost"]) > 1000000 && Convert.ToDecimal(row["tendercost"]) <= 4000000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1053,7 +1059,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
-                        }else if (Convert.ToDecimal(row["tendercost"]) > 4000000 && Convert.ToDecimal(row["tendercost"]) <= 7000000)
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                        }
+                        else if (Convert.ToDecimal(row["tendercost"]) > 4000000 && Convert.ToDecimal(row["tendercost"]) <= 7000000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1063,7 +1071,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
-                        }else if (Convert.ToDecimal(row["tendercost"]) > 7000000)
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                        }
+                        else if (Convert.ToDecimal(row["tendercost"]) > 7000000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1073,6 +1083,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
+                            prcc.isdate = Convert.ToBoolean(row["isdate"]);
                         }
                         //if (Convert.ToString(row["attachmentdetails"]) != null)
                         //{
@@ -1081,6 +1092,82 @@ namespace CBOModule.Areas.CBO.Controllers
                         result.procurementstagesdata.Add(prcc);
                     }
                     //return Ok(JsonConvert.SerializeObject(resultList));
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetESlipDataList")]
+        public IActionResult GetESlipDataList(DropdownModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            eslipdatalist result = new eslipdatalist();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetESlipDataList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    result.eslipdata = new List<eslipdata>();
+                    result.eslipdata = JsonConvert.DeserializeObject<List<eslipdata>>(resultList.Data.ToString());
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetEslipforView")]
+        public IActionResult GetEslipforView(EslipModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            EslipModelView result = new EslipModelView();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                result.eslipmodel = new List<EslipModel>();
+                var resultList = _ICBOAPIList.GetEslipforView(obj);
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    result.eslipmodel = JsonConvert.DeserializeObject<List<EslipModel>>(resultList.Data.ToString());
                     result1.data = result;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
