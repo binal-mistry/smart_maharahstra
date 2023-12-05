@@ -269,45 +269,85 @@ namespace CBOModule.Areas.CBO.Models
         public int yearid { get; set; }
         public int monthid { get; set; }
         public int nameofpiu { get; set; }
+
+        public string agencyname { get; set; }
         public int approvedsubjectid { get; set; }
+        public string approvedsubjectname { get; set; }
         public string nameofcbo { get; set; }
         public int typeofcbo { get; set; }
+        public string cbptypename { get; set; }
         public int targetcropmasterid { get; set; }
+
+        public string targetcropmastername { get; set; }
+
         public int methodadoptedmasterid { get; set; }
+
+        public string methodadoptedmastername { get; set; }
         public double areaunderproduction { get; set; }
         public int tillagepracticesadoptedmasterid { get; set; }
+
+        public string tillagepracticesadoptedmastername { get; set; }
         public double averagequantityproduced { get; set; }
         public int irrigationtypemasterid { get; set; }
+
+        public string irrigationtypemastername { get; set; }
+
         public int sourceirrrigationmasterid { get; set; }
+        public string sourceirrrigationmastername { get; set; }
         public double averagewaterrequirement { get; set; }
         public int methodplantprotectionmasterid { get; set; }
+        public string methodplantprotectionmastername { get; set; }
         public int typeofmeasureadoptedmasterid { get; set; }
+
+        public string typeofmeasureadoptedmasteridname { get; set; }
+
         public string nameoftheinput { get; set; }
         public string nameofthetargetpest { get; set; }
         public double frequencyofattack { get; set; }
         public int chemicalmethodmasterid { get; set; }
+
+        public string chemicalmethodmastername { get; set; }
         public double quantityapplied { get; set; }
         public double price { get; set; }
         public double mrl { get; set; }
         public int typeoffertilizermasterid { get; set; }
+
+        public string typeoffertilizermastername { get; set; }
         public string nameoffertilizer { get; set; }
         public double quantityapplied1 { get; set; }
         public double price1 { get; set; }
         public int whethersoilhealthcardissued { get; set; }
+
+        public string whethersoilhealthcardissuedname { get; set; }
         public int whetherfertigationdoneaspersoilhealthcard { get; set; }
+
+        public string whetherfertigationdoneaspersoilhealthcardname { get; set; }
         public int agricultureequipmentname { get; set; }
+
+        public string agricultureequipmentnamedata { get; set; }
         public int energyequipmentmasterid { get; set; }
+        public string energyequipmentmastername { get; set; }
         public double quantityofenergysourceused { get; set; }
         public int typeofwastegeneratedmasterid { get; set; }
+        public string typeofwastegeneratedmastername { get; set; }
+
         public double quantityproduced { get; set; }
         public int reusedonfield { get; set; }
+
+        public string reusedonfieldname { get; set; }
         public int purposereuse { get; set; }
+
+        public string purposereusename { get; set; }
         public string disposalmethod { get; set; }
         public int postharvestactivity { get; set; }
+        public string postHarvestActivityname { get; set; }
         public double dieselpetrolconsumed { get; set; }
         public double electricityconsumed { get; set; }
         public int sourceofelectricity { get; set; }
+
+        public string sourceofElectricityname { get; set; }
         public int purposetransportation { get; set; }
+        public string purposetransportationname { get; set; }
         public int modeoftransportation { get; set; }
         public double averagedistancetravelled { get; set; }
         public int typeoffuel { get; set; }

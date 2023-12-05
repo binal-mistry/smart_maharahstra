@@ -348,7 +348,8 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     //logindatetime = logindatetime,
                                     IPAddress = GetIPAddress(),
                                     cbonumber = cbonumber,
-                                    userLinq.mobileNo
+                                    userLinq.mobileNo,
+                                    userLinq.email
                                 });
                             }
                             else if (loginResponse.Result.Message == Convert.ToString(HttpStatusCode.Unauthorized))
