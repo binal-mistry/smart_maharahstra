@@ -317,4 +317,18 @@ namespace CBOModule.Areas.CBO.Models
         public int? levelid { get; set; }
         public string assigneduserid { get; set; }
     }
+    public class ProcurementStagesData
+    {
+        public int? procurementstagescbomasterid { get; set; }
+        public string cbonumber { get; set; }
+        public string name { get; set; }
+        public string value { get; set; }
+        public string actualdate { get; set; }
+        public string attachmentdetails { get; set; }
+        public decimal? tendercost { get; set; }
+    }
+    public class ProcurementStagesDataList
+    {
+        public List<ProcurementStagesData> procurementstagesdata { get; set; }
+    }
 }
