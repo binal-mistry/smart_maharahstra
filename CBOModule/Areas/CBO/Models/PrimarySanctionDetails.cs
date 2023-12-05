@@ -260,4 +260,86 @@ namespace CBOModule.Areas.CBO.Models
         public string approvalremark { get; set; }
         public string assigneduserid { get; set; }
     }
+
+    public class GHGEmissionsAgriValueChainDetails
+    {
+
+        public int id { get; set; }
+        public string cbouserid { get; set; }
+        public int yearid { get; set; }
+        public int monthid { get; set; }
+        public int nameofpiu { get; set; }
+        public int approvedsubjectid { get; set; }
+        public string nameofcbo { get; set; }
+        public int typeofcbo { get; set; }
+        public int targetcropmasterid { get; set; }
+        public int methodadoptedmasterid { get; set; }
+        public double areaunderproduction { get; set; }
+        public int tillagepracticesadoptedmasterid { get; set; }
+        public double averagequantityproduced { get; set; }
+        public int irrigationtypemasterid { get; set; }
+        public int sourceirrrigationmasterid { get; set; }
+        public double averagewaterrequirement { get; set; }
+        public int methodplantprotectionmasterid { get; set; }
+        public int typeofmeasureadoptedmasterid { get; set; }
+        public string nameoftheinput { get; set; }
+        public string nameofthetargetpest { get; set; }
+        public double frequencyofattack { get; set; }
+        public int chemicalmethodmasterid { get; set; }
+        public double quantityapplied { get; set; }
+        public double price { get; set; }
+        public double mrl { get; set; }
+        public int typeoffertilizermasterid { get; set; }
+        public string nameoffertilizer { get; set; }
+        public double quantityapplied1 { get; set; }
+        public double price1 { get; set; }
+        public int whethersoilhealthcardissued { get; set; }
+        public int whetherfertigationdoneaspersoilhealthcard { get; set; }
+        public int agricultureequipmentname { get; set; }
+        public int energyequipmentmasterid { get; set; }
+        public double quantityofenergysourceused { get; set; }
+        public int typeofwastegeneratedmasterid { get; set; }
+        public double quantityproduced { get; set; }
+        public int reusedonfield { get; set; }
+        public int purposereuse { get; set; }
+        public string disposalmethod { get; set; }
+        public int postharvestactivity { get; set; }
+        public double dieselpetrolconsumed { get; set; }
+        public double electricityconsumed { get; set; }
+        public int sourceofelectricity { get; set; }
+        public int purposetransportation { get; set; }
+        public int modeoftransportation { get; set; }
+        public double averagedistancetravelled { get; set; }
+        public int typeoffuel { get; set; }
+        public double quantityoffuelused { get; set; }
+        public double averagepriceofthefuel { get; set; }
+        public int processingactivity { get; set; }
+        public string storageinformation { get; set; }
+        public double dayinstorage { get; set; }
+        public double totalvolume { get; set; }
+        public double oilconsumed { get; set; }
+        public double electricityconsumedin { get; set; }
+        public string nameofthemachinery { get; set; }
+        public double electricityconsumed1 { get; set; }
+        public int waterusedforprocessing { get; set; }
+        public int sourceofelectricityprocessactivity { get; set; }
+        public double quantityofwasteproduced { get; set; }
+        public double quantityofwastewaterproducedinprocessingactivities { get; set; }
+        public bool isactive { get; set; }
+
+    }
+
+    public class GHGgoatRearingdetails
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public int? ghggoatrearingdetailsid { get; set; }
+        public int? month { get; set; }
+        public string response { get; set; }
+        public string year { get; set; }
+        public int? yearid { get; set; }
+        public bool isparent { get; set; }
+        public int? parentid { get; set; }
+        public int? datatype { get; set; }
+    }
 }
