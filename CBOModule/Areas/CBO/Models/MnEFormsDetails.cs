@@ -126,4 +126,39 @@ namespace CBOModule.Areas.CBO.Models
         public decimal surpluselectricitygeneratedthroughsolarpanels { get; set; }
         public decimal approxcostsavedthroughsolargeneration { get; set; }
     }
+    public class marketLinkageMapData
+    {
+        public string piuname { get; set; }
+        public string approvedsubproject { get; set; }
+        public string cboname { get; set; }
+        public string cbotype { get; set; }
+        public int? noofshareholder { get; set; }
+        public string targetcropname { get; set; }
+        public string marketlinkagetype { get; set; }
+        public string marketlinkagetypename { get; set; }
+        public int? totalvolume { get; set; }
+        public decimal? totalvolumeofcbo { get; set; }
+        public decimal? totalvolumeofsubproject { get; set; }
+        public decimal? memberpercentage { get; set; }
+        public decimal? availibilityofagrimarket { get; set; }
+        public decimal? nooffarmeragriproduct { get; set; }
+        public decimal? nooffarmer { get; set; }
+        public decimal? collectedagriproduct { get; set; }
+        public decimal? nonmemberfarmer { get; set; }
+        public decimal? nonmembergriproduce { get; set; }
+        public decimal? totalcbomembersold { get; set; }
+        public decimal totalnonmembersold { get; set; }
+        public decimal? purchageprice { get; set; }
+        public decimal? buyerpurchagerate { get; set; }
+        public decimal? cbosaving { get; set; }
+        public decimal? cboincreasedrate { get; set; }
+        public decimal? cbonetprofit { get; set; }
+    }
+    public class CBODetail
+    {
+        public int cbotypeid { get; set; }
+        public string typename { get; set; }
+        public int cbodetailsid { get; set; }
+        public string detailstypename { get; set; }
+    }
 }

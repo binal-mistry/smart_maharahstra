@@ -15,7 +15,8 @@ using System.Threading.Tasks;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
-    
+    [Route("api/[controller]")]
+    [ApiController]
     public class MobileProductGalleryInfoController : Controller
     {
         private readonly IBaseRepository baseRepository = new BaseRepository();
