@@ -45,7 +45,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? cropid { get; set; }
         public int? unit { get; set; }
         public int? retailprice { get; set; }
-        public int? size { get; set; }
+        public string size { get; set; }
         public int? availableqty { get; set; }
         public int? certificateid { get; set; }
         public int? producttypeid { get; set; }

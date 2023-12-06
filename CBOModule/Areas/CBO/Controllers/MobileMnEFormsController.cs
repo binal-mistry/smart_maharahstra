@@ -226,8 +226,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FinanceDetails>>(resultList.Data);
-                    Dictionary<string, string> financeData = output.ToDictionary(k => k.description, v => v.monthremark);
-                    MnEFormsResult.FinanceDetails = financeData;
+                    // Dictionary<string, string> financeData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    // MnEFormsResult.FinanceDetails = financeData;
 
                     for (int i = 0; i < output.Count; i++)
                     {
@@ -264,11 +264,17 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 7)
                         {
-                            financeDetail.isloanapproved = output[i].monthremark;
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanapproved = output[i].monthremark == "1" ? "Yes" : "No";
+                            else
+                                financeDetail.isloanapproved = null;
                         }
                         if (output[i].id == 8)
                         {
-                            financeDetail.isloanproposalapproved = output[i].monthremark;
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanproposalapproved = output[i].monthremark;
+                            else
+                                financeDetail.isloanproposalapproved = null;
                         }
                         if (output[i].id == 9)
                         {
@@ -280,7 +286,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 11)
                         {
-                            financeDetail.isloanamtsactioned = output[i].monthremark;
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanamtsactioned = output[i].monthremark;
+                            else
+                                financeDetail.isloanamtsactioned = null;
                         }
                         if (output[i].id == 12)
                         {
@@ -288,7 +297,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 13)
                         {
-                            financeDetail.isfinancemobilized = output[i].monthremark;
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isfinancemobilized = output[i].monthremark;
+                            else
+                                financeDetail.isfinancemobilized = null;
                         }
                         if (output[i].id == 14)
                         {
@@ -303,7 +315,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             financeDetail.totalfinancemobilized = Convert.ToInt32(output[i].monthremark);
                         }
                     }
-                        result1.data = MnEFormsResult;
+                    result1.data = financeDetail;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -330,22 +342,141 @@ namespace CBOModule.Areas.CBO.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            //MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            FarmerReachDataModel farmerReachData = new FarmerReachDataModel();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetFarmerReachDetail(obj);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FarmerReachDetails>>(resultList.Data);
-                    
-                    Dictionary<string, string> farmerReachData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
-                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "Marginal (less than 1 ha)"
-                                                                                           || k.description == "Small (1 to 2 ha)" || k.description == "Large (more than 2 ha)")
-                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
-                    MnEFormsResult.FarmerReachDetails = farmerReachData;
 
-                    result1.data = MnEFormsResult;
+                    //Dictionary<string, string> farmerReachData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                    //                                                                       k.description == "SC/ST" || k.description == "Other" || k.description == "Marginal (less than 1 ha)"
+                    //                                                                       || k.description == "Small (1 to 2 ha)" || k.description == "Large (more than 2 ha)")
+                    //                                                                ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    //MnEFormsResult.FarmerReachDetails = farmerReachData;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            farmerReachData.piuname = output[i].monthremark;
+                        }
+                        if (output[i].id == 2)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                    farmerReachData.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                else
+                                    farmerReachData.approvedsubproject = null;
+                            }
+                        }
+                        if (output[i].id == 3)
+                        {
+                            farmerReachData.cboname = output[i].monthremark;
+                        }
+                        if (output[i].id == 4)
+                        {
+                            farmerReachData.noofmember = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 5)
+                        {
+                            farmerReachData.targetcrop = output[i].monthremark;
+                        }
+                        if (output[i].id == 7)
+                        {
+                            farmerReachData.assetname = output[i].monthremark;
+                        }
+                        if (output[i].id == 9)
+                        {
+                            farmerReachData.noofassetmale = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 10)
+                        {
+                            farmerReachData.noofassetfemale = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 11)
+                        {
+                            farmerReachData.assetmalefemaletotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 17)
+                        {
+                            farmerReachData.noofassetscst = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 18)
+                        {
+                            farmerReachData.noofassetother = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 19)
+                        {
+                            farmerReachData.assetscstothertotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 20)
+                        {
+                            farmerReachData.noofassetmarginal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 21)
+                        {
+                            farmerReachData.noofassetsmall = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 22)
+                        {
+                            farmerReachData.noofassetlarge = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 23)
+                        {
+                            farmerReachData.assettotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 25)
+                        {
+                            farmerReachData.servicename =output[i].monthremark;
+                        }
+                        if (output[i].id == 27)
+                        {
+                            farmerReachData.noofservicemale = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 28)
+                        {
+                            farmerReachData.noofservicefemale = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 29)
+                        {
+                            farmerReachData.servicemalefemaletotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 30)
+                        {
+                            farmerReachData.noofservicescst = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 31)
+                        {
+                            farmerReachData.noofserviceother = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 32)
+                        {
+                            farmerReachData.servicescstothertotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 33)
+                        {
+                            farmerReachData.servicemarginal = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 34)
+                        {
+                            farmerReachData.servicesmall = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 35)
+                        {
+                            farmerReachData.servicelarge = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 36)
+                        {
+                            farmerReachData.servicetotal = Convert.ToInt32(output[i].monthremark);
+                        }
+                    }
+                        result1.data = farmerReachData;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -374,17 +505,149 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            MarketLinkageCMADataModel marketlinkagecmadata = new MarketLinkageCMADataModel();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetMarketLinkageCMADetail(obj);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageCMADetails>>(resultList.Data);
-                    Dictionary<string, string> marketLinkageCMAData = output.ToDictionary(k => k.description, v => v.monthremark);
-                    MnEFormsResult.MarketLinkageCMADetails = marketLinkageCMAData;
+                    //Dictionary<string, string> marketLinkageCMAData = output.ToDictionary(k => k.description, v => v.monthremark);
+                    //MnEFormsResult.MarketLinkageCMADetails = marketLinkageCMAData;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            marketlinkagecmadata.piuname = output[i].monthremark;
+                        }
+                        if (output[i].id == 2)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                    marketlinkagecmadata.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                else
+                                    marketlinkagecmadata.approvedsubproject = null;
+                            }
+                        }
+                        if (output[i].id == 3)
+                        {
+                            marketlinkagecmadata.cboname = output[i].monthremark;
+                        }
+                        if (output[i].id == 4)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                {
+                                    var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
+                                    marketlinkagecmadata.cbotype = approvedsubproject;
+                                }
+                                else
+                                    marketlinkagecmadata.cbotype = null;
 
-                    result1.data = MnEFormsResult;
+                            }
+                        }
+                        if (output[i].id == 5)
+                        {
+                            marketlinkagecmadata.noofshareholder = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 6)
+                        {
+                            marketlinkagecmadata.cropname = output[i].monthremark;
+                        }
+                        if (output[i].id == 7)
+                        {
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                marketlinkagecmadata.ismousigned = output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) == 1 ? "Yes" : "No";
+                            else
+                                marketlinkagecmadata.ismousigned = null;
+                        }
+                        if (output[i].id == 8)
+                        {
+                            marketlinkagecmadata.cmaname = output[i].monthremark;
+                        }
+                        if (output[i].id == 9)
+                        {
+                            marketlinkagecmadata.storagecapacity = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 10)
+                        {
+                            marketlinkagecmadata.warehousecapacity = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 11)
+                        {
+                            marketlinkagecmadata.newwarehouseconstructed = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 12)
+                        {
+                            marketlinkagecmadata.nooffarmers = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 13)
+                        {
+                            marketlinkagecmadata.noofwarehousereciept = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 14)
+                        {
+                            marketlinkagecmadata.noofwarehousefarmer = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 15)
+                        {
+                            marketlinkagecmadata.malefarmer = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 16)
+                        {
+                            marketlinkagecmadata.femalefarmer = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 17)
+                        {
+                            marketlinkagecmadata.socialcategory = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 18)
+                        {
+                            marketlinkagecmadata.availibilityofstorablefarm = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 19)
+                        {
+                            marketlinkagecmadata.agriproduceprice = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 20)
+                        {
+                            marketlinkagecmadata.agriproducecost = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 21)
+                        {
+                            marketlinkagecmadata.noofsoldeproducefarmer = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 22)
+                        {
+                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                marketlinkagecmadata.Accreditation = output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) == 1 ? "Yes" : "No";
+                            else
+                                marketlinkagecmadata.Accreditation = null;
+                        }
+                        if (output[i].id == 23)
+                        {
+                            marketlinkagecmadata.noofpledgedfarmer = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 24)
+                        {
+                            marketlinkagecmadata.loansactioned = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 25)
+                        {
+                            marketlinkagecmadata.increasedrate = Convert.ToDecimal(output[i].monthremark);
+                        }
+                        if (output[i].id == 26)
+                        {
+                            marketlinkagecmadata.netprofit = Convert.ToDecimal(output[i].monthremark);
+                        }
+                    }
+                        result1.data = marketlinkagecmadata;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -502,6 +765,7 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             CSATechnologyMasterDetails CSATechnologyMasterDetails = new CSATechnologyMasterDetails();
+            CSATechnologyDetails cSATechnologyDetails = new CSATechnologyDetails();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -509,9 +773,50 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != "[]")
                 {
                     var output = JsonConvert.DeserializeObject<List<CSATechnologyDetails>>(resultList.Data);
-                    CSATechnologyMasterDetails.CSATechnologyDetails = output;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            cSATechnologyDetails.nameofthepiu = output[i].piuname;
+                        }
+                        else if (output[i].id == 2)
+                        {
+                            cSATechnologyDetails.approvedsubject = output[i].approvedsubjectname;
+                        }
+                        else if (output[i].id == 3)
+                        {
+                            cSATechnologyDetails.nameofcbo = output[i].response;
+                        }
+                        else if (output[i].id == 4)
+                        {
+                            cSATechnologyDetails.typeofcbo = output[i].cbotypename;
+                        }
+                        else if (output[i].id == 5)
+                        {
+                            cSATechnologyDetails.totalmemberfarmercbo = output[i].response;
+                        }
+                        else if (output[i].id == 6)
+                        {
+                            cSATechnologyDetails.cbomembertrainedcsatechnology = output[i].response;
+                        }
+                        else if (output[i].id == 7)
+                        {
+                            cSATechnologyDetails.adoptedcsatechnology = output[i].csatechnologyname;
+                        }
+                        else if (output[i].id == 8)
+                        {
+                            cSATechnologyDetails.totalcbomemberadoptcsatech = output[i].response;
+                        }
+                        else if (output[i].id == 9)
+                        {
+                            cSATechnologyDetails.areacoveredcsatechnologyadopt = output[i].response;
+                        }
+                    }
 
-                    result1.data = CSATechnologyMasterDetails;
+
+                    //CSATechnologyMasterDetails.CSATechnologyDetails = output;
+
+                    result1.data = cSATechnologyDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
