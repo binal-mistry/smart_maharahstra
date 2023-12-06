@@ -299,6 +299,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? noofunskillhours{ get; set; }
         public int? totalpermanentemp{ get; set; }
         public int? noofmalecontractualemptotal{ get; set; }
+        public int? noofmalecontractualempscst { get; set; }
+        public int? noofmalecontractualempother { get; set; }
         public int? noofmalecontractualworkingdays{ get; set; }
         public int? noofmalecontractualhours { get; set; }
         public int? nooffemalecontractualemptotal { get; set; }
@@ -313,5 +315,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? noofunskillcontractualworkingdays { get; set; }
         public int? noofunskillcontractualhours { get; set; }
         public int? totalcontractualemp { get; set; }
+        public decimal? growthpercentage { get; set; }
+
     }
    }
