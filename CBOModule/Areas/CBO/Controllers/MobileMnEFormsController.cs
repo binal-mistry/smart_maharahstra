@@ -280,6 +280,7 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             CSATechnologyMasterDetails CSATechnologyMasterDetails = new CSATechnologyMasterDetails();
+            CSATechnologyDetails cSATechnologyDetails = new CSATechnologyDetails();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -287,9 +288,50 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != "[]")
                 {
                     var output = JsonConvert.DeserializeObject<List<CSATechnologyDetails>>(resultList.Data);
-                    CSATechnologyMasterDetails.CSATechnologyDetails = output;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            cSATechnologyDetails.nameofthepiu = output[i].piuname;
+                        }
+                        else if (output[i].id == 2)
+                        {
+                            cSATechnologyDetails.approvedsubject = output[i].approvedsubjectname;
+                        }
+                        else if (output[i].id == 3)
+                        {
+                            cSATechnologyDetails.nameofcbo = output[i].response;
+                        }
+                        else if (output[i].id == 4)
+                        {
+                            cSATechnologyDetails.typeofcbo = output[i].cbotypename;
+                        }
+                        else if (output[i].id == 5)
+                        {
+                            cSATechnologyDetails.totalmemberfarmercbo = output[i].response;
+                        }
+                        else if (output[i].id == 6)
+                        {
+                            cSATechnologyDetails.cbomembertrainedcsatechnology = output[i].response;
+                        }
+                        else if (output[i].id == 7)
+                        {
+                            cSATechnologyDetails.adoptedcsatechnology = output[i].csatechnologyname;
+                        }
+                        else if (output[i].id == 8)
+                        {
+                            cSATechnologyDetails.totalcbomemberadoptcsatech = output[i].response;
+                        }
+                        else if (output[i].id == 9)
+                        {
+                            cSATechnologyDetails.areacoveredcsatechnologyadopt = output[i].response;
+                        }
+                    }
 
-                    result1.data = CSATechnologyMasterDetails;
+
+                    //CSATechnologyMasterDetails.CSATechnologyDetails = output;
+
+                    result1.data = cSATechnologyDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;

@@ -99,8 +99,22 @@ namespace CBOModule.Areas.CBO.Models
 
     public class CSATechnologyDetails
     {
-        public string description { get; set; }
+        public int id { get; set; }
+        public string nameofthepiu { get; set; }
+        public string approvedsubject { get; set; }
+        public string nameofcbo { get; set; }
+        public string typeofcbo { get; set; }
+        public string totalmemberfarmercbo { get; set; }
+        public string cbomembertrainedcsatechnology { get; set; }
+        public string adoptedcsatechnology { get; set; }
+        public string totalcbomemberadoptcsatech { get; set; }
+        public string areacoveredcsatechnologyadopt { get; set; }
         public string response { get; set; }
+        public string description { get; set; }
+        public string csatechnologyname { get; set; }
+        public string approvedsubjectname { get; set; }
+        public string piuname { get; set; }
+        public string cbotypename { get; set; }
     }
 
     public class RenewableEnergySourceMasterDetails
