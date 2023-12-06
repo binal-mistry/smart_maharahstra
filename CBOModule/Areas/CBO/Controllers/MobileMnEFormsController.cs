@@ -676,21 +676,225 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
+            EmployementGenerationDataModel empGenerationDataObj = new EmployementGenerationDataModel();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
                 var resultList = _ICBOAPIList.GetEmploymentGenerationDetail(obj);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<EmploymentGenerationDetails>>(resultList.Data);
-                    Dictionary<string, string> employementGenerationData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
-                                                                                           k.description == "SC/ST" || k.description == "Other" || k.description == "No of Working Days in an year\n"
-                                                                                           || k.description == "No of Working Days in an year" || k.description == "No of Hours per day"
-                                                                                           || k.description == "Skilled" || k.description == "Unskilled")
-                                                                                    ? k.id + "_" + k.description : k.description), v => v.monthremark);
-                    MnEFormsResult.EmploymentGenerationDetails = employementGenerationData;
+                    //Dictionary<string, string> employementGenerationData = output.ToDictionary(k => ((k.description == "Total" || k.description == "Male" || k.description == "Female" ||
+                    //                                                                       k.description == "SC/ST" || k.description == "Other" || k.description == "No of Working Days in an year\n"
+                    //                                                                       || k.description == "No of Working Days in an year" || k.description == "No of Hours per day"
+                    //                                                                       || k.description == "Skilled" || k.description == "Unskilled")
+                    //                                                                ? k.id + "_" + k.description : k.description), v => v.monthremark);
+                    //MnEFormsResult.EmploymentGenerationDetails = employementGenerationData;
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 1)
+                        {
+                            empGenerationDataObj.piuname = output[i].monthremark;
+                        }
+                        if (output[i].id == 2)
+                        {
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
+                                var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                    empGenerationDataObj.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                else
+                                    empGenerationDataObj.approvedsubproject = null;
+                            }
+                        }
+                        if (output[i].id == 3)
+                        {
+                            empGenerationDataObj.entitytype = (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 1) ?  "CBO" : "Enterprise";
+                        }
+                        if (output[i].id == 4)
+                        {
+                            empGenerationDataObj.cboname = output[i].monthremark;
+                        }
+                        if (output[i].id == 5)
+                        {
+                            if(output[i].categoryid == 6 && output[i].subcategoryid == 1)
+                                empGenerationDataObj.fulltimemaletotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 6 && output[i].subcategoryid == 2)
+                                empGenerationDataObj.fulltimemalescst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 6 && output[i].subcategoryid == 3)
+                                empGenerationDataObj.fulltimemaleothers = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 6 && output[i].subcategoryid == 4)
+                                empGenerationDataObj.fulltimemaleskill = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 6 && output[i].subcategoryid == 5)
+                                empGenerationDataObj.fulltimemaleunskill = Convert.ToInt32(output[i].monthremark);
+                            
+                            if (output[i].categoryid == 7 && output[i].subcategoryid == 1)
+                                empGenerationDataObj.fulltimefemaletotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 7 && output[i].subcategoryid == 2)
+                                empGenerationDataObj.fulltimefemalescst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 7 && output[i].subcategoryid == 3)
+                                empGenerationDataObj.fulltimefemaleother = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 7 && output[i].subcategoryid == 4)
+                                empGenerationDataObj.fulltimefemaleskill = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 7 && output[i].subcategoryid == 5)
+                                empGenerationDataObj.fulltimefemaleunskill = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 8)
+                        {
+                            if (output[i].categoryid == 9 && output[i].subcategoryid == 1)
+                                empGenerationDataObj.manpowermaletotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 9 && output[i].subcategoryid == 2)
+                                empGenerationDataObj.manpowermalescst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 9 && output[i].subcategoryid == 3)
+                                empGenerationDataObj.manpowermaleother = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 9 && output[i].subcategoryid == 4)
+                                empGenerationDataObj.manpowermaleskill = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 9 && output[i].subcategoryid == 5)
+                                empGenerationDataObj.manpowermaleunskill = Convert.ToInt32(output[i].monthremark);
 
-                    result1.data = MnEFormsResult;
+                            if (output[i].categoryid == 10 && output[i].subcategoryid == 1)
+                                empGenerationDataObj.manpowerfemaletotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 10 && output[i].subcategoryid == 2)
+                                empGenerationDataObj.manpowerfemalescst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 10 && output[i].subcategoryid == 3)
+                                empGenerationDataObj.manpowerfemaleother = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 10 && output[i].subcategoryid == 4)
+                                empGenerationDataObj.manpowerfemaleskill = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].categoryid == 10 && output[i].subcategoryid == 5)
+                                empGenerationDataObj.manpowerfemaleunskill = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if(output[i].id == 14)
+                        {
+                            if(output[i].subcategoryid == 1)
+                                empGenerationDataObj.noofmalepermanenttotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 2)
+                                empGenerationDataObj.noofmalepermanentscst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 3)
+                                empGenerationDataObj.noofmalepermanentother = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 15)
+                        {
+                                empGenerationDataObj.noofpermanentempworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 16)
+                        {
+                            empGenerationDataObj.noofpermanentemphours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 18)
+                        {
+                            if (output[i].subcategoryid == 1)
+                                empGenerationDataObj.nooffemalepermanenttotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 2)
+                                empGenerationDataObj.nooffemalepermanentscst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 3)
+                                empGenerationDataObj.nooffemalepermanentother = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 19)
+                        {
+                            empGenerationDataObj.nooffemalepermanentempworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 20)
+                        {
+                            empGenerationDataObj.nooffemalepermanenthours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 22)
+                        {
+                            empGenerationDataObj.noofskillpermanentemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 23)
+                        {
+                            empGenerationDataObj.noofskillworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 24)
+                        {
+                            empGenerationDataObj.noofskillhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 26)
+                        {
+                            empGenerationDataObj.noofunskillpermanentemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 27)
+                        {
+                            empGenerationDataObj.noofunskillworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 28)
+                        {
+                            empGenerationDataObj.noofunskillhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 29)
+                        {
+                            empGenerationDataObj.totalpermanentemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 32)
+                        {
+                            if(output[i].subcategoryid == 1)
+                                empGenerationDataObj.noofmalecontractualemptotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 2)
+                                empGenerationDataObj.noofmalecontractualempscst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 3)
+                                empGenerationDataObj.noofmalecontractualempother = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 33)
+                        {
+                            empGenerationDataObj.noofmalecontractualworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 34)
+                        {
+                            empGenerationDataObj.noofmalecontractualhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 36)
+                        {
+                            if (output[i].subcategoryid == 1)
+                                empGenerationDataObj.nooffemalecontractualemptotal = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 2)
+                                empGenerationDataObj.nooffemalecontractualempscst = Convert.ToInt32(output[i].monthremark);
+                            if (output[i].subcategoryid == 3)
+                                empGenerationDataObj.nooffemalecontractualempothers = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 37)
+                        {
+                            empGenerationDataObj.nooffemalecontractualworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 38)
+                        {
+                            empGenerationDataObj.nooffemalecontractualhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 40)
+                        {
+                            empGenerationDataObj.noofskillcontractualemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 41)
+                        {
+                            empGenerationDataObj.noofskillcontractualworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 42)
+                        {
+                            empGenerationDataObj.noofskillcontractualhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 44)
+                        {
+                            empGenerationDataObj.noofunskillcontractualemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 45)
+                        {
+                            empGenerationDataObj.noofunskillcontractualworkingdays = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 46)
+                        {
+                            empGenerationDataObj.noofunskillcontractualhours = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 47)
+                        {
+                            empGenerationDataObj.totalcontractualemp = Convert.ToInt32(output[i].monthremark);
+                        }
+                        if (output[i].id == 48)
+                        {
+                            empGenerationDataObj.growthpercentage = Convert.ToDecimal(output[i].monthremark);
+                        }
+                    }
+
+                        result1.data = empGenerationDataObj;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
