@@ -296,4 +296,40 @@ namespace CBOModule.Areas.CBO.Models
         public int? check { get; set; }
         public string CBONumber { get; set; }
     }
+    public class ProcurementListModel
+    {
+        public List<ProcurementList> procurementlist { get; set; }
+    }
+    public class ProcurementList
+    {
+        public int? srno { get; set; }
+        public int? id { get; set; }
+        public string cbonumber { get; set; }
+        public int? typeofworkid { get; set; }
+        public string typeofworkname { get; set; }
+        public decimal? approvedcost { get; set; }
+        public decimal? estimatedcost { get; set; }
+        public decimal? tendercost { get; set; }
+        public DateTime? planneddate { get; set; }
+        public string tendername { get; set; }
+        public int? statusid { get; set; }
+        public string statusname { get; set; }
+        public int? levelid { get; set; }
+        public string assigneduserid { get; set; }
+    }
+    public class ProcurementStagesData
+    {
+        public int? procurementstagescbomasterid { get; set; }
+        public string cbonumber { get; set; }
+        public string name { get; set; }
+        public string value { get; set; }
+        public string actualdate { get; set; }
+        public string attachmentdetails { get; set; }
+        public decimal? tendercost { get; set; }
+        public bool? isdate { get; set; }
+    }
+    public class ProcurementStagesDataList
+    {
+        public List<ProcurementStagesData> procurementstagesdata { get; set; }
+    }
 }
