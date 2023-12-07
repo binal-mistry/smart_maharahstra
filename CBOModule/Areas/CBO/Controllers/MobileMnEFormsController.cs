@@ -156,35 +156,35 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 17)
                         {
-                            marketLinkageMapDataObj.nonmembergriproduce = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.nonmembergriproduce = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 18)
                         {
-                            marketLinkageMapDataObj.totalcbomembersold = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.totalcbomembersold = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 19)
                         {
-                            marketLinkageMapDataObj.totalnonmembersold = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.totalnonmembersold = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 20)
                         {
-                            marketLinkageMapDataObj.purchageprice = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.purchageprice = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 21)
                         {
-                            marketLinkageMapDataObj.buyerpurchagerate = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.buyerpurchagerate = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 22)
                         {
-                            marketLinkageMapDataObj.cbosaving = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.cbosaving = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 23)
                         {
-                            marketLinkageMapDataObj.cboincreasedrate = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.cboincreasedrate = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 24)
                         {
-                            marketLinkageMapDataObj.cbonetprofit = Convert.ToDecimal(output[1].monthremark);
+                            marketLinkageMapDataObj.cbonetprofit = Convert.ToDecimal(output[i].monthremark);
                         }
 
                 }
@@ -264,15 +264,15 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 7)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                financeDetail.isloanapproved = output[i].monthremark == "1" ? "Yes" : "No";
+                            if (output[i].monthremark != null && output[i].monthremark != "" && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanapproved = output[i].monthremark == "1" ? "Yes" : output[i].monthremark == "2" ? "No" : null;
                             else
                                 financeDetail.isloanapproved = null;
                         }
                         if (output[i].id == 8)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                financeDetail.isloanproposalapproved = output[i].monthremark;
+                            if (output[i].monthremark != null && output[i].monthremark != "" && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanproposalapproved = output[i].monthremark == "1" ? "Yes" : output[i].monthremark == "2" ? "No" : null;
                             else
                                 financeDetail.isloanproposalapproved = null;
                         }
@@ -286,8 +286,8 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 11)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                financeDetail.isloanamtsactioned = output[i].monthremark;
+                            if (output[i].monthremark != null && output[i].monthremark != "" && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isloanamtsactioned = output[i].monthremark == "1" ? "Yes" : output[i].monthremark == "2" ? "No" : null;
                             else
                                 financeDetail.isloanamtsactioned = null;
                         }
@@ -297,8 +297,8 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 13)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                financeDetail.isfinancemobilized = output[i].monthremark;
+                            if (output[i].monthremark != null && output[i].monthremark != "" && Convert.ToInt32(output[i].monthremark) > 0)
+                                financeDetail.isfinancemobilized = output[i].monthremark == "1" ? "Yes" : output[i].monthremark == "2" ? "No" : null;
                             else
                                 financeDetail.isfinancemobilized = null;
                         }
@@ -308,11 +308,11 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 15)
                         {
-                            financeDetail.investmentamt = Convert.ToInt32(output[i].monthremark);
+                            financeDetail.investmentamt = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 16)
                         {
-                            financeDetail.totalfinancemobilized = Convert.ToInt32(output[i].monthremark);
+                            financeDetail.totalfinancemobilized = Convert.ToDecimal(output[i].monthremark);
                         }
                     }
                     result1.data = financeDetail;
@@ -393,43 +393,43 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 9)
                         {
-                            farmerReachData.noofassetmale = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetmale = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 10)
                         {
-                            farmerReachData.noofassetfemale = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetfemale = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 11)
                         {
-                            farmerReachData.assetmalefemaletotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.assetmalefemaletotal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 17)
                         {
-                            farmerReachData.noofassetscst = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetscst = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 18)
                         {
-                            farmerReachData.noofassetother = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetother = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 19)
                         {
-                            farmerReachData.assetscstothertotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.assetscstothertotal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 20)
                         {
-                            farmerReachData.noofassetmarginal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetmarginal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 21)
                         {
-                            farmerReachData.noofassetsmall = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetsmall = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 22)
                         {
-                            farmerReachData.noofassetlarge = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofassetlarge = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 23)
                         {
-                            farmerReachData.assettotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.assettotal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 25)
                         {
@@ -437,43 +437,43 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 27)
                         {
-                            farmerReachData.noofservicemale = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofservicemale = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 28)
                         {
-                            farmerReachData.noofservicefemale = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofservicefemale = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 29)
                         {
-                            farmerReachData.servicemalefemaletotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicemalefemaletotal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 30)
                         {
-                            farmerReachData.noofservicescst = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofservicescst = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 31)
                         {
-                            farmerReachData.noofserviceother = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.noofserviceother = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 32)
                         {
-                            farmerReachData.servicescstothertotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicescstothertotal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 33)
                         {
-                            farmerReachData.servicemarginal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicemarginal = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 34)
                         {
-                            farmerReachData.servicesmall = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicesmall = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 35)
                         {
-                            farmerReachData.servicelarge = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicelarge = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 36)
                         {
-                            farmerReachData.servicetotal = Convert.ToInt32(output[i].monthremark);
+                            farmerReachData.servicetotal = Convert.ToDecimal(output[i].monthremark);
                         }
                     }
                         result1.data = farmerReachData;
@@ -520,131 +520,130 @@ namespace CBOModule.Areas.CBO.Controllers
                     {
                         if (output[i].id == 1)
                         {
-                            marketlinkagecmadata.piuname = output[i].monthremark;
+                            marketlinkagecmadata.piuname = output[i].response;
                         }
                         if (output[i].id == 2)
                         {
                             if (cboDetail != null && cboDetail.Data.Length > 0)
                             {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                    marketlinkagecmadata.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
+                                if (output[i].response != null && Convert.ToInt32(output[i].response) > 0)
+                                    marketlinkagecmadata.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].response)).typename;
                                 else
                                     marketlinkagecmadata.approvedsubproject = null;
                             }
                         }
                         if (output[i].id == 3)
                         {
-                            marketlinkagecmadata.cboname = output[i].monthremark;
-                        }
-                        if (output[i].id == 4)
-                        {
                             if (cboDetail != null && cboDetail.Data.Length > 0)
                             {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                if (output[i].response != null && Convert.ToInt32(output[i].response) > 0)
                                 {
-                                    var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
+                                    var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].response)).detailstypename;
                                     marketlinkagecmadata.cbotype = approvedsubproject;
                                 }
                                 else
                                     marketlinkagecmadata.cbotype = null;
-
                             }
+                        }
+                        if (output[i].id == 4)
+                        {
+                            marketlinkagecmadata.cboname = output[i].response;
                         }
                         if (output[i].id == 5)
                         {
-                            marketlinkagecmadata.noofshareholder = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.noofshareholder = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 6)
                         {
-                            marketlinkagecmadata.cropname = output[i].monthremark;
+                            marketlinkagecmadata.cropname = output[i].response;
                         }
                         if (output[i].id == 7)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                marketlinkagecmadata.ismousigned = output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) == 1 ? "Yes" : "No";
+                            if (output[i].response != null && Convert.ToInt32(output[i].response) > 0)
+                                marketlinkagecmadata.ismousigned = output[i].response != null && output[i].response != "" ? (Convert.ToInt32(output[i].response) == 1 ? "Yes" : Convert.ToInt32(output[i].response) == 2 ? "No" : null) : null;
                             else
                                 marketlinkagecmadata.ismousigned = null;
                         }
                         if (output[i].id == 8)
                         {
-                            marketlinkagecmadata.cmaname = output[i].monthremark;
+                            marketlinkagecmadata.cmaname = output[i].response;
                         }
                         if (output[i].id == 9)
                         {
-                            marketlinkagecmadata.storagecapacity = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.storagecapacity = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 10)
                         {
-                            marketlinkagecmadata.warehousecapacity = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.warehousecapacity = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 11)
                         {
-                            marketlinkagecmadata.newwarehouseconstructed = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.newwarehouseconstructed = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 12)
                         {
-                            marketlinkagecmadata.nooffarmers = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.nooffarmers = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 13)
                         {
-                            marketlinkagecmadata.noofwarehousereciept = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.noofwarehousereciept = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 14)
                         {
-                            marketlinkagecmadata.noofwarehousefarmer = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.noofwarehousefarmer = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 15)
                         {
-                            marketlinkagecmadata.malefarmer = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.malefarmer = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 16)
                         {
-                            marketlinkagecmadata.femalefarmer = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.femalefarmer = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 17)
                         {
-                            marketlinkagecmadata.socialcategory = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.socialcategory = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 18)
                         {
-                            marketlinkagecmadata.availibilityofstorablefarm = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.availibilityofstorablefarm = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 19)
                         {
-                            marketlinkagecmadata.agriproduceprice = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.agriproduceprice = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 20)
                         {
-                            marketlinkagecmadata.agriproducecost = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.agriproducecost = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 21)
                         {
-                            marketlinkagecmadata.noofsoldeproducefarmer = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.noofsoldeproducefarmer = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 22)
                         {
-                            if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
-                                marketlinkagecmadata.Accreditation = output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) == 1 ? "Yes" : "No";
+                            if (output[i].response != null && Convert.ToInt32(output[i].response) > 0)
+                                marketlinkagecmadata.Accreditation = output[i].response != null && output[i].response != "" ? (Convert.ToInt32(output[i].response) == 1 ? "Yes" : Convert.ToInt32(output[i].response) == 1 ? "No" : null) : null;
                             else
                                 marketlinkagecmadata.Accreditation = null;
                         }
                         if (output[i].id == 23)
                         {
-                            marketlinkagecmadata.noofpledgedfarmer = Convert.ToInt32(output[i].monthremark);
+                            marketlinkagecmadata.noofpledgedfarmer = Convert.ToInt32(output[i].response);
                         }
                         if (output[i].id == 24)
                         {
-                            marketlinkagecmadata.loansactioned = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.loansactioned = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 25)
                         {
-                            marketlinkagecmadata.increasedrate = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.increasedrate = Convert.ToDecimal(output[i].response);
                         }
                         if (output[i].id == 26)
                         {
-                            marketlinkagecmadata.netprofit = Convert.ToDecimal(output[i].monthremark);
+                            marketlinkagecmadata.netprofit = Convert.ToDecimal(output[i].response);
                         }
                     }
                         result1.data = marketlinkagecmadata;
@@ -710,7 +709,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 3)
                         {
-                            empGenerationDataObj.entitytype = (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 1) ?  "CBO" : "Enterprise";
+                            empGenerationDataObj.entitytype = (output[i].monthremark != null && output[i].monthremark != "" && Convert.ToInt32(output[i].monthremark) > 0) ? (Convert.ToInt32(output[i].monthremark) == 1 ? "CBO" : Convert.ToInt32(output[i].monthremark) == 2 ? "Enterprise" : null) : null;
                         }
                         if (output[i].id == 4)
                         {
