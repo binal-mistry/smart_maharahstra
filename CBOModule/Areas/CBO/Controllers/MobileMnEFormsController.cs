@@ -1024,6 +1024,13 @@ namespace CBOModule.Areas.CBO.Controllers
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
+                } else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = cSATechnologyDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
                 }
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Record Not Found!";
@@ -1055,6 +1062,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     var output = JsonConvert.DeserializeObject<List<RenewableEnergySourceInfrastDetails>>(resultList.Data);
                     RenewableEnergySourceMasterDetails.RenewableEnergySourceInfrastDetails = output;
 
+                    result1.data = RenewableEnergySourceMasterDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                } else if(resultList.IsSuccess && resultList.Data != null)
+                {
                     result1.data = RenewableEnergySourceMasterDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
