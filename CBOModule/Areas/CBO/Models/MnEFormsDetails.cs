@@ -192,7 +192,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? amtsactioned { get; set; }
         public string isfinancemobilized { get; set; }
         public string csrentityname { get; set; }
-        public int? investmentamt { get; set; }
+        public decimal? investmentamt { get; set; }
         public decimal? totalfinancemobilized { get; set; }
     }
     public class FarmerReachDataModel
@@ -203,27 +203,27 @@ namespace CBOModule.Areas.CBO.Models
         public int noofmember { get; set; }
         public string targetcrop { get; set; }
         public string assetname { get; set; }
-        public int? noofassetmale { get; set; }
-        public int? noofassetfemale { get; set; }
-        public int? assetmalefemaletotal { get; set; }
-        public int? noofassetscst{ get; set; }
-        public int? noofassetother{ get; set; }
-        public int? assetscstothertotal{ get; set; }
-        public int? noofassetmarginal{ get; set; }
-        public int? noofassetsmall{ get; set; }
-        public int? noofassetlarge{ get; set; }
-        public int? assettotal{ get; set; }
+        public decimal? noofassetmale { get; set; }
+        public decimal? noofassetfemale { get; set; }
+        public decimal? assetmalefemaletotal { get; set; }
+        public decimal? noofassetscst{ get; set; }
+        public decimal? noofassetother{ get; set; }
+        public decimal? assetscstothertotal{ get; set; }
+        public decimal? noofassetmarginal{ get; set; }
+        public decimal? noofassetsmall{ get; set; }
+        public decimal? noofassetlarge{ get; set; }
+        public decimal? assettotal{ get; set; }
         public string servicename { get; set; }
-        public int? noofservicemale { get; set; }
-        public int? noofservicefemale { get; set; }
-        public int? servicemalefemaletotal { get; set; }
-        public int? noofservicescst { get; set; }
-        public int? noofserviceother { get; set; }
-        public int? servicescstothertotal { get; set; }
-        public int? servicemarginal { get; set; }
-        public int? servicesmall { get; set; }
-        public int? servicelarge { get; set; }
-        public int? servicetotal { get; set; }
+        public decimal? noofservicemale { get; set; }
+        public decimal? noofservicefemale { get; set; }
+        public decimal? servicemalefemaletotal { get; set; }
+        public decimal? noofservicescst { get; set; }
+        public decimal? noofserviceother { get; set; }
+        public decimal? servicescstothertotal { get; set; }
+        public decimal? servicemarginal { get; set; }
+        public decimal? servicesmall { get; set; }
+        public decimal? servicelarge { get; set; }
+        public decimal? servicetotal { get; set; }
     }
     public class MarketLinkageCMADataModel
     {
