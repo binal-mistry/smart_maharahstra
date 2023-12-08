@@ -245,6 +245,12 @@ namespace CBOModule.Areas.CBO.Service
                     userMenuModellist.Add(parentMenus);
                     //foreach (var root in parentMenus)
                     var chiddata = BuildTreeIDAM(parentMenus, menuListUI);
+
+                    /****** START CONDITION ADDED ON 08-12-2023 FOR CBO USER MENU ASSIGN As CBO, CBO Regisration, CBO Activity & It's Child Menu    ******/
+                    
+                    userMenuModellist = userMenuModellist.Where(x => x.menuID == 10 || x.menuID == 25 || x.menuID == 79 || x.parentMenuID == 25 || x.parentMenuID == 141 || x.parentMenuID == 142 || x.parentMenuID == 143 || x.parentMenuID == 144 || x.parentMenuID == 145 || x.parentMenuID == 146 || x.parentMenuID == 147 || x.parentMenuID == 148).ToList();
+                    
+                    /************************************************  END CONDITION  *****************************************************************/
                     foreach (var item in userMenuModellist)
                     {
                         MenuModel menuModel = new MenuModel()
