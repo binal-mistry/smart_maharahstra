@@ -12,7 +12,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProductUnitList> ProductUnitList { get; set; }
         public List<ProductCertificateList> ProductCertificateList { get; set; }
         public List<ProductGalleryModels> ProductGalleryModels { get; set; }
-        
+        public List<ProductAvailibityModels> ProductAvailibityModels { get; set; }
     }
     public class ProductCropList
     {
@@ -73,5 +73,24 @@ namespace CBOModule.Areas.CBO.Models
         public string otherproduct { get; set; }
         public List<string> photo1 { get; set; }
         public List<string> photo2 { get; set; }
+    }
+    public class ProductAvailibityModels
+    {
+        public int id { get; set; }
+        public int? productgalleryinfoid { get; set; }
+        public string jan { get; set; }
+        public string feb { get; set; }
+        public string march { get; set; }
+        public string april { get; set; }
+        public string may { get; set; }
+        public string june { get; set; }
+        public string july { get; set; }
+        public string aug { get; set; }
+        public string sep { get; set; }
+        public string oct { get; set; }
+        public string nov { get; set; }
+        public string dec { get; set; }
+        public bool isactive { get; set; }
+        public string year { get; set; }
     }
 }
