@@ -358,7 +358,7 @@ namespace CBOModule.Areas.CBO.Models
         public double averagepriceofthefuel { get; set; }
         public int processingactivity { get; set; }
         public string processingActivityname { get; set; }
-        public string storageinformation { get; set; }        
+        public string storageinformation { get; set; }
         public double dayinstorage { get; set; }
         public double totalvolume { get; set; }
         public double oilconsumed { get; set; }
@@ -369,7 +369,7 @@ namespace CBOModule.Areas.CBO.Models
         public string waterUsedforProcessingname { get; set; }
         public int sourceofelectricityprocessactivity { get; set; }
         public string sourceofElectricityprocessactivityname { get; set; }
-        
+
         public double quantityofwasteproduced { get; set; }
         public double quantityofwastewaterproducedinprocessingactivities { get; set; }
         public bool isactive { get; set; }
@@ -388,5 +388,6 @@ namespace CBOModule.Areas.CBO.Models
         public bool isparent { get; set; }
         public int? parentid { get; set; }
         public int? datatype { get; set; }
+        public string dropdownvalue { get; set; }
     }
 }
