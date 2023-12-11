@@ -6363,7 +6363,7 @@ namespace CBOModule.Areas.CBO.Service
                     var ptrChunk = Marshal.AllocHGlobal(new IntPtr(1024));
                     Marshal.FreeHGlobal(ptrChunk);
                     //}
-
+                    var st = PdfSharpConvert(htmlString.ToString());
                     var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
                     await Task.Run(() => doc.Save(destinationPath));
                     // close pdf document
@@ -6927,6 +6927,19 @@ namespace CBOModule.Areas.CBO.Service
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
             return resultList;
+        }
+
+        public static Byte[] PdfSharpConvert(String html)
+        {
+            Byte[] res = null;
+            using (MemoryStream ms = new MemoryStream())
+            {
+                System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+                var pdf = TheArtOfDev.HtmlRenderer.PdfSharp.PdfGenerator.GeneratePdf(html, PdfSharp.PageSize.A4);
+                pdf.Save(ms);
+                res = ms.ToArray();
+            }
+            return res;
         }
     }
 }
