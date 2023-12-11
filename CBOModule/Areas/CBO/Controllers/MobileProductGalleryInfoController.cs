@@ -194,7 +194,10 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _IProductGalleryInfo.GetProductGalleryInformation(obj);
-                
+                var productCropList = _IProductGalleryInfo.GetProductCropList();
+                var productUnitList = _IProductGalleryInfo.GetProductUnitList();
+                var productTypeList = _IProductGalleryInfo.GetProductTypeList();
+                var productCertificateList = _IProductGalleryInfo.GetProductCertificateList();
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<ProductGalleryModels>>(resultList.Data);
@@ -205,6 +208,50 @@ namespace CBOModule.Areas.CBO.Controllers
                             productResult.ProductGalleryModels[i].photo1 = JsonConvert.DeserializeObject<List<string>>(productResult.ProductGalleryModels[i].productphoto1.ToString());
                         if (!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].productphoto2))
                             productResult.ProductGalleryModels[i].photo2 = JsonConvert.DeserializeObject<List<string>>(productResult.ProductGalleryModels[i].productphoto2.ToString());
+                    
+                        if(productCropList != null)
+                        {
+                            var cropList = JsonConvert.DeserializeObject<List<ProductCropList>>(productCropList.Data);
+                            if (productResult.ProductGalleryModels[i].cropid > 0)
+                                productResult.ProductGalleryModels[i].cropname = cropList.Find(x => x.id == productResult.ProductGalleryModels[i].cropid).cropname;
+                            else
+                                productResult.ProductGalleryModels[i].cropname = null;
+                        }
+                        if (productUnitList != null)
+                        {
+                            var unitList = JsonConvert.DeserializeObject<List<ProductUnitList>>(productUnitList.Data);
+                            if (productResult.ProductGalleryModels[i].unit > 0)
+                                productResult.ProductGalleryModels[i].unitname = unitList.Find(x => x.id == productResult.ProductGalleryModels[i].unit).name;
+                            else
+                                productResult.ProductGalleryModels[i].unitname = null;
+                        }
+                     
+                        if (productTypeList != null)
+                        {
+                            var typeList = JsonConvert.DeserializeObject<List<ProductTypeList>>(productTypeList.Data);
+                            if (productResult.ProductGalleryModels[i].producttypeid > 0)
+                                productResult.ProductGalleryModels[i].producttype = typeList.Find(x => x.id == productResult.ProductGalleryModels[i].producttypeid).name;
+                            else
+                                productResult.ProductGalleryModels[i].producttype = null;
+                        }
+                        if (productCertificateList != null)
+                        {
+                            var certificateList = JsonConvert.DeserializeObject<List<ProductCertificateList>>(productCertificateList.Data);
+                            if (productResult.ProductGalleryModels[i].certificateid > 0)
+                                productResult.ProductGalleryModels[i].certificatename = certificateList.Find(x => x.id == productResult.ProductGalleryModels[i].certificateid).certificatename;
+                            else
+                                productResult.ProductGalleryModels[i].certificatename = null;
+                        }
+                        if(!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].quantityavalibilityid))
+                        {
+                            ProductGalleryModel productGallerModel = new ProductGalleryModel();
+                            productGallerModel.chk = 3;
+                            productGallerModel.id = Convert.ToInt32(productResult.ProductGalleryModels[i].quantityavalibilityid);
+                            productGallerModel.userid = obj.userid;
+                            var availibilityQtyDetail = _IProductGalleryInfo.GetProductGalleryInformation(productGallerModel);
+                            productResult.ProductAvailibityModels = JsonConvert.DeserializeObject<List<ProductAvailibityModels>>(availibilityQtyDetail.Data);
+
+                        }
                     }
                     result1.data = productResult;
                     result1.ReturnStatus = true;
