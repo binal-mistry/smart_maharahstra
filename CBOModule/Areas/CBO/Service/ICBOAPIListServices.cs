@@ -5954,8 +5954,8 @@ namespace CBOModule.Areas.CBO.Service
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     //barcode = BarCodeGenerator(dr.cbonumber),
-                                     barcode = "",
+                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
@@ -5969,42 +5969,42 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        //public static string BarCodeGenerator(string barcode)
-        //{
-        //    int height = 40;
-        //    int width = 80;
-        //    string result = string.Empty;
-        //    var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
-        //    {
-        //        Format = ZXing.BarcodeFormat.CODE_39,
-        //        Options = new QrCodeEncodingOptions
-        //        {
-        //            Height = height,
-        //            Width = width,
-        //            Margin = 0
-        //        }
-        //    };
-        //    var pixelData = barcodeWriterPixelData.Write(barcode);
-        //    using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
-        //    {
-        //        using (var memoryStream = new MemoryStream())
-        //        {
-        //            var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
-        //            try
-        //            {
-        //                System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
-        //            }
-        //            finally
-        //            {
-        //                bitmap.UnlockBits(bitmapData);
-        //            }
-        //            bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
+        public static string BarCodeGenerator(string barcode)
+        {
+            int height = 40;
+            int width = 80;
+            string result = string.Empty;
+            var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
+            {
+                Format = ZXing.BarcodeFormat.CODE_39,
+                Options = new QrCodeEncodingOptions
+                {
+                    Height = height,
+                    Width = width,
+                    Margin = 0
+                }
+            };
+            var pixelData = barcodeWriterPixelData.Write(barcode);
+            using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+                    try
+                    {
+                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+                    }
+                    finally
+                    {
+                        bitmap.UnlockBits(bitmapData);
+                    }
+                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
 
-        //            result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
-        //        }
-        //        return result;
-        //    }
-        //}
+                    result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
+                }
+                return result;
+            }
+        }
 
         //public async Task<Result<string>> GetDownloadEslipforView(EslipModel obj)
         public async Task<string> GetDownloadEslipforView(EslipModel obj)
@@ -6080,8 +6080,8 @@ namespace CBOModule.Areas.CBO.Service
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     //barcode = BarCodeGenerator(dr.cbonumber),
-                                     barcode = "",
+                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
