@@ -6873,5 +6873,54 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken)
+        {
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            //string districts = Convert.ToString(obj.districtid);
+            //if (string.IsNullOrEmpty(districts) || districts == "0")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+
+            //    districts = string.Join(",", districtList);
+            //}
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            //string district = Convert.ToString(obj.districtid);
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.FormId));
+            param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StatusId));
+            
+
+            resultList = _resultListDI.SelectResult("cbo.fngetcbolist", param);
+            var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
+            var userList = new List<string>();
+            var userDetail = GetActiveUserRoles(authToken);
+            foreach (var item in resultDta)
+            {
+                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+                if (item.ResponsibleDesignatedOfficer != null)
+                {
+                    var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
+                    var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                    string roleName = clientRoles["Smart_Maharashtra"][0];
+                    item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
+                    item.ResponsibleDesignatedOfficer = roleName;
+                }
+
+            }
+            string gg = JsonConvert.SerializeObject(resultDta);
+            resultList.Data = gg;
+            return resultList;
+        }
     }
 }
