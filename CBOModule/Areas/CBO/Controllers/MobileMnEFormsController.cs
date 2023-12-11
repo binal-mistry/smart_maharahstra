@@ -1166,8 +1166,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 result.data = data;
                 result.ReturnStatus = true;
                 result.ReturnMessage = "";
-                result.ResponseCode = (int)HttpStatusCode.BadRequest;
-                return BadRequest(result);
+                result.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result);
             }
             catch (Exception ex)
             {
