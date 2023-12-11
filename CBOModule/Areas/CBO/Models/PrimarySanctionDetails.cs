@@ -390,4 +390,18 @@ namespace CBOModule.Areas.CBO.Models
         public int? datatype { get; set; }
         public string dropdownvalue { get; set; }
     }
+
+    public class CBOFormDetail
+    {
+        public int id { get; set; }
+        public int cboformid { get; set; }
+        public int statusid { get; set; }
+        public string userid { get; set; }
+        public int levelid { get; set; }
+        public string assigneduserid { get; set; }
+        public bool isformlocked { get; set; }
+        public bool isclosed { get; set; }
+        public string cbocode { get; set; }
+        public int districtid { get; set; }
+    }
 }
