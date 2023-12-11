@@ -7,10 +7,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="HtmlRenderer.PdfSharp" Version="1.5.1-beta1" />
 		<PackageReference Include="KendoUICore" Version="2023.1.314" />
 		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.11.1" />
 		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration" Version="3.1.5" />
-		<PackageReference Include="Select.HtmlToPdf.NetCore" Version="23.2.0-rc2" />
+		<PackageReference Include="Select.HtmlToPdf.NetCore" Version="23.2.0" />
 		<PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.4.0" />
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.4.0" />
 		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.4.0" />
