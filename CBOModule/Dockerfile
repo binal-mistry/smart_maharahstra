@@ -1,8 +1,7 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base
-RUN apk add libgdiplus --repository http://dl-.alpinelinux.org/alpine/edge/testing/ 
-RUN apk add ttf-freefont libssl1.1
+RUN apt-get update && apt-get install -y libgdiplus
 WORKDIR /app
 EXPOSE 5007
 ENV ASPNETCORE_URLS=http://*:5007
