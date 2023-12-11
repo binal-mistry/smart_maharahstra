@@ -6348,7 +6348,7 @@ namespace CBOModule.Areas.CBO.Service
                     StringReader htmlString1 = new StringReader(htmlString.ToString());
 
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
@@ -6365,10 +6365,10 @@ namespace CBOModule.Areas.CBO.Service
                     //}
                     var st = PdfSharpConvert(htmlString.ToString());
                     var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
-                    await Task.Run(() => doc.Save(destinationPath));
-                    // close pdf document
-                    //doc.Close();
-                    await Task.Run(() => doc.Close());
+                    //await Task.Run(() => doc.Save(destinationPath));
+                    //// close pdf document
+                    ////doc.Close();
+                    //await Task.Run(() => doc.Close());
 
                     //byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
                     //var datastringhtml = htmlString.Replace("{<html>", "<html>").Replace("</html>}", "</html>");
@@ -6387,11 +6387,11 @@ namespace CBOModule.Areas.CBO.Service
                     ////byte[] file = htmlString;
                     //byte[] file = Encoding.ASCII.GetBytes(htmlString.ToString());
 
-                    //using (FileStream fs = File.Create(destinationPath))
-                    //{
-                    //    fs.Write(byteStream, 0, byteStream.Length);
-                    //    fs.Dispose();
-                    //}
+                    using (FileStream fs = File.Create(destinationPath))
+                    {
+                        fs.Write(st, 0, st.Length);
+                        fs.Dispose();
+                    }
 
                 }
             }
@@ -6404,9 +6404,9 @@ namespace CBOModule.Areas.CBO.Service
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
-            //return filenameurlforprint;
+            return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
-            return resultList.Message;
+            //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
