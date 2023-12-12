@@ -190,6 +190,7 @@ namespace CBOModule.Areas.CBO.Controllers
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             ProductDetails productResult = new ProductDetails();
+            List<ProductDetails> productLst = new List<ProductDetails>();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -249,8 +250,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             productGallerModel.id = Convert.ToInt32(productResult.ProductGalleryModels[i].id);
                             productGallerModel.userid = obj.userid;
                             var availibilityQtyDetail = _IProductGalleryInfo.GetProductGalleryInformation(productGallerModel);
-                            productResult.ProductAvailibityModels = JsonConvert.DeserializeObject<List<ProductAvailibityModels>>(availibilityQtyDetail.Data);
-
+                            productResult.ProductGalleryModels[i].ProductAvailibityModels = JsonConvert.DeserializeObject<List<ProductAvailibityModels>>(availibilityQtyDetail.Data);
                         }
                     }
                     result1.data = productResult;
@@ -308,9 +308,9 @@ namespace CBOModule.Areas.CBO.Controllers
                         else 
                         {
                             result1.ReturnMessage = "Product Gallery Information Save Successfully";
-                            result1.ReturnStatus = false;
+                            result1.ReturnStatus = true;
                             result1.ResponseCode = (int)HttpStatusCode.OK;
-                            return NotFound(result1);
+                            return Ok(result1);
                         }
                     }                    
                     else
