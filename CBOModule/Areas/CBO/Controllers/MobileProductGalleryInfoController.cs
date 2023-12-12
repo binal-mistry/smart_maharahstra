@@ -308,9 +308,9 @@ namespace CBOModule.Areas.CBO.Controllers
                         else 
                         {
                             result1.ReturnMessage = "Product Gallery Information Save Successfully";
-                            result1.ReturnStatus = false;
+                            result1.ReturnStatus = true;
                             result1.ResponseCode = (int)HttpStatusCode.OK;
-                            return NotFound(result1);
+                            return Ok(result1);
                         }
                     }                    
                     else
