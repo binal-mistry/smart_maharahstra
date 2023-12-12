@@ -224,6 +224,7 @@ namespace UserManagementMS.Areas.Login.Controllers
             //LoginResponse response = new LoginResponse();
             //LoginResponseView response = new LoginResponseView();
             var cbonumber = "";
+            var cboname = "";
             TransactionStatusforalldata response = new TransactionStatusforalldata();
             try
             {
@@ -249,6 +250,7 @@ namespace UserManagementMS.Areas.Login.Controllers
 
                                 string datetimenow = Convert.ToString(DateTime.Now.Ticks.ToString());
                                 string rsdx = AesCryptographyHelper.Encrypt(user.Password + "_" + datetimenow);
+                                string rsdxp = EncryptString(user.Password);
 
                                 //Get IDAM values from access token
                                 var tokenParams = ParseToken(loginResponse.Result.Data.accessToken);
@@ -325,6 +327,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     {
                                         var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
                                         cbonumber = output[0].cbonumber;
+                                        cboname = output[0].cboname;
                                     }
                                 }
                                 response.data = (new
@@ -343,11 +346,13 @@ namespace UserManagementMS.Areas.Login.Controllers
                                     standardDateFormat = "dd/MM/yyyy HH:mm:ss",
                                     loginusername = userLinq.userName,
                                     rsdx,
+                                    rsdxp,
                                     masterrole = masterRole,
                                     rolename = roleName,
                                     //logindatetime = logindatetime,
                                     IPAddress = GetIPAddress(),
                                     cbonumber = cbonumber,
+                                    cboname = cboname,
                                     userLinq.mobileNo,
                                     userLinq.email
                                 });
@@ -840,6 +845,107 @@ namespace UserManagementMS.Areas.Login.Controllers
                 result.ReturnStatus = false;
                 result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
                 return Ok(result);
+            }
+        }
+        [HttpPost, Route("Logout")]
+        public IActionResult LogoutWithIDAM([FromBody] KeyCloakLogoutModel logoutModel)
+        {
+
+            var jString = JsonConvert.SerializeObject(logoutModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata response = new TransactionStatusforalldata();
+            try
+            {
+                //string authToken = Request.Headers["authToken"];
+                string authToken = logoutModel.access_token;
+                var tokenParams = ParseToken(authToken);
+
+                //var logout_response = InsertLoginTransAction(logoutModel.userid, 0, logoutModel.clientid, logoutModel.login_srno, null, GetIP(), null, null);
+
+                KeyCloakLoginModel keyCloakLogin = new KeyCloakLoginModel();
+                var clientSecret = keyCloakLogin.GetClientSecret(tokenParams.realm_name, tokenParams.client_id);
+                if (clientSecret != "")
+                {
+                    logoutModel.realm_id = tokenParams.realm_name;
+                    logoutModel.client_id = tokenParams.client_id;
+                    logoutModel.client_secret = clientSecret;
+                }
+
+                // Calling Identity Management API for revoke token . 
+
+                using (HttpClient client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    var httpContent = new StringContent(JsonConvert.SerializeObject(logoutModel), Encoding.UTF8, "application/json");
+                    HttpResponseMessage logoutresponse = client.PostAsync(Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/token/Revoke", httpContent).Result;
+
+                    if (logoutresponse.StatusCode == HttpStatusCode.NoContent)
+                    {
+                        //return Ok(new { message = "Logged Out" });
+                        response.ReturnStatus = true;
+                        response.ReturnMessage = "Success";
+                        response.ResponseCode = (int)HttpStatusCode.OK;
+                        //return CreatedAtRoute("data", new { id = newEmployeeId }, user);
+                        return Ok(response);
+                    }
+
+                    else
+                    {
+                        //return BadRequest(new { message = "Error" });
+                        response.ReturnStatus = false;
+                        response.ReturnMessage = "Error";
+                        response.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return BadRequest(response);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = "Error" });
+                response.ReturnStatus = false;
+                response.ReturnMessage = "Error";
+                response.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(response);
+            }
+            //return BadRequest(new { message = "" });
+        }
+
+        private string EncryptString(string cipherText)
+        {
+            string operation = null;
+            operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(cipherText);
+            byte[] array;
+            try
+            {
+                Aes aes = GetEncryptionAlgorithm();
+                //byte[] buffer = Convert.FromBase64String(cipherText);
+                byte[] buffer = Encoding.UTF8.GetBytes(cipherText);
+                //MemoryStream memoryStream = new MemoryStream(buffer);
+                ICryptoTransform encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+                //CryptoStream cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read);
+                //StreamReader streamReader = new StreamReader(cryptoStream);
+                //return streamReader.ReadToEnd();
+                using (MemoryStream memoryStream = new MemoryStream())
+                {
+                    using (CryptoStream cryptoStream = new CryptoStream((Stream)memoryStream, encryptor, CryptoStreamMode.Write))
+                    {
+                        using (StreamWriter streamWriter = new StreamWriter((Stream)cryptoStream))
+                        {
+                            streamWriter.Write(cipherText);
+                        }
+
+                        array = memoryStream.ToArray();
+                    }
+                }
+                return Convert.ToBase64String(array);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return "Exception";
             }
         }
     }
