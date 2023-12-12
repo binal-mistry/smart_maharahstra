@@ -242,11 +242,11 @@ namespace CBOModule.Areas.CBO.Controllers
                             else
                                 productResult.ProductGalleryModels[i].certificatename = null;
                         }
-                        if(!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].quantityavalibilityid))
+                        if(productResult.ProductGalleryModels[i].id > 0)
                         {
                             ProductGalleryModel productGallerModel = new ProductGalleryModel();
                             productGallerModel.chk = 3;
-                            productGallerModel.id = Convert.ToInt32(productResult.ProductGalleryModels[i].quantityavalibilityid);
+                            productGallerModel.id = Convert.ToInt32(productResult.ProductGalleryModels[i].id);
                             productGallerModel.userid = obj.userid;
                             var availibilityQtyDetail = _IProductGalleryInfo.GetProductGalleryInformation(productGallerModel);
                             productResult.ProductAvailibityModels = JsonConvert.DeserializeObject<List<ProductAvailibityModels>>(availibilityQtyDetail.Data);
