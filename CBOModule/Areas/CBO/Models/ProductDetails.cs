@@ -73,6 +73,7 @@ namespace CBOModule.Areas.CBO.Models
         public string otherproduct { get; set; }
         public List<string> photo1 { get; set; }
         public List<string> photo2 { get; set; }
+        public List<ProductAvailibityModels> ProductAvailibityModels { get; set; }
     }
     public class ProductAvailibityModels
     {
