@@ -5953,6 +5953,8 @@ namespace CBOModule.Areas.CBO.Service
                                      statusid = dr.statusid,
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
+                                     billdocattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(dr.billdocattachment.ToString()),
+                                     quatationsdocattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(dr.quatationsdocattachment.ToString()),
                                      senctiongrantamount = dr.senctiongrantamount,
                                      barcode = BarCodeGenerator(dr.cbonumber),
                                      //barcode = "",
