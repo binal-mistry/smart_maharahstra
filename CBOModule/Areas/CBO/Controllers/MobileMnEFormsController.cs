@@ -1152,8 +1152,11 @@ namespace CBOModule.Areas.CBO.Controllers
                 var dropdownfilter = data.Where(x => x.datatype == 2).ToList();
                 foreach (var item in dropdownfilter)
                 {
-                    var itemdata = dropdownresultlist.Where(x => x.id == item.response).FirstOrDefault().name;
-                    data.Where(x => x.id == item.id).FirstOrDefault().dropdownvalue = itemdata;
+                    if (item.response != null)
+                    {
+                        var itemdata = dropdownresultlist.Where(x => x.id == item.response).FirstOrDefault().name;
+                        data.Where(x => x.id == item.id).FirstOrDefault().dropdownvalue = itemdata;
+                    }
                 }
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1166,7 +1169,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result.data = data;
                 result.ReturnStatus = true;
                 result.ReturnMessage = "";
-                result.ResponseCode = (int)HttpStatusCode.OK;
+                result.ResponseCode = (int)HttpStatusCode.BadRequest;
                 return Ok(result);
             }
             catch (Exception ex)
