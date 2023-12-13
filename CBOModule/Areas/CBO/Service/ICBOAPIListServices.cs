@@ -2817,7 +2817,7 @@ namespace CBOModule.Areas.CBO.Service
             foreach (var item in resultDta)
             {
                 var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                if (item.ResponsibleDesignatedOfficer != null)
+                if (item.ResponsibleDesignatedOfficer != null && item.ResponsibleDesignatedOfficer != "")
                 {
                     var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
                     var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
