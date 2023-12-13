@@ -205,8 +205,17 @@ namespace CBOModule.Areas.CBO.Controllers
                     productResult.ProductGalleryModels = output;
                     for(int i = 0; i < productResult.ProductGalleryModels.Count; i++)
                     {
-                        if(!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].productphoto1))
+                        if (productResult.ProductGalleryModels[i].imgsize != null && productResult.ProductGalleryModels[i].imgsize != "")
+                        {
+                            var file = productResult.ProductGalleryModels[i].imgsize.ToString();
+                            productResult.ProductGalleryModels[i].imgsize = productResult.ProductGalleryModels[i].imgsize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                        }
+                        if (!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].productphoto1))
+                        {
+                            productResult.ProductGalleryModels[i].productphoto1 = productResult.ProductGalleryModels[i].productphoto1.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                             productResult.ProductGalleryModels[i].photo1 = JsonConvert.DeserializeObject<List<string>>(productResult.ProductGalleryModels[i].productphoto1.ToString());
+
+                        }
                         if (!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].productphoto2))
                             productResult.ProductGalleryModels[i].photo2 = JsonConvert.DeserializeObject<List<string>>(productResult.ProductGalleryModels[i].productphoto2.ToString());
                     
@@ -243,7 +252,11 @@ namespace CBOModule.Areas.CBO.Controllers
                             else
                                 productResult.ProductGalleryModels[i].certificatename = null;
                         }
-                        if(productResult.ProductGalleryModels[i].id > 0)
+                        if (!string.IsNullOrEmpty(productResult.ProductGalleryModels[i].imgsize))
+                        {
+                            productResult.ProductGalleryModels[i].imgsizelst = JsonConvert.DeserializeObject<List<string>>(productResult.ProductGalleryModels[i].imgsize.ToString());
+                        }
+                        if (productResult.ProductGalleryModels[i].id > 0)
                         {
                             ProductGalleryModel productGallerModel = new ProductGalleryModel();
                             productGallerModel.chk = 3;

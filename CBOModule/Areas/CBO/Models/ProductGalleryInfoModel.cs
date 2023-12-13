@@ -35,6 +35,7 @@ namespace CBOModule.Areas.CBO.Models
         public string otherunit { get; set; }
         public string othercertificate { get; set; }
         public string otherproduct { get; set; }
+        public string imgsize { get; set; }
     }
     public class productQuantityAvailibility
     {

@@ -64,7 +64,7 @@ namespace SmartMaharashtra.Business.Services.Repository
             return _npgDBHelper.ExecuteDataSetResult(queryText, _connectionString, parameterList, timeOut);
         }
         public Result<DataTable> ExecuteDataTableResult(string queryText, List<NpgsqlParameter> parameterList, string connectionstring = "", int timeOut = 3000)
-        {
+        {            
             return _npgDBHelper.ExecuteDataTableResult(queryText, _connectionString, parameterList, connectionstring, timeOut);
         }
         public Result<DataTable> ExecuteDataTableResultCustom(string queryText, List<NpgsqlParameter> parameterList, string connectionstring = "", int timeOut = 3000)
