@@ -349,11 +349,15 @@ namespace CBOModule.Areas.CBO.Models
         public int purposetransportation { get; set; }
         public string purposetransportationname { get; set; }
         public int modeoftransportation { get; set; }
+
+        public string modeofTransportationname { get; set; }
         public double averagedistancetravelled { get; set; }
         public int typeoffuel { get; set; }
+        public string typeofFuelname { get; set; }
         public double quantityoffuelused { get; set; }
         public double averagepriceofthefuel { get; set; }
         public int processingactivity { get; set; }
+        public string processingActivityname { get; set; }
         public string storageinformation { get; set; }
         public double dayinstorage { get; set; }
         public double totalvolume { get; set; }
@@ -362,7 +366,10 @@ namespace CBOModule.Areas.CBO.Models
         public string nameofthemachinery { get; set; }
         public double electricityconsumed1 { get; set; }
         public int waterusedforprocessing { get; set; }
+        public string waterUsedforProcessingname { get; set; }
         public int sourceofelectricityprocessactivity { get; set; }
+        public string sourceofElectricityprocessactivityname { get; set; }
+
         public double quantityofwasteproduced { get; set; }
         public double quantityofwastewaterproducedinprocessingactivities { get; set; }
         public bool isactive { get; set; }
@@ -381,5 +388,20 @@ namespace CBOModule.Areas.CBO.Models
         public bool isparent { get; set; }
         public int? parentid { get; set; }
         public int? datatype { get; set; }
+        public string dropdownvalue { get; set; }
+    }
+
+    public class CBOFormDetail
+    {
+        public int id { get; set; }
+        public int cboformid { get; set; }
+        public int statusid { get; set; }
+        public string userid { get; set; }
+        public int levelid { get; set; }
+        public string assigneduserid { get; set; }
+        public bool isformlocked { get; set; }
+        public bool isclosed { get; set; }
+        public string cbocode { get; set; }
+        public int districtid { get; set; }
     }
 }

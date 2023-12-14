@@ -54,18 +54,19 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<MarketLinkageMapDetails>>(resultList.Data);
                     var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.cbouserid);
-                  
+
                     //Dictionary<string, string> marketLinkageMapData = output.ToDictionary(k => k.description, v => v.monthremark);
                     // MnEFormsResult.MarketLinkageMapDetail = marketLinkageMapData;
                     for (int i = 0; i < output.Count; i++)
                     {
-                        if(output[i].id == 1 )
+                        if (output[i].id == 1)
                         {
                             marketLinkageMapDataObj.piuname = output[i].monthremark;
                         }
                         if (output[i].id == 2)
                         {
-                            if(cboDetail != null && cboDetail.Data.Length > 0){
+                            if (cboDetail != null && cboDetail.Data.Length > 0)
+                            {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
                                 if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                     marketLinkageMapDataObj.approvedsubproject = CBOData.Find(x => x.cbotypeid == Convert.ToInt32(output[i].monthremark)).typename;
@@ -82,14 +83,14 @@ namespace CBOModule.Areas.CBO.Controllers
                             if (cboDetail != null && cboDetail.Data.Length > 0)
                             {
                                 var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
-                                if(output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                 {
                                     var approvedsubproject = CBOData.Find(x => x.cbodetailsid == Convert.ToInt32(output[i].monthremark)).detailstypename;
                                     marketLinkageMapDataObj.cbotype = approvedsubproject;
                                 }
                                 else
                                     marketLinkageMapDataObj.cbotype = null;
-                                
+
                             }
                         }
                         if (output[i].id == 5)
@@ -102,11 +103,11 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 7)
                         {
-                            var marketLinkageTypeList=_ICBOAPIList.GetMarketLinkageType();
+                            var marketLinkageTypeList = _ICBOAPIList.GetMarketLinkageType();
                             var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
-                            if(resultLinkageType != null && resultLinkageType.Count > 0)
+                            if (resultLinkageType != null && resultLinkageType.Count > 0)
                             {
-                                if(output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
+                                if (output[i].monthremark != null && Convert.ToInt32(output[i].monthremark) > 0)
                                 {
                                     var marketLinkageTypeName = resultLinkageType.Find(x => x.Value == Convert.ToInt32(output[i].monthremark)).Text;
                                     marketLinkageMapDataObj.marketlinkagetype = marketLinkageTypeName;
@@ -124,7 +125,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 9)
                         {
-                           marketLinkageMapDataObj.totalvolumeofcbo = Convert.ToDecimal(output[i].monthremark);
+                            marketLinkageMapDataObj.totalvolumeofcbo = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 10)
                         {
@@ -136,7 +137,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 12)
                         {
-                           marketLinkageMapDataObj.availibilityofagrimarket = Convert.ToDecimal(output[i].monthremark);
+                            marketLinkageMapDataObj.availibilityofagrimarket = Convert.ToDecimal(output[i].monthremark);
                         }
                         if (output[i].id == 13)
                         {
@@ -187,8 +188,8 @@ namespace CBOModule.Areas.CBO.Controllers
                             marketLinkageMapDataObj.cbonetprofit = Convert.ToDecimal(output[i].monthremark);
                         }
 
-                }
-                result1.data = marketLinkageMapDataObj;
+                    }
+                    result1.data = marketLinkageMapDataObj;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -433,7 +434,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 25)
                         {
-                            farmerReachData.servicename =output[i].monthremark;
+                            farmerReachData.servicename = output[i].monthremark;
                         }
                         if (output[i].id == 27)
                         {
@@ -476,7 +477,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             farmerReachData.servicetotal = Convert.ToDecimal(output[i].monthremark);
                         }
                     }
-                        result1.data = farmerReachData;
+                    result1.data = farmerReachData;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -646,7 +647,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             marketlinkagecmadata.netprofit = Convert.ToDecimal(output[i].response);
                         }
                     }
-                        result1.data = marketlinkagecmadata;
+                    result1.data = marketlinkagecmadata;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -717,7 +718,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 5)
                         {
-                            if(output[i].categoryid == 6 && output[i].subcategoryid == 1)
+                            if (output[i].categoryid == 6 && output[i].subcategoryid == 1)
                                 empGenerationDataObj.fulltimemaletotal = Convert.ToInt32(output[i].monthremark);
                             if (output[i].categoryid == 6 && output[i].subcategoryid == 2)
                                 empGenerationDataObj.fulltimemalescst = Convert.ToInt32(output[i].monthremark);
@@ -727,7 +728,7 @@ namespace CBOModule.Areas.CBO.Controllers
                                 empGenerationDataObj.fulltimemaleskill = Convert.ToInt32(output[i].monthremark);
                             if (output[i].categoryid == 6 && output[i].subcategoryid == 5)
                                 empGenerationDataObj.fulltimemaleunskill = Convert.ToInt32(output[i].monthremark);
-                            
+
                             if (output[i].categoryid == 7 && output[i].subcategoryid == 1)
                                 empGenerationDataObj.fulltimefemaletotal = Convert.ToInt32(output[i].monthremark);
                             if (output[i].categoryid == 7 && output[i].subcategoryid == 2)
@@ -763,9 +764,9 @@ namespace CBOModule.Areas.CBO.Controllers
                             if (output[i].categoryid == 10 && output[i].subcategoryid == 5)
                                 empGenerationDataObj.manpowerfemaleunskill = Convert.ToInt32(output[i].monthremark);
                         }
-                        if(output[i].id == 14)
+                        if (output[i].id == 14)
                         {
-                            if(output[i].subcategoryid == 1)
+                            if (output[i].subcategoryid == 1)
                                 empGenerationDataObj.noofmalepermanenttotal = Convert.ToInt32(output[i].monthremark);
                             if (output[i].subcategoryid == 2)
                                 empGenerationDataObj.noofmalepermanentscst = Convert.ToInt32(output[i].monthremark);
@@ -774,7 +775,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 15)
                         {
-                                empGenerationDataObj.noofpermanentempworkingdays = Convert.ToInt32(output[i].monthremark);
+                            empGenerationDataObj.noofpermanentempworkingdays = Convert.ToInt32(output[i].monthremark);
                         }
                         if (output[i].id == 16)
                         {
@@ -827,7 +828,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         if (output[i].id == 32)
                         {
-                            if(output[i].subcategoryid == 1)
+                            if (output[i].subcategoryid == 1)
                                 empGenerationDataObj.noofmalecontractualemptotal = Convert.ToInt32(output[i].monthremark);
                             if (output[i].subcategoryid == 2)
                                 empGenerationDataObj.noofmalecontractualempscst = Convert.ToInt32(output[i].monthremark);
@@ -893,7 +894,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                     }
 
-                        result1.data = empGenerationDataObj;
+                    result1.data = empGenerationDataObj;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -921,7 +922,7 @@ namespace CBOModule.Areas.CBO.Controllers
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             MnEFormsDetails MnEFormsResult = new MnEFormsDetails();
-            TransactionStatusforalldata result1 = new TransactionStatusforalldata();    
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
 
             try
             {
@@ -929,10 +930,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 var monthresultList = _ICBOregistration.GetMonthdetails(obj.isquarterly);
                 if (yearresultList.IsSuccess && yearresultList.Data != null)
                 {
-                    var yearOutput= JsonConvert.DeserializeObject<List<MnEYearMonthData>>(yearresultList.Data);
+                    var yearOutput = JsonConvert.DeserializeObject<List<MnEYearMonthData>>(yearresultList.Data);
                     MnEFormsResult.MnEYearData = yearOutput;
-      
-                    if(monthresultList.IsSuccess && monthresultList.Data != null)
+
+                    if (monthresultList.IsSuccess && monthresultList.Data != null)
                     {
                         var monthOutput = JsonConvert.DeserializeObject<List<MnEYearMonthData>>(monthresultList.Data);
                         MnEFormsResult.MnEMonthData = monthOutput;
@@ -1024,7 +1025,8 @@ namespace CBOModule.Areas.CBO.Controllers
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
-                } else if (resultList.IsSuccess && resultList.Data != null)
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result1.data = cSATechnologyDetails;
                     result1.ReturnStatus = true;
@@ -1068,7 +1070,8 @@ namespace CBOModule.Areas.CBO.Controllers
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
 
-                } else if(resultList.IsSuccess && resultList.Data != null)
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result1.data = RenewableEnergySourceMasterDetails;
                     result1.ReturnStatus = true;
@@ -1141,9 +1144,19 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetGHGgoatRearingdetails(obj);
+                var dropdownresultlist = JsonConvert.DeserializeObject<List<dynamic>>(_ICBOAPIList.GetGHGgoatRearingdetailsDropdown().Data);
                 if (resultList.Data.Length > 0)
                 {
                     data = JsonConvert.DeserializeObject<List<GHGgoatRearingdetails>>(resultList.Data);
+                }
+                var dropdownfilter = data.Where(x => x.datatype == 2).ToList();
+                foreach (var item in dropdownfilter)
+                {
+                    if (item.response != null)
+                    {
+                        var itemdata = dropdownresultlist.Where(x => x.id == item.response).FirstOrDefault().name;
+                        data.Where(x => x.id == item.id).FirstOrDefault().dropdownvalue = itemdata;
+                    }
                 }
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -1157,7 +1170,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result.ReturnStatus = true;
                 result.ReturnMessage = "";
                 result.ResponseCode = (int)HttpStatusCode.BadRequest;
-                return BadRequest(result);
+                return Ok(result);
             }
             catch (Exception ex)
             {

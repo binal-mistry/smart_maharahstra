@@ -281,6 +281,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetOrgStructureList();
         Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj);
         Result<string> GetProcurementReportData(ProcurementReportModel obj);
+        Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
 
     }
 }

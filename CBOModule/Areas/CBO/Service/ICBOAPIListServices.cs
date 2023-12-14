@@ -25,6 +25,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 using System.Threading;
@@ -2816,7 +2817,7 @@ namespace CBOModule.Areas.CBO.Service
             foreach (var item in resultDta)
             {
                 var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                if (item.ResponsibleDesignatedOfficer != null)
+                if (item.ResponsibleDesignatedOfficer != null && item.ResponsibleDesignatedOfficer != "")
                 {
                     var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
                     var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
@@ -5958,9 +5959,11 @@ namespace CBOModule.Areas.CBO.Service
                                      statusid = dr.statusid,
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
+                                     billdocattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(dr.billdocattachment.ToString()),
+                                     quatationsdocattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(dr.quatationsdocattachment.ToString()),
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     //barcode = BarCodeGenerator(dr.cbonumber),
-                                     barcode = "",
+                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
@@ -5974,42 +5977,42 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        //public static string BarCodeGenerator(string barcode)
-        //{
-        //    int height = 40;
-        //    int width = 80;
-        //    string result = string.Empty;
-        //    var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
-        //    {
-        //        Format = ZXing.BarcodeFormat.CODE_39,
-        //        Options = new QrCodeEncodingOptions
-        //        {
-        //            Height = height,
-        //            Width = width,
-        //            Margin = 0
-        //        }
-        //    };
-        //    var pixelData = barcodeWriterPixelData.Write(barcode);
-        //    using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
-        //    {
-        //        using (var memoryStream = new MemoryStream())
-        //        {
-        //            var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
-        //            try
-        //            {
-        //                System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
-        //            }
-        //            finally
-        //            {
-        //                bitmap.UnlockBits(bitmapData);
-        //            }
-        //            bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
+        public static string BarCodeGenerator(string barcode)
+        {
+            int height = 40;
+            int width = 80;
+            string result = string.Empty;
+            var barcodeWriterPixelData = new ZXing.BarcodeWriterPixelData
+            {
+                Format = ZXing.BarcodeFormat.CODE_39,
+                Options = new QrCodeEncodingOptions
+                {
+                    Height = height,
+                    Width = width,
+                    Margin = 0
+                }
+            };
+            var pixelData = barcodeWriterPixelData.Write(barcode);
+            using (var bitmap = new Bitmap(pixelData.Width, pixelData.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
+            {
+                using (var memoryStream = new MemoryStream())
+                {
+                    var bitmapData = bitmap.LockBits(new Rectangle(0, 0, pixelData.Width, pixelData.Height), System.Drawing.Imaging.ImageLockMode.WriteOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+                    try
+                    {
+                        System.Runtime.InteropServices.Marshal.Copy(pixelData.Pixels, 0, bitmapData.Scan0, pixelData.Pixels.Length);
+                    }
+                    finally
+                    {
+                        bitmap.UnlockBits(bitmapData);
+                    }
+                    bitmap.Save(memoryStream, System.Drawing.Imaging.ImageFormat.Png);
 
-        //            result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
-        //        }
-        //        return result;
-        //    }
-        //}
+                    result = String.Format("data:image/png;base64,{0}", Convert.ToBase64String(memoryStream.ToArray()));
+                }
+                return result;
+            }
+        }
 
         //public async Task<Result<string>> GetDownloadEslipforView(EslipModel obj)
         public async Task<string> GetDownloadEslipforView(EslipModel obj)
@@ -6085,8 +6088,8 @@ namespace CBOModule.Areas.CBO.Service
                                      billdocattachment = dr.billdocattachment,
                                      quatationsdocattachment = dr.quatationsdocattachment,
                                      senctiongrantamount = dr.senctiongrantamount,
-                                     //barcode = BarCodeGenerator(dr.cbonumber),
-                                     barcode = "",
+                                     barcode = BarCodeGenerator(dr.cbonumber),
+                                     //barcode = "",
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
@@ -6353,7 +6356,7 @@ namespace CBOModule.Areas.CBO.Service
                     StringReader htmlString1 = new StringReader(htmlString.ToString());
 
                     // create a new pdf document converting an url
-                    PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
+                    //PdfDocument doc = converter.ConvertHtmlString(htmlString.ToString(), baseUrl);
                     // save pdf document
                     //doc.Save(Response, false, "Sample.pdf");
                     //doc.Save("Sample.pdf");
@@ -6363,12 +6366,17 @@ namespace CBOModule.Areas.CBO.Service
                     filenameurlforprint = query[0].cbonumber + "_" + fileName + "";
                     //filenameurl = baseUrl + "/" + query[0].cbonumber + "_" + fileName + "";
                     //doc.Save(filenameurl);
-
+                    //unsafe
+                    //{
+                    var ptrChunk = Marshal.AllocHGlobal(new IntPtr(1024));
+                    Marshal.FreeHGlobal(ptrChunk);
+                    //}
+                    var st = PdfSharpConvert(htmlString.ToString());
                     var destinationPath = Path.Combine(baseUrl, filenameurlforprint);
-                    await Task.Run(() => doc.Save(destinationPath));
-                    // close pdf document
-                    //doc.Close();
-                    await Task.Run(() => doc.Close());
+                    //await Task.Run(() => doc.Save(destinationPath));
+                    //// close pdf document
+                    ////doc.Close();
+                    //await Task.Run(() => doc.Close());
 
                     //byte[] bytes = Encoding.ASCII.GetBytes(htmlString.ToString());
                     //var datastringhtml = htmlString.Replace("{<html>", "<html>").Replace("</html>}", "</html>");
@@ -6387,11 +6395,11 @@ namespace CBOModule.Areas.CBO.Service
                     ////byte[] file = htmlString;
                     //byte[] file = Encoding.ASCII.GetBytes(htmlString.ToString());
 
-                    //using (FileStream fs = File.Create(destinationPath))
-                    //{
-                    //    fs.Write(byteStream, 0, byteStream.Length);
-                    //    fs.Dispose();
-                    //}
+                    using (FileStream fs = File.Create(destinationPath))
+                    {
+                        fs.Write(st, 0, st.Length);
+                        fs.Dispose();
+                    }
 
                 }
             }
@@ -6404,9 +6412,9 @@ namespace CBOModule.Areas.CBO.Service
             //return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
             //Thread.Sleep(3000);
-            //return filenameurlforprint;
+            return filenameurlforprint;
             //return await Task.Run(() => filenameurlforprint);
-            return resultList.Message;
+            //return resultList.Message;
         }
         public Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
         {
@@ -6878,6 +6886,68 @@ namespace CBOModule.Areas.CBO.Service
                 return resultList;
             }
             return resultList;
+        }
+
+        public Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken)
+        {
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            //string districts = Convert.ToString(obj.districtid);
+            //if (string.IsNullOrEmpty(districts) || districts == "0")
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+
+            //    districts = string.Join(",", districtList);
+            //}
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            //string district = Convert.ToString(obj.districtid);
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.FormId));
+            param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StatusId));
+            
+
+            resultList = _resultListDI.SelectResult("cbo.fngetcbolist", param);
+            var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
+            var userList = new List<string>();
+            var userDetail = GetActiveUserRoles(authToken);
+            foreach (var item in resultDta)
+            {
+                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+                if (item.ResponsibleDesignatedOfficer != null)
+                {
+                    var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
+                    var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                    string roleName = clientRoles["Smart_Maharashtra"][0];
+                    item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
+                    item.ResponsibleDesignatedOfficer = roleName;
+                }
+
+            }
+            string gg = JsonConvert.SerializeObject(resultDta);
+            resultList.Data = gg;
+            return resultList;
+        }
+
+        public static Byte[] PdfSharpConvert(String html)
+        {
+            Byte[] res = null;
+            using (MemoryStream ms = new MemoryStream())
+            {
+                System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+                var pdf = TheArtOfDev.HtmlRenderer.PdfSharp.PdfGenerator.GeneratePdf(html, PdfSharp.PageSize.A4);
+                pdf.Save(ms);
+                res = ms.ToArray();
+            }
+            return res;
         }
     }
 }
