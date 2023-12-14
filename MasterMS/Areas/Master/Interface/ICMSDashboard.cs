@@ -239,5 +239,33 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         Result<string> FetchTenderCBOProposalSaction(TenderMasterModel obj);
+
+        #region Market Reports Master
+        Result<string> GetMarketReportsDetails(MarketReportModel obj);
+        Result<DataTable> AddMarketReportsMaster(MarketReportModel obj);
+        Result<DataTable> UpdateMarketReportsMaster(MarketReportModel obj);
+        Result<DataTable> DeleteMarketReportsMaster(MarketReportModel obj);
+        #endregion
+
+        #region Commodity Market
+        Result<string> FetchcommoditymarketMaster(CommodityMarketModel obj);
+        Result<DataTable> AddcommoditymarketMaster(CommodityMarketModel obj);
+        Result<DataTable> UpdatecommoditymarketMaster(CommodityMarketModel obj);
+        Result<DataTable> DeletecommoditymarketMaster(CommodityMarketModel obj);
+        #endregion
+
+        #region Early Warning
+        Result<string> FetchEarlyWarningSignalMaster(EarlyWarningSignals obj);
+        Result<DataTable> AddEarlyWarningSignalMaster(EarlyWarningSignals obj);
+        Result<DataTable> UpdateEarlyWarningSignalMaster(EarlyWarningSignals obj);
+        Result<DataTable> DeleteEarlyWarningSignalMaster(EarlyWarningSignals obj);
+        #endregion
+
+        #region Crisis Management Plan
+        Result<string> FetchCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
+        Result<DataTable> AddCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
+        Result<DataTable> UpdateCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
+        Result<DataTable> DeleteCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
+        #endregion
     }
 }

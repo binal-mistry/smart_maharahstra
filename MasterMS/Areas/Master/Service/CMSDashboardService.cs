@@ -2461,5 +2461,247 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        #region Market Reports Master
+        public Result<string> GetMarketReportsDetails(MarketReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnmarketreportsmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode= 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddMarketReportsMaster(MarketReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_reportname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportname));
+            param.Add(_baseRepository.PrepareCommand("@p_reportnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocument));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoclocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocumentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdatetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnmarketreportsmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateMarketReportsMaster(MarketReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_reportname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportname));
+            param.Add(_baseRepository.PrepareCommand("@p_reportnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocument));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoclocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocumentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdatetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnmarketreportsmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteMarketReportsMaster(MarketReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnmarketreportsmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Commodity Market
+        public Result<string> FetchcommoditymarketMaster(CommodityMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fncommoditymarketmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddcommoditymarketMaster(CommodityMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
+            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            param.Add(_baseRepository.PrepareCommand("@p_documentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_newsupdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.newsupdate));
+            param.Add(_baseRepository.PrepareCommand("@p_newsupdatelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.newsupdatelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommoditymarketmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdatecommoditymarketMaster(CommodityMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
+            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            param.Add(_baseRepository.PrepareCommand("@p_documentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_newsupdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.newsupdate));
+            param.Add(_baseRepository.PrepareCommand("@p_newsupdatelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.newsupdatelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommoditymarketmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeletecommoditymarketMaster(CommodityMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncommoditymarketmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Early Warning
+        public Result<string> FetchEarlyWarningSignalMaster(EarlyWarningSignals obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnearlywarningsignalmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddEarlyWarningSignalMaster(EarlyWarningSignals obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
+            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnearlywarningsignalmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateEarlyWarningSignalMaster(EarlyWarningSignals obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
+            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnearlywarningsignalmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteEarlyWarningSignalMaster(EarlyWarningSignals obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnearlywarningsignalmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Crisis Management Plan
+        public Result<string> FetchCrisisMangementPlanMaster(CrisisManagementPlanModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fncrisismanagementplanmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> AddCrisisMangementPlanMaster(CrisisManagementPlanModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_documentname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentname));
+            param.Add(_baseRepository.PrepareCommand("@p_documentnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.status));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.plandocument));
+            param.Add(_baseRepository.PrepareCommand("@p_documentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.plandocumentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncrisismanagementplanmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateCrisisMangementPlanMaster(CrisisManagementPlanModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_documentname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentname));
+            param.Add(_baseRepository.PrepareCommand("@p_documentnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.documentnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.status));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.plandocument));
+            param.Add(_baseRepository.PrepareCommand("@p_documentlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.plandocumentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncrisismanagementplanmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteCrisisMangementPlanMaster(CrisisManagementPlanModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fncrisismanagementplanmastercrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }

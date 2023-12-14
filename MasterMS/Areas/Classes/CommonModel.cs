@@ -25,4 +25,11 @@ namespace MasterMS.Areas.Classes
         public int userid  { get; set; } 
     }
 
+    public class TransactionStatusforalldata
+    {
+        public bool ReturnStatus { get; set; }
+        public string ReturnMessage { get; set; }
+        public int ResponseCode { get; set; }
+        public object data { get; set; }
+    }
 }

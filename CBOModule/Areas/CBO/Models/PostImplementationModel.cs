@@ -104,8 +104,8 @@ namespace CBOModule.Areas.CBO.Models
         public string csatechnologyresponse { get; set; }
         public int csatechnologydetailid { get; set; }
         public string date { get; set; }
-        public int month { get; set; }
-        public int year { get; set; }
+        public int? month { get; set; }
+        public int? year { get; set; }
         public string userid { get; set; }
         public string districtuserids { get; set; }
     }
