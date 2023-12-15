@@ -597,6 +597,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber { get; set; }
 
         public string userid { get; set; }
+        public int cboformid { get; set; }
     }
 
     #region Trance 1 to 4 MOBILE API MODELS
