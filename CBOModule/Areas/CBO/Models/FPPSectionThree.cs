@@ -327,6 +327,12 @@ namespace CBOModule.Areas.CBO.Models
         public string attachmentdetails { get; set; }
         public decimal? tendercost { get; set; }
         public bool? isdate { get; set; }
+        public string diuapprovalname { get; set; }
+        //public string diufileattachmentdetails { get; set; }
+        public List<dynamic> diufileattachmentdetails { get; set; }
+        public string riuapprovalname { get; set; }
+        //public string riufileattachmentdetails { get; set; }
+        public List<dynamic> riufileattachmentdetails { get; set; }
     }
     public class ProcurementStagesDataList
     {

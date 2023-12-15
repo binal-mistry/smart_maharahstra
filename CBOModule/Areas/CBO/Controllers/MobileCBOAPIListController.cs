@@ -1024,6 +1024,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         else if (Convert.ToDecimal(row["tendercost"]) > 20000 && Convert.ToDecimal(row["tendercost"]) <= 300000)
                         {
@@ -1036,6 +1042,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         else if (Convert.ToDecimal(row["tendercost"]) > 300000 && Convert.ToDecimal(row["tendercost"]) <= 1000000)
                         {
@@ -1048,6 +1060,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         else if (Convert.ToDecimal(row["tendercost"]) > 1000000 && Convert.ToDecimal(row["tendercost"]) <= 4000000)
                         {
@@ -1060,6 +1078,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         else if (Convert.ToDecimal(row["tendercost"]) > 4000000 && Convert.ToDecimal(row["tendercost"]) <= 7000000)
                         {
@@ -1072,6 +1096,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         else if (Convert.ToDecimal(row["tendercost"]) > 7000000)
                         {
@@ -1084,6 +1114,12 @@ namespace CBOModule.Areas.CBO.Controllers
                             prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
                             //prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
                             prcc.isdate = Convert.ToBoolean(row["isdate"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            //prcc.diufileattachmentdetails = Convert.ToString(row["diufileattachmentdetails"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            //prcc.riufileattachmentdetails = Convert.ToString(row["riufileattachmentdetails"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
                         }
                         //if (Convert.ToString(row["attachmentdetails"]) != null)
                         //{
