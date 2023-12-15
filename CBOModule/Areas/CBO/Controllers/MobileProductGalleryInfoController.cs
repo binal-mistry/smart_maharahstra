@@ -311,7 +311,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        if(obj.id > 0)
+                        if(obj.ProductGalleryInfoModel.id > 0)
                         {
                             result1.ReturnMessage = "Product Gallery Information Updated Successfully";
                             result1.ReturnStatus = true;
