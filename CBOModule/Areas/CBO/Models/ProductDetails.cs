@@ -95,5 +95,6 @@ namespace CBOModule.Areas.CBO.Models
         public string dec { get; set; }
         public bool isactive { get; set; }
         public string year { get; set; }
+        public string yearname { get; set; }
     }
 }
