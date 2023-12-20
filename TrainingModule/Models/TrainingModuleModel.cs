@@ -92,13 +92,15 @@ namespace TrainingModule.Models
         public int block { get; set; }
         public string gender { get; set; }
         public string employeeid { get; set; }
-        public int designationid { get; set; }
+        public int? designationid { get; set; }
         public string participantname { get; set; }
         public string emailid { get; set; }
         public string contactno { get; set; }
         public int accountcenterid { get; set; }
         public string cbonumber { get; set; }
         public int? bodmasterid { get; set; }
+        public int cboformtype { get; set; }
+        public int? socialcategoryid { get; set; }
 
     }
     public class EventAccountCeneterDetail

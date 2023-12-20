@@ -597,6 +597,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber { get; set; }
 
         public string userid { get; set; }
+        public int cboformid { get; set; }
     }
 
     #region Trance 1 to 4 MOBILE API MODELS
@@ -665,5 +666,18 @@ namespace CBOModule.Areas.CBO.Models
     public class eslipdatalist
     {
         public List<eslipdata> eslipdata { get; set; }
+    }
+    public class UserDetails
+    {
+        public int? check { get; set; }
+        public string userid { get; set; }
+        public string usertype { get; set; }
+    }
+    public class EslipReportModel
+    {
+        public int check { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
+        public string piu { get; set; }
     }
 }
