@@ -283,6 +283,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj);
         Result<string> GetProcurementReportData(ProcurementReportModel obj);
         Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
-
+        Result<string> GetLoginUserDetails(UserDetails obj);
+        Result<string> GetEslipReportData(EslipReportModel obj);
     }
 }
