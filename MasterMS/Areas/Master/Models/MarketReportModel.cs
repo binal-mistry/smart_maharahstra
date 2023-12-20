@@ -26,12 +26,18 @@ namespace MasterMS.Areas.Master.Models
     }
     public class CurrentDateModel
     {
+        public string reportname { get; set; }
+        public string reportnamelocal { get; set; }
+        public string reporttype { get; set; }
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
         public string datetime { get; set; }
     }
     public class PreviousDateModel
     {
+        public string reportname { get; set; }
+        public string reportnamelocal { get; set; }
+        public string reporttype { get; set; }
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
         public string datetime { get; set; }

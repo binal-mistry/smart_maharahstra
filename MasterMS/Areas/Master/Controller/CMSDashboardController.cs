@@ -5335,7 +5335,7 @@ namespace MasterMS.Areas.Master.Controller
 
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = commodityMarketModel;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -5508,7 +5508,7 @@ namespace MasterMS.Areas.Master.Controller
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = earlyWarningSignals;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -5680,7 +5680,7 @@ namespace MasterMS.Areas.Master.Controller
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = crisisManagementPlanModel;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
