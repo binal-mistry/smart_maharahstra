@@ -5335,7 +5335,7 @@ namespace MasterMS.Areas.Master.Controller
 
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = commodityMarketModel;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -5508,7 +5508,7 @@ namespace MasterMS.Areas.Master.Controller
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = earlyWarningSignals;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -5680,7 +5680,7 @@ namespace MasterMS.Areas.Master.Controller
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 } else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = crisisManagementPlanModel;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -5712,27 +5712,27 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Crisis mangement plan details added successfully";
+                        resultList.Message = "Crisis management plan details added successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Crisis mangement plan details already exists.";
+                        resultList.Message = "Crisis management plan details already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while Crisis mangement plan details";
+                        resultList.Message = "Error while Crisis management plan details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while Crisis mangement plan details";
+                        resultList.Message = "Error while Crisis management plan details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while Crisis mangement plan details";
+                resultList.Message = "Error while Crisis management plan details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -5755,18 +5755,18 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Crisis mangement plan details Updated successfully";
+                        resultList.Message = "Crisis management plan details Updated successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Crisis mangement plan details already exists.";
+                        resultList.Message = "Crisis management plan details already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while updating Crisis mangement plan details";
+                        resultList.Message = "Error while updating Crisis management plan details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
@@ -5775,7 +5775,7 @@ namespace MasterMS.Areas.Master.Controller
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while updating Crisis mangement plan details";
+                resultList.Message = "Error while updating Crisis management plan details";
                 return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
             }
             catch (Exception ex)
@@ -5798,27 +5798,1100 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Crisis mangement plan details deleted successfully";
+                        resultList.Message = "Crisis management plan details deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Crisis mangement plan details already exists.";
+                        resultList.Message = "Crisis management plan details already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while delete Crisis mangement plan details";
+                        resultList.Message = "Error while delete Crisis management plan details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while delete Crisis mangement plan details";
+                        resultList.Message = "Error while delete Crisis management plan details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while delete Crisis mangement plan details";
+                resultList.Message = "Error while delete Crisis management plan details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Knowledge Repository
+        [HttpPost, Route("FetchKnowledgeRepositoryDetails")]
+        public IActionResult FetchKnowledgeRepositoryDetails(KnowledgeRepositoryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            KnowledgeRepositoryModel knowledgeRepositoryModel = new KnowledgeRepositoryModel();
+            try
+            {
+                var resultList = _ICMSDashboard.FetchKnowledgeRepositoryDetails(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<KnowledgeRepositoryModel>>(resultList.Data);
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = knowledgeRepositoryModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddKnowledgeRepositoryMaster")]
+        public IActionResult AddKnowledgeRepositoryMaster(KnowledgeRepositoryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddKnowledgeRepositoryMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Knowledge repository details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Knowledge repository details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while Knowledge repository details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateKnowledgeRepositoryMaster")]
+        public IActionResult UpdateKnowledgeRepositoryMaster(KnowledgeRepositoryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateKnowledgeRepositoryMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Knowledge repository details Updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Knowledge repository details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Knowledge repository details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteKnowledgeRepositoryMaster")]
+        public IActionResult DeleteKnowledgeRepositoryMaster(KnowledgeRepositoryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteKnowledgeRepositoryMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Knowledge repository details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Knowledge repository details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Knowledge repository details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Knowledge repository details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Workshop Training Master
+        [HttpPost, Route("GetWorkshopTrainingDetails")]
+        public IActionResult GetWorkshopTrainingDetails(WorkshopTrainingModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            WorkshopTrainingModel workshopTrainingModel = new WorkshopTrainingModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetWorkshopTrainingDetails(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<WorkshopTrainingModel>>(resultList.Data);
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = workshopTrainingModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddWorkshopTrainingMaster")]
+        public IActionResult AddWorkshopTrainingMaster(WorkshopTrainingModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddWorkshopTrainingMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Workshop & Training details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Workshop & Training details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Workshop & Training details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateWorkshopTrainingMaster")]
+        public IActionResult UpdateWorkshopTrainingMaster(WorkshopTrainingModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateWorkshopTrainingMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Workshop & Training details updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Workshop & Training details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Workshop & Training details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteWorkshopTrainingMaster")]
+        public IActionResult DeleteWorkshopTrainingMaster(WorkshopTrainingModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteWorkshopTrainingMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Workshop & Training details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Workshop & Training details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Workshop & Training details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Workshop & Training details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetWorkshopTrainingDataMaster")]
+        public IActionResult GetWorkshopTrainingDataMaster()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetWorkshopTrainingDataMaster();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+        #endregion
+
+        #region Feedback Master
+        [HttpPost, Route("GetFeedbackDetails")]
+        public IActionResult GetFeedbackDetails(FeedbackMasterDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            MarketReportModel marketReportModel = new MarketReportModel();
+            MarketReportDataModel marketReportData = new MarketReportDataModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetFeedbackDetails(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+
+                    result1.data = marketReportData;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = marketReportModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        //[HttpPost, Route("AddFeedbackMaster")]
+        //public IActionResult AddFeedbackMaster(FeedbackMasterDetailModel commonDocumentModel)
+        //{
+        //    var jString = JsonConvert.SerializeObject(commonDocumentModel);
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    try
+        //    {
+        //        var resultList = _ICMSDashboard.AddFeedbackMaster(commonDocumentModel);
+
+        //        if (resultList.IsSuccess && resultList.Data != null)
+        //        {
+        //            if (resultList.Data.Rows[0][0].ToString() == "1")
+        //            {
+        //                resultList.Message = "Market reports details added successfully";
+        //                return Created("", UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "2")
+        //            {
+        //                resultList.Message = "Market reports details already exists.";
+        //                resultList.IsSuccess = false;
+        //                return Ok(JsonConvert.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "3")
+        //            {
+        //                resultList.Message = "Error while creating Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else
+        //            {
+        //                resultList.Message = "Error while creating Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //        }
+        //        resultList.Message = "Error while creating Market reports details";
+        //        return BadRequest(JsonConvert.SerializeObject(resultList));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+        //        return BadRequest(new { message = ex.Message, isException = true });
+        //    }
+        //}
+
+        //[HttpPost, Route("UpdateFeedbackMaster")]
+        //public IActionResult UpdateFeedbackMaster(FeedbackMasterDetailModel commonDocumentModel)
+        //{
+        //    var jString = JsonConvert.SerializeObject(commonDocumentModel);
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    try
+        //    {
+        //        var resultList = _ICMSDashboard.UpdateFeedbackMaster(commonDocumentModel);
+
+        //        if (resultList.IsSuccess && resultList.Data != null)
+        //        {
+        //            if (resultList.Data.Rows[0][0].ToString() == "1")
+        //            {
+        //                resultList.Message = "Market reports details updated successfully";
+        //                return Created("", UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "2")
+        //            {
+        //                resultList.Message = "Market reports details already exists.";
+        //                resultList.IsSuccess = false;
+        //                return Ok(JsonConvert.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "3")
+        //            {
+        //                resultList.Message = "Error while updating Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else
+        //            {
+        //                resultList.Message = "Error while updating Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //        }
+        //        resultList.Message = "Error while updating Market reports details";
+        //        return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+        //        return BadRequest(new { message = ex.Message, isException = true });
+        //    }
+        //}
+
+        //[HttpPost, Route("DeleteFeedbackMaster")]
+        //public IActionResult DeleteFeedbackMaster(FeedbackMasterDetailModel commonDocumentModel)
+        //{
+        //    var jString = JsonConvert.SerializeObject(commonDocumentModel);
+        //    string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+        //    try
+        //    {
+        //        var resultList = _ICMSDashboard.DeleteFeedbackMaster(commonDocumentModel);
+
+        //        if (resultList.IsSuccess && resultList.Data != null)
+        //        {
+        //            if (resultList.Data.Rows[0][0].ToString() == "1")
+        //            {
+        //                resultList.Message = "Market reports details deleted successfully";
+        //                return Created("", UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "2")
+        //            {
+        //                resultList.Message = "Market reports details already exists.";
+        //                resultList.IsSuccess = false;
+        //                return Ok(JsonConvert.SerializeObject(resultList));
+        //            }
+        //            else if (resultList.Data.Rows[0][0].ToString() == "3")
+        //            {
+        //                resultList.Message = "Error while delete Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //            else
+        //            {
+        //                resultList.Message = "Error while delete Market reports details";
+        //                return Ok(UtilityHelper.SerializeObject(resultList));
+        //            }
+        //        }
+        //        resultList.Message = "Error while delete Market reports details";
+        //        return BadRequest(JsonConvert.SerializeObject(resultList));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+        //        return BadRequest(new { message = ex.Message, isException = true });
+        //    }
+        //}
+        #endregion
+
+        #region News Master
+        [HttpPost, Route("GetNewsDetails")]
+        public IActionResult GetNewsDetails(NewsDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            NewsDetailModel newsDetailModel = new NewsDetailModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetNewsDetails(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<NewsDetailModel>>(resultList.Data);
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = newsDetailModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddNewsMaster")]
+        public IActionResult AddNewsMaster(NewsDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddNewsMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "News details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "News details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating News details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateNewsMaster")]
+        public IActionResult UpdateNewsMaster(NewsDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateNewsMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "News details updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "News details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating News details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteNewsMaster")]
+        public IActionResult DeleteNewsMaster(NewsDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteNewsMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "News details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "News details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete News details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete News details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Event Master
+        [HttpPost, Route("GetEventDetails")]
+        public IActionResult GetEventDetails(EventDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            EventDetailModel newsDetailModel = new EventDetailModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetEventDetails(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<EventDetailModel>>(resultList.Data);
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = newsDetailModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddEventDetailMaster")]
+        public IActionResult AddEventDetailMaster(EventDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddEventDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Event details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Event details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Event details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdateEventDetailMaster")]
+        public IActionResult UpdateEventDetailMaster(EventDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdateEventDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Event details updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Event details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Event details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteEventDetailMaster")]
+        public IActionResult DeleteEventDetailMaster(EventDetailModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeleteEventDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Event details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Event details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Event details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Event details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+
+        #region Photo Gallery Master
+        [HttpPost, Route("GetPhotoGalleryDetailMaster")]
+        public IActionResult GetPhotoGalleryDetailMaster(PhotoGalleryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetPhotoGalleryDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<PhotoGalleryModel>>(resultList.Data);
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = photoGalleryModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("AddPhotoGalleryDetailMaster")]
+        public IActionResult AddPhotoGalleryDetailMaster(PhotoGalleryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.AddPhotoGalleryDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Photo gallery details added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Photo gallery details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while creating Photo gallery details";
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("UpdatePhotoGalleryDetailMaster")]
+        public IActionResult UpdatePhotoGalleryDetailMaster(PhotoGalleryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.UpdatePhotoGalleryDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Photo gallery details updated successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Photo gallery details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while updating Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while updating Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while updating Photo gallery details";
+                return BadRequest(JsonConvert.SerializeObject(new { message = resultList.Message }));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeletePhotoGalleryDetailMaster")]
+        public IActionResult DeletePhotoGalleryDetailMaster(PhotoGalleryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.DeletePhotoGalleryDetailMaster(commonDocumentModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Photo gallery details deleted successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Photo gallery details already exists.";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while delete Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while delete Photo gallery details";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Error while delete Photo gallery details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)

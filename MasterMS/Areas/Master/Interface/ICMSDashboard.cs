@@ -267,5 +267,48 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdateCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
         Result<DataTable> DeleteCrisisMangementPlanMaster(CrisisManagementPlanModel obj);
         #endregion
+
+        #region Knowledge Repository
+        Result<string> FetchKnowledgeRepositoryDetails(KnowledgeRepositoryModel obj);
+        Result<DataTable> AddKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj);
+        Result<DataTable> UpdateKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj);
+        Result<DataTable> DeleteKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj);
+        #endregion
+
+        #region Workshop Training Master
+        Result<string> GetWorkshopTrainingDetails(WorkshopTrainingModel obj);
+        Result<DataTable> AddWorkshopTrainingMaster(WorkshopTrainingModel obj);
+        Result<DataTable> UpdateWorkshopTrainingMaster(WorkshopTrainingModel obj);
+        Result<DataTable> DeleteWorkshopTrainingMaster(WorkshopTrainingModel obj);
+        Result<string> GetWorkshopTrainingDataMaster();
+        #endregion
+
+        #region Feedback Master
+        Result<string> GetFeedbackDetails(FeedbackMasterDetailModel obj);
+        //Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj);
+        //Result<DataTable> UpdateFeedbackMaster(FeedbackMasterDetailModel obj);
+        //Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj);
+        #endregion
+
+        #region News Master
+        Result<string> GetNewsDetails(NewsDetailModel obj);
+        Result<DataTable> AddNewsMaster(NewsDetailModel obj);
+        Result<DataTable> UpdateNewsMaster(NewsDetailModel obj);
+        Result<DataTable> DeleteNewsMaster(NewsDetailModel obj);
+        #endregion
+
+        #region Event Master
+        Result<string> GetEventDetails(EventDetailModel obj);
+        Result<DataTable> AddEventDetailMaster(EventDetailModel obj);
+        Result<DataTable> UpdateEventDetailMaster(EventDetailModel obj);
+        Result<DataTable> DeleteEventDetailMaster(EventDetailModel obj);
+        #endregion
+
+        #region Photo Gallery Master Model
+        Result<string> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj);
+        Result<DataTable> AddPhotoGalleryDetailMaster(PhotoGalleryModel obj);
+        Result<DataTable> UpdatePhotoGalleryDetailMaster(PhotoGalleryModel obj);
+        Result<DataTable> DeletePhotoGalleryDetailMaster(PhotoGalleryModel obj);
+        #endregion
     }
 }

@@ -2703,5 +2703,422 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
         #endregion
+
+        #region Knowledge Repository
+        public Result<string> FetchKnowledgeRepositoryDetails(KnowledgeRepositoryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnknowledgerepositorymastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_reportname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportname));
+            param.Add(_baseRepository.PrepareCommand("@p_reportnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocument));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoclocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocumentlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnknowledgerepositorymastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_reportname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportname));
+            param.Add(_baseRepository.PrepareCommand("@p_reportnamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportnamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocument));
+            param.Add(_baseRepository.PrepareCommand("@p_reportdoclocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reportdocumentlocal));            
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnknowledgerepositorymastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteKnowledgeRepositoryMaster(KnowledgeRepositoryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnknowledgerepositorymastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Workshop Training Master
+        public Result<string> GetWorkshopTrainingDetails(WorkshopTrainingModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddWorkshopTrainingMaster(WorkshopTrainingModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_workshoptrainingid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.workshoptraining));
+            param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subject));
+            param.Add(_baseRepository.PrepareCommand("@p_subjectlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subjectlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_photo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photo));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnworkshoptrainingmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateWorkshopTrainingMaster(WorkshopTrainingModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_workshoptrainingid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.workshoptraining));
+            param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subject));
+            param.Add(_baseRepository.PrepareCommand("@p_subjectlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subjectlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_photo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photo));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnworkshoptrainingmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteWorkshopTrainingMaster(WorkshopTrainingModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnworkshoptrainingmastercrud", param);
+            return resultList;
+        }
+        public Result<string> GetWorkshopTrainingDataMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param);
+
+            return resultList;
+        }
+        #endregion
+
+        #region Workshop Training Master
+        public Result<string> GetFeedbackDetails(FeedbackMasterDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnfeedbackmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        //public Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj)
+        //{
+        //    var param = new List<NpgsqlParameter>();
+
+        //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+        //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+        //    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+        //    param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.name));
+        //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.district));
+        //    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.taluka));
+        //    param.Add(_baseRepository.PrepareCommand("@p_feedback", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedback));
+        //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+        //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
+        //    return resultList;
+        //}
+        //public Result<DataTable> UpdateFeedbackMaster(FeedbackMasterDetailModel obj)
+        //{
+        //    var param = new List<NpgsqlParameter>();
+
+        //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+        //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+        //    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+        //    param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.name));
+        //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.district));
+        //    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.taluka));
+        //    param.Add(_baseRepository.PrepareCommand("@p_feedback", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedback));
+        //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+        //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
+        //    return resultList;
+        //}
+        //public Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj)
+        //{
+        //    var param = new List<NpgsqlParameter>();
+        //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+        //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+        //    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+        //    param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+        //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
+        //    return resultList;
+        //}
+        #endregion
+
+        #region News Master
+        public Result<string> GetNewsDetails(NewsDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnnewsdetailmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddNewsMaster(NewsDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_location", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.location));
+            param.Add(_baseRepository.PrepareCommand("@p_locationlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.locationlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsdetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateNewsMaster(NewsDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_location", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.location));
+            param.Add(_baseRepository.PrepareCommand("@p_locationlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.locationlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_document", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsdetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteNewsMaster(NewsDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnnewsdetailmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Event Detail Master
+        public Result<string> GetEventDetails(EventDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fneventdetailmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddEventDetailMaster(EventDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_location", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.location));
+            param.Add(_baseRepository.PrepareCommand("@p_locationlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.locationlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fneventdetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdateEventDetailMaster(EventDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.description));
+            param.Add(_baseRepository.PrepareCommand("@p_descriptionlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.descriptionlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_location", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.location));
+            param.Add(_baseRepository.PrepareCommand("@p_locationlocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.locationlocal));
+            param.Add(_baseRepository.PrepareCommand("@p_url", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.url));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fneventdetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeleteEventDetailMaster(EventDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fneventdetailmastercrud", param);
+            return resultList;
+        }
+        #endregion
+
+        #region Photo Gallery Master
+        public Result<string> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnphotogallerydetailmastercrud", param);
+
+            if (resultList.RowCount > 0)
+            {
+                resultList.Message = "Success";
+                resultList.ResponseCode = 200;
+                resultList.ResponseCode = 200;
+
+            }
+            return resultList;
+        }
+        public Result<DataTable> AddPhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_photo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photo));
+            param.Add(_baseRepository.PrepareCommand("@p_photolocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photolocal));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnphotogallerydetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> UpdatePhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.title));
+            param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.titlelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_photo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photo));
+            param.Add(_baseRepository.PrepareCommand("@p_photolocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photolocal));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnphotogallerydetailmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> DeletePhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnphotogallerydetailmastercrud", param);
+            return resultList;
+        }
+        #endregion
     }
 }
