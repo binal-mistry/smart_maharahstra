@@ -252,6 +252,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementDistrictWiseCBOReport(ProcurementDistrictWiseCBOReport obj, string authToken);
 
         public Result<string> GetCboDetailsforTraining(cbodetails obj, string authToken);
+        public Result<string> GetCboformlistDetails(cbodetails obj, string authToken);
 
         public Result<string> GetCBOApplicationCheckList(CBOApplicationCheckListModel obj);
         public Result<string> GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj);
@@ -282,6 +283,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertProgressReportDetailApp(ProgressReportModel obj);
         Result<string> GetProcurementReportData(ProcurementReportModel obj);
         Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
-
+        Result<string> GetLoginUserDetails(UserDetails obj);
+        Result<string> GetEslipReportData(EslipReportModel obj);
     }
 }
