@@ -3714,7 +3714,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         [HttpPost, Route("GetProcurementReport")]
-        public IActionResult GetProcurementReport(CbodashboarddataModel obj)
+        public IActionResult GetProcurementReport(EslipReportModel obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
