@@ -6919,7 +6919,7 @@ namespace MasterMS.Areas.Master.Controller
         }
         #endregion
 
-        public IActionResult UploadAttchments(IFormCollection data)
+        public IActionResult UploadAttchmentsMobile(IFormCollection data)
         {
             var jString = JsonConvert.SerializeObject(data);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -6963,7 +6963,7 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        private string SaveFileInFolder(byte[] file, string fileName, string WebRootPath)
+        private string SaveFileInFolderMobile(byte[] file, string fileName, string WebRootPath)
         {
             string filePath = "";
             if (!string.IsNullOrEmpty(fileName))
