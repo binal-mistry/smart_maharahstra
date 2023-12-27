@@ -1337,7 +1337,27 @@ namespace CBOModule.Areas.CBO.Service
             ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
             if (!string.IsNullOrEmpty(obj.role_name))
             {
-                var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                string userDetail = string.Empty;
+                if (obj.role_name.StartsWith("PIU"))
+                {
+                    CBOAPIModel cboDetail = new CBOAPIModel();
+                    cboDetail.check = 0;
+                    cboDetail.UserId = obj.cbo_user_id;
+                    var resultCBODetail = GetCBORegistrationPrimarySactionData(cboDetail).Data;
+                    var cboRegistrationDataModel = JsonConvert.DeserializeObject<List<CBORegistrationModel>>(resultCBODetail).FirstOrDefault();
+                    if (cboRegistrationDataModel.agencyid == 42) //Updated for Other PIU Forward
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    }
+                    else
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
+                    }
+                }
+                else
+                {
+                    userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                }
 
                 v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
             }
@@ -1517,7 +1537,30 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 else
                 {
-                    var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+
+                    string userDetail = string.Empty;
+                    if (obj.role_name.StartsWith("PIU"))
+                    {
+                        CBOAPIModel cboDetail = new CBOAPIModel();
+                        cboDetail.check = 0;
+                        cboDetail.UserId = obj.cbo_user_id;
+                        var resultCBODetail = GetCBORegistrationPrimarySactionData(cboDetail).Data;
+                        var cboRegistrationDataModel = JsonConvert.DeserializeObject<List<CBORegistrationModel>>(resultCBODetail).FirstOrDefault();
+                        if (cboRegistrationDataModel.agencyid == 42) //Updated for Other PIU Revert
+                        {
+                            userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                        }
+                        else
+                        {
+                            userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
+                        }
+                    }
+                    else
+                    {
+                            userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    }
+
+                    
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
             }
