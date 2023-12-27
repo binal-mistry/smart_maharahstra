@@ -15,5 +15,6 @@ namespace MasterMS.Areas.Master.Models
         public string reporttype { get; set; }
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
+        public string reportdate { get; set; }
     }
 }

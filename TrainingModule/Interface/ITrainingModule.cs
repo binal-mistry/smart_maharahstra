@@ -58,6 +58,10 @@ namespace TrainingModule.Interface
         public Result<string> GetImplementationwiseDesignation(ImplementationwiseDesignationModel obj);
 
         public Result<string> GetPlaneventReportData(ReportModel obj);
-       
+
+
+        Result<string> GetEventAttadanceAttachment(EventAttadanceAttachmentModel obj);        
+        Result<DataTable> AddUpdateEventAttadanceAttachment(EventAttadanceAttachmentModel obj);
+        Result<DataTable> DeleteEventAttadanceAttachment(EventAttadanceAttachmentModel obj);
     }
 }

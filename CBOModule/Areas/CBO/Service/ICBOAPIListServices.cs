@@ -4380,7 +4380,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        public Result<DataTable> GetProcurementReport(CbodashboarddataModel obj, string authToken)
+        public Result<DataTable> GetProcurementReport(EslipReportModel obj, string authToken)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
@@ -4388,10 +4388,17 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = new Result<DataTable>();
             try
             {
-                int chk = obj.riuid > 0 ? 0 : 1;
+                //int chk = obj.riuid > 0 ? 0 : 1;
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, chk));
-                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, chk));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                //param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (!string.IsNullOrEmpty(obj.riu))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+                if (!string.IsNullOrEmpty(obj.diu))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+                if (!string.IsNullOrEmpty(obj.piu))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementreportdata", param);
             }
@@ -5344,6 +5351,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.diuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
                 param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetcboprojectimplementationplandetailsreport", param);

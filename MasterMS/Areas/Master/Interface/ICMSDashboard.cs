@@ -285,9 +285,9 @@ namespace MasterMS.Areas.Master.Interface
 
         #region Feedback Master
         Result<string> GetFeedbackDetails(FeedbackMasterDetailModel obj);
-        //Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj);
+        Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj);
         //Result<DataTable> UpdateFeedbackMaster(FeedbackMasterDetailModel obj);
-        //Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj);
+        Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj);
         #endregion
 
         #region News Master

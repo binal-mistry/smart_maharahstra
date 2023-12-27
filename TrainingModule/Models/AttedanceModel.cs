@@ -25,4 +25,12 @@ namespace TrainingModule.Models
         public bool ispresent { get; set; }
         public bool isactive { get; set; }
     }
+    public class EventAttadanceAttachmentModel {        
+        public int id { get; set; }
+        public int eventid { get; set; }
+        public string eventdate { get; set; }
+        public string attachment { get; set; }
+        public bool isactive { get; set; }
+        public string createdby { get; set; }
+    }
 }
