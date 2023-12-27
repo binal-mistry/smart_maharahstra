@@ -6919,6 +6919,7 @@ namespace MasterMS.Areas.Master.Controller
         }
         #endregion
 
+        [HttpPost, Route("UploadAttchmentsMobile")]
         public IActionResult UploadAttchmentsMobile(IFormCollection data)
         {
             var jString = JsonConvert.SerializeObject(data);
