@@ -1337,7 +1337,27 @@ namespace CBOModule.Areas.CBO.Service
             ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
             if (!string.IsNullOrEmpty(obj.role_name))
             {
-                var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                string userDetail = string.Empty;
+                if (obj.role_name.StartsWith("PIU"))
+                {
+                    CBOAPIModel cboDetail = new CBOAPIModel();
+                    cboDetail.check = 0;
+                    cboDetail.UserId = obj.cbo_user_id;
+                    var resultCBODetail = GetCBORegistrationPrimarySactionData(cboDetail).Data;
+                    var cboRegistrationDataModel = JsonConvert.DeserializeObject<List<CBORegistrationModel>>(resultCBODetail).FirstOrDefault();
+                    if (cboRegistrationDataModel.agencyid == 42) //Updated for Other PIU Forward
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    }
+                    else
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
+                    }
+                }
+                else
+                {
+                    userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                }
 
                 v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
             }
@@ -1517,7 +1537,30 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 else
                 {
-                    var userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+
+                    string userDetail = string.Empty;
+                    if (obj.role_name.StartsWith("PIU"))
+                    {
+                        CBOAPIModel cboDetail = new CBOAPIModel();
+                        cboDetail.check = 0;
+                        cboDetail.UserId = obj.cbo_user_id;
+                        var resultCBODetail = GetCBORegistrationPrimarySactionData(cboDetail).Data;
+                        var cboRegistrationDataModel = JsonConvert.DeserializeObject<List<CBORegistrationModel>>(resultCBODetail).FirstOrDefault();
+                        if (cboRegistrationDataModel.agencyid == 42) //Updated for Other PIU Revert
+                        {
+                            userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                        }
+                        else
+                        {
+                            userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
+                        }
+                    }
+                    else
+                    {
+                            userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    }
+
+                    
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
             }
@@ -1658,25 +1701,26 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken)
         {
-            if ((obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant")) && obj.form_id != 7)
-            {
-                var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
+            //Commented because DIU-Nodel Officer not able to view his data in scrutiny - 27/12/2023
+            //if ((obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant")) && obj.form_id != 7)
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
 
-                //string districts = string.Join(",", districtList);
+            //    //string districts = string.Join(",", districtList);
 
-                //var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
-                //assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            //    //var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
+            //    //assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
 
-                var userDetails = GetUserList("DIU-Value Chain Expert", authToken, int.Parse(districtList[0]));
+            //    var userDetails = GetUserList("DIU-Value Chain Expert", authToken, int.Parse(districtList[0]));
 
-                string v_AssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetails).Select(x => x.userid).FirstOrDefault();
-                obj.user_id = v_AssignUser;
-            }
+            //    string v_AssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetails).Select(x => x.userid).FirstOrDefault();
+            //    obj.user_id = v_AssignUser;
+            //}
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -5351,6 +5395,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.diuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
                 param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetcboprojectimplementationplandetailsreport", param);
