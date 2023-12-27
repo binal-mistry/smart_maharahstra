@@ -1701,25 +1701,26 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken)
         {
-            if ((obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant")) && obj.form_id != 7)
-            {
-                var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
+            //Commented because DIU-Nodel Officer not able to view his data in scrutiny - 27/12/2023
+            //if ((obj.role_name.ToLower().Contains("mis expert") || obj.role_name.ToLower().Contains("diu-accountant")) && obj.form_id != 7)
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.user_id).Data.AsEnumerable().ToList();
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
 
-                //string districts = string.Join(",", districtList);
+            //    //string districts = string.Join(",", districtList);
 
-                //var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
-                //assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            //    //var userDetail = GetDistrictWiseUserDetail(users, obj.districtId).Data;
+            //    //assignedUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
 
-                var userDetails = GetUserList("DIU-Value Chain Expert", authToken, int.Parse(districtList[0]));
+            //    var userDetails = GetUserList("DIU-Value Chain Expert", authToken, int.Parse(districtList[0]));
 
-                string v_AssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetails).Select(x => x.userid).FirstOrDefault();
-                obj.user_id = v_AssignUser;
-            }
+            //    string v_AssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetails).Select(x => x.userid).FirstOrDefault();
+            //    obj.user_id = v_AssignUser;
+            //}
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
