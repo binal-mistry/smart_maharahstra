@@ -2845,7 +2845,7 @@ namespace MasterMS.Areas.Master.Service
         }
         #endregion
 
-        #region Workshop Training Master
+        #region Feedback Master
         public Result<string> GetFeedbackDetails(FeedbackMasterDetailModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -2853,7 +2853,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
 
-            var resultList = _resultListDI.SelectResult("masterms.fnfeedbackmastercrud", param);
+            var resultList = _resultListDI.SelectResult("masterms.fnfeedbackmastermarketintelligencecrud", param);
 
             if (resultList.RowCount > 0)
             {
@@ -2864,22 +2864,24 @@ namespace MasterMS.Areas.Master.Service
             }
             return resultList;
         }
-        //public Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj)
-        //{
-        //    var param = new List<NpgsqlParameter>();
+        public Result<DataTable> AddFeedbackMaster(FeedbackMasterDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
 
-        //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-        //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-        //    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-        //    param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.name));
-        //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.district));
-        //    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.taluka));
-        //    param.Add(_baseRepository.PrepareCommand("@p_feedback", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedback));
-        //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.name));
+            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.district));
+            param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
+            param.Add(_baseRepository.PrepareCommand("@p_feedback", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedback));
+            param.Add(_baseRepository.PrepareCommand("@p_feedbacktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.feedbacktype));
+            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
-        //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
-        //    return resultList;
-        //}
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastermarketintelligencecrud", param);
+            return resultList;
+        }
         //public Result<DataTable> UpdateFeedbackMaster(FeedbackMasterDetailModel obj)
         //{
         //    var param = new List<NpgsqlParameter>();
@@ -2896,17 +2898,17 @@ namespace MasterMS.Areas.Master.Service
         //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
         //    return resultList;
         //}
-        //public Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj)
-        //{
-        //    var param = new List<NpgsqlParameter>();
-        //    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-        //    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
-        //    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
-        //    param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+        public Result<DataTable> DeleteFeedbackMaster(FeedbackMasterDetailModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+            param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
 
-        //    var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastercrud", param);
-        //    return resultList;
-        //}
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnfeedbackmastermarketintelligencecrud", param);
+            return resultList;
+        }
         #endregion
 
         #region News Master

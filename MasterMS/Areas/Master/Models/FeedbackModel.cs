@@ -14,5 +14,7 @@ namespace MasterMS.Areas.Master.Models
         public int district { get; set; }
         public int taluka { get; set; }
         public string feedback { get; set; }
+        public string feedbacktype { get; set; }
+        public string filename { get; set; }
     }
 }
