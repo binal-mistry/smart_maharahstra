@@ -6940,7 +6940,7 @@ namespace MasterMS.Areas.Master.Controller
                             string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
                             var FullFileName = fileName + fileExtension;
-                            path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            path = SaveFileInFolderMobile(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;
                         }
                     }
