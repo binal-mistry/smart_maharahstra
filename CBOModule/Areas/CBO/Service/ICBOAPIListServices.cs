@@ -4676,7 +4676,14 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 //param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                if (obj.districtid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                //if (obj.diuid != null)
+                //    param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetdistrictandcbodata", param);
             }
@@ -5923,6 +5930,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_senctiongrantamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.senctiongrantamount));
                 if (obj.expensesdetails != null)
                     param.Add(_baseRepository.PrepareCommand("@p_expensesdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.expensesdetails));
+                if (obj.chequeno != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_chequeno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.chequeno));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6027,6 +6036,8 @@ namespace CBOModule.Areas.CBO.Service
                                      senctiongrantamount = dr.senctiongrantamount,
                                      barcode = BarCodeGenerator(dr.cbonumber),
                                      //barcode = "",
+                                     eslipnumber = dr.eslipnumber,
+                                     chequeno = dr.chequeno,
                                      expensesdetails = dr.expensesdetails
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);

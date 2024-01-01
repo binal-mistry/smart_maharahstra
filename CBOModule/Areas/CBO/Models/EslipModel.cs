@@ -54,6 +54,8 @@ namespace CBOModule.Areas.CBO.Models
         public string billdocattachment { get; set; }
         public string quatationsdocattachment { get; set; }
         public decimal? senctiongrantamount { get; set; }
+        public string eslipnumber { get; set; }
+        public string chequeno { get; set; }
         public string expensesdetails { get; set; }
         public string tendername { get; set; }
         public string paymentforname { get; set; }
