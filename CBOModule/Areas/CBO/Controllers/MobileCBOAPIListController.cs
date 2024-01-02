@@ -531,10 +531,20 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.InsertProgressReportDetailApp(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.ReturnStatus = true;
-                    result1.ReturnMessage = "Success";
-                    result1.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(result1);
+                    if(Convert.ToInt32(resultList.Data.Rows[0][0]) == -1)
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Already Exists";
+                        result1.ResponseCode = (int)HttpStatusCode.Unauthorized;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
                 }
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Fail";
