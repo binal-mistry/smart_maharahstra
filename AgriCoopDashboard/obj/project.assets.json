@@ -9669,45 +9669,48 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\foram.menpara\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {},
+    "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
+      "projectUniqueName": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
       "projectName": "AgriCoopDashboard",
-      "projectPath": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
-      "packagesPath": "C:\\Users\\jaykumar.chandarana\\.nuget\\packages\\",
-      "outputPath": "D:\\TFS\\SmartNewBackend\\AgriCoopDashboard\\obj\\",
+      "projectPath": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\AgriCoopDashboard\\AgriCoopDashboard.csproj",
+      "packagesPath": "C:\\Users\\foram.menpara\\.nuget\\packages\\",
+      "outputPath": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\AgriCoopDashboard\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+        "C:\\Program Files (x86)\\Microsoft\\Xamarin\\NuGet\\"
       ],
       "configFilePaths": [
-        "C:\\Users\\jaykumar.chandarana\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\foram.menpara\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
       ],
       "originalTargetFrameworks": [
         "netcoreapp3.1"
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\jaykumar.chandarana\\Downloads\\telerik.ui.for.aspnet.core.2023.1.314.trial": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "netcoreapp3.1": {
           "targetAlias": "netcoreapp3.1",
           "projectReferences": {
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
+            "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj": {
+              "projectPath": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Business.Services\\SmartMaharashtra.Business.Services.csproj"
             },
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
+            "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj": {
+              "projectPath": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Business\\SmartMaharashtra.Business.csproj"
             },
-            "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
-              "projectPath": "D:\\TFS\\SmartNewBackend\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
+            "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj": {
+              "projectPath": "D:\\Foram\\Smart_Maharashtra\\BackEnd\\SmartMaharashtra.Database.Domain\\SmartMaharashtra.Database.Domain.csproj"
             }
           }
         }
@@ -9753,7 +9756,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.415\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.426\\RuntimeIdentifierGraph.json"
       }
     }
   }
