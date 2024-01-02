@@ -310,5 +310,16 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> UpdatePhotoGalleryDetailMaster(PhotoGalleryModel obj);
         Result<DataTable> DeletePhotoGalleryDetailMaster(PhotoGalleryModel obj);
         #endregion
+
+        #region Mobile Application Get DropDownList
+        List<DistrictListModel> GetDistrictList();
+        List<TalukaListModel> GetTalukaList(int districtId);
+        List<VillageListModel> GetVillageList(int talukaId);
+        List<SocialcategoryListModel> GetSocialcategoryMaster();
+        List<GenderListModel> GetGenderList();
+        Result<DataTable> SaveMarketIntelligenceRegistrationDetails(MarketIntelligenceRegistrationModel marketIntelligenceRegistrationModel);
+        Result<DataTable> MarketIntelligenceRegistrationCreateOTP(string mobileNumber);
+        Result<DataTable> MarketIntelligenceRegistrationVerifiedotpDetails(MarketIntelligenceOTPModel marketIntelligenceOTPModel);
+        #endregion
     }
 }
