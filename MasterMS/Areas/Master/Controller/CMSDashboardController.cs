@@ -6204,8 +6204,7 @@ namespace MasterMS.Areas.Master.Controller
             var jString = JsonConvert.SerializeObject(commonDocumentModel);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
-            MarketReportModel marketReportModel = new MarketReportModel();
-            MarketReportDataModel marketReportData = new MarketReportDataModel();
+            FeedbackMasterDetailModel feedbackReportModel = new FeedbackMasterDetailModel();
 
             try
             {
@@ -6213,9 +6212,9 @@ namespace MasterMS.Areas.Master.Controller
 
                 if (resultList.IsSuccess && resultList.Data != "[]")
                 {
-                    var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
+                    //var output = JsonConvert.DeserializeObject<List<FeedbackMasterDetailModel>>(resultList.Data);
 
-                    result1.data = marketReportData;
+                    result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
@@ -6225,7 +6224,7 @@ namespace MasterMS.Areas.Master.Controller
                 }
                 else if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = marketReportModel;
+                    result1.data = feedbackReportModel;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
