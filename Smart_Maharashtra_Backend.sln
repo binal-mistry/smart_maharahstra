@@ -37,7 +37,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TrainingModule", "TrainingM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgriCoopDashboard", "AgriCoopDashboard\AgriCoopDashboard.csproj", "{96F9DCCD-F74C-44B1-B085-2596518CB79C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AgriDataConnectModuleAPI", "AgriDataConnectModuleAPI\AgriDataConnectModuleAPI.csproj", "{A2DD8886-8F1C-422D-9D74-E62130786152}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AgriDataConnectModuleAPI", "AgriDataConnectModuleAPI\AgriDataConnectModuleAPI.csproj", "{A2DD8886-8F1C-422D-9D74-E62130786152}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

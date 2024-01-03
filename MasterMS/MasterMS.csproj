@@ -31,6 +31,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\GrievanceMS\GrievanceMS.csproj" />
     <ProjectReference Include="..\SmartMaharashtra.Business.Services\SmartMaharashtra.Business.Services.csproj" />
     <ProjectReference Include="..\SmartMaharashtra.Business\SmartMaharashtra.Business.csproj" />
   </ItemGroup>

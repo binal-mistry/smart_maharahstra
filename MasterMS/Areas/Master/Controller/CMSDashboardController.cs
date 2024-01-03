@@ -6982,5 +6982,319 @@ namespace MasterMS.Areas.Master.Controller
             return filePath;
         }
 
+        #region Mobile Application Get DropDownList
+
+        [HttpGet, Route("GetDistrictList")]
+        public IActionResult GetDistrictList()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject("");
+            try
+            {
+                var resultList = _ICMSDashboard.GetDistrictList();
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetTalukaList")]
+        public IActionResult GetTalukaList(int districtId)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(districtId);
+            try
+            {
+                var resultList = _ICMSDashboard.GetTalukaList(districtId);
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetVillageList")]
+        public IActionResult GetVillageList(int talukaId)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(talukaId);
+            try
+            {
+                var resultList = _ICMSDashboard.GetVillageList(talukaId);
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetSocialcategoryMaster")]
+        public IActionResult GetSocialcategoryMaster()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.GetSocialcategoryMaster();
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpGet, Route("GetGenderList")]
+        public IActionResult GetGenderList()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.GetGenderList();
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("SaveMarketIntelligenceRegistrationDetails")]
+        public IActionResult SaveMarketIntelligenceRegistrationDetails(MarketIntelligenceRegistrationModel marketIntelligenceRegistrationModel)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(marketIntelligenceRegistrationModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.SaveMarketIntelligenceRegistrationDetails(marketIntelligenceRegistrationModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Market Intelligence Registation added successfully";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 2)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "User already exists";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Error while creating Market Intelligence Registation.";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+       
+        [HttpPost, Route("MarketIntelligenceRegistrationCreateOTP")]
+        public IActionResult MarketIntelligenceRegistrationCreateOTP(string mobileno)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(mobileno);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.MarketIntelligenceRegistrationCreateOTP(mobileno);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "OTP Send successfully";
+                        resultList.IsSuccess = true;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = 200;
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "OTP already sent.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while Send OTP.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                }
+                resultList.Message = "User not found.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpPost, Route("MarketIntelligenceRegistrationVerifiedotpDetails")]
+        public IActionResult MarketIntelligenceRegistrationVerifiedotpDetails(MarketIntelligenceOTPModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.MarketIntelligenceRegistrationVerifiedotpDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "OTP Verified successfully";
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.OK);
+                        return Ok(result);
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Invalid OTP.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while OTP Verified.";
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                }
+                resultList.Message = "User not found.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+        #endregion
     }
 }
