@@ -6210,10 +6210,9 @@ namespace MasterMS.Areas.Master.Controller
             {
                 var resultList = _ICMSDashboard.GetFeedbackDetails(commonDocumentModel);
 
-                if (resultList.IsSuccess && resultList.Data != "[]")
+                if (resultList.IsSuccess && resultList.Data != null)
                 {
                     //var output = JsonConvert.DeserializeObject<List<FeedbackMasterDetailModel>>(resultList.Data);
-
                     result1.data = resultList.Data;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
@@ -6222,14 +6221,14 @@ namespace MasterMS.Areas.Master.Controller
 
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 }
-                else if (resultList.IsSuccess && resultList.Data != null)
+                /*else if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result1.data = feedbackReportModel;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
-                }
+                }*/
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Record Not Found!";
                 result1.ResponseCode = (int)HttpStatusCode.NotFound;
@@ -6359,27 +6358,27 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "Market reports details deleted successfully";
+                        resultList.Message = "Feedback details deleted successfully";
                         return Created("", UtilityHelper.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Market reports details already exists.";
+                        resultList.Message = "Feedback details already exists.";
                         resultList.IsSuccess = false;
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "Error while delete Market reports details";
+                        resultList.Message = "Error while delete Feedback details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                     else
                     {
-                        resultList.Message = "Error while delete Market reports details";
+                        resultList.Message = "Error while delete Feedback details";
                         return Ok(UtilityHelper.SerializeObject(resultList));
                     }
                 }
-                resultList.Message = "Error while delete Market reports details";
+                resultList.Message = "Error while delete Feedback details";
                 return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)

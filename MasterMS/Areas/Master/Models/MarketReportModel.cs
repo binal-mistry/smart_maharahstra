@@ -26,6 +26,7 @@ namespace MasterMS.Areas.Master.Models
     }
     public class CurrentDateModel
     {
+        public int? Id { get; set; }
         public string reportname { get; set; }
         public string reportnamelocal { get; set; }
         public string reporttype { get; set; }
@@ -35,6 +36,7 @@ namespace MasterMS.Areas.Master.Models
     }
     public class PreviousDateModel
     {
+        public int? Id { get; set; }
         public string reportname { get; set; }
         public string reportnamelocal { get; set; }
         public string reporttype { get; set; }
