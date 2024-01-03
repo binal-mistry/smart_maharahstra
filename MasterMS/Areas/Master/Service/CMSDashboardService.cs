@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 
 namespace MasterMS.Areas.Master.Service
@@ -3252,8 +3253,10 @@ namespace MasterMS.Areas.Master.Service
             }
             //Generate 6 Digit OTP for send on email.
             Random r = new Random();
-            int randNum = r.Next(1000000);
-            int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            //int randNum = r.Next(1000000);
+            string randNum = GenerateRandomPassword();
+            //int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            int sixDigitNumber = Convert.ToInt32(randNum);
             try
             {
                 var param1 = new List<NpgsqlParameter>();
@@ -3282,6 +3285,14 @@ namespace MasterMS.Areas.Master.Service
                 return resultList;
             }
             return resultList;
+        }
+        public string GenerateRandomPassword()
+        {
+            var bytes = new byte[4];
+            var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(bytes);
+            uint random = BitConverter.ToUInt32(bytes, 0) % 1000000;
+            return String.Format("{0:D6}", random);
         }
 
         public Result<DataTable> MarketIntelligenceRegistrationVerifiedotpDetails(MarketIntelligenceOTPModel marketIntelligenceOTPModel)
