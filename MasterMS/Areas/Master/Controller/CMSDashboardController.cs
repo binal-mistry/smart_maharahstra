@@ -7163,7 +7163,7 @@ namespace MasterMS.Areas.Master.Controller
                     {
                         result1.ReturnStatus = true;
                         result1.ReturnMessage = "Error while creating Market Intelligence Registation.";
-                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                         return Ok(result1);
                     }
                 }
@@ -7209,6 +7209,16 @@ namespace MasterMS.Areas.Master.Controller
                         result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
                         return Ok(result);
                     }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "User Not Found.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Created);
+                        return Ok(result);
+                    }
                     else
                     {
                         resultList.Message = "Error while Send OTP.";
@@ -7220,11 +7230,11 @@ namespace MasterMS.Areas.Master.Controller
                         return Ok(result);
                     }
                 }
-                resultList.Message = "User not found.";
+                resultList.Message = "Error while creating OTP.";
                 result.data = null;
                 result.ReturnMessage = resultList.Message;
                 result.ReturnStatus = resultList.IsSuccess;
-                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
                 return Ok(result);
             }
             catch (Exception ex)
@@ -7278,11 +7288,11 @@ namespace MasterMS.Areas.Master.Controller
                         return Ok(result);
                     }
                 }
-                resultList.Message = "User not found.";
+                resultList.Message = "Error while OTP Verified.";
                 result.data = null;
                 result.ReturnMessage = resultList.Message;
                 result.ReturnStatus = resultList.IsSuccess;
-                result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
                 return Ok(result);
             }
             catch (Exception ex)
