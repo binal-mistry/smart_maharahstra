@@ -19,6 +19,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteProductGalleryInfo(ProductGalleryModel obj);
         Result<string> GetProductGalleryImageList();
         Result<string> GetProductGalleryReportData(ProductGalleryReportModel obj);
-        Result<DataTable> ForwardProductGalleryFormDetail(CBOFormActionModel obj, string authtoken); 
+        Result<DataTable> ForwardProductGalleryFormDetail(CBOFormActionModel obj, string authtoken);
+        Result<DataTable> RevertedCBOProductGalleryFormDetail(CBOFormActionModel obj, string authToken);
+        Result<string> GetProductGalleryCBOFormForwardDetaildata(CBOFormActionModel obj);
     }
 }
