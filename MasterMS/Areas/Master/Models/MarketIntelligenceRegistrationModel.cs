@@ -16,8 +16,8 @@ namespace MasterMS.Areas.Master.Models
         public int village { get; set; }
         public string mobilenumber { get; set; }
         public string email { get; set; }
-        public string gender{ get; set; }
-        public string socialcategory { get; set; }
+        public int gender{ get; set; }
+        public int socialcategory { get; set; }
     }
 
     public class MarketIntelligenceOTPModel
@@ -31,5 +31,29 @@ namespace MasterMS.Areas.Master.Models
         public string modifiedon { get; set; }
         public string newpassword { get; set; }
         public string confirmpassword { get; set; }
+    }
+
+    public class MarketlistModel
+    {
+        public string market_name { get; set; }
+    }
+
+    public class CommodityListModel
+    {
+        public string commodity { get; set; }
+    }
+
+    public class MarketPriceListModel
+    {
+        public string commodity { get; set; }
+        public string arrivals { get; set; }
+        public double modal_price { get; set; }
+    }
+    public class MarketPriceInput
+    {
+        public string state { get; set; }
+        public string district { get; set; }
+        public string market { get; set; }
+        public string commodity { get; set; }
     }
 }

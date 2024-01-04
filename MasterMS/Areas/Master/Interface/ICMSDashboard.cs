@@ -320,6 +320,9 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> SaveMarketIntelligenceRegistrationDetails(MarketIntelligenceRegistrationModel marketIntelligenceRegistrationModel);
         Result<DataTable> MarketIntelligenceRegistrationCreateOTP(string mobileNumber);
         Result<DataTable> MarketIntelligenceRegistrationVerifiedotpDetails(MarketIntelligenceOTPModel marketIntelligenceOTPModel);
+        List<MarketlistModel> GetMarketList();
+        List<CommodityListModel> GetCommodityList();
+        List<MarketPriceListModel> GetMarketPriceList(MarketPriceInput marketPriceInput);
         #endregion
     }
 }
