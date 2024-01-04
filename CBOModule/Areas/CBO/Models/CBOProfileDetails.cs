@@ -118,6 +118,8 @@ namespace CBOModule.Areas.CBO.Models
         public string fiftyp { get; set; }
         public string hundredp { get; set; }
         public decimal? totalexpenditure { get; set; }
+        public string filenamedetails { get; set; }
+        public List<dynamic> filenamedetailslist { get; set; }
     }
     public class CropNameDetails
     {
