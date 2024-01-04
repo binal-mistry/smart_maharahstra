@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 
 namespace MasterMS.Areas.Master.Service
@@ -19,6 +20,7 @@ namespace MasterMS.Areas.Master.Service
     {
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
+        private string agricoopConnectionString = "Server=10.45.30.101;Port=2433;UserId=postgres;Password=postgres;Database=agricoop_mh";
 
         public CMSDashboardService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
@@ -2609,8 +2611,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
-            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.commodityid));
+            //param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
             param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
             param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
@@ -2625,8 +2627,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
-            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
-            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.commodityid));
+            //param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
             param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
             param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
@@ -3208,8 +3210,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.village));
             param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.mobilenumber));
             param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.email));
-            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.gender));
-            param.Add(_baseRepository.PrepareCommand("@p_socialcategory", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.socialcategory));
+            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.gender));
+            param.Add(_baseRepository.PrepareCommand("@p_socialcategory", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.socialcategory));
             resultList = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param);
             if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 2)
             {
@@ -3217,31 +3219,46 @@ namespace MasterMS.Areas.Master.Service
                 return resultList;
             }
 
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.id));
-            param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.name));
-            param.Add(_baseRepository.PrepareCommand("@p_occupation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.occupation));
-            param.Add(_baseRepository.PrepareCommand("@p_state", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.state));
-            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.district));
-            param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.taluka));
-            param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.village));
-            param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.mobilenumber));
-            param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.email));
-            param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.gender));
-            param.Add(_baseRepository.PrepareCommand("@p_socialcategory", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.socialcategory));
-            resultList = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param);
-            return resultList;
+            Result<DataTable> resultList1 = new Result<DataTable>();
+            var param1 = new List<NpgsqlParameter>();
+            param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param1.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param1.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.id));
+            param1.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.name));
+            param1.Add(_baseRepository.PrepareCommand("@p_occupation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.occupation));
+            param1.Add(_baseRepository.PrepareCommand("@p_state", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.state));
+            param1.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.district));
+            param1.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.taluka));
+            param1.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.village));
+            param1.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.mobilenumber));
+            param1.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketIntelligenceRegistrationModel.email));
+            param1.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.gender));
+            param1.Add(_baseRepository.PrepareCommand("@p_socialcategory", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, marketIntelligenceRegistrationModel.socialcategory));
+            resultList1 = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param1);
+            return resultList1;
         }
 
 
         public Result<DataTable> MarketIntelligenceRegistrationCreateOTP(string mobileNumber)
         {
             var resultList = new Result<DataTable>();
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, Convert.ToString(mobileNumber)));
+            resultList = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param);
+            if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 1)
+            {
+                resultList.Data.Rows[0]["flag"] = 3;
+                return resultList;
+            }
             //Generate 6 Digit OTP for send on email.
             Random r = new Random();
-            int randNum = r.Next(1000000);
-            int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            //int randNum = r.Next(1000000);
+            string randNum = GenerateRandomPassword();
+            //int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            int sixDigitNumber = Convert.ToInt32(randNum);
             try
             {
                 var param1 = new List<NpgsqlParameter>();
@@ -3271,6 +3288,14 @@ namespace MasterMS.Areas.Master.Service
             }
             return resultList;
         }
+        public string GenerateRandomPassword()
+        {
+            var bytes = new byte[4];
+            var rng = RandomNumberGenerator.Create();
+            rng.GetBytes(bytes);
+            uint random = BitConverter.ToUInt32(bytes, 0) % 1000000;
+            return String.Format("{0:D6}", random);
+        }
 
         public Result<DataTable> MarketIntelligenceRegistrationVerifiedotpDetails(MarketIntelligenceOTPModel marketIntelligenceOTPModel)
         {
@@ -3294,6 +3319,58 @@ namespace MasterMS.Areas.Master.Service
                 return resultList;
             }
             return resultList;
+        }
+
+        public List<MarketlistModel> GetMarketList()
+        {
+            var param = new List<NpgsqlParameter>();
+            List<MarketlistModel> marketlistModels = new List<MarketlistModel>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var resultList = _resultListDI.SelectResultCustom("agmarket.getmarketdata", param, agricoopConnectionString);
+
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                marketlistModels = JsonConvert.DeserializeObject<List<MarketlistModel>>(resultList.Data);
+            }
+            return marketlistModels;
+        }
+
+        public List<CommodityListModel> GetCommodityList()
+        {
+            var param = new List<NpgsqlParameter>();
+            List<CommodityListModel> commodityList = new List<CommodityListModel>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            var resultList = _resultListDI.SelectResultCustom("agmarket.getmarketdata", param, agricoopConnectionString);
+
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                commodityList = JsonConvert.DeserializeObject<List<CommodityListModel>>(resultList.Data);
+            }
+            return commodityList;
+        }
+
+        public List<MarketPriceListModel> GetMarketPriceList(MarketPriceInput marketPriceInput)
+        {
+            var param = new List<NpgsqlParameter>();
+            List<MarketPriceListModel> commodityList = new List<MarketPriceListModel>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_state", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketPriceInput.state));
+            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketPriceInput.district));
+            param.Add(_baseRepository.PrepareCommand("@p_market", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketPriceInput.market));
+            param.Add(_baseRepository.PrepareCommand("@p_commodity", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, marketPriceInput.commodity));
+            var resultList = _resultListDI.SelectResultCustom("agmarket.getmarketdata", param, agricoopConnectionString);
+
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                commodityList = JsonConvert.DeserializeObject<List<MarketPriceListModel>>(resultList.Data);
+            }
+            return commodityList;
         }
         #endregion
     }

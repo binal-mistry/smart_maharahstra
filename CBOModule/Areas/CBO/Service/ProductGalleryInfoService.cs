@@ -3,13 +3,17 @@ using CBOModule.Areas.CBO.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
+using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -25,13 +29,15 @@ namespace CBOModule.Areas.CBO.Service
         private readonly IResultListDI _resultListDI;
         private string token = string.Empty;
         private string refresh_token = string.Empty;
+        public readonly ICBOAPIList _ICBOAPIList;
 
-        public ProductGalleryInfoService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory)
+        public ProductGalleryInfoService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory, ICBOAPIList iCBOAPIList)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
             _resultListDI = resultList.ElementAt(0); // 0 for Report Database
             _httpClientFactory = factory;
+            _ICBOAPIList = iCBOAPIList;
         }
         public Result<string> GetProductCertificateList()
         {
@@ -150,6 +156,128 @@ namespace CBOModule.Areas.CBO.Service
 
             var resultList = _resultListDI.SelectResult("cbo.fnproductgalleryinfocrud", param);
             return resultList;
+        }
+
+        public Result<DataTable> ForwardProductGalleryFormDetail(CBOFormActionModel obj, string authToken)
+        {
+            string v_AssignUsers = "";
+            var resultList = new Result<DataTable>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            ForwardEmailDetail forwardEmailDetailObj = new ForwardEmailDetail();
+            if (!string.IsNullOrEmpty(obj.role_name))
+            {
+                string userDetail = string.Empty;
+                if (obj.role_name.StartsWith("PIU"))
+                {
+                    CBOAPIModel cboDetail = new CBOAPIModel();
+                    cboDetail.check = 0;
+                    cboDetail.UserId = obj.cbo_user_id;
+                    var resultCBODetail = _ICBOAPIList.GetCBORegistrationPrimarySactionData(cboDetail).Data;
+                    var cboRegistrationDataModel = JsonConvert.DeserializeObject<List<CBORegistrationModel>>(resultCBODetail).FirstOrDefault();
+                    if (cboRegistrationDataModel.agencyid == 42) //Updated for Other PIU Forward
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    }
+                    else
+                    {
+                        userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
+                    }
+                }
+                else
+                {
+                    userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                }
+
+                v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            }
+            else
+            {
+                var userDetail = GetDistrictWiseUserDetail(obj.user_id, obj.district_id).Data;
+                v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+            }
+
+            if (v_AssignUsers != null)
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (obj.desk_id > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_deskid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.desk_id));
+                if (obj.level_id >= 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level_id));
+                if (!string.IsNullOrEmpty(v_AssignUsers))
+                    param.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+                param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+                param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+                param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.forwarded_level_id != null ? obj.forwarded_level_id : obj.level_id));
+                param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
+                param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetproductgallerycboformleveldetail", param);
+
+
+                return resultList;
+            }
+            else
+            {
+                resultList.Message = "PCMU user does not exist. Please contact to administartor.";
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            //var d = Constant.smsSettings.SendSMS(strMessage, senEmailDetailObj[0].mobileNo);
+
+        }
+
+        string GetUserList(string RoleName, string authToken, int districtdId)
+        {
+            string v_AssignUsers = "";
+
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
+            var userData = "";
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+            List<UserIDAMModel> menus = null;
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
+
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+                        menus = Conversion.ConvertJSonToObject<List<UserIDAMModel>>(apiResponse).ToList();
+
+                        var properties = new List<string>();
+                        for (int i = 0; i < menus.Count; i++)
+                        {
+                            properties.Add(menus[i].id);
+                        }
+                        v_AssignUsers = string.Join(",", properties);
+                        userData = GetDistrictWiseUserDetail(v_AssignUsers, districtdId).Data;
+                    }
+                }
+            }
+            return userData;
+            //return menus;
+        }
+        public Result<string> GetDistrictWiseUserDetail(string user, int districtId)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
+            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
+
+            var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
+            return response;
         }
     }
 }
