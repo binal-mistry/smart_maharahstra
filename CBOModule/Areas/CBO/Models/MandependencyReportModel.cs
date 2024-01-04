@@ -11,5 +11,7 @@ namespace CBOModule.Areas.CBO.Models
         public string district { get; set; }
         public int? monthid { get; set; }
         public int? yearid { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
     }
 }
