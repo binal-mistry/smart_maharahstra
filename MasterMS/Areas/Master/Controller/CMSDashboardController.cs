@@ -7307,6 +7307,162 @@ namespace MasterMS.Areas.Master.Controller
                 return Ok(result);
             }
         }
+
+        [HttpGet, Route("GetEventNotification")]
+        public IActionResult GetEventNotification()
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                EventDetailModel obj = new EventDetailModel();
+                var resultList = _ICMSDashboard.GetEventDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null && resultList.Data != "[]")
+                {
+                    List<EventDetailModel> eventDetailList = new List<EventDetailModel>();
+                    List<EventDetailModel> eventDetailModels = JsonConvert.DeserializeObject<List<EventDetailModel>>(resultList.Data);
+                    if (eventDetailModels.Count > 0)
+                    {
+                        for (int i = 0; i < eventDetailModels.Count; i++)
+                        {
+                            if (Convert.ToDateTime(eventDetailModels[i].datetime) > DateTime.Now)
+                            {
+                                eventDetailList.Add(eventDetailModels[i]);
+                            }
+                        }
+                    }
+                    result.data = eventDetailList;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = resultList;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpGet, Route("GetMarketList")]
+        public IActionResult GetMarketList()
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                EventDetailModel obj = new EventDetailModel();
+                var resultList = _ICMSDashboard.GetMarketList();
+
+                if (resultList != null)
+                {
+                    result.data = resultList;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(UtilityHelper.SerializeObject(result));
+                }
+                result.data = resultList;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpGet, Route("GetCommodityList")]
+        public IActionResult GetCommodityList()
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                EventDetailModel obj = new EventDetailModel();
+                var resultList = _ICMSDashboard.GetCommodityList();
+
+                if (resultList != null)
+                {
+                    result.data = resultList;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(UtilityHelper.SerializeObject(result));
+                }
+                result.data = resultList;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpPost, Route("GetMarketPriceList")]
+        public IActionResult GetMarketPriceList(MarketPriceInput marketPriceInput)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                EventDetailModel obj = new EventDetailModel();
+                var resultList = _ICMSDashboard.GetMarketPriceList(marketPriceInput);
+
+                if (resultList != null)
+                {
+                    result.data = resultList;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(UtilityHelper.SerializeObject(result));
+                }
+                result.data = resultList;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
         #endregion
     }
 }
