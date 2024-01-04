@@ -2609,8 +2609,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
-            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.commodityid));
+            //param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
             param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
             param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
@@ -2625,8 +2625,8 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
-            param.Add(_baseRepository.PrepareCommand("@p_commodityname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commodityname));
-            param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
+            param.Add(_baseRepository.PrepareCommand("@p_commodityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.commodityid));
+            //param.Add(_baseRepository.PrepareCommand("@p_commoditynamelocal", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.commoditynamelocal));
             param.Add(_baseRepository.PrepareCommand("@p_price", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.price));
             param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(Convert.ToDateTime(obj.datetime))));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
