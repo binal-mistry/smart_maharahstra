@@ -7358,7 +7358,7 @@ namespace MasterMS.Areas.Master.Controller
                     result.ReturnStatus = true;
                     result.ReturnMessage = "Success";
                     result.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(UtilityHelper.SerializeObject(result));
+                    return Ok(result);
                 }
                 result.data = resultList;
                 result.ReturnStatus = false;
@@ -7394,7 +7394,7 @@ namespace MasterMS.Areas.Master.Controller
                     result.ReturnStatus = true;
                     result.ReturnMessage = "Success";
                     result.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(UtilityHelper.SerializeObject(result));
+                    return Ok(result);
                 }
                 result.data = resultList;
                 result.ReturnStatus = false;
@@ -7430,7 +7430,7 @@ namespace MasterMS.Areas.Master.Controller
                     result.ReturnStatus = true;
                     result.ReturnMessage = "Success";
                     result.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(UtilityHelper.SerializeObject(result));
+                    return Ok(result);
                 }
                 result.data = resultList;
                 result.ReturnStatus = false;
