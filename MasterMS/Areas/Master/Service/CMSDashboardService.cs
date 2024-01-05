@@ -3377,7 +3377,7 @@ namespace MasterMS.Areas.Master.Service
             return commodityList;
         }
 
-        public List<EventDetailsMobileModel> GetEventDetailsUserwise(string mobileNumber)
+        public List<EventTraningDetails> GetEventDetailsUserwise(string mobileNumber)
         {
             var param = new List<NpgsqlParameter>();
             List<EventDetailsMobileModel> eventdetailList = new List<EventDetailsMobileModel>();
@@ -3394,17 +3394,57 @@ namespace MasterMS.Areas.Master.Service
                 eventdetailList = JsonConvert.DeserializeObject<List<EventDetailsMobileModel>>(resultList.Data);
             }
 
-            for(int i =0; i<eventdetailList.Count; i++)
+            var param1 = new List<NpgsqlParameter>();
+            List<WorkshopTrainingDetailsMobileModel> trainingdetailList = new List<WorkshopTrainingDetailsMobileModel>();
+            param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param1.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, mobileNumber));
+            param1.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
+
+            var resultList1 = _resultListDI.SelectResult("masterms.eventNotificationuserdetailscrud", param1);
+
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                trainingdetailList = JsonConvert.DeserializeObject<List<WorkshopTrainingDetailsMobileModel>>(resultList1.Data);
+            }
+
+            List<EventTraningDetails> eventtraningdetailList = new List<EventTraningDetails>();
+            for(int i=0; i< eventdetailList.Count; i++)
+            {
+                EventTraningDetails eventTraningDetails = new EventTraningDetails();
+                eventTraningDetails.eventid = eventdetailList[i].id;
+                eventTraningDetails.title = eventdetailList[i].title;
+                eventTraningDetails.location = eventdetailList[i].location;
+                eventTraningDetails.datetime = eventdetailList[i].datetime;
+                eventtraningdetailList.Add(eventTraningDetails);
+            }
+            for (int i = 0; i < trainingdetailList.Count; i++)
+            {
+                EventTraningDetails eventTraningDetails = new EventTraningDetails();
+                eventTraningDetails.trainingid = trainingdetailList[i].id;
+                eventTraningDetails.title = trainingdetailList[i].subject;
+                eventTraningDetails.datetime = trainingdetailList[i].datetime;
+                eventtraningdetailList.Add(eventTraningDetails);
+            }
+            return eventtraningdetailList;
+        }
+
+        public Result<DataTable> SavedViewedNocification(List<EventTraningDetails> eventDetailsMobileModels,string mobileNumber)
+        {
+            var resultList = new Result<DataTable>();
+            for (int i = 0; i < eventDetailsMobileModels.Count; i++)
             {
                 var param1 = new List<NpgsqlParameter>();
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
-                param1.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, eventdetailList[i].id));
+                param1.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, eventDetailsMobileModels[i].eventid));
+                param1.Add(_baseRepository.PrepareCommand("@p_trainingid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, eventDetailsMobileModels[i].trainingid));
                 param1.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, mobileNumber));
                 param1.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
-                var result = _resultListDI.InsertUpdateResult("masterms.eventNotificationuserdetailscrud", param1);
+                resultList = _resultListDI.InsertUpdateResult("masterms.eventNotificationuserdetailscrud", param1);
             }
-            return eventdetailList;
+
+            return resultList;
         }
 
         public Result<DataTable> checkuserExists(string mobileNumber)

@@ -7504,6 +7504,55 @@ namespace MasterMS.Areas.Master.Controller
                 return Ok(result);
             }
         }
+
+        [HttpPost, Route("SavedViewedNocification")]
+        public IActionResult SavedViewedNocification(List<EventTraningDetails> eventDetailsMobileModels, string mobileNumber)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(mobileNumber);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _ICMSDashboard.SavedViewedNocification(eventDetailsMobileModels,mobileNumber);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.IsSuccess = true;
+                        result.ReturnMessage = "viewed notification save sucessfully.";
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = 200;
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while saving details.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                }
+                resultList.Message = "Error while saving details.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
         #endregion
     }
 }
