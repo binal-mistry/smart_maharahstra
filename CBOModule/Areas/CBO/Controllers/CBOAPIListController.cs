@@ -5152,6 +5152,17 @@ namespace CBOModule.Areas.CBO.Controllers
                         progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
                         cropnamedetails = output[0].cropnamedetails != null ? JsonConvert.DeserializeObject<List<CropNameDetails>>(output[0].cropnamedetails.ToString()) : null,
                     });
+                    if(result.CBOProfileDetails.progressreportdetails != null)
+                    {
+                        for (int i = 0; i < result.CBOProfileDetails.progressreportdetails.Count; i++)
+                        {
+                            result.CBOProfileDetails.progressreportdetails[i].filenamedetailslist = new List<dynamic>();
+                            if (result.CBOProfileDetails.progressreportdetails[i].filenamedetails != null)
+                            {
+                                result.CBOProfileDetails.progressreportdetails[i].filenamedetailslist = JsonConvert.DeserializeObject<List<dynamic>>(result.CBOProfileDetails.progressreportdetails[i].filenamedetails.ToString());
+                            }
+                        }
+                    }
                     //var someType = JsonConvert.DeserializeObject<List<dynamic>>(output[0].cbofinancialdetails.ToString());
                     result1.data = result;
                     result1.ReturnStatus = true;
