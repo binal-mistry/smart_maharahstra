@@ -19,4 +19,12 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
         public string url { get; set; }
     }
+
+    public class EventDetailsMobileModel
+    {
+        public int id { get; set; }
+        public string title { get; set; }
+        public string location { get; set; }
+        public string datetime { get; set; }
+    }
 }

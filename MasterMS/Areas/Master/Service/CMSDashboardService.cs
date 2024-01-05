@@ -3248,9 +3248,11 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, Convert.ToString(mobileNumber)));
             resultList = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param);
-            if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 1)
+            
+            if (resultList.Data.Rows[0]["flag"] != null && (Convert.ToInt32(resultList.Data.Rows[0]["flag"])) == 2)
             {
                 resultList.Data.Rows[0]["flag"] = 3;
+                resultList.Message = "user already register.";
                 return resultList;
             }
             //Generate 6 Digit OTP for send on email.
@@ -3259,6 +3261,7 @@ namespace MasterMS.Areas.Master.Service
             string randNum = GenerateRandomPassword();
             //int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
             int sixDigitNumber = Convert.ToInt32(randNum);
+            var resultList1 = new Result<DataTable>();
             try
             {
                 var param1 = new List<NpgsqlParameter>();
@@ -3268,12 +3271,13 @@ namespace MasterMS.Areas.Master.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, "noUserId"));
                 param1.Add(_baseRepository.PrepareCommand("@p_otpcode", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, sixDigitNumber));
                 param1.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
-                resultList = _resultListDI.InsertUpdateResult("usermanagement.otpmastercrud", param1);
+                resultList1 = _resultListDI.InsertUpdateResult("usermanagement.otpmastercrud", param1);
+                resultList1.Message = resultList.Message;
             }
             catch (Exception ex)
             {
-                resultList.Message = ex.Message;
-                return resultList;
+                resultList1.Message = ex.Message;
+                return resultList1;
             }
             try
             {
@@ -3282,11 +3286,11 @@ namespace MasterMS.Areas.Master.Service
             }
             catch (Exception ex)
             {
-                resultList.Message = ex.Message;
-                resultList.IsSuccess = false;
-                return resultList;
+                resultList1.Message = ex.Message;
+                resultList1.IsSuccess = false;
+                return resultList1;
             }
-            return resultList;
+            return resultList1;
         }
         public string GenerateRandomPassword()
         {
@@ -3371,6 +3375,49 @@ namespace MasterMS.Areas.Master.Service
                 commodityList = JsonConvert.DeserializeObject<List<MarketPriceListModel>>(resultList.Data);
             }
             return commodityList;
+        }
+
+        public List<EventDetailsMobileModel> GetEventDetailsUserwise(string mobileNumber)
+        {
+            var param = new List<NpgsqlParameter>();
+            List<EventDetailsMobileModel> eventdetailList = new List<EventDetailsMobileModel>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, mobileNumber));
+            param.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
+            
+            var resultList = _resultListDI.SelectResult("masterms.eventNotificationuserdetailscrud", param);
+
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                eventdetailList = JsonConvert.DeserializeObject<List<EventDetailsMobileModel>>(resultList.Data);
+            }
+
+            for(int i =0; i<eventdetailList.Count; i++)
+            {
+                var param1 = new List<NpgsqlParameter>();
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param1.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, eventdetailList[i].id));
+                param1.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, mobileNumber));
+                param1.Add(_baseRepository.PrepareCommand("@p_createdon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(DateTime.Now)));
+                var result = _resultListDI.InsertUpdateResult("masterms.eventNotificationuserdetailscrud", param1);
+            }
+            return eventdetailList;
+        }
+
+        public Result<DataTable> checkuserExists(string mobileNumber)
+        {
+            var resultList = new Result<DataTable>();
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, Convert.ToString(mobileNumber)));
+            resultList = _resultListDI.InsertUpdateResult("masterms.marketintelligenceregistrationcrud", param);
+            
+            return resultList;
         }
         #endregion
     }

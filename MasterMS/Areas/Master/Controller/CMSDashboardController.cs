@@ -7192,9 +7192,8 @@ namespace MasterMS.Areas.Master.Controller
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
                     {
-                        resultList.Message = "OTP Send successfully";
                         resultList.IsSuccess = true;
-                        result.ReturnMessage = resultList.Message;
+                        result.ReturnMessage = "OTP sent Sucessfully.";
                         result.ReturnStatus = resultList.IsSuccess;
                         result.ResponseCode = 200;
                         return Ok(result);
@@ -7211,7 +7210,7 @@ namespace MasterMS.Areas.Master.Controller
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
                     {
-                        resultList.Message = "User Not Found.";
+                        resultList.Message = "User already register.";
                         resultList.IsSuccess = false;
                         result.data = null;
                         result.ReturnMessage = resultList.Message;
@@ -7306,8 +7305,8 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        [HttpGet, Route("GetEventNotification")]
-        public IActionResult GetEventNotification()
+        [HttpPost, Route("GetEventNotification")]
+        public IActionResult GetEventNotification(string mobileNumber)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
             var jString = JsonConvert.SerializeObject("");
@@ -7315,23 +7314,11 @@ namespace MasterMS.Areas.Master.Controller
             try
             {
                 EventDetailModel obj = new EventDetailModel();
-                var resultList = _ICMSDashboard.GetEventDetails(obj);
+                var resultList = _ICMSDashboard.GetEventDetailsUserwise(mobileNumber);
 
-                if (resultList.IsSuccess && resultList.Data != null && resultList.Data != "[]")
+                if (resultList != null)
                 {
-                    List<EventDetailModel> eventDetailList = new List<EventDetailModel>();
-                    List<EventDetailModel> eventDetailModels = JsonConvert.DeserializeObject<List<EventDetailModel>>(resultList.Data);
-                    if (eventDetailModels.Count > 0)
-                    {
-                        for (int i = 0; i < eventDetailModels.Count; i++)
-                        {
-                            if (Convert.ToDateTime(eventDetailModels[i].datetime) > DateTime.Now)
-                            {
-                                eventDetailList.Add(eventDetailModels[i]);
-                            }
-                        }
-                    }
-                    result.data = eventDetailList;
+                    result.data = resultList;
                     result.ReturnStatus = true;
                     result.ReturnMessage = "Success";
                     result.ResponseCode = (int)HttpStatusCode.OK;
@@ -7450,6 +7437,62 @@ namespace MasterMS.Areas.Master.Controller
                 result.ReturnMessage = "Record Not Found!";
                 result.ResponseCode = (int)HttpStatusCode.NotFound;
                 return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
+
+        [HttpPost,Route("CheckUserExists")]
+        public IActionResult CheckUserExists(string mobileNumber)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(mobileNumber);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.checkuserExists(mobileNumber);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.IsSuccess = true;
+                        result.ReturnMessage = "user not register.";
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = 200;
+                        return Ok(result);
+                    }
+                    else if(resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.IsSuccess = true;
+                        result.ReturnMessage = "user already register.";
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = 200;
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while checking user.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
+                }
+                resultList.Message = "Error while checking user.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
             }
             catch (Exception ex)
             {

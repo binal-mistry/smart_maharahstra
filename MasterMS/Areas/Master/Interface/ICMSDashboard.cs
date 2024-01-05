@@ -323,6 +323,9 @@ namespace MasterMS.Areas.Master.Interface
         List<MarketlistModel> GetMarketList();
         List<CommodityListModel> GetCommodityList();
         List<MarketPriceListModel> GetMarketPriceList(MarketPriceInput marketPriceInput);
+        List<EventDetailsMobileModel> GetEventDetailsUserwise(string mobileNumber);
+
+        Result<DataTable> checkuserExists(string mobileNumber);
         #endregion
     }
 }
