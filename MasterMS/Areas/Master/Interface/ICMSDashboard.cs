@@ -305,7 +305,7 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region Photo Gallery Master Model
-        Result<string> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj);
+        List<PhotoGalleryModel> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj);
         Result<DataTable> AddPhotoGalleryDetailMaster(PhotoGalleryModel obj);
         Result<DataTable> UpdatePhotoGalleryDetailMaster(PhotoGalleryModel obj);
         Result<DataTable> DeletePhotoGalleryDetailMaster(PhotoGalleryModel obj);
