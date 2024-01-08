@@ -19,4 +19,30 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
         public string url { get; set; }
     }
+
+    public class EventDetailsMobileModel
+    {
+        public int id { get; set; }
+        public string title { get; set; }
+        public string location { get; set; }
+        public string datetime { get; set; }
+    }
+
+    public class WorkshopTrainingDetailsMobileModel
+    {
+        public int id { get; set; }
+        public string subject { get; set; }
+        public string datetime { get; set; }
+    }
+
+    public class EventTraningDetails
+    {
+        public int eventid { get; set; }
+        public int trainingid { get; set; }
+        public string title { get; set; }
+        public string location { get; set; }
+        public string datetime { get; set; }
+    }
+
+    
 }

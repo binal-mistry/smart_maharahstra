@@ -323,6 +323,11 @@ namespace MasterMS.Areas.Master.Interface
         List<MarketlistModel> GetMarketList();
         List<CommodityListModel> GetCommodityList();
         List<MarketPriceListModel> GetMarketPriceList(MarketPriceInput marketPriceInput);
+        List<EventTraningDetails> GetEventDetailsUserwise(string mobileNumber);
+
+        Result<DataTable> checkuserExists(string mobileNumber);
+
+        Result<DataTable> SavedViewedNocification(List<EventTraningDetails> eventDetailsMobileModels, string mobileNumber);
         #endregion
     }
 }
