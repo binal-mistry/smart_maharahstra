@@ -6754,35 +6754,28 @@ namespace MasterMS.Areas.Master.Controller
             {
                 var resultList = _ICMSDashboard.GetPhotoGalleryDetailMaster(commonDocumentModel);
 
-                if (resultList.IsSuccess && resultList.Data != "[]")
+                if (resultList != null)
                 {
-                    var output = JsonConvert.DeserializeObject<List<PhotoGalleryModel>>(resultList.Data);
 
-                    result1.data = output;
+                    result1.data = resultList;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
-
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 }
-                else if (resultList.IsSuccess && resultList.Data != null)
+                else 
                 {
-                    result1.data = resultList.Data; //photoGalleryModel;
-                    result1.ReturnStatus = true;
-                    result1.ReturnMessage = "Success";
-                    result1.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(result1);
+                    result1.ReturnStatus = false;
+                    result1.ReturnMessage = "Record Not Found!";
+                    result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(result1);
                 }
-                result1.ReturnStatus = false;
-                result1.ReturnMessage = "Record Not Found!";
-                result1.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(result1);
                 //return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 return BadRequest(new { message = ex.Message });
             }
         }
@@ -7238,7 +7231,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7296,7 +7289,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7309,7 +7302,7 @@ namespace MasterMS.Areas.Master.Controller
         public IActionResult GetEventNotification(string mobileNumber)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
-            var jString = JsonConvert.SerializeObject("");
+            var jString = JsonConvert.SerializeObject(mobileNumber);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
@@ -7332,7 +7325,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7368,7 +7361,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7404,7 +7397,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7440,7 +7433,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
@@ -7496,7 +7489,7 @@ namespace MasterMS.Areas.Master.Controller
             }
             catch (Exception ex)
             {
-                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
                 result.data = null;
                 result.ReturnMessage = ex.Message;
                 result.ReturnStatus = false;
