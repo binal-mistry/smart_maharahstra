@@ -7335,7 +7335,7 @@ namespace MasterMS.Areas.Master.Controller
         }
 
         [HttpGet, Route("GetMarketList")]
-        public IActionResult GetMarketList()
+        public IActionResult GetMarketList(string district)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
             var jString = JsonConvert.SerializeObject("");
@@ -7343,7 +7343,7 @@ namespace MasterMS.Areas.Master.Controller
             try
             {
                 EventDetailModel obj = new EventDetailModel();
-                var resultList = _ICMSDashboard.GetMarketList();
+                var resultList = _ICMSDashboard.GetMarketList(district);
 
                 if (resultList != null)
                 {
@@ -7371,7 +7371,7 @@ namespace MasterMS.Areas.Master.Controller
         }
 
         [HttpGet, Route("GetCommodityList")]
-        public IActionResult GetCommodityList()
+        public IActionResult GetCommodityList(string market)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
             var jString = JsonConvert.SerializeObject("");
@@ -7379,7 +7379,7 @@ namespace MasterMS.Areas.Master.Controller
             try
             {
                 EventDetailModel obj = new EventDetailModel();
-                var resultList = _ICMSDashboard.GetCommodityList();
+                var resultList = _ICMSDashboard.GetCommodityList(market);
 
                 if (resultList != null)
                 {

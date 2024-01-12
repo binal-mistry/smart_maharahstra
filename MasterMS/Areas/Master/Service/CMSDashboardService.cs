@@ -3348,13 +3348,14 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
 
-        public List<MarketlistModel> GetMarketList()
+        public List<MarketlistModel> GetMarketList(string district)
         {
             var param = new List<NpgsqlParameter>();
             List<MarketlistModel> marketlistModels = new List<MarketlistModel>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, district));
             var resultList = _resultListDI.SelectResultCustom("agmarket.getmarketdata", param, agricoopConnectionString);
 
             if (resultList.IsSuccess && resultList.Data != null)
@@ -3364,13 +3365,14 @@ namespace MasterMS.Areas.Master.Service
             return marketlistModels;
         }
 
-        public List<CommodityListModel> GetCommodityList()
+        public List<CommodityListModel> GetCommodityList(string market)
         {
             var param = new List<NpgsqlParameter>();
             List<CommodityListModel> commodityList = new List<CommodityListModel>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_market", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, market));
             var resultList = _resultListDI.SelectResultCustom("agmarket.getmarketdata", param, agricoopConnectionString);
 
             if (resultList.IsSuccess && resultList.Data != null)
