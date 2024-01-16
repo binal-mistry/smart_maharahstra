@@ -7334,7 +7334,7 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        [HttpGet, Route("GetMarketList")]
+        [HttpPost, Route("GetMarketList")]
         public IActionResult GetMarketList(string district)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
@@ -7370,7 +7370,7 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        [HttpGet, Route("GetCommodityList")]
+        [HttpPost, Route("GetCommodityList")]
         public IActionResult GetCommodityList(string market)
         {
             TransactionStatusforalldata result = new TransactionStatusforalldata();
