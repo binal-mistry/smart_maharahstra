@@ -3064,7 +3064,7 @@ namespace MasterMS.Areas.Master.Service
         #endregion
 
         #region Photo Gallery Master
-        public List<PhotoGalleryModel> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        public List<PhotoGalleryModel> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj, bool isworkshopandtraning = false)
         {
             var param = new List<NpgsqlParameter>();
 
@@ -3081,28 +3081,31 @@ namespace MasterMS.Areas.Master.Service
                 resultList.ResponseCode = 200;
             }
 
-            var param1 = new List<NpgsqlParameter>();
-            param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            var resultList1 = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param1);
-            List<WorkshopTrainingModel> WorkshopTrainingPhotosList = new List<WorkshopTrainingModel>();
-            if (resultList1.RowCount > 0)
+            if (isworkshopandtraning)
             {
-                WorkshopTrainingPhotosList = JsonConvert.DeserializeObject<List<WorkshopTrainingModel>>(resultList1.Data);
+                var param1 = new List<NpgsqlParameter>();
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                var resultList1 = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param1);
+                List<WorkshopTrainingModel> WorkshopTrainingPhotosList = new List<WorkshopTrainingModel>();
+                if (resultList1.RowCount > 0)
+                {
+                    WorkshopTrainingPhotosList = JsonConvert.DeserializeObject<List<WorkshopTrainingModel>>(resultList1.Data);
+                }
+                List<PhotoGalleryModel> workshoptraningphotslist = new List<PhotoGalleryModel>();
+                for (int i = 0; i < WorkshopTrainingPhotosList.Count; i++)
+                {
+                    PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
+                    photoGalleryModel.Id = WorkshopTrainingPhotosList[i].Id;
+                    photoGalleryModel.title = WorkshopTrainingPhotosList[i].subject;
+                    photoGalleryModel.titlelocal = WorkshopTrainingPhotosList[i].subjectlocal;
+                    photoGalleryModel.photo = WorkshopTrainingPhotosList[i].photo;
+                    photoGalleryModel.photolocal = WorkshopTrainingPhotosList[i].photo;
+                    photoGalleryModel.datetime = WorkshopTrainingPhotosList[i].datetime;
+                    workshoptraningphotslist.Add(photoGalleryModel);
+                }
+                photoGalleryList.AddRange(workshoptraningphotslist);
             }
-            List<PhotoGalleryModel> workshoptraningphotslist = new List<PhotoGalleryModel>();
-            for (int i = 0; i < WorkshopTrainingPhotosList.Count; i++)
-            {
-                PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
-                photoGalleryModel.Id = WorkshopTrainingPhotosList[i].Id;
-                photoGalleryModel.title = WorkshopTrainingPhotosList[i].subject;
-                photoGalleryModel.titlelocal = WorkshopTrainingPhotosList[i].subjectlocal;
-                photoGalleryModel.photo = WorkshopTrainingPhotosList[i].photo;
-                photoGalleryModel.photolocal = WorkshopTrainingPhotosList[i].photo;
-                photoGalleryModel.datetime = WorkshopTrainingPhotosList[i].datetime;
-                workshoptraningphotslist.Add(photoGalleryModel);
-            }
-            photoGalleryList.AddRange(workshoptraningphotslist);
             return photoGalleryList;
         }
         public Result<DataTable> AddPhotoGalleryDetailMaster(PhotoGalleryModel obj)
