@@ -15,5 +15,9 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
         public bool isactive { get; set; }
         public int? commodityid { get; set; }
+
+        public int year { get; set; }
+
+        public int month { get; set; }
     }
 }
