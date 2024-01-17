@@ -3285,7 +3285,41 @@ namespace MasterMS.Areas.Master.Service
             //int randNum = r.Next(1000000);
             string randNum = GenerateRandomPassword();
             //int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            //string st = randNum.ToString();
+            //var con = st.Replace('0', '9');
             int sixDigitNumber = Convert.ToInt32(randNum);
+            int randNumlength = Convert.ToString(sixDigitNumber).Length;
+            if (randNumlength == 5)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 4)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 3)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 2)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(2, "9");
+                randNum = Convert.ToString(randNum).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 1)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(1, "9");
+                randNum = Convert.ToString(randNum).Insert(2, "9");
+                randNum = Convert.ToString(randNum).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }
             var resultList1 = new Result<DataTable>();
             try
             {
