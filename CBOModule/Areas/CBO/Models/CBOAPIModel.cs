@@ -682,4 +682,10 @@ namespace CBOModule.Areas.CBO.Models
         public string piu { get; set; }
         public string userid { get; set; }
     }
+
+    public class DashboardURLModel
+    {
+        public string dashboardName { get; set; }
+        public string dashboardURL { get; set; }
+    }
 }
