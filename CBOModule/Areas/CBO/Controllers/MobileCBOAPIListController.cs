@@ -1275,5 +1275,41 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+
+        [HttpPost, Route("GetDashboardURL")]
+        public IActionResult GetDashboardURL(string dashboardName)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<DashboardURLModel> data = new List<DashboardURLModel>();
+            var jString = JsonConvert.SerializeObject(dashboardName);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetDashboardURL(dashboardName);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<DashboardURLModel>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

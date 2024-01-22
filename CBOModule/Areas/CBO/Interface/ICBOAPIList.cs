@@ -287,5 +287,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
         Result<string> GetLoginUserDetails(UserDetails obj);
         Result<string> GetEslipReportData(EslipReportModel obj);
+        Result<string> GetDashboardURL(string dashboardName);
     }
 }
