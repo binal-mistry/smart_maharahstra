@@ -1311,5 +1311,58 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("GetCBODetails")]
+        public IActionResult GetCBODetails(CbodashboarddataMobileModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            cbodetailsmobileListModel result1 = new cbodetailsmobileListModel();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetails(obj,authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    result1.cbodetailsmobile = new List<cbodetailsmobile>();
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        cbodetailsmobile prcc = new cbodetailsmobile();
+                        prcc.registrationid = Convert.ToString(row["registrationid"]);
+                        prcc.district = Convert.ToString(row["district"]);
+                        prcc.talukaname = Convert.ToString(row["talukaname"]);
+                        prcc.villagename = Convert.ToString(row["villagename"]);
+                        prcc.farmerdetail = Convert.ToString(row["farmerdetail"]);
+                        prcc.responsiblemanager = Convert.ToString(row["responsiblemanager"]);
+                        prcc.responsiblemanagermobile = Convert.ToString(row["responsiblemanagermobile"]);
+                        prcc.cboname = Convert.ToString(row["cboname"]);
+                        prcc.cbocode = Convert.ToString(row["cbocode"]);
+                        prcc.agencyid = Convert.ToInt32(row["agencyid"]);
+                        prcc.userid = Convert.ToString(row["userid"]);
+                        result1.cbodetailsmobile.Add(prcc);
+                    }
+                    result.data = result1;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = result;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
     }
 }

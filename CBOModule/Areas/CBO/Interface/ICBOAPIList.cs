@@ -288,5 +288,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLoginUserDetails(UserDetails obj);
         Result<string> GetEslipReportData(EslipReportModel obj);
         Result<string> GetDashboardURL(string dashboardName);
+        Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
     }
 }
