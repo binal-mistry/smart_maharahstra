@@ -6012,6 +6012,8 @@ namespace CBOModule.Areas.CBO.Service
                                      otherpaymentdescription = dr.otherpaymentdescription,
                                      tenderid = dr.tenderid,
                                      tendername = dr.tendername,
+                                     typeofworkid = dr.typeofworkid,
+                                     typeofworkname = dr.typeofworkname,
                                      tendercost = dr.tendercost,
                                      totalcost = dr.totalcost,
                                      amountspent = dr.amountspent,
