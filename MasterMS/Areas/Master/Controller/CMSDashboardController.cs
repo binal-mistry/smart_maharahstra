@@ -6752,7 +6752,7 @@ namespace MasterMS.Areas.Master.Controller
 
             try
             {
-                var resultList = _ICMSDashboard.GetPhotoGalleryDetailMaster(commonDocumentModel);
+                var resultList = _ICMSDashboard.GetPhotoGalleryDetailMaster(commonDocumentModel,true);
 
                 if (resultList != null)
                 {
@@ -6765,6 +6765,44 @@ namespace MasterMS.Areas.Master.Controller
                     //return Ok(UtilityHelper.SerializeObject(resultList));
                 }
                 else 
+                {
+                    result1.ReturnStatus = false;
+                    result1.ReturnMessage = "Record Not Found!";
+                    result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetPhotoGalleryDetailMasterWeb")]
+        public IActionResult GetPhotoGalleryDetailMasterWeb(PhotoGalleryModel commonDocumentModel)
+        {
+            var jString = JsonConvert.SerializeObject(commonDocumentModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
+
+            try
+            {
+                var resultList = _ICMSDashboard.GetPhotoGalleryDetailMaster(commonDocumentModel);
+
+                if (resultList != null)
+                {
+
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                    //return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                else
                 {
                     result1.ReturnStatus = false;
                     result1.ReturnMessage = "Record Not Found!";

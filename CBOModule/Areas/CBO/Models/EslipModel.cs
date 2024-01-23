@@ -34,6 +34,8 @@ namespace CBOModule.Areas.CBO.Models
         public string otherpaymentdescription { get; set; }
         public long tenderid { get; set; }
         public decimal? tendercost { get; set; }
+        public int? typeofworkid { get; set; }
+        public string typeofworkname { get; set; }
         public decimal? totalcost { get; set; }
         public decimal? amountspent { get; set; }
         public decimal? balanceamount { get; set; }

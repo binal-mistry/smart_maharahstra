@@ -2600,6 +2600,8 @@ namespace MasterMS.Areas.Master.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
 
             var resultList = _resultListDI.SelectResult("masterms.fnearlywarningsignalmastercrud", param);
             return resultList;
@@ -3062,7 +3064,7 @@ namespace MasterMS.Areas.Master.Service
         #endregion
 
         #region Photo Gallery Master
-        public List<PhotoGalleryModel> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj)
+        public List<PhotoGalleryModel> GetPhotoGalleryDetailMaster(PhotoGalleryModel obj, bool isworkshopandtraning = false)
         {
             var param = new List<NpgsqlParameter>();
 
@@ -3079,28 +3081,31 @@ namespace MasterMS.Areas.Master.Service
                 resultList.ResponseCode = 200;
             }
 
-            var param1 = new List<NpgsqlParameter>();
-            param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            var resultList1 = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param1);
-            List<WorkshopTrainingModel> WorkshopTrainingPhotosList = new List<WorkshopTrainingModel>();
-            if (resultList1.RowCount > 0)
+            if (isworkshopandtraning)
             {
-                WorkshopTrainingPhotosList = JsonConvert.DeserializeObject<List<WorkshopTrainingModel>>(resultList1.Data);
+                var param1 = new List<NpgsqlParameter>();
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                var resultList1 = _resultListDI.SelectResult("masterms.fnworkshoptrainingmastercrud", param1);
+                List<WorkshopTrainingModel> WorkshopTrainingPhotosList = new List<WorkshopTrainingModel>();
+                if (resultList1.RowCount > 0)
+                {
+                    WorkshopTrainingPhotosList = JsonConvert.DeserializeObject<List<WorkshopTrainingModel>>(resultList1.Data);
+                }
+                List<PhotoGalleryModel> workshoptraningphotslist = new List<PhotoGalleryModel>();
+                for (int i = 0; i < WorkshopTrainingPhotosList.Count; i++)
+                {
+                    PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
+                    photoGalleryModel.Id = WorkshopTrainingPhotosList[i].Id;
+                    photoGalleryModel.title = WorkshopTrainingPhotosList[i].subject;
+                    photoGalleryModel.titlelocal = WorkshopTrainingPhotosList[i].subjectlocal;
+                    photoGalleryModel.photo = WorkshopTrainingPhotosList[i].photo;
+                    photoGalleryModel.photolocal = WorkshopTrainingPhotosList[i].photo;
+                    photoGalleryModel.datetime = WorkshopTrainingPhotosList[i].datetime;
+                    workshoptraningphotslist.Add(photoGalleryModel);
+                }
+                photoGalleryList.AddRange(workshoptraningphotslist);
             }
-            List<PhotoGalleryModel> workshoptraningphotslist = new List<PhotoGalleryModel>();
-            for (int i = 0; i < WorkshopTrainingPhotosList.Count; i++)
-            {
-                PhotoGalleryModel photoGalleryModel = new PhotoGalleryModel();
-                photoGalleryModel.Id = WorkshopTrainingPhotosList[i].Id;
-                photoGalleryModel.title = WorkshopTrainingPhotosList[i].subject;
-                photoGalleryModel.titlelocal = WorkshopTrainingPhotosList[i].subjectlocal;
-                photoGalleryModel.photo = WorkshopTrainingPhotosList[i].photo;
-                photoGalleryModel.photolocal = WorkshopTrainingPhotosList[i].photo;
-                photoGalleryModel.datetime = WorkshopTrainingPhotosList[i].datetime;
-                workshoptraningphotslist.Add(photoGalleryModel);
-            }
-            photoGalleryList.AddRange(workshoptraningphotslist);
             return photoGalleryList;
         }
         public Result<DataTable> AddPhotoGalleryDetailMaster(PhotoGalleryModel obj)
@@ -3283,7 +3288,42 @@ namespace MasterMS.Areas.Master.Service
             //int randNum = r.Next(1000000);
             string randNum = GenerateRandomPassword();
             //int sixDigitNumber = Convert.ToInt32(randNum.ToString("D6"));
+            //string st = randNum.ToString();
+            //var con = st.Replace('0', '9');
             int sixDigitNumber = Convert.ToInt32(randNum);
+            int randNumlength = Convert.ToString(sixDigitNumber).Length;
+            if (randNumlength == 1)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(1, "9");
+                randNum = Convert.ToString(randNum).Insert(2, "9");
+                randNum = Convert.ToString(randNum).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 2)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(2, "9");
+                randNum = Convert.ToString(randNum).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 3)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(3, "9");
+                randNum = Convert.ToString(randNum).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }else if (randNumlength == 4)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(4, "9");
+                randNum = Convert.ToString(randNum).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            }
+            else if(randNumlength == 5)
+            {
+                randNum = Convert.ToString(sixDigitNumber).Insert(5, "9");
+                sixDigitNumber = Convert.ToInt32(randNum);
+            } 
             var resultList1 = new Result<DataTable>();
             try
             {

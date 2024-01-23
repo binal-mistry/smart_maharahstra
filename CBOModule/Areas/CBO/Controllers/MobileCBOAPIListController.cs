@@ -1275,5 +1275,94 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+
+        [HttpPost, Route("GetDashboardURL")]
+        public IActionResult GetDashboardURL(string dashboardName)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<DashboardURLModel> data = new List<DashboardURLModel>();
+            var jString = JsonConvert.SerializeObject(dashboardName);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetDashboardURL(dashboardName);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<DashboardURLModel>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetCBODetails")]
+        public IActionResult GetCBODetails(CbodashboarddataMobileModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            cbodetailsmobileListModel result1 = new cbodetailsmobileListModel();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetails(obj,authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    result1.cbodetailsmobile = new List<cbodetailsmobile>();
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        cbodetailsmobile prcc = new cbodetailsmobile();
+                        prcc.registrationid = Convert.ToString(row["registrationid"]);
+                        prcc.district = Convert.ToString(row["district"]);
+                        prcc.talukaname = Convert.ToString(row["talukaname"]);
+                        prcc.villagename = Convert.ToString(row["villagename"]);
+                        prcc.farmerdetail = Convert.ToString(row["farmerdetail"]);
+                        prcc.responsiblemanager = Convert.ToString(row["responsiblemanager"]);
+                        prcc.responsiblemanagermobile = Convert.ToString(row["responsiblemanagermobile"]);
+                        prcc.cboname = Convert.ToString(row["cboname"]);
+                        prcc.cbocode = Convert.ToString(row["cbocode"]);
+                        prcc.agencyid = Convert.ToInt32(row["agencyid"]);
+                        prcc.userid = Convert.ToString(row["userid"]);
+                        result1.cbodetailsmobile.Add(prcc);
+                    }
+                    result.data = result1;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = result;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
     }
 }

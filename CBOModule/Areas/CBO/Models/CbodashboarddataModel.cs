@@ -32,4 +32,32 @@ namespace CBOModule.Areas.CBO.Models
         public int districtid { get; set; }
         public string userid { get; set; }
     }
+    public class CbodashboarddataMobileModel
+    {
+        public int checkid { get; set; }
+        public int? talukaid { get; set; }
+        public int? villageid { get; set; }
+        public string districtid { get; set; }
+        public string cboname { get; set; }
+        public string userid { get; set; }
+        public int? pagenumber { get; set; }        
+    }
+    public class cbodetailsmobile
+    {
+        public string registrationid { get; set; }
+        public string district { get; set; }
+        public string talukaname { get; set; }
+        public string villagename { get; set; }
+        public string farmerdetail { get; set; }
+        public string responsiblemanager { get; set; }
+        public string responsiblemanagermobile { get; set; }
+        public string cboname { get; set; }
+        public string cbocode { get; set; }
+        public int agencyid { get; set; }
+        public string userid { get; set; }
+    }
+    public class cbodetailsmobileListModel
+    {
+        public List<cbodetailsmobile> cbodetailsmobile { get; set; }
+    }
 }

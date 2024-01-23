@@ -186,6 +186,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> ApproveCBOFormBySuperUser(ForwardCBOForm obj, string authToken);
 
         Result<string> GetCSATechnologyDetail(CSATechnologyDetail obj);
+        Result<string> GetCSATechnologyadoptedDetail(CSATechnologyDetail obj);
+        Result<string> DeleteCSATechnologyadoptedDetail(CSATechnologyDetail obj);
         Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
         Result<string> GetCSATechnologyName(PostImplementationModel obj);
         Result<string> GetMonthData();
@@ -285,5 +287,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
         Result<string> GetLoginUserDetails(UserDetails obj);
         Result<string> GetEslipReportData(EslipReportModel obj);
+        Result<string> GetDashboardURL(string dashboardName);
+        Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
     }
 }

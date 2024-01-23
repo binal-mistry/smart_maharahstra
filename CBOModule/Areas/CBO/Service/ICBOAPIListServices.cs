@@ -3670,6 +3670,41 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetCSATechnologyadoptedDetail(CSATechnologyDetail obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.month != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            }
+            if (obj.year != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            }
+            var resultList = _resultListDI.SelectResult("cbo.fncsatechnologyadoptedcrud", param);
+            return resultList;
+        }
+        
+        public Result<string> DeleteCSATechnologyadoptedDetail(CSATechnologyDetail obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.month != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            }
+            if (obj.year != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            }
+            var resultList = _resultListDI.SelectResult("cbo.fncsatechnologyadoptedcrud", param);
+            return resultList;
+        }
         public Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -3681,6 +3716,19 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@datajson_csatechnologydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.CSATechnologyDetail)));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fncsatechnologycrud", param);
+            SaveCSATechnologyadoptedDetail(obj);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveCSATechnologyadoptedDetail(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_loginuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.loginuserid));
+            param.Add(_baseRepository.PrepareCommand("@datajson_csatechnologyadopteddetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.csaTechnologyAdoptedDetails)));
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncsatechnologyadoptedcrud", param);
             return resultList;
         }
 
@@ -6012,6 +6060,8 @@ namespace CBOModule.Areas.CBO.Service
                                      otherpaymentdescription = dr.otherpaymentdescription,
                                      tenderid = dr.tenderid,
                                      tendername = dr.tendername,
+                                     typeofworkid = dr.typeofworkid,
+                                     typeofworkname = dr.typeofworkname,
                                      tendercost = dr.tendercost,
                                      totalcost = dr.totalcost,
                                      amountspent = dr.amountspent,
@@ -7060,5 +7110,53 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }        
+
+        public Result<string> GetDashboardURL(string dashboardName)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_dashboardname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dashboardName));
+            var resultList = _resultListDI.SelectResult("masterms.dashboardmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj, string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string district = Convert.ToString(obj.districtid);
+            if (string.IsNullOrEmpty(district))
+            {
+                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+                var districtList = new List<string>();
+                foreach (var r in userDistrictList)
+                {
+                    districtList.Add(r.ItemArray[0].ToString());
+                }
+                district = string.Join(",", districtList);
+            }
+            else
+            {
+                district = Convert.ToString(obj.districtid);
+            }
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (district != null)
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
+            if (obj.talukaid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.talukaid));
+            if (obj.villageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_villageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.villageid));
+            if (obj.cboname != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboname));
+            if (obj.pagenumber != null)
+                param.Add(_baseRepository.PrepareCommand("@p_pagenumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pagenumber));
+
+            resultList = _resultListDI.InsertUpdateResult("cbo.fncbodetailsmobile", param);
+            return resultList;
+        }
     }
 }

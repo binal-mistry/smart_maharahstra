@@ -23,6 +23,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<EmploymentGenerationDetail> EmploymentGenerationDetails { get; set; }
         public List<CSATechnologyDetail> CSATechnologyDetail { get; set; }
         public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
+        public List<CSATechnologyAdoptedModel> csaTechnologyAdoptedDetails { get; set; }
         public string loginuserid { get; set; }
         public bool? isquarterly { get; set; }
     }
@@ -149,5 +150,14 @@ namespace CBOModule.Areas.CBO.Models
         public int? month { get; set; }
         public int? year { get; set; }
         public string createdby { get; set; }
+    }
+
+    public class CSATechnologyAdoptedModel
+    {
+        public int csatechnologyid { get; set; }
+        public string cbomember { get; set; }
+        public string csaarea { get; set; }
+        public int month { get; set; }
+        public int year { get; set; }
     }
 }
