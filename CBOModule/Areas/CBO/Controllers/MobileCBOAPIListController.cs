@@ -1364,5 +1364,36 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result);
             }
         }
+        [HttpPost, Route("GetLoginUserDetails")]
+        public IActionResult GetLoginUserDetails(UserDetails obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<LoginUserReponse> result = new List<LoginUserReponse>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetLoginUserDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result = JsonConvert.DeserializeObject<List<LoginUserReponse>>(resultList.Data);
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }
