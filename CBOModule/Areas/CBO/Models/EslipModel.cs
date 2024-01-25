@@ -22,6 +22,8 @@ namespace CBOModule.Areas.CBO.Models
         public string loanaccountnumber { get; set; }
         public int paymentforid { get; set; }
         public string vendorname { get; set; }
+        public string vendorifsccode { get; set; }
+        public string vendorbankaccountnumber { get; set; }
         public string gstnumber { get; set; }
         public string billno { get; set; }
         public DateTime? billdate { get; set; }
