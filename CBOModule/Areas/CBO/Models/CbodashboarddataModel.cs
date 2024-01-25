@@ -40,7 +40,10 @@ namespace CBOModule.Areas.CBO.Models
         public string districtid { get; set; }
         public string cboname { get; set; }
         public string userid { get; set; }
-        public int? pagenumber { get; set; }        
+        public int? pagenumber { get; set; }
+        public int? piuid { get; set; }
+        public int? riuid { get; set; }
+        public int? diuid { get; set; }
     }
     public class cbodetailsmobile
     {

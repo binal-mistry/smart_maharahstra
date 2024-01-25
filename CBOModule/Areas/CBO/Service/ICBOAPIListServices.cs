@@ -7124,38 +7124,44 @@ namespace CBOModule.Areas.CBO.Service
         }
         public Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj, string authToken)
         {
-            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            string district = Convert.ToString(obj.districtid);
-            if (string.IsNullOrEmpty(district))
-            {
-                var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
-                var districtList = new List<string>();
-                foreach (var r in userDistrictList)
-                {
-                    districtList.Add(r.ItemArray[0].ToString());
-                }
-                district = string.Join(",", districtList);
-            }
-            else
-            {
-                district = Convert.ToString(obj.districtid);
-            }
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            //string district = Convert.ToString(obj.districtid);
+            //if (string.IsNullOrEmpty(district))
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    district = string.Join(",", districtList);
+            //}
+            //else
+            //{
+            //    district = Convert.ToString(obj.districtid);
+            //}
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            if (obj.userid != null)
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-            if (district != null)
-                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
             if (obj.talukaid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.talukaid));
             if (obj.villageid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_villageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.villageid));
             if (obj.cboname != null)
                 param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboname));
+            if (obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            //if (district != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
             if (obj.pagenumber != null)
                 param.Add(_baseRepository.PrepareCommand("@p_pagenumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pagenumber));
+            if (obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+            if (obj.diuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fncbodetailsmobile", param);
             return resultList;
