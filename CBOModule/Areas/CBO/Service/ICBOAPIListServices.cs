@@ -5982,6 +5982,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_expensesdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.expensesdetails));
                 if (obj.chequeno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_chequeno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.chequeno));
+                if (obj.vendorifsccode != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_vendorifsccode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorifsccode));
+                if (obj.vendorbankaccountnumber != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_vendorbankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorbankaccountnumber));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6049,6 +6053,8 @@ namespace CBOModule.Areas.CBO.Service
                                      paymentforid = dr.paymentforid,
                                      paymentforname = dr.paymentforname,
                                      vendorname = dr.vendorname,
+                                     vendorifsccode = dr.vendorifsccode,
+                                     vendorbankaccountnumber = dr.vendorbankaccountnumber,
                                      gstnumber = dr.gstnumber,
                                      billno = dr.billno,
                                      billdate = dr.billdate,
@@ -6181,6 +6187,8 @@ namespace CBOModule.Areas.CBO.Service
                                      paymentforid = dr.paymentforid,
                                      paymentforname = dr.paymentforname,
                                      vendorname = dr.vendorname,
+                                     vendorifsccode = dr.vendorifsccode,
+                                     vendorbankaccountnumber = dr.vendorbankaccountnumber,
                                      gstnumber = dr.gstnumber,
                                      billno = dr.billno,
                                      billdate = dr.billdate,
