@@ -1386,8 +1386,25 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
                 param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
 
-                resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
+                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
+                
+                if (obj.cboformid == 1 && obj.forwarded_level_id == 20)
+                {
+                    var userDetail = GetUserList("DIU-Value Chain Expert", authToken, obj.district_id);
 
+                    string v_DIUAssignUser = "";
+
+                    v_DIUAssignUser = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+                    
+                    var param1 = new List<NpgsqlParameter>();
+                    param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                    param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+                    param1.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+                    param1.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_DIUAssignUser));
+
+                    var result = _resultListDI.InsertUpdateResult("cbo.fnupdatecboformleveldetail", param1);
+                }
 
                 //try
                 //{
