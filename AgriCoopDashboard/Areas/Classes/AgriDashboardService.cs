@@ -21,6 +21,7 @@ namespace AgriCoopDashboard.Areas.Classes
         public static IServiceCollection AddAgriDashboardServiceCollection(this IServiceCollection services, IConfiguration config)
         {
             services.AddTransient<IAgriDashboardAPI, AgriDashboardAPIService>();
+            services.AddTransient<IEParwanaDashboardAPI, EParwanaDashboardAPIService>();
             //services.AddTransient<ICBOregistration, CBOregistrationService>();
             //services.AddTransient<ICBOFPPAPIList, CBOFPPAPIListService>();
             //services.AddTransient<IMnEForms, MnEFormsService>();
