@@ -37,6 +37,10 @@ namespace CBOModule.Areas.CBO.Models
         public string otherproduct { get; set; }
         public string imgsize { get; set; }
     }
+    public class userlst
+    {
+        public string userid { get; set; }
+    }
     public class productQuantityAvailibility
     {
         public int id { get; set; }
@@ -63,6 +67,7 @@ namespace CBOModule.Areas.CBO.Models
         public int chk { get; set; }
         public ProductGalleryInfoModel ProductGalleryInfoModel { get; set; }
         public List<productQuantityAvailibility> productQuantityAvailibilities { get; set; }
+        public List<userlst> userlst { get; set; }
     }
     public class ProductGalleryReportModel
     {
