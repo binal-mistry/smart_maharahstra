@@ -1742,7 +1742,8 @@ namespace CBOModule.Areas.CBO.Service
                 item.ResponsibleDesignatedOfficer = roleName;
                 //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
                 //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
-
+                //item.email = user.email;
+                //item.mobileNo = user.mobileNo;
             }
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
