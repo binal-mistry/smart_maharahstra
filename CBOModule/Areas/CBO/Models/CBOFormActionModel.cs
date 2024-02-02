@@ -116,6 +116,8 @@ namespace CBOModule.Areas.CBO.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string ClientRoles { get; set; }
+        public string email { get; set; }
+        public string mobileNo { get; set; }
     }
 
     public class CBOFormLog

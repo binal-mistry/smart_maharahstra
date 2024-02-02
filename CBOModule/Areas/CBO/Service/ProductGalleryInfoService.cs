@@ -100,14 +100,24 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> SaveProductGalleryInformation(ProductGalleryModel obj)
         {
             var param = new List<NpgsqlParameter>();
-            
+            //Add logic to insert cboform entry for previuosly register cbo
+            //var lst = new List<userlst>();
+            //foreach (var str in JsonConvert.DeserializeObject<dynamic>(obj.userlst[0].userid))
+            //{
+            //    userlst objlst = new userlst();
+            //    objlst.userid = str;
+            //    lst.Add(objlst);
+            //}
+            //obj.userlst= lst;
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@datajson_productgallerydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.ProductGalleryInfoModel)));
+           // param.Add(_baseRepository.PrepareCommand("@datajson_productgallerydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.userlst)));
             param.Add(_baseRepository.PrepareCommand("@datajson_productqtyavailibility", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.productQuantityAvailibilities)));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproductgalleryinfocrud", param);
+            //var resultList = _resultListDI.InsertUpdateResult("cbo.fninsertcboformentry_test", param);
             return resultList;
         }
 
