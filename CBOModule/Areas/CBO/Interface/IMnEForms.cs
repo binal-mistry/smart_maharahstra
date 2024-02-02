@@ -340,6 +340,16 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEstablishmentAgricultureStewardshipDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj);
         Result<DataTable> DeleteEstablishmentAgricultureStewardshipDetails(AgricultureStewardshipCouncilModel obj);
+
+        Result<string> GetMneDashboardData(MneDashboardModel obj);
+
+        Result<string> GetMneDashboardComponentbData(MneDashboardModelCompb obj);
+
+        Result<string> GetMneDashboardComponentcData(MneDashboardModelCompc obj);
+
+        Result<string> GetMneDashboardComponentdData(MneDashboardModelCompd obj);
+
+        Result<string> GetMneDashboardComponentaData(MneDashboardModelCompa obj);
         #endregion
     }
 }

@@ -901,4 +901,40 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public bool ispmf { get; set; }
     }
+
+    public class MneDashboardModel
+    {
+        public int month { get; set; }
+        public int year { get; set; }
+        public string userid { get; set; }
+    }
+
+
+    public class MneDashboardModelCompb
+    {
+        public int month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class MneDashboardModelCompc
+    {
+        public int month { get; set; }
+        public int year { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class MneDashboardModelCompd
+    {
+        public int month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class MneDashboardModelCompa
+    {
+        public int month { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
+    }
 }
