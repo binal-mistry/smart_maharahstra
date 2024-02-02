@@ -320,7 +320,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                                 //    //logindatetime = logindatetime,
                                 //    IPAddress = GetIPAddress()
                                 //});
-                                if (tokenParams.sub != null)
+                                if (tokenParams.sub != null && roleName.ToLower().Contains("cbo"))
                                 {
                                     var resultList = _ILoginUserService.GetcbouserRegistrationDetails(tokenParams.sub);
                                     if (resultList.IsSuccess && resultList.Data != null)

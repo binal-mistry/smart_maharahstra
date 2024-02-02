@@ -1759,7 +1759,8 @@ namespace CBOModule.Areas.CBO.Service
                 item.ResponsibleDesignatedOfficer = roleName;
                 //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
                 //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
-
+                //item.email = user.email;
+                //item.mobileNo = user.mobileNo;
             }
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
@@ -5491,8 +5492,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
-                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.role != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                if (obj.userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetdiudetails", param);
             }
             catch (Exception ex)
@@ -5997,6 +6000,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_expensesdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.expensesdetails));
                 if (obj.chequeno != null)
                     param.Add(_baseRepository.PrepareCommand("@p_chequeno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.chequeno));
+                if (obj.vendorifsccode != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_vendorifsccode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorifsccode));
+                if (obj.vendorbankaccountnumber != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_vendorbankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorbankaccountnumber));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6064,6 +6071,8 @@ namespace CBOModule.Areas.CBO.Service
                                      paymentforid = dr.paymentforid,
                                      paymentforname = dr.paymentforname,
                                      vendorname = dr.vendorname,
+                                     vendorifsccode = dr.vendorifsccode,
+                                     vendorbankaccountnumber = dr.vendorbankaccountnumber,
                                      gstnumber = dr.gstnumber,
                                      billno = dr.billno,
                                      billdate = dr.billdate,
@@ -6077,6 +6086,8 @@ namespace CBOModule.Areas.CBO.Service
                                      otherpaymentdescription = dr.otherpaymentdescription,
                                      tenderid = dr.tenderid,
                                      tendername = dr.tendername,
+                                     typeofworkid = dr.typeofworkid,
+                                     typeofworkname = dr.typeofworkname,
                                      tendercost = dr.tendercost,
                                      totalcost = dr.totalcost,
                                      amountspent = dr.amountspent,
@@ -6194,6 +6205,8 @@ namespace CBOModule.Areas.CBO.Service
                                      paymentforid = dr.paymentforid,
                                      paymentforname = dr.paymentforname,
                                      vendorname = dr.vendorname,
+                                     vendorifsccode = dr.vendorifsccode,
+                                     vendorbankaccountnumber = dr.vendorbankaccountnumber,
                                      gstnumber = dr.gstnumber,
                                      billno = dr.billno,
                                      billdate = dr.billdate,
@@ -7133,6 +7146,50 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_dashboardname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dashboardName));
             var resultList = _resultListDI.SelectResult("masterms.dashboardmastercrud", param);
+            return resultList;
+        }
+        public Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj, string authToken)
+        {
+            //string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            //string district = Convert.ToString(obj.districtid);
+            //if (string.IsNullOrEmpty(district))
+            //{
+            //    var userDistrictList = GetDistrictListByUserId(authToken, obj.userid).Data.AsEnumerable().ToList();
+            //    var districtList = new List<string>();
+            //    foreach (var r in userDistrictList)
+            //    {
+            //        districtList.Add(r.ItemArray[0].ToString());
+            //    }
+            //    district = string.Join(",", districtList);
+            //}
+            //else
+            //{
+            //    district = Convert.ToString(obj.districtid);
+            //}
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.talukaid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_talukaid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.talukaid));
+            if (obj.villageid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_villageid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.villageid));
+            if (obj.cboname != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboname));
+            if (obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            //if (district != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, district));
+            if (obj.pagenumber != null)
+                param.Add(_baseRepository.PrepareCommand("@p_pagenumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pagenumber));
+            if (obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+            if (obj.diuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+
+            resultList = _resultListDI.InsertUpdateResult("cbo.fncbodetailsmobile", param);
             return resultList;
         }
     }

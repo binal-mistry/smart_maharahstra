@@ -22,6 +22,8 @@ namespace CBOModule.Areas.CBO.Models
         public string loanaccountnumber { get; set; }
         public int paymentforid { get; set; }
         public string vendorname { get; set; }
+        public string vendorifsccode { get; set; }
+        public string vendorbankaccountnumber { get; set; }
         public string gstnumber { get; set; }
         public string billno { get; set; }
         public DateTime? billdate { get; set; }
@@ -34,6 +36,8 @@ namespace CBOModule.Areas.CBO.Models
         public string otherpaymentdescription { get; set; }
         public long tenderid { get; set; }
         public decimal? tendercost { get; set; }
+        public int? typeofworkid { get; set; }
+        public string typeofworkname { get; set; }
         public decimal? totalcost { get; set; }
         public decimal? amountspent { get; set; }
         public decimal? balanceamount { get; set; }

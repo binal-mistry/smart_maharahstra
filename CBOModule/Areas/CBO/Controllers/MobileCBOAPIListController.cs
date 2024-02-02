@@ -1311,5 +1311,219 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("GetCBODetails")]
+        public IActionResult GetCBODetails(CbodashboarddataMobileModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            cbodetailsmobileListModel result1 = new cbodetailsmobileListModel();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetails(obj,authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    result1.cbodetailsmobile = new List<cbodetailsmobile>();
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        cbodetailsmobile prcc = new cbodetailsmobile();
+                        prcc.registrationid = Convert.ToString(row["registrationid"]);
+                        prcc.district = Convert.ToString(row["district"]);
+                        prcc.talukaname = Convert.ToString(row["talukaname"]);
+                        prcc.villagename = Convert.ToString(row["villagename"]);
+                        prcc.farmerdetail = Convert.ToString(row["farmerdetail"]);
+                        prcc.responsiblemanager = Convert.ToString(row["responsiblemanager"]);
+                        prcc.responsiblemanagermobile = Convert.ToString(row["responsiblemanagermobile"]);
+                        prcc.cboname = Convert.ToString(row["cboname"]);
+                        prcc.cbocode = Convert.ToString(row["cbocode"]);
+                        prcc.agencyid = Convert.ToInt32(row["agencyid"]);
+                        prcc.userid = Convert.ToString(row["userid"]);
+                        result1.cbodetailsmobile.Add(prcc);
+                    }
+                    result.data = result1;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = result;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
+        [HttpPost, Route("GetLoginUserDetails")]
+        public IActionResult GetLoginUserDetails(UserDetails obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<LoginUserReponse> result = new List<LoginUserReponse>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetLoginUserDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result = JsonConvert.DeserializeObject<List<LoginUserReponse>>(resultList.Data);
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpGet, Route("GetOrgStructureList")]
+        public IActionResult GetOrgStructureList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<ImplementingAgencyListModel> result = new List<ImplementingAgencyListModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetOrgStructureList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    result = new List<ImplementingAgencyListModel>();
+                    result = JsonConvert.DeserializeObject<List<ImplementingAgencyListModel>>(resultList.Data);
+                    var data = result.Where(t => t.id == 42 || t.id == 43 || t.id == 44 || t.id == 49 || t.id == 50 || t.id == 53).ToList();
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpGet, Route("getRIUListDetails")]
+        public IActionResult getRIUListDetails()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<ImplementingAgencyListModel> result = new List<ImplementingAgencyListModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.getRIUListDetails();
+                result = new List<ImplementingAgencyListModel>();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        ImplementingAgencyListModel prcc = new ImplementingAgencyListModel();
+                        prcc.id = Convert.ToInt32(row["id"]);
+                        prcc.name = Convert.ToString(row["name"]);
+                        prcc.accountcenterid = Convert.ToInt32(row["accountcenterid"]);
+                        result.Add(prcc);
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("getDIUListDetails")]
+        public IActionResult getDIUListDetails(DIUDropdown obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<DistrictDataListModel> result = new List<DistrictDataListModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.getDIUListDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    //return Ok(JsonConvert.SerializeObject(resultList));
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        DistrictDataListModel prcc = new DistrictDataListModel();
+                        prcc.id = Convert.ToInt32(row["id"]);
+                        prcc.name = Convert.ToString(row["name"]);
+                        prcc.orgid = Convert.ToInt32(row["orgid"]);
+                        result.Add(prcc);
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                //return BadRequest(JsonConvert.SerializeObject(resultList));
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                //return BadRequest(new { message = ex.Message, isException = true });
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
     }
 }
