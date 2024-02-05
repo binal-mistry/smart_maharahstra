@@ -595,7 +595,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DisputeResolutionCentreEstablish { get; set; }
         public string DisputeCentreOperational { get; set; }
         public string CallCentreTiming { get; set; }
-        public string LanguageAvailable { get; set; }
+        public int LanguageAvailable { get; set; }
         public string ServiceStartDate { get; set; }
         public decimal NoOfDisputeReported { get; set; }
         public decimal NoOfDisputeResolved { get; set; }

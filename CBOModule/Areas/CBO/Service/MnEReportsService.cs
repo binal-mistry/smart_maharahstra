@@ -1200,7 +1200,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_toyearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.toyear));
                 param.Add(_baseRepository.PrepareCommand("@p_tomonthid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tomonth));
 
-                resultList = _resultListDI.SelectResult("MnE.fndisputereportingandtrackingsystemcrud", param);
+                resultList = _resultListDI.SelectResult("MnE.fndisputereportingandtrackingsystemcrudfinal", param);
             }
             catch (Exception ex)
             {
