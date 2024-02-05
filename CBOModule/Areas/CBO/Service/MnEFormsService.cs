@@ -17,7 +17,7 @@ namespace CBOModule.Areas.CBO.Service
 {
     public class MnEFormsService : IMnEForms
     {
-        private string agricoopConnectionString = "Server=10.195.202.66;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
+        private string agricoopConnectionString = "Server=10.45.30.101;Port=2433;User Id=postgres;Password=postgres;Database=agricoop_mh";
         string page = "MnE Forms Services";
         ICustomLogger _customLogger;
 
