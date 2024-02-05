@@ -837,7 +837,8 @@ namespace FinanceModule.Service
                 //{
                 //    param.Add(_baseRepository.PrepareCommand("@p_riudistrictid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, getRIUdistrict));
                 //}
-                param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
+                if(!string.IsNullOrEmpty(obj.AuditYear))
+                    param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
                 resultList = _resultListDI.SelectResult("masterms.fnauditreportsectionwise", param);
             }
@@ -883,7 +884,7 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_gdchk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.gd_chk));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                if (obj.AuditYear != null)
+                if (!string.IsNullOrEmpty(obj.AuditYear))
                 { param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear)); }
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
                 if (obj.AuditeeSection != null)
