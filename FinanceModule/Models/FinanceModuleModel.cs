@@ -221,5 +221,14 @@ namespace FinanceModule.Models
         public DateTime todate { get; set; }
         public int? accountcenterid { get; set; }
     }
+    public class ViewActivityUnitWiseReportTally
+    {
+        public int Check { get; set; }
+        public string UserId { get; set; }
+        public DateTime fromdate { get; set; }
+        public DateTime todate { get; set; }
+        public int usertypeids { get; set; }
+        public int componenttypeids { get; set; }
+    }
     #endregion
 }

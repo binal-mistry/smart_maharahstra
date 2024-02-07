@@ -51,5 +51,6 @@ namespace FinanceModule.Interface
         Result<DataTable> GetComponentWiseReportTally(ViewPFAchievementModelTally obj);
         Result<DataTable> GetCumulativeProgressReportTally(AccountCenterListWebFormTallyModel obj);
         Result<DataTable> GetCumulativeReportTally(ViewPFAchievementModelTally obj);
+        Result<DataTable> GetActivityUnitWiseReportTally(ViewActivityUnitWiseReportTally obj);
     }
 }
