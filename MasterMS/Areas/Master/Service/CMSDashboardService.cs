@@ -3524,6 +3524,22 @@ namespace MasterMS.Areas.Master.Service
             
             return resultList;
         }
+
+        public List<versionDetails> GetversionDetail()
+        {
+
+            var param = new List<NpgsqlParameter>();
+            List<versionDetails> versionDetails = new List<versionDetails>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            
+            var resultList = _resultListDI.SelectResult("masterms.fngetversion", param);
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                versionDetails = JsonConvert.DeserializeObject<List<versionDetails>>(resultList.Data);
+            }
+            return versionDetails;
+        }
         #endregion
     }
 }

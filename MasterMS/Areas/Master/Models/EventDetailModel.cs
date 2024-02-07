@@ -44,5 +44,12 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
     }
 
-    
+    public class versionDetails
+    {
+        public int id { get; set; }
+        public string androidversion { get; set; }
+        public bool isandroidforceupdate { get; set; }
+        public string iosversion { get; set; }
+        public bool isiosforceupdate { get; set; }
+    }
 }

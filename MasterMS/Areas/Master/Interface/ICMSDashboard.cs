@@ -328,6 +328,7 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> checkuserExists(string mobileNumber);
 
         Result<DataTable> SavedViewedNocification(List<EventTraningDetails> eventDetailsMobileModels, string mobileNumber);
+        List<versionDetails> GetversionDetail();
         #endregion
     }
 }
