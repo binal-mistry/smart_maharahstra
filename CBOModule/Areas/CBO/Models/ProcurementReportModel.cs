@@ -13,5 +13,7 @@ namespace CBOModule.Areas.CBO.Models
         public string diu { get; set; } 
         public string piu { get; set; } 
         public int typeofworkid { get; set; }
+        public string cbonumber { get; set; }
+        public string status { get; set; }
     }
 }
