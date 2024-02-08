@@ -48,6 +48,8 @@ namespace MasterMS.Areas.Master.Models
         public string commodity { get; set; }
         public string arrivals { get; set; }
         public double modal_price { get; set; }
+
+        public string  reported_date { get; set; }
     }
     public class MarketPriceInput
     {

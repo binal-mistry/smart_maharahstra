@@ -3439,6 +3439,11 @@ namespace MasterMS.Areas.Master.Service
             {
                 commodityList = JsonConvert.DeserializeObject<List<MarketPriceListModel>>(resultList.Data);
             }
+
+            for(int i =0; i< commodityList.Count; i++)
+            {
+                commodityList[i].reported_date = Convert.ToDateTime(commodityList[i].reported_date).ToString("dd/MM/yyyy");
+            }
             return commodityList;
         }
 
