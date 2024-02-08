@@ -289,5 +289,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEslipReportData(EslipReportModel obj);
         Result<string> GetDashboardURL(string dashboardName);
         Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
+        Result<string> GetProcurementTenderDetail(ProcurementReportModel obj);
+        
     }
 }
