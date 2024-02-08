@@ -698,17 +698,35 @@ namespace CBOModule.Areas.CBO.Controllers
                         if (output[i].billdetailid == 4)
                         {
                             if (output[i].firstrabilldetail != null)
+                            {
                                 request1.firstfilename = output[i].firstrabilldetail;
+                                request1.firstfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].firstrabilldetail.ToString());
+                            }
                             if (output[i].secondrabilldetail != null)
+                            {
                                 request2.secondfilename = output[i].secondrabilldetail;
+                                request2.secondfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].secondrabilldetail.ToString());
+                            }
                             if (output[i].thirdrabilldetail != null)
+                            {
                                 request3.thirdfilename = output[i].thirdrabilldetail;
+                                request3.thirdfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].thirdrabilldetail.ToString());
+                            }
                             if (output[i].fourthrabilldetail != null)
+                            {
                                 request4.fourthfilename = output[i].fourthrabilldetail;
+                                request4.fourthfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].fourthrabilldetail.ToString());
+                            }
                             if (output[i].finalrabilldetail != null)
+                            {
                                 request5.finalfilename = output[i].finalrabilldetail;
+                                request5.finalfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].finalrabilldetail.ToString());
+                            }
                             if (output[i].mbrecord != null)
+                            {
                                 request6.mbrecordfilename = output[i].mbrecord;
+                                request6.mbrecordfilenameList = JsonConvert.DeserializeObject<List<dynamic>>(output[i].mbrecord.ToString());
+                            }
 
                             if (output[i].firstfilesize != null)
                                 request1.firstfilesize = output[i].firstfilesize;
