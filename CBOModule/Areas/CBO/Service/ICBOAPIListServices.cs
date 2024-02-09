@@ -1388,7 +1388,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
 
-                if (obj.cboformid == 1 && obj.forwarded_level_id == 20)
+                if (obj.cboformid == 1 && obj.level_id == 20)
                 {
                     var userDetail = GetUserList("DIU-Value Chain Expert", authToken, obj.district_id);
 
@@ -1407,7 +1407,7 @@ namespace CBOModule.Areas.CBO.Service
                     var cboUserFormMasterParam = new List<NpgsqlParameter>();
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+                    cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbo_user_id));
                     //cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cbouserformmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cboformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
 
@@ -1425,10 +1425,9 @@ namespace CBOModule.Areas.CBO.Service
                         param1.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                     if (!string.IsNullOrEmpty(v_DIUAssignUser))
                         param1.Add(_baseRepository.PrepareCommand("@p_assigneduserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_DIUAssignUser));
-                    param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+                    param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbo_user_id));
                     param1.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
                     param1.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, formid));
-                    param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, null));
                     param1.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param1.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
                     param1.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
