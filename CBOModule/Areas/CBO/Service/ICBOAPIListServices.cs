@@ -3234,8 +3234,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
                 if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (obj.riu != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
 
-                resultList = _resultListDI.SelectResult("CBO.fngetcbouserregisteredformdetail", param);
+                resultList = _resultListDI.SelectResult("CBO.fngetcbouserregisteredformdetailfinal", param);
             }
             catch (Exception ex)
             {
