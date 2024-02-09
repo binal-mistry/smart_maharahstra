@@ -54,11 +54,17 @@ namespace CBOModule.Areas.CBO.Models
         public string fourthremark { get; set; }
         public string finalremark { get; set; }
         public string firstfilename { get; set; }
+        public List<dynamic> firstfilenameList { get; set; }
         public string secondfilename { get; set; }
+        public List<dynamic> secondfilenameList { get; set; }
         public string thirdfilename { get; set; }
+        public List<dynamic> thirdfilenameList { get; set; }
         public string fourthfilename { get; set; }
+        public List<dynamic> fourthfilenameList { get; set; }
         public string finalfilename { get; set; }
+        public List<dynamic> finalfilenameList { get; set; }
         public string mbrecordfilename { get; set; }
+        public List<dynamic> mbrecordfilenameList { get; set; }
         //public decimal? firstlatitude { get; set; }
         //public decimal? firstlongitude { get; set; }
         //public decimal? secondlatitude { get; set; }
