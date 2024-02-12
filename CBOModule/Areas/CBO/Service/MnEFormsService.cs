@@ -3328,7 +3328,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
 
-                resultList = _resultListDI.SelectResult("MnE.fndisputereportingandtrackingsystemcrudfinal", param);
+                resultList = _resultListDI.SelectResult("MnE.fndisputereportingandtrackingsystemcrudfinalcrud", param);
             }
             catch (Exception ex)
             {
@@ -3362,7 +3362,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (!string.IsNullOrEmpty(obj.ToTiming))
                      param.Add(_baseRepository.PrepareCommand("@p_totiming", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ToTiming)); //
                 if (obj.LanguageAvailable!= null)
-                    param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.LanguageAvailable));
+                    param.Add(_baseRepository.PrepareCommand("@p_languageavailable", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LanguageAvailable));
                 if (!string.IsNullOrEmpty(obj.ServiceStartDate))
                     param.Add(_baseRepository.PrepareCommand("@p_servicestartdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ServiceStartDate));
                 //if (!string.IsNullOrEmpty(obj.NoOfDisputeReported))
@@ -3374,7 +3374,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
-                resultList = _resultListDI.InsertUpdateResult("MnE.fndisputereportingandtrackingsystemcrudfinal", param);
+                resultList = _resultListDI.InsertUpdateResult("MnE.fndisputereportingandtrackingsystemcrudfinalcrud", param);
             }
             catch (Exception ex)
             {
