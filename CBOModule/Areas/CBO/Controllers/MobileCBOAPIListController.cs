@@ -656,6 +656,25 @@ namespace CBOModule.Areas.CBO.Controllers
                             {
                                 obj1.imagesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.imagesize.ToString());
                             }
+                            obj1.workingdrawing = output[i].workingdrawing;
+                            obj1.workingdrawingfilesize = output[i].workingdrawingfilesize;
+                            obj1.sanctionestimatecopy = output[i].sanctionestimatecopy;
+                            obj1.sanctionestimatecopyfilesize = output[i].sanctionestimatecopyfilesize;
+                            obj1.l1contractBOQ = output[i].l1contractboq;
+                            obj1.l1contractboqfilesize = output[i].l1contractboqfilesize;
+                            if (obj1.workingdrawing != null)
+                            {
+                                obj1.workingdrawingfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workingdrawing.ToString());
+                            }
+                            if (obj1.sanctionestimatecopy != null)
+                            {
+                                obj1.sanctionestimatecopynames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.sanctionestimatecopy.ToString());
+                            }
+                            if (obj1.l1contractBOQ != null)
+                            {
+                                obj1.l1contractBOQfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractBOQ.ToString());
+                            }
+
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
                             if (output[i].secondrabilldetail != null)

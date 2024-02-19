@@ -5281,6 +5281,14 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_workcompleteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.workcompleteid)));
                 param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workfilename));
                 param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+
+                if (obj.workingdrawing != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawing));
+                if (obj.sanctionestimatecopy != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopy));
+                if (obj.l1contractBOQ != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboq", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractBOQ));
+
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
                 if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj.ProgressReportBillDetail != null)
@@ -6902,6 +6910,20 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
                 param1.Add(_baseRepository.PrepareCommand("@p_latlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, latlongformat));
                 param1.Add(_baseRepository.PrepareCommand("@p_imagesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, imagesizeformat));
+
+                if (obj.workingdrawing != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawing));
+                if (obj.sanctionestimatecopy != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopy));
+                if (obj.l1contractBOQ != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboq", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractBOQ));
+                if (obj.workingdrawingfilesize != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawingfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawingfilesize));
+                if (obj.sanctionestimatecopyfilesize != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopyfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopyfilesize));
+                if (obj.l1contractboqfilesize != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboqfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractboqfilesize));
+
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
                 ProgressReportModel obj1 = new ProgressReportModel();

@@ -33,6 +33,15 @@ namespace CBOModule.Areas.CBO.Models
         public List<dynamic> imagesizes { get; set; }
         public List<ProgressReportBillDetailModel> ProgressReportBillDetail { get; set; }
         //public List<dynamic> ProgressReportBillDetailApp { get; set; }
+        public string workingdrawing { get; set; }
+        public List<dynamic> workingdrawingfilenames { get; set; }
+        public string sanctionestimatecopy { get; set; }
+        public List<dynamic> sanctionestimatecopynames { get; set; }
+        public string l1contractBOQ { get; set; }
+        public List<dynamic> l1contractBOQfilenames { get; set; }
+        public string workingdrawingfilesize { get; set; }
+        public string sanctionestimatecopyfilesize { get; set; }
+        public string l1contractboqfilesize { get; set; }
     }
     public class ProgressReportBillDetailModel
     {
