@@ -20,4 +20,11 @@ namespace MasterMS.Areas.Master.Models
         public string lang { get; set; }
         public int? sequence { get; set; }
     }
+
+    public class CBOCornerDataModel
+    {
+        public int id { get; set; }
+        public string documentname { get; set; }
+        public string filename { get; set; }
+    }
 }
