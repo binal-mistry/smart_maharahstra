@@ -7274,5 +7274,62 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            if(obj.id > 0)
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            }
+            else
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+            param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cboid));
+            if (obj.photoname != null)
+                param.Add(_baseRepository.PrepareCommand("@p_photoname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photoname));
+            if (obj.photosize != null)
+                param.Add(_baseRepository.PrepareCommand("@p_photosize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photosize));
+            if (obj.photolatlong != null)
+                param.Add(_baseRepository.PrepareCommand("@p_photolatlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photolatlong));
+            if (obj.inspectedby != null)
+                param.Add(_baseRepository.PrepareCommand("@p_inspectedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedby));
+            if (obj.filename != null)
+                param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+            if (obj.filesize != null)
+                param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filesize));
+            if (obj.remarks != null)
+                param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
+            if(obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetInspectionReportDetailList(InspectionReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboid));
+                resultList = _resultListDI.SelectResult("CBO.fninspectionreportdetailscrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

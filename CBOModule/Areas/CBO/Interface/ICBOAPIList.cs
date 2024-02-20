@@ -290,6 +290,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDashboardURL(string dashboardName);
         Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
         Result<string> GetProcurementTenderDetail(ProcurementReportModel obj);
-        
+        Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj);
+        Result<string> GetInspectionReportDetailList(InspectionReportModel obj);
     }
 }
