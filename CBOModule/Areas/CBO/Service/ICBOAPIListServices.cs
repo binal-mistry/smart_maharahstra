@@ -7331,5 +7331,26 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+
+        public Result<string> GetInspectedByList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+               
+                resultList = _resultListDI.SelectResult("CBO.fninspectionmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }

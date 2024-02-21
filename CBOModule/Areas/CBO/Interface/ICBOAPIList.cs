@@ -292,5 +292,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProcurementTenderDetail(ProcurementReportModel obj);
         Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj);
         Result<string> GetInspectionReportDetailList(InspectionReportModel obj);
+        Result<string> GetInspectedByList();
     }
 }

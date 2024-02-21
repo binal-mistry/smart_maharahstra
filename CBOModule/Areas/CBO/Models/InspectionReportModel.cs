@@ -19,4 +19,10 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
 
     }
+
+    public class InspectedByListModel
+    {
+        public int id { get; set; }
+        public string name { get; set; }
+    }
 }

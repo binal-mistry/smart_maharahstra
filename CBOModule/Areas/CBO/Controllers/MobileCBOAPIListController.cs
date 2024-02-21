@@ -674,6 +674,18 @@ namespace CBOModule.Areas.CBO.Controllers
                             {
                                 obj1.l1contractBOQfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractBOQ.ToString());
                             }
+                            if(obj1.workingdrawingfilesize != null)
+                            {
+                                obj1.workingdrawingfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workingdrawingfilesize.ToString());
+                            }
+                            if (obj1.sanctionestimatecopyfilesize != null)
+                            {
+                                obj1.sanctionestimatecopyfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.sanctionestimatecopyfilesize.ToString());
+                            }
+                            if (obj1.l1contractboqfilesize != null)
+                            {
+                                obj1.l1contractboqfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractboqfilesize.ToString());
+                            }
 
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
@@ -1614,6 +1626,37 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetInspectedByList")]
+        public IActionResult GetInspectedByList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectedByList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<InspectedByListModel>>(resultList.Data); ;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 result1.ReturnStatus = false;
                 result1.ReturnMessage = "Fail";
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
