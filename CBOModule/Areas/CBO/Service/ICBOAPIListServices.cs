@@ -6026,6 +6026,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_netamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.netamount));
                 param.Add(_baseRepository.PrepareCommand("@p_sharegrants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharegrants));
                 param.Add(_baseRepository.PrepareCommand("@p_sharebcloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharebcloan));
+                if(obj.cbocontributionextraamount != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbocontributionextraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.cbocontributionextraamount));
                 param.Add(_baseRepository.PrepareCommand("@p_totalbreakupamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalbreakupamount));
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.statusid));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.createdby));
@@ -6142,6 +6144,7 @@ namespace CBOModule.Areas.CBO.Service
                                      netamount = dr.netamount,
                                      sharegrants = dr.sharegrants,
                                      sharebcloan = dr.sharebcloan,
+                                     cbocontributionextraamount = dr.cbocontributionextraamount,
                                      totalbreakupamount = dr.totalbreakupamount,
                                      statusid = dr.statusid,
                                      billdocattachment = dr.billdocattachment,
