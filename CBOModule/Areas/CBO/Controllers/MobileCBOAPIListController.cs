@@ -656,6 +656,37 @@ namespace CBOModule.Areas.CBO.Controllers
                             {
                                 obj1.imagesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.imagesize.ToString());
                             }
+                            obj1.workingdrawing = output[i].workingdrawing;
+                            obj1.workingdrawingfilesize = output[i].workingdrawingfilesize;
+                            obj1.sanctionestimatecopy = output[i].sanctionestimatecopy;
+                            obj1.sanctionestimatecopyfilesize = output[i].sanctionestimatecopyfilesize;
+                            obj1.l1contractBOQ = output[i].l1contractboq;
+                            obj1.l1contractboqfilesize = output[i].l1contractboqfilesize;
+                            if (obj1.workingdrawing != null)
+                            {
+                                obj1.workingdrawingfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workingdrawing.ToString());
+                            }
+                            if (obj1.sanctionestimatecopy != null)
+                            {
+                                obj1.sanctionestimatecopynames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.sanctionestimatecopy.ToString());
+                            }
+                            if (obj1.l1contractBOQ != null)
+                            {
+                                obj1.l1contractBOQfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractBOQ.ToString());
+                            }
+                            if(obj1.workingdrawingfilesize != null)
+                            {
+                                obj1.workingdrawingfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workingdrawingfilesize.ToString());
+                            }
+                            if (obj1.sanctionestimatecopyfilesize != null)
+                            {
+                                obj1.sanctionestimatecopyfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.sanctionestimatecopyfilesize.ToString());
+                            }
+                            if (obj1.l1contractboqfilesize != null)
+                            {
+                                obj1.l1contractboqfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractboqfilesize.ToString());
+                            }
+
                             if (output[i].firstrabilldetail != null)
                                 request1.firstamount = output[i].firstrabilldetail;
                             if (output[i].secondrabilldetail != null)
@@ -1525,5 +1556,139 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+
+        #region Inspection Report
+
+        [HttpPost, Route("InsertInspectionReportDetail")] 
+        public IActionResult InsertInspectionReportDetail(InspectionReportModel obj) 
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.InsertInspectionReportDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+
+        [HttpPost, Route("GetInspectionReportDetailList")]
+        public IActionResult GetInspectionReportDetailList(InspectionReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+           
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectionReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<InspectionReportModel> inspectionReportModels = new List<InspectionReportModel>();
+                    inspectionReportModels = JsonConvert.DeserializeObject<List<InspectionReportModel>>(resultList.Data);
+
+                    for(int i = 0; i < inspectionReportModels.Count; i++)
+                    {
+                        if (inspectionReportModels[i].photoname != null)
+                        {
+                            inspectionReportModels[i].photonames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize != null)
+                        {
+                            inspectionReportModels[i].photosizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong != null)
+                        {
+                            inspectionReportModels[i].photolatlongs = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong.ToString());
+                        }
+                        if (inspectionReportModels[i].filename != null)
+                        {
+                            inspectionReportModels[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filename.ToString());
+                        }
+                        if (inspectionReportModels[i].filesize != null)
+                        {
+                            inspectionReportModels[i].filesizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filesize.ToString());
+                        }
+                    }
+                    result1.data = inspectionReportModels;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetInspectedByList")]
+        public IActionResult GetInspectedByList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectedByList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<InspectedByListModel>>(resultList.Data); ;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        #endregion
     }
 }

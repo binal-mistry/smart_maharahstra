@@ -7614,6 +7614,42 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("FetchCBOCornerData")]
+        public IActionResult FetchCBOCornerData(CommonDocumentModel commonDocumentModel)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                EventDetailModel obj = new EventDetailModel();
+                var resultList = _ICMSDashboard.FetchCommonDocumentMaster(commonDocumentModel);
+
+                if (resultList != null)
+                {
+                    result.data = JsonConvert.DeserializeObject<List<CBOCornerDataModel>>(resultList.Data); 
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.data = resultList;
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                result.data = null;
+                result.ReturnMessage = ex.Message;
+                result.ReturnStatus = false;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
+            }
+        }
         #endregion
     }
 }

@@ -52,6 +52,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? netamount { get; set; }
         public decimal? sharegrants { get; set; }
         public decimal? sharebcloan { get; set; }
+        public decimal? cbocontributionextraamount { get; set; }
         public decimal? totalbreakupamount { get; set; }
         public int? statusid { get; set; }
         public string createdby { get; set; }
