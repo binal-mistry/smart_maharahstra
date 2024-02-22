@@ -6878,6 +6878,12 @@ namespace CBOModule.Areas.CBO.Service
                 var workfilenameformat = String.Empty;
                 var latlongformat = String.Empty;
                 var imagesizeformat = String.Empty;
+                var workingdrawing = string.Empty;
+                var sanctionestimatecopy = string.Empty;
+                var l1contractboq = string.Empty;
+                var workingdrawingfilesize = string.Empty;
+                var sanctionestimatecopyfilesize = string.Empty;
+                var l1contractboqfilesize = string.Empty;
                 if (obj.workfilename != null || obj.workfilename != "")
                 {
                     var file = obj.workfilename.ToString();
@@ -6896,6 +6902,30 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     imagesizeformat = obj.imagesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                 }
+                if (obj.workingdrawing != null || obj.workingdrawing != "")
+                {
+                    workingdrawing = obj.workingdrawing.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.sanctionestimatecopy != null || obj.sanctionestimatecopy != "")
+                {
+                    sanctionestimatecopy = obj.sanctionestimatecopy.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.l1contractBOQ != null || obj.l1contractBOQ != "")
+                {
+                    l1contractboq = obj.l1contractBOQ.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.workingdrawingfilesize != null || obj.workingdrawingfilesize != "")
+                {
+                    workingdrawingfilesize = obj.workingdrawingfilesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.sanctionestimatecopyfilesize != null || obj.sanctionestimatecopyfilesize != "")
+                {
+                    sanctionestimatecopyfilesize = obj.sanctionestimatecopyfilesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.l1contractboqfilesize != null || obj.l1contractboqfilesize != "")
+                {
+                    l1contractboqfilesize = obj.l1contractboqfilesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 //param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
@@ -6913,19 +6943,12 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
                 param1.Add(_baseRepository.PrepareCommand("@p_latlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, latlongformat));
                 param1.Add(_baseRepository.PrepareCommand("@p_imagesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, imagesizeformat));
-
-                if (obj.workingdrawing != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawing));
-                if (obj.sanctionestimatecopy != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopy));
-                if (obj.l1contractBOQ != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboq", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractBOQ));
-                if (obj.workingdrawingfilesize != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawingfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawingfilesize));
-                if (obj.sanctionestimatecopyfilesize != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopyfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopyfilesize));
-                if (obj.l1contractboqfilesize != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboqfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractboqfilesize));
+                param1.Add(_baseRepository.PrepareCommand("@p_workingdrawing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, workingdrawing));
+                param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, sanctionestimatecopy));
+                param1.Add(_baseRepository.PrepareCommand("@p_l1contractboq", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, l1contractboq));
+                param1.Add(_baseRepository.PrepareCommand("@p_workingdrawingfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, workingdrawingfilesize));
+                param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopyfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, sanctionestimatecopyfilesize));
+                param1.Add(_baseRepository.PrepareCommand("@p_l1contractboqfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, l1contractboqfilesize));
 
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
@@ -7283,6 +7306,32 @@ namespace CBOModule.Areas.CBO.Service
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
 
+            var photoname = String.Empty;
+            var photosize = String.Empty;
+            var photolatlong = String.Empty;
+            var filename = String.Empty;
+            var filesize = String.Empty;
+
+            if (obj.photoname != null || obj.photoname != "")
+            {
+                photoname = obj.photoname.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.photosize != null || obj.photosize != "")
+            {
+                photosize = obj.photosize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.photolatlong != null || obj.photolatlong != "")
+            {
+                photolatlong = obj.photolatlong.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.filename != null || obj.filename != "")
+            {
+                filename = obj.filename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.filesize != null || obj.filesize != "")
+            {
+                filesize = obj.filesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             if(obj.id > 0)
             {
@@ -7293,22 +7342,19 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
 
             param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cboid));
-            if (obj.photoname != null)
-                param.Add(_baseRepository.PrepareCommand("@p_photoname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photoname));
-            if (obj.photosize != null)
-                param.Add(_baseRepository.PrepareCommand("@p_photosize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photosize));
-            if (obj.photolatlong != null)
-                param.Add(_baseRepository.PrepareCommand("@p_photolatlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.photolatlong));
+            param.Add(_baseRepository.PrepareCommand("@p_photoname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photoname));
+            param.Add(_baseRepository.PrepareCommand("@p_photosize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photosize));
+            param.Add(_baseRepository.PrepareCommand("@p_photolatlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photolatlong));
             if (obj.inspectedby != null)
                 param.Add(_baseRepository.PrepareCommand("@p_inspectedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedby));
-            if (obj.filename != null)
-                param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
-            if (obj.filesize != null)
-                param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filesize));
+            
+            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, filename));
+            param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, filesize));
             if (obj.remarks != null)
                 param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_isdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdraft));
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
         }

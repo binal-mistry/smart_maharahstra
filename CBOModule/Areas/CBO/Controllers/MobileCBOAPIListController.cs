@@ -1612,7 +1612,33 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.GetInspectionReportDetailList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = JsonConvert.DeserializeObject<List<InspectionReportModel>>(resultList.Data); ;
+                    List<InspectionReportModel> inspectionReportModels = new List<InspectionReportModel>();
+                    inspectionReportModels = JsonConvert.DeserializeObject<List<InspectionReportModel>>(resultList.Data);
+
+                    for(int i = 0; i < inspectionReportModels.Count; i++)
+                    {
+                        if (inspectionReportModels[i].photoname != null)
+                        {
+                            inspectionReportModels[i].photonames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize != null)
+                        {
+                            inspectionReportModels[i].photosizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong != null)
+                        {
+                            inspectionReportModels[i].photolatlongs = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong.ToString());
+                        }
+                        if (inspectionReportModels[i].filename != null)
+                        {
+                            inspectionReportModels[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filename.ToString());
+                        }
+                        if (inspectionReportModels[i].filesize != null)
+                        {
+                            inspectionReportModels[i].filesizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filesize.ToString());
+                        }
+                    }
+                    result1.data = inspectionReportModels;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
