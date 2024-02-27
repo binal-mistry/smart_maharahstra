@@ -6884,6 +6884,8 @@ namespace CBOModule.Areas.CBO.Service
                 var workingdrawingfilesize = string.Empty;
                 var sanctionestimatecopyfilesize = string.Empty;
                 var l1contractboqfilesize = string.Empty;
+                var vilagename = string.Empty;
+                var dateandtime = string.Empty;
                 if (obj.workfilename != null || obj.workfilename != "")
                 {
                     var file = obj.workfilename.ToString();
@@ -6926,6 +6928,14 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     l1contractboqfilesize = obj.l1contractboqfilesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
                 }
+                if (obj.vilagename != null || obj.vilagename != "")
+                {
+                    vilagename = obj.vilagename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
+                if (obj.dateandtime != null || obj.dateandtime != "")
+                {
+                    dateandtime = obj.dateandtime.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+                }
                 param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 //param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                 param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
@@ -6949,6 +6959,10 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_workingdrawingfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, workingdrawingfilesize));
                 param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopyfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, sanctionestimatecopyfilesize));
                 param1.Add(_baseRepository.PrepareCommand("@p_l1contractboqfilesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, l1contractboqfilesize));
+                if (vilagename != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_vilagename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, vilagename));
+                if (dateandtime != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_dateandtime", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dateandtime));
 
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
 
@@ -7397,6 +7411,49 @@ namespace CBOModule.Areas.CBO.Service
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> DeleteEslipDetails(long id)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            var jString = id;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, id));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+        public Result<string> CheckEslipExists(long id)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            var jString = id;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_procurementcommonmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, id));
+                resultList = _resultListDI.SelectResult("CBO.fngetprocurementtenderdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
             }
             return resultList;

@@ -45,6 +45,10 @@ namespace CBOModule.Areas.CBO.Models
         public List<dynamic> sanctionestimatecopyfilesizes { get; set; }
         public string l1contractboqfilesize { get; set; }
         public List<dynamic> l1contractboqfilesizes { get; set; }
+        public string vilagename { get; set; }
+        public List<dynamic> vilagenames { get; set; }
+        public string dateandtime { get; set; }
+        public List<dynamic> dateandtimes { get; set; }
     }
     public class ProgressReportBillDetailModel
     {

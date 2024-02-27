@@ -580,6 +580,16 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             result.progressreportdetaillistdetails[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].filename.ToString());
                         }
+                        result.progressreportdetaillistdetails[i].vilagenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].vilagename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].vilagenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].vilagename.ToString());
+                        }
+                        result.progressreportdetaillistdetails[i].dateandtimes = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].dateandtime != null)
+                        {
+                            result.progressreportdetaillistdetails[i].dateandtimes = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].dateandtime.ToString());
+                        }
                     }
                     result1.data = result;
                     result1.ReturnStatus = true;
