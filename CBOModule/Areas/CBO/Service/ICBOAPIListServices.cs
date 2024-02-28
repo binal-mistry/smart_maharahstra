@@ -6045,6 +6045,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_vendorifsccode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorifsccode));
                 if (obj.vendorbankaccountnumber != null)
                     param.Add(_baseRepository.PrepareCommand("@p_vendorbankaccountnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.vendorbankaccountnumber));
+                if (obj.tenderappiedamountsharegrants != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderappiedamountsharegrants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.tenderappiedamountsharegrants));
+                if (obj.existingeslipnetamount != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_existingeslipnetamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.existingeslipnetamount));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6156,7 +6160,9 @@ namespace CBOModule.Areas.CBO.Service
                                      //barcode = "",
                                      eslipnumber = dr.eslipnumber,
                                      chequeno = dr.chequeno,
-                                     expensesdetails = dr.expensesdetails
+                                     expensesdetails = dr.expensesdetails,
+                                     tenderappiedamountsharegrants = dr.tenderappiedamountsharegrants,
+                                     existingeslipnetamount = dr.existingeslipnetamount
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
