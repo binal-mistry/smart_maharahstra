@@ -654,6 +654,14 @@ namespace CBOModule.Areas.CBO.Controllers
                             {
                                 obj1.workfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workfilename.ToString());
                             }
+                            if (obj1.vilagename != null)
+                            {
+                                obj1.vilagenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.vilagename.ToString());
+                            }
+                            if (obj1.dateandtime != null)
+                            {
+                                obj1.dateandtimes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.dateandtime.ToString());
+                            }
                             obj1.remark = output[i].remark;
                             obj1.amount = output[i].amount;
                             obj1.latlong = output[i].latlong;
