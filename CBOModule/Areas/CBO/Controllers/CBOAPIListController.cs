@@ -5421,7 +5421,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [HttpPost, Route("DeleteEslipDetails")]
+        [HttpGet, Route("DeleteEslipDetails/{id}")]
         public IActionResult DeleteEslipDetails(long id)
         {
             //var jString = JsonConvert.SerializeObject(obj);
