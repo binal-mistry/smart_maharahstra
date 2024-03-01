@@ -259,6 +259,10 @@ namespace CBOModule.Areas.CBO.Models
         public string statusname { get; set; }
         public string approvalremark { get; set; }
         public string assigneduserid { get; set; }
+        public string vilagename { get; set; }
+        public List<dynamic> vilagenames { get; set; }
+        public string dateandtime { get; set; }
+        public List<dynamic> dateandtimes { get; set; }
     }
 
     public class GHGEmissionsAgriValueChainDetails

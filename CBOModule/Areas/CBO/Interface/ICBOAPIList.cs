@@ -293,6 +293,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj);
         Result<string> GetInspectionReportDetailList(InspectionReportModel obj);
         Result<string> GetInspectedByList();
+        Result<DataTable> DeleteEslipDetails(long id);
+        Result<string> CheckEslipExists(long id);
         pendingListModel ApplicationsPendingListCount(string userId);
         List<SectionWiseScrutinyActivityModel> GetSectionWiseScrutinyActivityApp(CBOFormActionModel obj, string authToken);
     }

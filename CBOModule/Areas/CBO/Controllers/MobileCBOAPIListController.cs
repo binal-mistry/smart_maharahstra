@@ -580,6 +580,16 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             result.progressreportdetaillistdetails[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].filename.ToString());
                         }
+                        result.progressreportdetaillistdetails[i].vilagenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].vilagename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].vilagenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].vilagename.ToString());
+                        }
+                        result.progressreportdetaillistdetails[i].dateandtimes = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].dateandtime != null)
+                        {
+                            result.progressreportdetaillistdetails[i].dateandtimes = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].dateandtime.ToString());
+                        }
                     }
                     result1.data = result;
                     result1.ReturnStatus = true;
@@ -639,10 +649,22 @@ namespace CBOModule.Areas.CBO.Controllers
                             obj1.percentageworkcomplete = output[i].percentageworkcomplete;
                             obj1.tendername = output[i].tendername;
                             obj1.workdescription = output[i].workdescription;
+                            obj1.vilagename = output[i].vilagename;
+                            obj1.dateandtime = output[i].dateandtime;
                             obj1.workfilenames = new List<dynamic>();
+                            obj1.vilagenames = new List<dynamic>();
+                            obj1.dateandtimes = new List<dynamic>();
                             if (obj1.workfilename != null)
                             {
                                 obj1.workfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workfilename.ToString());
+                            }
+                            if (obj1.vilagename != null)
+                            {
+                                obj1.vilagenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.vilagename.ToString());
+                            }
+                            if (obj1.dateandtime != null)
+                            {
+                                obj1.dateandtimes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.dateandtime.ToString());
                             }
                             obj1.remark = output[i].remark;
                             obj1.amount = output[i].amount;
