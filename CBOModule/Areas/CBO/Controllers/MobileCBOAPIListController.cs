@@ -1690,5 +1690,73 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        #region Pending list 
+
+        [HttpPost, Route("GetSectionWiseScrutinyActivity")]
+        public IActionResult GetSectionWiseScrutinyActivityApp(CBOFormActionModel model)
+        {
+           
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivityApp(model, authToken);
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+
+        [HttpPost, Route("ApplicationsPendingListCount")]
+        public IActionResult ApplicationsPendingListCount(string userId)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.ApplicationsPendingListCount(userId);
+                if (resultList != null)
+                {
+                    result1.data = (resultList);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        #endregion
     }
 }
