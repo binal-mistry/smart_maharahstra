@@ -1725,7 +1725,7 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivityApp(model, authToken);
-                if (resultList != null)
+                if (resultList.Count > 0)
                 {
                     result1.data = resultList;
                     result1.ReturnStatus = true;
@@ -1748,7 +1748,6 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-
         [HttpPost, Route("ApplicationsPendingListCount")]
         public IActionResult ApplicationsPendingListCount(string userId)
         {
@@ -1760,6 +1759,194 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList != null)
                 {
                     result1.data = (resultList);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCBOFormForwardDetail")]
+        public IActionResult GetCBOFormForwardDetail(CBOFormActionModel model)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOFormForwardDetail(model);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<CBOFormForwardDetailModel>>(resultList.Data); ;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("FormwardCBOFormDetail")]
+        public IActionResult FormwardCBOFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("RevertedCBOFormDetail")]
+        public IActionResult RevertedCBOFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("InsertRejectChecklist")]
+        public IActionResult InsertRejectChecklist(RejectChecklistModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.InsertRejectChecklist(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetRejectChecklistMasterData")]
+        public IActionResult GetRejectChecklistMasterData(RejectChecklistMasterModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetRejectChecklistMasterData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<RejectChecklistMasterDataModel>>(resultList.Data);
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;

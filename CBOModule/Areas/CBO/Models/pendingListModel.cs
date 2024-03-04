@@ -67,4 +67,22 @@ namespace CBOModule.Areas.CBO.Models
         public string AmountDisbursed { get; set; }
         public string TrancheDate { get; set; }
     }
+    public class CBOFormForwardDetailModel
+    {
+        public int id { get; set; }
+        public string deskname { get; set; }
+        public string roleid { get; set; }
+        public string name { get; set; }
+        public int levelid { get; set; }
+        public int cboformid { get; set; }
+    }
+    public class RejectChecklistMasterDataModel
+    {
+        public int id { get; set; }
+        public string rejectlistsectionname { get; set; }
+        public string rejectlistname { get; set; }
+        public int rejectlistparentid { get; set; }
+        public bool isparent { get; set; }
+        public bool ischecklistselected { get; set; }
+    }
 }
