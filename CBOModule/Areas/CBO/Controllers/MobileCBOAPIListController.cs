@@ -1966,6 +1966,199 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+
+        [HttpPost, Route("InsertCBOApplicationCheckList")]
+        public IActionResult InsertCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.AddUpdateCBOApplicationCheckList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("GetCBOApplicationCheckList")]
+        public IActionResult GetCBOApplicationCheckList(CBOApplicationCheckListModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOApplicationCheckList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<CBOApplicationCheckListModel>>(resultList.Data);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetTurnoverfrombusinessList")]
+        public IActionResult GetTurnoverfrombusinessList(CBOApplicationCheckListModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetTurnoverfrombusinessList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<TurnoverfromBusinessModel>>(resultList.Data);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCBOAgriculturalproducedetailsList")]
+        public IActionResult GetCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOAgriculturalproducedetailsList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<CBOAgriculturalProduceDetailsModel>>(resultList.Data);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("DeleteTurnoverfrombusinessList")]
+        public IActionResult DeleteTurnoverfrombusinessList(CBOApplicationCheckListModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteTurnoverfrombusinessList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("DeleteCBOAgriculturalproducedetailsList")]
+        public IActionResult DeleteCBOAgriculturalproducedetailsList(CBOApplicationCheckListModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteCBOAgriculturalproducedetailsList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
         #endregion
     }
 }
