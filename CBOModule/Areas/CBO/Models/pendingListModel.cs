@@ -85,4 +85,20 @@ namespace CBOModule.Areas.CBO.Models
         public bool isparent { get; set; }
         public bool ischecklistselected { get; set; }
     }
+
+    public class ScrutinyActivityScreeningDataModel
+    {
+        public int id { get; set; }
+        public string name { get; set; }
+    }
+
+    public class ScrutinyActivityChecklistMasterDataModel
+    {
+        public int id { get; set; }
+        public string checklistsectionname { get; set; }
+        public string checklistname { get; set; }
+        public bool ischecklistselected { get; set; }
+        public string detail { get; set; }
+
+    }
 }
