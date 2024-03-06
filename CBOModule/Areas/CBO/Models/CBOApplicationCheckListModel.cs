@@ -19,7 +19,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal othersfarmermanufacturer { get; set; }
         public decimal savingsgroup { get; set; }
         public bool isaspercriteriacboshareholders { get; set; }
-        public int year { get; set; }
+        public double year { get; set; }
         public decimal rupes { get; set; }
         public bool isaspercriteriaofcbsturnover { get; set; }
         public string buyernameandcontactdetails { get; set; }

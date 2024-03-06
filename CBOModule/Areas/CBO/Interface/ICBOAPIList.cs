@@ -295,5 +295,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetInspectedByList();
         Result<DataTable> DeleteEslipDetails(long id);
         Result<string> CheckEslipExists(long id);
+        pendingListModel ApplicationsPendingListCount(string userId);
+        List<SectionWiseScrutinyActivityModel> GetSectionWiseScrutinyActivityApp(CBOFormActionModel obj, string authToken);
     }
 }

@@ -7464,5 +7464,80 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public pendingListModel ApplicationsPendingListCount(string userId)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            pendingListModel pendingListModel = new pendingListModel();
+            try
+            {
+                var ScrutinyFormList = GetScrutinyFormList();
+
+                pendingListModel.pendingScrutinyFormLists = JsonConvert.DeserializeObject<List<PendingScrutinyFormList>>(ScrutinyFormList.Data);
+
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input,0));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userId));
+
+                var resultList = _resultListDI.SelectResult("cbo.fngetpendinglistdata", param);
+
+                var result = JsonConvert.DeserializeObject<List<ScrutinyFormName>>(resultList.Data); 
+
+                for (int j = 0; j< pendingListModel.pendingScrutinyFormLists.Count; j++)
+                {
+                    if(pendingListModel.pendingScrutinyFormLists[j].name == "Primary Section")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].PrimarySection; 
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Screening")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Screening;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Proposal Submission")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].ProposalSubmission;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Procurement")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Procurement;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Progress Report")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].ProgressReport;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Tranche 1")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Tranche1;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Tranche 2")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Tranche2;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Tranche 3")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Tranche3;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Tranche 4")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].Tranche4;
+                    if (pendingListModel.pendingScrutinyFormLists[j].name == "Product Gallery")
+                        pendingListModel.pendingScrutinyFormLists[j].pendinglistcount = result[0].ProductGallery;
+
+                    pendingListModel.totalpendinglistcount = pendingListModel.totalpendinglistcount + pendingListModel.pendingScrutinyFormLists[j].pendinglistcount;
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+            }
+            return pendingListModel;
+        }
+
+        
+        public List<SectionWiseScrutinyActivityModel> GetSectionWiseScrutinyActivityApp(CBOFormActionModel obj, string authToken)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<SectionWiseScrutinyActivityModel> sectionWiseScrutinyActivityModels = new List<SectionWiseScrutinyActivityModel>();
+
+            try
+            {
+                var resultList = GetSectionWiseScrutinyActivity(obj, authToken);
+
+                sectionWiseScrutinyActivityModels = JsonConvert.DeserializeObject<List<SectionWiseScrutinyActivityModel>>(resultList.Data);
+
+                sectionWiseScrutinyActivityModels = sectionWiseScrutinyActivityModels.Where(x => x.assigneduserid == obj.user_id).ToList();
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+            }
+
+            return sectionWiseScrutinyActivityModels;
+        }
     }
 }
