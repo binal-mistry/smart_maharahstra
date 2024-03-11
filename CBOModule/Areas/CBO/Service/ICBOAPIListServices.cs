@@ -1327,7 +1327,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken)
+        public Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
         {
             string v_AssignUsers = "";
             var resultList = new Result<DataTable>();
@@ -1385,7 +1385,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.forwarded_level_id != null ? obj.forwarded_level_id : obj.level_id));
                 param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
                 param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
-
+                param.Add(_baseRepository.PrepareCommand("@p_isupdatefrommobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
+                
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
 
                 if (obj.cboformid == 1 && obj.level_id == 20)
@@ -1431,6 +1432,7 @@ namespace CBOModule.Areas.CBO.Service
                     param1.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param1.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
                     param1.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                    param1.Add(_baseRepository.PrepareCommand("@p_isUpatefromMobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
 
                     var result = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param1);
                 }
@@ -1557,7 +1559,7 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
             return resultList;
         }
-        public Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken)
+        public Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
         {
             var funobj = new CommonFunctions();
             var jString = JsonConvert.SerializeObject(obj);
@@ -1575,7 +1577,7 @@ namespace CBOModule.Areas.CBO.Service
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, ""));
                     cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_cbouserformmasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
-
+                 
                     var cboUserFormMasterResultList = _resultListDI.SelectResult("cbo.fngetcbouserformmasterdata", cboUserFormMasterParam);
                     var resultDta = JsonConvert.DeserializeObject<List<CBUUserFormMaster>>(cboUserFormMasterResultList.Data);
                     v_AssignUsers = resultDta[0].UserId;
@@ -1631,6 +1633,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.flag));
             param.Add(_baseRepository.PrepareCommand("@p_correctionat", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.correctionat));
             param.Add(_baseRepository.PrepareCommand("@p_revert_doc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            param.Add(_baseRepository.PrepareCommand("@p_isupdatefrommobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param);
 
@@ -7530,7 +7533,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 sectionWiseScrutinyActivityModels = JsonConvert.DeserializeObject<List<SectionWiseScrutinyActivityModel>>(resultList.Data);
 
-                sectionWiseScrutinyActivityModels = sectionWiseScrutinyActivityModels.Where(x => x.assigneduserid == obj.user_id).ToList();
+                sectionWiseScrutinyActivityModels = sectionWiseScrutinyActivityModels.Where(x => x.assigneduserid == obj.user_id && (x.ActionTaken == "Forwarded" || x.ActionTaken == "Reverted")).ToList();
             }
             catch (Exception ex)
             {

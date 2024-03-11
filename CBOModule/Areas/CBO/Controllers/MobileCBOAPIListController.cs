@@ -1819,7 +1819,7 @@ namespace CBOModule.Areas.CBO.Controllers
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
-                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken);
+                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken,true);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
@@ -1861,7 +1861,7 @@ namespace CBOModule.Areas.CBO.Controllers
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
-                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken);
+                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken,true);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
@@ -2017,7 +2017,34 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.GetCBOApplicationCheckList(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = JsonConvert.DeserializeObject<List<CBOApplicationCheckListModel>>(resultList.Data);
+                    var output = JsonConvert.DeserializeObject<List<CBOApplicationCheckListModel>>(resultList.Data);
+
+                    for(int i = 0; i < output.Count; i++)
+                    {
+
+                        if (output[i].uploaddocument != null)
+                        {
+                            output[i].uploaddocumentdata = JsonConvert.DeserializeObject<List<dynamic>>(output[i].uploaddocument.ToString());
+                        }
+                        if (output[i].roccertificatedoc != null)
+                        {
+                            output[i].roccertificatedocdata = JsonConvert.DeserializeObject<List<dynamic>>(output[i].roccertificatedoc.ToString());
+                        }
+                        if (output[i].cscertificatedoc != null)
+                        {
+                            output[i].cscertificatedocdata = JsonConvert.DeserializeObject<List<dynamic>>(output[i].cscertificatedoc.ToString());
+                        }
+                        if (output[i].auditreportdoc != null)
+                        {
+                            output[i].auditreportdocdata = JsonConvert.DeserializeObject<List<dynamic>>(output[i].auditreportdoc.ToString());
+                        }
+                        if (output[i].moucopydoc != null)
+                        {
+                            output[i].moucopydocdata = JsonConvert.DeserializeObject<List<dynamic>>(output[i].moucopydoc.ToString());
+                        }
+                    }
+
+                    result1.data = output;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;

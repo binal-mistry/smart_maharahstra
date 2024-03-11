@@ -32,13 +32,18 @@ namespace CBOModule.Areas.CBO.Models
         public string regionalvisitbygivingbycbo { get; set; }
         public string recommenddoneaccordingtocbo { get; set; }
         public string uploaddocument { get; set; }
+        public List<dynamic> uploaddocumentdata { get; set; }
         public string userid { get; set; }
         public List<TurnoverfromBusinessModel> turnoverfromBusinessModels { get; set; }
         public List<CBOAgriculturalProduceDetailsModel> cboAgriculturalProduceDetailsModels { get; set; }
         public string roccertificatedoc { get; set; }
+        public List<dynamic> roccertificatedocdata { get; set; }
         public string cscertificatedoc { get; set; }
+        public List<dynamic> cscertificatedocdata { get; set; }
         public string auditreportdoc { get; set; }
+        public List<dynamic> auditreportdocdata { get; set; }
         public string moucopydoc { get; set; }
+        public List<dynamic> moucopydocdata { get; set; }
     }
 
     public class TurnoverfromBusinessModel
