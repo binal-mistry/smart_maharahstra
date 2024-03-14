@@ -60,6 +60,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Wateravailablemonth { get; set; }
         public bool? Isroadconnectivity { get; set; }
         public string socialcategoryname { get; set; }
+        public bool ismobileupdate { get; set; }
     }
 
     public class BuyersDetails
