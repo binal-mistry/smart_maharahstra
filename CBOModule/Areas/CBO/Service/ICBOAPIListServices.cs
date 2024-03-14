@@ -7378,6 +7378,7 @@ namespace CBOModule.Areas.CBO.Service
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdraft));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
         }
