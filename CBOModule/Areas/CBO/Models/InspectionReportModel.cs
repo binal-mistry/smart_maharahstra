@@ -16,6 +16,7 @@ namespace CBOModule.Areas.CBO.Models
         public string photolatlong { get; set; }
         public List<dynamic> photolatlongs { get; set; }
         public string inspectedby { get; set; }
+        public string inspectedbyname { get; set; }
         public string filename { get; set; }
         public List<dynamic> filenames { get; set; }
         public string filesize { get; set; }

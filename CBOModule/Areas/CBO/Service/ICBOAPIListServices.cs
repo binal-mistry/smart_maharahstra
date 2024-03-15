@@ -1432,8 +1432,8 @@ namespace CBOModule.Areas.CBO.Service
                     param1.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param1.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
                     param1.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                    param1.Add(_baseRepository.PrepareCommand("@p_isUpatefromMobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
-
+                    param1.Add(_baseRepository.PrepareCommand("@p_isupdatefrommobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
+                    
                     var result = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param1);
                 }
 
@@ -7378,6 +7378,7 @@ namespace CBOModule.Areas.CBO.Service
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdraft));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
         }

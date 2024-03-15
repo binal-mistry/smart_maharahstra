@@ -79,5 +79,79 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             }
             return resultList;
         }
+
+        public Result<string> GetIrrigationDashboardData(MahaDBTAPIModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (!string.IsNullOrEmpty(obj.year))
+                    param.Add(_baseRepository.PrepareCommand("@year_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (!string.IsNullOrEmpty(obj.division))
+                    param.Add(_baseRepository.PrepareCommand("@division_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+                if (!string.IsNullOrEmpty(obj.district))
+                    param.Add(_baseRepository.PrepareCommand("@district_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+                if (!string.IsNullOrEmpty(obj.taluka))
+                    param.Add(_baseRepository.PrepareCommand("@taluk_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
+                if (!string.IsNullOrEmpty(obj.scheme))
+                    param.Add(_baseRepository.PrepareCommand("@scheme_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheme));
+                if (!string.IsNullOrEmpty(obj.component))
+                    param.Add(_baseRepository.PrepareCommand("@component_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.component));
+                if (!string.IsNullOrEmpty(obj.subcomponent))
+                    param.Add(_baseRepository.PrepareCommand("@sub_component_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subcomponent));
+
+                resultList = _resultListDI.SelectResult("mahadbt.dripirrigationdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetFarmMechanizationDashboardData(MahaDBTAPIModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (!string.IsNullOrEmpty(obj.year))
+                    param.Add(_baseRepository.PrepareCommand("@year_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (!string.IsNullOrEmpty(obj.division))
+                    param.Add(_baseRepository.PrepareCommand("@division_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+                if (!string.IsNullOrEmpty(obj.district))
+                    param.Add(_baseRepository.PrepareCommand("@district_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+                if (!string.IsNullOrEmpty(obj.taluka))
+                    param.Add(_baseRepository.PrepareCommand("@taluk_list_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
+                if (!string.IsNullOrEmpty(obj.scheme))
+                    param.Add(_baseRepository.PrepareCommand("@scheme_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.scheme));
+                if (!string.IsNullOrEmpty(obj.component))
+                    param.Add(_baseRepository.PrepareCommand("@component_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.component));
+                if (!string.IsNullOrEmpty(obj.subcomponent))
+                    param.Add(_baseRepository.PrepareCommand("@sub_component_lst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subcomponent));
+
+                resultList = _resultListDI.SelectResult("mahadbt.farmmechanizationdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
     }
 }

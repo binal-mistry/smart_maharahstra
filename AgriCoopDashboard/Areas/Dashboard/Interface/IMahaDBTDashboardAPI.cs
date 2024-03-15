@@ -10,5 +10,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
     public interface IMahaDBTDashboardAPI
     {
         Result<string> getHorticultureFilterData(MahaDBTAPIModel obj);
+        Result<string> GetIrrigationDashboardData(MahaDBTAPIModel obj);
+        Result<string> GetFarmMechanizationDashboardData(MahaDBTAPIModel obj);
     }
 }
