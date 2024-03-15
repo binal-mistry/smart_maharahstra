@@ -101,4 +101,11 @@ namespace CBOModule.Areas.CBO.Models
         public string detail { get; set; }
 
     }
+    public class FppsectionthreeviewverificationModel
+    {
+        public int id { get; set; }
+        public string cbonumber { get; set; }
+        public bool isfppsectionthree { get; set; }
+        public bool isproposalsanction { get; set; }
+    }
 }
