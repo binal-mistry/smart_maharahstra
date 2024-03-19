@@ -6049,6 +6049,14 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_tenderappiedamountsharegrants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.tenderappiedamountsharegrants));
                 if (obj.existingeslipnetamount != null)
                     param.Add(_baseRepository.PrepareCommand("@p_existingeslipnetamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.existingeslipnetamount));
+                if (obj.sharegrantsdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_sharegrantsdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharegrantsdeductions));
+                if (obj.sharebcloandeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_sharebcloandeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharebcloandeductions));
+                if (obj.cbocontributionextraamountdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbocontributionextraamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.cbocontributionextraamountdeductions));
+                if (obj.totalbreakupamountdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_totalbreakupamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalbreakupamountdeductions));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6162,7 +6170,11 @@ namespace CBOModule.Areas.CBO.Service
                                      chequeno = dr.chequeno,
                                      expensesdetails = dr.expensesdetails,
                                      tenderappiedamountsharegrants = dr.tenderappiedamountsharegrants,
-                                     existingeslipnetamount = dr.existingeslipnetamount
+                                     existingeslipnetamount = dr.existingeslipnetamount,
+                                     sharegrantsdeductions = dr.sharegrantsdeductions,
+                                     sharebcloandeductions = dr.sharebcloandeductions,
+                                     cbocontributionextraamountdeductions = dr.cbocontributionextraamountdeductions,
+                                     totalbreakupamountdeductions = dr.totalbreakupamountdeductions
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
