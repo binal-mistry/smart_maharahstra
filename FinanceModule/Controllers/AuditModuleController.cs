@@ -682,7 +682,7 @@ namespace FinanceModule.Controllers
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "2")
                     {
-                        resultList.Message = "Audit schedule already exists";
+                        resultList.Message = "Audit schedule already exists for same quater";
                         return Ok(JsonConvert.SerializeObject(resultList));
                     }
                     else if (resultList.Data.Rows[0][0].ToString() == "3")
@@ -923,6 +923,7 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_randomno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, auditpara.randomtempno));
                                             param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                                             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, auditpara.UserId));
+                                            param.Add(_baseRepository.PrepareCommand("@p_quaterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(auditpara.auditquarter)));
 
                                             //if(fileSizeInMB < 1)
                                             //{
@@ -2555,6 +2556,28 @@ namespace FinanceModule.Controllers
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 return BadRequest(new { message = ex.Message });
+            }
+        }
+        
+
+        [HttpPost, Route("GetAuditQuaterList")]
+        public IActionResult GetAuditQuaterList(AuditPara obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _IAuditModule.GetAuditQuaterList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                return BadRequest(new { message = ex.Message, isException = true });
             }
         }
     }

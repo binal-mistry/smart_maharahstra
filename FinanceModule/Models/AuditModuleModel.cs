@@ -90,6 +90,7 @@ namespace FinanceModule.Models
         public string UnLockedBy { get; set; }
         public string paratitle { get; set; }
         public string paradescription { get; set; }
+        public string auditquarter { get; set; }
     }
 
     public class AuditParaTemp
