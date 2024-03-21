@@ -1816,10 +1816,13 @@ namespace CBOModule.Areas.CBO.Service
             foreach (var item in resultDta)
             {
                 var responsibleUser = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
-                var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(responsibleUser.ClientRoles);
-                string roleName = clientRoles["Smart_Maharashtra"][0];
-                item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", responsibleUser.FirstName, responsibleUser.LastName);
-                item.ResponsibleDesignatedOfficer = roleName;
+                if (responsibleUser != null)
+                {
+                    var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(responsibleUser.ClientRoles);
+                    string roleName = clientRoles["Smart_Maharashtra"][0];
+                    item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", responsibleUser.FirstName, responsibleUser.LastName);
+                    item.ResponsibleDesignatedOfficer = roleName;
+                }
 
                 var forwardedUser = activeUserRoleList.Where(x => x.Id == item.ForwardedDesignatedOfficer).Select(x => x).FirstOrDefault();
                 if (forwardedUser != null)
