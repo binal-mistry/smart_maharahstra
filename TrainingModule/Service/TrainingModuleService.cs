@@ -7,12 +7,14 @@ using Npgsql;
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 using TrainingModule.Interface;
@@ -598,12 +600,40 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
-        public Result<DataTable> SaveAndForwardScheduleEvent(saveAndForwardModel obj)
+        public Result<DataTable> SaveAndForwardScheduleEvent(saveAndForwardModel obj, string authToken)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
+            string userDetail = string.Empty;
+            string v_AssignUsers = "";
+            try
+            {
+                string role_name = string.Empty;
+                if (obj.role == "DIU")
+                {
+                    role_name = "RIU-Nodel Officer";
+                }
+                else if(obj.role.StartsWith("RIU"))
+                {
+                    role_name = "PIU-Nodel Officer";
+                }
+                else if(obj.role.StartsWith("PIU"))
+                {
+                    role_name = "PCMU-PD Smart";
+                }
+                
+                userDetail = GetUserList(role_name, authToken, obj.districtid);
+
+                v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+            }
+
             var param1 = new List<NpgsqlParameter>();
             var resultList = new Result<DataTable>();
             var resultList1 = new Result<DataTable>();
@@ -617,6 +647,7 @@ namespace TrainingModule.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_loginuserroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.loginuserroleid));
                 param1.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
                 param1.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+                param1.Add(_baseRepository.PrepareCommand("@p_assignuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
                 resultList1 = _resultListDI.InsertUpdateResult("training.fnsaveandforwardscheduleevent", param1);
             }
             catch (Exception ex)
@@ -636,7 +667,7 @@ namespace TrainingModule.Service
             var resultList = new Result<string>();
             try
             {
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 if (obj.eventtype > 0)
@@ -1214,7 +1245,52 @@ namespace TrainingModule.Service
             return resultList;
         }
 
+        string GetUserList(string RoleName, string authToken, int districtdId)
+        {
+            string v_AssignUsers = "";
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+            
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
+            var userData = "";
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+            List<UserIDAMModel> menus = null;
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
 
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+                        menus = Conversion.ConvertJSonToObject<List<UserIDAMModel>>(apiResponse).ToList();
+
+                        var properties = new List<string>();
+                        for (int i = 0; i < menus.Count; i++)
+                        {
+                            properties.Add(menus[i].id);
+                        }
+                        v_AssignUsers = string.Join(",", properties);
+                        userData = GetDistrictWiseUserDetail(v_AssignUsers, districtdId).Data;
+                    }
+                }
+            }
+            return userData;
+        }
+
+        public Result<string> GetDistrictWiseUserDetail(string user, int districtId)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
+            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
+
+            var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
+            return response;
+        }
 
     }
 
