@@ -37,7 +37,7 @@ namespace TrainingModule.Interface
 
         Result<string> GetTrainingAttedance(AttedanceModel obj);
         Result<DataTable> AddUpdateTrainingAttedance(AttedanceModel obj);
-        Result<DataTable> SaveAndForwardScheduleEvent(saveAndForwardModel obj);
+        Result<DataTable> SaveAndForwardScheduleEvent(saveAndForwardModel obj, string authToken);
         Result<string> GetApprovalScheduledEventDetails(TrainingModuleModel obj);
         Result<string> GetApprovalScheduleEventWiseParticipantDetail(Nomination obj);
         Result<DataTable> ChangeParticipantDetailStatus(changestatusnominee obj);

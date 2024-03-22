@@ -2289,6 +2289,470 @@ namespace CBOModule.Areas.CBO.Controllers
             }
 
         }
+
+        [HttpPost, Route("GetFppsectionthreeviewverification")]
+        public IActionResult GetFppsectionthreeviewverification(CommonModelforFPP model)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetFppsectionthreeviewverification(model);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<FppsectionthreeviewverificationModel>>(resultList.Data);
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+
+        [HttpPost, Route("GetPendingProcurementTenderList")]
+        public IActionResult GetPendingProcurementTenderList(ProcurementtendorlistModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProcurementListModel result = new ProcurementListModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementTenderList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    string JSONString = string.Empty;
+                    JSONString = JsonConvert.SerializeObject(resultList);
+                    result.procurementlist = new List<ProcurementList>();
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        if(Convert.ToString(row["statusname"]) != "Approved")
+                        {
+                            ProcurementList prcc = new ProcurementList();
+                            prcc.srno = Convert.ToInt32(row["srno"]);
+                            prcc.id = Convert.ToInt32(row["id"]);
+                            prcc.cbonumber = Convert.ToString(row["cbonumber"]);
+                            prcc.typeofworkid = Convert.ToInt32(row["typeofworkid"]);
+                            prcc.typeofworkname = Convert.ToString(row["typeofworkname"]);
+                            prcc.approvedcost = Convert.ToDecimal(row["approvedcost"]);
+                            prcc.estimatedcost = Convert.ToDecimal(row["estimatedcost"]);
+                            prcc.tendercost = Convert.ToDecimal(row["tendercost"]);
+                            prcc.planneddate = Convert.ToDateTime(row["planneddate"]);
+                            prcc.tendername = Convert.ToString(row["tendername"]);
+                            prcc.statusid = Convert.ToInt32(row["statusid"]);
+                            prcc.statusname = Convert.ToString(row["statusname"]);
+                            prcc.levelid = Convert.ToInt32(row["levelid"]);
+                            prcc.assigneduserid = Convert.ToString(row["assigneduserid"]);
+                            result.procurementlist.Add(prcc);
+                        }
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetPendingProcurementStageList")]
+        public IActionResult GetPendingProcurementStageList(ProcurementStagesModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProcurementStagesDataList result = new ProcurementStagesDataList();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProcurementStageList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.procurementstagesdata = new List<ProcurementStagesData>();
+                    foreach (DataRow row in resultList.Data.Rows)
+                    {
+                        ProcurementStagesData prcc = new ProcurementStagesData();
+                        if (obj.tendercost > 0 && obj.tendercost < 20000)
+                        {
+                           
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["uptotwentythousands"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+                        else if (obj.tendercost > 20000 && obj.tendercost <= 300000)
+                        {
+                            
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["uptothreelakhs"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+                        else if (obj.tendercost > 300000 && obj.tendercost <= 1000000)
+                        {
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["uptotenlakhs"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+                        else if (obj.tendercost > 1000000 && obj.tendercost <= 4000000)
+                        {
+                           
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["uptofourtylakhs"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+                        else if (obj.tendercost > 4000000 && obj.tendercost <= 7000000)
+                        {
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["uptoseventylakhs"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+                        else if (obj.tendercost > 7000000)
+                        {
+                            prcc.name = Convert.ToString(row["name"]);
+                            prcc.value = Convert.ToString(row["aboveseventylakhs"]);
+                            prcc.actualdate = Convert.ToString(row["actualdate"]);
+                            prcc.attachmentdetails = Convert.ToString(row["attachmentdetails"]);
+                            prcc.diuapprovalname = Convert.ToString(row["diuapprovalname"]);
+                            prcc.diufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["diufileattachmentdetails"]));
+                            prcc.riuapprovalname = Convert.ToString(row["riuapprovalname"]);
+                            prcc.riufileattachmentdetails = JsonConvert.DeserializeObject<List<dynamic>>(Convert.ToString(row["riufileattachmentdetails"]));
+                        }
+
+                        result.procurementstagesdata.Add(prcc);
+                    }
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.data = result;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("InsertProcurementStagesDetailsScrutityActivityLevel")]
+        public IActionResult InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.InsertProcurementStagesDetailsScrutityActivityLevel(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetPendingProgressReportDetailList")]
+        public IActionResult GetPendingProgressReportDetailList(ProgressReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProgressReportDetailList result = new ProgressReportDetailList();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetProgressReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result.progressreportdetaillistdetails = new List<Progressreportdetaillistdetails>();
+                    result.progressreportdetaillistdetails = JsonConvert.DeserializeObject<List<Progressreportdetaillistdetails>>(resultList.Data);
+                    for (int i = 0; i < result.progressreportdetaillistdetails.Count; i++)
+                    {
+                        result.progressreportdetaillistdetails[i].filenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].filename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].filename.ToString());
+                        }
+                        result.progressreportdetaillistdetails[i].vilagenames = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].vilagename != null)
+                        {
+                            result.progressreportdetaillistdetails[i].vilagenames = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].vilagename.ToString());
+                        }
+                        result.progressreportdetaillistdetails[i].dateandtimes = new List<dynamic>();
+                        if (result.progressreportdetaillistdetails[i].dateandtime != null)
+                        {
+                            result.progressreportdetaillistdetails[i].dateandtimes = JsonConvert.DeserializeObject<List<dynamic>>(result.progressreportdetaillistdetails[i].dateandtime.ToString());
+                        }
+                    }
+                    result.progressreportdetaillistdetails = result.progressreportdetaillistdetails.Where(x => (x.statusname == "Forwarded" || x.statusname == "Reverted")).ToList();
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+
+        [HttpPost, Route("FormwardCBOProgressReportFormDetail")]
+        public IActionResult FormwardCBOProgressReportFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.FormwardCBOProgressReportFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+
+        }
+        [HttpPost, Route("RevertedProgressReportFormDetail")]
+        public IActionResult RevertedProgressReportFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.RevertedProgressReportFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("FormwardCBOProcurementFormDetail")]
+        public IActionResult FormwardCBOProcurementFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.FormwardCBOProcurementFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+        [HttpPost, Route("RevertedCBOProcurementFormDetail")]
+        public IActionResult RevertedCBOProcurementFormDetail(CBOFormActionModel model)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(model);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.RevertedCBOProcurementFormDetail(model, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
         #endregion
     }
 }

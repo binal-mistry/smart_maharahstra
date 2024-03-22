@@ -1432,8 +1432,8 @@ namespace CBOModule.Areas.CBO.Service
                     param1.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
                     param1.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, true));
                     param1.Add(_baseRepository.PrepareCommand("@p_flag", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-                    param1.Add(_baseRepository.PrepareCommand("@p_isUpatefromMobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
-
+                    param1.Add(_baseRepository.PrepareCommand("@p_isupdatefrommobile", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, IsUpdateFromMobile));
+                    
                     var result = _resultListDI.InsertUpdateResult("cbo.fngetcboformleveldetail", param1);
                 }
 
@@ -6055,6 +6055,14 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_tenderappiedamountsharegrants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.tenderappiedamountsharegrants));
                 if (obj.existingeslipnetamount != null)
                     param.Add(_baseRepository.PrepareCommand("@p_existingeslipnetamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.existingeslipnetamount));
+                if (obj.sharegrantsdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_sharegrantsdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharegrantsdeductions));
+                if (obj.sharebcloandeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_sharebcloandeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharebcloandeductions));
+                if (obj.cbocontributionextraamountdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbocontributionextraamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.cbocontributionextraamountdeductions));
+                if (obj.totalbreakupamountdeductions != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_totalbreakupamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalbreakupamountdeductions));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
@@ -6168,7 +6176,11 @@ namespace CBOModule.Areas.CBO.Service
                                      chequeno = dr.chequeno,
                                      expensesdetails = dr.expensesdetails,
                                      tenderappiedamountsharegrants = dr.tenderappiedamountsharegrants,
-                                     existingeslipnetamount = dr.existingeslipnetamount
+                                     existingeslipnetamount = dr.existingeslipnetamount,
+                                     sharegrantsdeductions = dr.sharegrantsdeductions,
+                                     sharebcloandeductions = dr.sharebcloandeductions,
+                                     cbocontributionextraamountdeductions = dr.cbocontributionextraamountdeductions,
+                                     totalbreakupamountdeductions = dr.totalbreakupamountdeductions
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
@@ -7381,6 +7393,9 @@ namespace CBOModule.Areas.CBO.Service
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdraft));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
+            param.Add(_baseRepository.PrepareCommand("@p_noofmemberpresent", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofmemberpresent));
+            
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
         }
