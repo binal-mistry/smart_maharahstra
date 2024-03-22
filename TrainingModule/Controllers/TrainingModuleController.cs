@@ -523,9 +523,10 @@ namespace TrainingModule.Classes
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
             try
             {
-                var resultList = _ITrainingModule.SaveAndForwardScheduleEvent(obj);
+                var resultList = _ITrainingModule.SaveAndForwardScheduleEvent(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     //return Ok(JsonConvert.SerializeObject(resultList));

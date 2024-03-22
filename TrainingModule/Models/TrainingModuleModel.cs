@@ -129,6 +129,7 @@ namespace TrainingModule.Models
         public int check { get; set; }
         public int accountcenterid { get; set; }
         public string role { get; set; }
+        public int districtid { get; set; }
     }
     public class changestatusnominee
     {
@@ -195,4 +196,26 @@ namespace TrainingModule.Models
         public string userid { get; set; }
     }
 
+    public class OrgatizationWiseUserModel
+    {
+        public int userorgstructuremappingid { get; set; }
+        public string userid { get; set; }
+        public int orgid { get; set; }
+        public int? createdby { get; set; }
+        public DateTime createdon { get; set; }
+        public bool status { get; set; }
+        public bool isdeleted { get; set; }
+        public bool isactive { get; set; }
+
+    }
+
+    public class UserIDAMModel
+    {
+        public string id { get; set; }
+        public string userName { get; set; }
+        public string email { get; set; }
+        public string mobileNo { get; set; }
+        public string firstName { get; set; }
+        public string roleId { get; set; }
+    }
 }
