@@ -53,12 +53,12 @@ namespace CBOModule.Areas.CBO.Models
     public class ProgressReportBillDetailModel
     {
         public int? id { get; set; }
-        public int? firstamount { get; set; }
-        public int? secondamount { get; set; }
-        public int? thirdamount { get; set; }
-        public int? fourthamount { get; set; }
-        public int? finalamount { get; set; }
-        public int? totalexpediture { get; set; }
+        public decimal? firstamount { get; set; }
+        public decimal? secondamount { get; set; }
+        public decimal? thirdamount { get; set; }
+        public decimal? fourthamount { get; set; }
+        public decimal? finalamount { get; set; }
+        public decimal? totalexpediture { get; set; }
         public string firstdate { get; set; }
         public string seconddate { get; set; }
         public string thirddate { get; set; }
