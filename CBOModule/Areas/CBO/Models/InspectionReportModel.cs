@@ -25,6 +25,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
 
         public bool isdraft { get; set; }
+        public int noofmemberpresent { get; set; }
     }
 
     public class InspectedByListModel
