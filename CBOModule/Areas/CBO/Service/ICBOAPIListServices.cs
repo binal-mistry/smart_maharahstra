@@ -7560,5 +7560,30 @@ namespace CBOModule.Areas.CBO.Service
 
             return sectionWiseScrutinyActivityModels;
         }
+
+        public Result<string> LastUpdatedReport(LastUpdatedRequestModel lastUpdatedObj)
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            var jString = lastUpdatedObj.userId;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, lastUpdatedObj.userId));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, lastUpdatedObj.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_duration", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, lastUpdatedObj.duration));
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, lastUpdatedObj.diu));
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, lastUpdatedObj.riu));
+                resultList = _resultListDI.SelectResult("CBO.fngetlastupdatedreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
