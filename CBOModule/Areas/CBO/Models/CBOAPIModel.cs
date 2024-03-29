@@ -689,4 +689,8 @@ namespace CBOModule.Areas.CBO.Models
         public string dashboardName { get; set; }
         public string dashboardURL { get; set; }
     }
+    public class ProposalSanctionsResponse
+    {
+        public ProposalSanctionModel proposalsanctionmodels { get; set; }
+    }
 }
