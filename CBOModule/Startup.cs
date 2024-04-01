@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CBOModule.Areas.CBO.Interface;
+using CBOModule.Areas.CBO.Service;
 using KibanaLog;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -160,6 +162,8 @@ namespace CBOModule
             Constants.ModuleName = Configuration["CustomLoggingConfig:module"];
             Constant.siteConfiguration.DomainName = Configuration["CustomLoggingConfig:DomainName"];
             #endregion
+
+            services.AddScoped<IAccountCenterWiseCBODataList, AccountCenterService>();
 
             services.AddCBOIServiceCollection(Configuration);
 
