@@ -2782,6 +2782,44 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+        [HttpPost, Route("fatchProposalSanctionDetails")]
+        public IActionResult fatchProposalSanctionDetails(ProposalSanctionModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            ProposalSanctionsResponse result = new ProposalSanctionsResponse();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList1 = _ICBOAPIList.fatchProposalSanctionDetails(obj);
+                if (resultList1.IsSuccess && resultList1.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<dynamic>(resultList1.Data);
+                    result.proposalsanctionmodels = new ProposalSanctionModel();
+                    result.proposalsanctionmodels.id = output[0].id;
+                    result.proposalsanctionmodels.spacnumber = output[0].spacnumber;
+                    result.proposalsanctionmodels.spacdate = output[0].spacdate;
+                    result.proposalsanctionmodels.ordernumber = output[0].ordernumber;
+                    result.proposalsanctionmodels.orderdate = output[0].orderdate;
+                    result.proposalsanctionmodels.isactive = output[0].isactive;
+                    result.proposalsanctionmodels.cbonumber = output[0].cbonumber;
+                    result.proposalsanctionmodels.detailscomponentwisedetails = output[0].detailscomponentwisedetails;
+                }
+                result1.data = result;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
         #endregion
     }
 }

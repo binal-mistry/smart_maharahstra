@@ -114,8 +114,10 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? TotalAmount { get; set; }
         public string attachmentdetails { get; set; }
         public int? approval { get; set; }
+        public string approvalname { get; set; }
         public Double? approvalcost { get; set; }
         public int? worktype { get; set; }
+        public string worktypename { get; set; }
         public int? businessactivityid { get; set; }
         public bool? isactive { get; set; }
         public string equipment { get; set; }
