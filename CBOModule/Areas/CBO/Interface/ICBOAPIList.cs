@@ -298,5 +298,7 @@ namespace CBOModule.Areas.CBO.Interface
         pendingListModel ApplicationsPendingListCount(string userId);
         List<SectionWiseScrutinyActivityModel> GetSectionWiseScrutinyActivityApp(CBOFormActionModel obj, string authToken);
         Result<string> LastUpdatedReport(LastUpdatedRequestModel lastUpdatedObj);
+        Result<string> GetDocumentPendencyFormRoles(DocumentPendencyRequestModel documentPendencyObj);
+        Result<string> GetDocumentPendencyData(DocumentPendencyRequestModel obj, string authToken);
     }
 }

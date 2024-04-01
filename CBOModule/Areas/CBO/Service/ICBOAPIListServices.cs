@@ -1517,7 +1517,15 @@ namespace CBOModule.Areas.CBO.Service
                             properties.Add(menus[i].id);
                         }
                         v_AssignUsers = string.Join(",", properties);
-                        userData = GetDistrictWiseUserDetail(v_AssignUsers, districtdId).Data;
+                        if(districtdId == 0)
+                        {
+                            userData = v_AssignUsers;
+                        }
+                        else
+                        {
+                            userData = GetDistrictWiseUserDetail(v_AssignUsers, districtdId).Data;
+                        }
+                        
                     }
                 }
             }
@@ -7563,8 +7571,8 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> LastUpdatedReport(LastUpdatedRequestModel lastUpdatedObj)
         {
-            //var jString = JsonConvert.SerializeObject(obj);
-            var jString = lastUpdatedObj.userId;
+            var jString = JsonConvert.SerializeObject(lastUpdatedObj);
+            //var jString = lastUpdatedObj.userId;
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
             try
@@ -7583,6 +7591,59 @@ namespace CBOModule.Areas.CBO.Service
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 resultList.Message = ex.Message;
             }
+            return resultList;
+        }
+
+        public Result<string> GetDocumentPendencyFormRoles(DocumentPendencyRequestModel documentPendencyModel)
+        {
+            var jString = JsonConvert.SerializeObject(documentPendencyModel);
+            //var jString = documentPendencyModel.formId;
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, documentPendencyModel.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, documentPendencyModel.formId));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetcboformroles", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
+        public Result<string> GetDocumentPendencyData(DocumentPendencyRequestModel obj, string authToken)
+        {
+            var resultList = new Result<string>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            
+            string userDetail = string.Empty;
+            if (!string.IsNullOrEmpty(obj.roleName))
+            {
+                userDetail = GetUserList(obj.roleName, authToken, 0);
+
+            }
+
+            var cboUserFormMasterParam = new List<NpgsqlParameter>();
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userDetail));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formId));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_duration", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.duration));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_rolename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleName));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+
+            resultList = _resultListDI.SelectResult("cbo.fndocumentpendencylastupdated", cboUserFormMasterParam);
+
             return resultList;
         }
     }
