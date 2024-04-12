@@ -1,6 +1,7 @@
 ﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
 using Npgsql;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -36,18 +37,20 @@ namespace CBOModule.Areas.CBO.Service
         public Result<string> GetReportWizardData(ReportWizardModel obj)
         {
             var param = new List<NpgsqlParameter>();
-
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             if(!string.IsNullOrEmpty(obj.cboname))
                 param.Add(_baseRepository.PrepareCommand("@p_cboname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboname));
-
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
-            if (!string.IsNullOrEmpty(obj.columnlst))
-                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columnlst));
-            if (!string.IsNullOrEmpty(obj.district))
-                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
 
+            if (!string.IsNullOrEmpty(obj.columnlst))
+            {
+                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.columnlst));
+            }
+            if (!string.IsNullOrEmpty(obj.columnlst))
+                param.Add(_baseRepository.PrepareCommand("@p_column_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype));
+            //if (!string.IsNullOrEmpty(obj.district))
+            //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
             var resultList = _resultListDI.SelectResult("cbo.fngetreportwizarddata", param);
             return resultList;
         }

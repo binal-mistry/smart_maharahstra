@@ -12,5 +12,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cboname { get; set; }
         public string columnlst { get; set; }
         public string district { get; set; }
+        public string columntype { get; set; }
+
     }
 }
