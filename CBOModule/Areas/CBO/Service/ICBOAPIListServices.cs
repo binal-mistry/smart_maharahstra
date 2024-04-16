@@ -7685,6 +7685,8 @@ namespace CBOModule.Areas.CBO.Service
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_rolename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleName));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_pcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.pcmu));
 
             resultList = _resultListDI.SelectResult("cbo.fndocumentpendencylastupdated", cboUserFormMasterParam);
 
