@@ -565,6 +565,34 @@ namespace CBOModule.Areas.CBO.Models
         public string role { get; set; }
         public string cbonumber { get; set; }
     }
+    public class ProjectImplementationPlanningReportModel
+    {
+        public int check { get; set; }
+        public string cbouserid { get; set; }
+    }
+
+    public class ProjectSteps
+    {
+        public string cbouserid { get; set; }
+        public DateTime? FPP_Sanction { get; set; }
+        public DateTime? Procurement_tender_pre_approval { get; set; }
+        public DateTime? Approval_of_case_in_AIF { get; set; }
+        public DateTime? Bank_Loan_Sanction_Loan_Free_Equity_Raise { get; set; }
+        public DateTime? Grant_Agreement { get; set; }
+        public DateTime? First_Installment_Grant_Demand { get; set; }
+        public DateTime? Publication_of_tenders { get; set; }
+        public DateTime? Tender_Evaluation { get; set; }
+        public DateTime? Start_work { get; set; }
+        public DateTime? Pay_First_Payment_Start_Cost { get; set; }
+        public DateTime? cost_of_available_provision_1 { get; set; }
+        public DateTime? Second_Installment_Grant_Demand { get; set; }
+        public DateTime? cost_of_available_provision_2 { get; set; }
+        public DateTime? Third_Installment_Grant_Demand { get; set; }
+        public DateTime? Approved_component_wise_work_completion_report_of_sub_project { get; set; }
+        public DateTime? Audit { get; set; }
+        public DateTime? Demand_for_Final_Installment_Grant { get; set; }
+    }
+
     public class DIUDropdown
     {
         public int check { get; set; }
