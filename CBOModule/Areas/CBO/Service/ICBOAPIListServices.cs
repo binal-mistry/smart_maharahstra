@@ -5479,6 +5479,76 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetprogressreportcboformleveldetail", param);
             return resultList;
         }
+
+        public Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken)
+        {
+            
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_cbo_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+                //if (obj.startyear != null)
+                //    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.startyear));
+                
+                //param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+
+               resultList = _resultListDI.SelectResult("cbo.fngetcboprojectimplementationplanningdetailsreport", param);
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj)
+        {
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_cbo_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+                param.Add(_baseRepository.PrepareCommand("@p_projectstagedata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj));
+                
+                resultList = _resultListDI.SelectResult("cbo.fninsertupdatestagesofactionforprojectconstruction", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetCboProposalsanctionDetails(string id)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_cbo_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, id));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetcboproposalsanctiondetails", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+
+
         public Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken)
         {
             string districts = Convert.ToString(obj.districtid);
@@ -7685,6 +7755,8 @@ namespace CBOModule.Areas.CBO.Service
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_rolename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleName));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_pcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.pcmu));
 
             resultList = _resultListDI.SelectResult("cbo.fndocumentpendencylastupdated", cboUserFormMasterParam);
 

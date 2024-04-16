@@ -247,6 +247,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> FormwardCBOProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
+        Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken);
+        Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
+        Result<string> GetCboProposalsanctionDetails(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
