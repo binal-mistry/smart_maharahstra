@@ -6802,6 +6802,27 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+        public Result<string> GetCropWiseCBOList(CropwiseCBOListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_cropname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cropname));
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                resultList = _resultListDI.SelectResult("cbo.cropwisecbolist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
         public Result<string> GetComponentCategoryList()
         {
             var param = new List<NpgsqlParameter>();
@@ -6831,6 +6852,29 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetComponentcategoryWiseReportCBOList(ComponentwiseCBOListModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_componentcategoryname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentcategoryname));
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                resultList = _resultListDI.SelectResult("cbo.componentcategorywisecbolist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
         public Result<string> GetCBOProfileDetails(cbodetails obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -7711,6 +7755,8 @@ namespace CBOModule.Areas.CBO.Service
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_rolename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleName));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
             cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            cboUserFormMasterParam.Add(_baseRepository.PrepareCommand("@p_pcmu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.pcmu));
 
             resultList = _resultListDI.SelectResult("cbo.fndocumentpendencylastupdated", cboUserFormMasterParam);
 

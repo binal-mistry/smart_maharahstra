@@ -721,4 +721,14 @@ namespace CBOModule.Areas.CBO.Models
     {
         public ProposalSanctionModel proposalsanctionmodels { get; set; }
     }
+    public class CropwiseCBOListModel
+    {
+        public string cropname { get; set; }
+        public string piu { get; set; }
+    }
+    public class ComponentwiseCBOListModel
+    {
+        public string componentcategoryname { get; set; }
+        public string piu { get; set; }
+    }
 }

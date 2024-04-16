@@ -277,8 +277,10 @@ namespace CBOModule.Areas.CBO.Interface
         Task<string> GetDownloadEslipforView(EslipModel obj);
         Result<DataTable> InsertProcurementStagesDetailsScrutityActivityLevel(ProcurementStagesModel obj);
         Result<string> GetCropWiseReport(CBOAPIModel obj);
+        Result<string> GetCropWiseCBOList(CropwiseCBOListModel obj);
         Result<string> GetComponentCategoryList();
         Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
+        Result<string> GetComponentcategoryWiseReportCBOList(ComponentwiseCBOListModel obj);
         Result<string> GetCBOProfileDetails(cbodetails obj);
         Result<string> GetCBOStatusList(cbodetails obj);
         Result<DataTable> GetCBODetailsForCBOProfile(CbodashboarddataModel obj, string authToken);

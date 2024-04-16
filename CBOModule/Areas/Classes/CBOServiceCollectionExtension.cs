@@ -25,6 +25,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IMnEForms, MnEFormsService>();
             services.AddTransient<IMnEReports, MnEReportsService>();
             services.AddTransient<IProductGalleryInfo, ProductGalleryInfoService>();
+            services.AddTransient<IReportWizard, ReportWizardService>();
 
             services.AddTransient<IBaseRepository, TPMSBaseRepository>();
             services.AddTransient<IBaseRepository, BaseRepository>();
