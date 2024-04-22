@@ -8,11 +8,17 @@ namespace CBOModule.Areas.CBO.Models
     public class ReportWizardModel
     {
         public int chk { get; set; }
-        public int formid { get; set; }
+        public string formid { get; set; }
         public string cboname { get; set; }
         public string columnlst { get; set; }
         public string district { get; set; }
         public string columntype { get; set; }
+        public string selectedtable { get; set; }
+        public List<table_lst> table_lst { get; set; }
 
+    }
+    public class table_lst
+    {
+        public string name { get; set; }
     }
 }
