@@ -109,6 +109,7 @@ namespace CBOModule.Areas.CBO.Models
         public string tendername { get; set; }
         public string typeofwork { get; set; }
         public decimal? estimatedcost { get; set; }
+        public string cbomobile { get; set; }
     }
     public class CBOUserModel
     {
