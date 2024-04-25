@@ -58,6 +58,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_filter_column", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filtercolumn));
             if (!string.IsNullOrEmpty(obj.filteroperator))
                 param.Add(_baseRepository.PrepareCommand("@p_filter_operator", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filteroperator));
+            if (!string.IsNullOrEmpty(obj.filtervalue))
+                param.Add(_baseRepository.PrepareCommand("@p_filter_value", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filtervalue));
             var resultList = _resultListDI.SelectResult("cbo.fngetreportwizarddata_test", param);
             return resultList;
         }
