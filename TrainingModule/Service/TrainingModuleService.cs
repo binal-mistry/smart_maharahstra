@@ -116,6 +116,10 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_eventtitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventtitle));
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
+                if(obj.institute == 18)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_institutename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.institutename));
+                }
                 param.Add(_baseRepository.PrepareCommand("@p_implemetingunit", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingunit));
                 param.Add(_baseRepository.PrepareCommand("@p_participanttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participanttype));
                 param.Add(_baseRepository.PrepareCommand("@p_participantdes", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantdes));

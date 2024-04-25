@@ -14,6 +14,7 @@ namespace TrainingModule.Models
         public string eventtitle { get; set; }
         public int month { get; set; }
         public int institute { get; set; }
+        public string institutename { get; set; }
         public string implemetingunit { get; set; }
         public int participanttype { get; set; }
         public int? participantdes { get; set; }
