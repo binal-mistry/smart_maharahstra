@@ -46,10 +46,10 @@ namespace CBOModule.Areas.CBO.Service
 
             if (!string.IsNullOrEmpty(obj.columnlst))
             {
-                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.columnlst));
+                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.columnlst.TrimStart(',').TrimEnd(',')));
             }
             if (!string.IsNullOrEmpty(obj.columntype))
-                param.Add(_baseRepository.PrepareCommand("@p_column_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype));
+                param.Add(_baseRepository.PrepareCommand("@p_column_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype.TrimStart(',').TrimEnd(',')));
             if (obj.table_lst != null && obj.table_lst.Count > 0)
                 param.Add(_baseRepository.PrepareCommand("@p_table_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.table_lst)));
             if (!string.IsNullOrEmpty(obj.selectedtable))
