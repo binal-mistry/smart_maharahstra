@@ -14,5 +14,6 @@ namespace CBOModule.Areas.CBO.Models
         public string diu { get; set; }
 
         public string cboname { get; set; }
+        public string taluka { get; set; }
     }
 }
