@@ -29,6 +29,7 @@ namespace Microsoft.Extensions.DependencyInjection
 
             services.AddTransient<IKeycloakRoleMaster, KeycloakRoleMasterService>();
             services.AddTransient<IOrgStructureMaster, OrgStructureMasterService>();
+            services.AddTransient<IMonthlyReport, MonthlyReportService>();
             services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
             services.AddTransient<IDesignationMaster, DesignationMasterService>();
 
