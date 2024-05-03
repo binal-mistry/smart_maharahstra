@@ -14,8 +14,10 @@ namespace CBOModule.Areas.CBO.Models
         public string district { get; set; }
         public string columntype { get; set; }
         public string selectedtable { get; set; }
+        public  string filtercolumn { get; set; }
+        public  string filteroperator { get; set; }
         public List<table_lst> table_lst { get; set; }
-
+        public string filtervalue { get; set; }
     }
     public class table_lst
     {

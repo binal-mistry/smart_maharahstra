@@ -36,16 +36,6 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetReportWizardData(ReportWizardModel obj)
         {
-            List<string> lstObj = new List<string>();
-            List<table_lst> tableLstObj = new List<table_lst>();
-            lstObj.Add("cbobasicdetailstable");
-            lstObj.Add("cbocropproductionshareholdersdetail");
-            foreach(var lst in lstObj)
-            {
-                table_lst tableObj = new table_lst();
-                tableObj.name = lst;
-                tableLstObj.Add(tableObj);
-            }
             var param = new List<NpgsqlParameter>();
              param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
@@ -56,14 +46,20 @@ namespace CBOModule.Areas.CBO.Service
 
             if (!string.IsNullOrEmpty(obj.columnlst))
             {
-                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.columnlst));
+                param.Add(_baseRepository.PrepareCommand("@p_columnlst", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.columnlst.TrimStart(',').TrimEnd(',')));
             }
             if (!string.IsNullOrEmpty(obj.columntype))
-                param.Add(_baseRepository.PrepareCommand("@p_column_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype));
+                param.Add(_baseRepository.PrepareCommand("@p_column_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype.TrimStart(',').TrimEnd(',')));
             if (obj.table_lst != null && obj.table_lst.Count > 0)
                 param.Add(_baseRepository.PrepareCommand("@p_table_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.table_lst)));
             if (!string.IsNullOrEmpty(obj.selectedtable))
                 param.Add(_baseRepository.PrepareCommand("@p_table_name", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.selectedtable));
+            if (!string.IsNullOrEmpty(obj.filtercolumn))
+                param.Add(_baseRepository.PrepareCommand("@p_filter_column", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filtercolumn));
+            if (!string.IsNullOrEmpty(obj.filteroperator))
+                param.Add(_baseRepository.PrepareCommand("@p_filter_operator", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filteroperator));
+            if (!string.IsNullOrEmpty(obj.filtervalue))
+                param.Add(_baseRepository.PrepareCommand("@p_filter_value", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filtervalue));
             var resultList = _resultListDI.SelectResult("cbo.fngetreportwizarddata_test", param);
             return resultList;
         }
