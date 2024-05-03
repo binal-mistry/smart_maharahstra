@@ -26,5 +26,7 @@ namespace MasterMS.Areas.Master.Models
         public string district { get; set; }
         public string loginuserdistrictlist { get; set; }
         public int check { get; set; }
+        public int districtid { get; set; }
+
     }
 }

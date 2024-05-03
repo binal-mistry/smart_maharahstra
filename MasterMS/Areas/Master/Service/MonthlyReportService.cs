@@ -34,7 +34,10 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_monthlytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.monthlytype));
             param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.year.ToString()));
             param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.role));
-            if(monthlyReportModel.april != null)
+            param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.district));
+            if(monthlyReportModel.districtid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, monthlyReportModel.districtid));
+            if (monthlyReportModel.april != null)
                 param.Add(_baseRepository.PrepareCommand("@p_april", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.april));
             if (monthlyReportModel.may != null)
                 param.Add(_baseRepository.PrepareCommand("@p_may", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.may));
