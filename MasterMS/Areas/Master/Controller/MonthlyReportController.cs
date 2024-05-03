@@ -109,7 +109,7 @@ namespace MasterMS.Areas.Master.Controller
             try
             {
                 var resultList = _IMonthlyReport.GetMonthlyReportData(monthlyReportModel);
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (resultList.IsSuccess)
                 {
                     result.data = JsonConvert.DeserializeObject<List<MonthlyReportModel>>(resultList.Data);
                     result.ReturnStatus = true;
@@ -117,10 +117,8 @@ namespace MasterMS.Areas.Master.Controller
                     result.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result);
                 }
-                result.ReturnStatus = false;
-                result.ReturnMessage = "Success";
-                result.ResponseCode = (int)HttpStatusCode.NoContent;
-                return BadRequest(result);
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+
             }
             catch (Exception ex)
             {
@@ -141,7 +139,7 @@ namespace MasterMS.Areas.Master.Controller
             try
             {
                 var resultList = _IMonthlyReport.GetMonthlyTimeSheetData(monthlyReportModel);
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (resultList.IsSuccess)
                 {
                     result.data = JsonConvert.DeserializeObject<List<MonthlyReportModel>>(resultList.Data);
                     result.ReturnStatus = true;
@@ -149,10 +147,7 @@ namespace MasterMS.Areas.Master.Controller
                     result.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result);
                 }
-                result.ReturnStatus = false;
-                result.ReturnMessage = "Success";
-                result.ResponseCode = (int)HttpStatusCode.NoContent;
-                return BadRequest(result);
+                return BadRequest(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
             {
