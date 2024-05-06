@@ -250,6 +250,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken);
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
+        Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
         Result<string> GetCboProposalsanctionDetails(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);

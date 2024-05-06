@@ -5549,6 +5549,100 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (obj.districtid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                resultList = _resultListDI.SelectResult("cbo.fngetprogressmonitoringreport", param);
+
+                var result = JsonConvert.DeserializeObject<List<ProjectMonitoringReportDetailsList>>(resultList.Data);
+
+                var projectMonitoringDetails = result.Where(p => p.UniqueTender == 1).Select(p => new ProjectMonitoringDetails() {
+                    UniqueCBO = p.UniqueCBO,
+                    UniqueTender = p.UniqueTender,
+                    SrNo = p.SrNo,
+                    TenderId1 = p.TenderId1,
+                    TenderId2 = p.TenderId2,
+                    CboCode = p.CboCode,
+                    PIU = p.PIU,
+                    RIU = p.RIU,
+                    DIU = p.DIU,
+                    CboName = p.CboName,
+                    SPACDate = p.SPACDate,
+                    Components = p.Components,
+                    ProposalCost = p.ProposalCost,
+                    ApprovalCost = p.ApprovalCost,
+                    GrantsReleased = p.GrantsReleased,
+                    Tranche1Amount = p.Tranche1Amount,
+                    Tranche1Date = p.Tranche1Date,
+                    Tranche2Amount = p.Tranche2Amount,
+                    Tranche2Date = p.Tranche2Date,
+                    Tranche3Amount = p.Tranche3Amount,
+                    Tranche3Date = p.Tranche3Date,
+                    Tranche4Amount = p.Tranche4Amount,
+                    Tranche4Date = p.Tranche4Date,
+                    TotalTranche = p.TotalTranche,
+                    SanctionOrderDate = p.SanctionOrderDate,
+                    ExpenditureAsPerESlip = p.ExpenditureAsPerESlip,
+                    TenderAndProgressReportDetails = result.Where(r => r.UniqueCBO == p.UniqueCBO).AsEnumerable().
+                    Select(t=>new ProjectMonitoringCboTenderAndProgressReportDetails()
+                    {
+                        TenderId1 = t.TenderId1,
+                        TenderName = t.TenderName,
+                        CBOCost =  t.CBOCost,
+                        BOQSanction = t.BOQSanction,
+                        AdvertiseStage = t.AdvertiseStage,
+                        TechnicalBidStage = t.TechnicalBidStage,
+                        FianincialBidStage = t.FianincialBidStage,
+                        WorkOrderStage = t.WorkOrderStage,
+                        TenderCost = t.TenderCost,
+                        NameOfAgencyOrContractor = t.NameOfAgencyOrContractor,
+                        DateOfWorkOrder = t.DateOfWorkOrder,
+                        Timelimit = t.Timelimit,
+
+                        TenderId2 = t.TenderId2,
+                        PercentageWorkComplete = t.PercentageWorkComplete,
+                        MBRecord = t.MBRecord,
+                        FirstRABillAmount = t.FirstRABillAmount,
+                        FirstRABillDate = t.FirstRABillDate,
+                        SecondRABillAmount = t.SecondRABillAmount,
+                        SecondRABillDate = t.SecondRABillDate,
+                        ThirdRABillAmount = t.ThirdRABillAmount,
+                        ThirdRABillDate = t.ThirdRABillDate,
+                        FourthRABillAmount = t.FourthRABillAmount,
+                        FourthRABillDate = t.FourthRABillDate,
+                        FinalRABillAmount = t.FinalRABillAmount,
+                        FinalRABillDate = t.FinalRABillDate,
+                        Remark = t.Remark
+                    }).ToList()
+                }).ToList();
+
+                var TempResult = new Result<string>();
+                TempResult.Data = JsonConvert.SerializeObject(projectMonitoringDetails);
+                TempResult.IsSuccess = true;
+                return TempResult;
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         public Result<string> GetCboProposalsanctionDetails(string id)
         {
             var param = new List<NpgsqlParameter>();

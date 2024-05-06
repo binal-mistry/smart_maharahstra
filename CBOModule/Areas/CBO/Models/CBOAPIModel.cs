@@ -678,6 +678,133 @@ namespace CBOModule.Areas.CBO.Models
         //public List<CBOProcurementAddedComponentDetails> cboprocurementaddedcomponentdetails { get; set; }
         public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
     }
+
+    public class ProjectMonitoringReportDetailsList
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public int? SrNo { get; set; }
+        public int? TenderId1 { get; set; }
+        public int? TenderId2 { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public DateTime? SPACDate { get; set; }
+        public string Components { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public decimal? GrantsReleased { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public decimal? TotalTranche { get; set; }
+        public DateTime? SanctionOrderDate { get; set; }
+        public string TenderName { get; set; }
+        public decimal? CBOCost { get; set; }
+        public string BOQSanction { get; set; }
+        public string AdvertiseStage { get; set; }
+        public string TechnicalBidStage { get; set; }
+        public string FianincialBidStage { get; set; }
+        public string WorkOrderStage { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string NameOfAgencyOrContractor { get; set; }
+        public DateTime? DateOfWorkOrder { get; set; }
+        public int? Timelimit { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public string MBRecord { get; set; }
+        public decimal? FirstRABillAmount { get; set; }
+        public DateTime? FirstRABillDate { get; set; }
+        public decimal? SecondRABillAmount { get; set; }
+        public DateTime? SecondRABillDate { get; set; }
+        public decimal? ThirdRABillAmount { get; set; }
+        public DateTime? ThirdRABillDate { get; set; }
+        public decimal? FourthRABillAmount { get; set; }
+        public DateTime? FourthRABillDate { get; set; }
+        public decimal? FinalRABillAmount { get; set; }
+        public DateTime? FinalRABillDate { get; set; }
+        public string Remark { get; set; }
+        public decimal? ExpenditureAsPerESlip { get; set; }
+
+    }
+
+    public class ProjectMonitoringDetails
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public int? SrNo { get; set; }
+        public int? TenderId1 { get; set; }
+        public int? TenderId2 { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public DateTime? SPACDate { get; set; }
+        public string Components { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public decimal? GrantsReleased { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public decimal? TotalTranche { get; set; }
+        public DateTime? SanctionOrderDate { get; set; }
+        public List<ProjectMonitoringCboTenderAndProgressReportDetails> TenderAndProgressReportDetails { get; set;}
+        //public List<ProjectMonitoringCboProgressReportDetails> ProgressReportDetails { get; set;}
+        public decimal? ExpenditureAsPerESlip { get; set; }
+
+    }
+
+    public class ProjectMonitoringCboTenderAndProgressReportDetails
+    {
+        /// <summary>
+        /// Tender Details
+        /// </summary>
+        public int? TenderId1 { get; set; }
+        public string TenderName { get; set; }
+        public decimal? CBOCost { get; set; }
+        public string BOQSanction { get; set; }
+        public string AdvertiseStage { get; set; }
+        public string TechnicalBidStage { get; set; }
+        public string FianincialBidStage { get; set; }
+        public string WorkOrderStage { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string NameOfAgencyOrContractor { get; set; }
+        public DateTime? DateOfWorkOrder { get; set; }
+        public int? Timelimit { get; set; }
+
+
+        /// <summary>
+        /// ProgressReportDetails
+        /// </summary>
+        public int? TenderId2 { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public string MBRecord { get; set; }
+        public decimal? FirstRABillAmount { get; set; }
+        public DateTime? FirstRABillDate { get; set; }
+        public decimal? SecondRABillAmount { get; set; }
+        public DateTime? SecondRABillDate { get; set; }
+        public decimal? ThirdRABillAmount { get; set; }
+        public DateTime? ThirdRABillDate { get; set; }
+        public decimal? FourthRABillAmount { get; set; }
+        public DateTime? FourthRABillDate { get; set; }
+        public decimal? FinalRABillAmount { get; set; }
+        public DateTime? FinalRABillDate { get; set; }
+        public string Remark { get; set; }
+    }
+
     public class eslipdata
     {
         public long? eslipid { get; set; }
