@@ -4649,6 +4649,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
                 if (obj.taluka != null)
                     param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
+                if(obj.category != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.category));
                 resultList = _resultListDI.SelectResult("cbo.fngetcbouserwiseformstatusdetail", param);
             }
             catch (Exception ex)
