@@ -86,6 +86,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.userid));
             param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.year.ToString()));
             param.Add(_baseRepository.PrepareCommand("@p_loginuserdistrictlist", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.loginuserdistrictlist));
+            param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.role));
             var resultList = _resultListDI.SelectResult("masterms.fnmonthlyreportdetails", param);
             return resultList;
         }
