@@ -551,6 +551,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string district { get; set; }
         public string taluka { get; set; }
+        public string category { get; set; }
     }
     public class ProjectImplementationReportModel
     {
