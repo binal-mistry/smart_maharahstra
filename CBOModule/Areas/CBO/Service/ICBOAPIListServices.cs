@@ -5851,7 +5851,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
                 if (!string.IsNullOrEmpty(obj.piu))
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
-                resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementdistrictwisecboreportdata_1", param);
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementdistrictwisecboreportdata", param);
             }
             catch (Exception ex)
             {
