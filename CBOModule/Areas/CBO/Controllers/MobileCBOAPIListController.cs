@@ -1393,6 +1393,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         prcc.cbocode = Convert.ToString(row["cbocode"]);
                         prcc.agencyid = Convert.ToInt32(row["agencyid"]);
                         prcc.userid = Convert.ToString(row["userid"]);
+                        prcc.actiontakendatetime = Convert.ToString(row["actiontakendatetime"]);
                         result1.cbodetailsmobile.Add(prcc);
                     }
                     result.data = result1;
