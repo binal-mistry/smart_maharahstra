@@ -31,6 +31,9 @@ namespace CBOModule.Areas.CBO.Models
         public int chk { get; set; }
         public int districtid { get; set; }
         public string userid { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
+        public string piu { get; set; }
     }
     public class CbodashboarddataMobileModel
     {
@@ -58,6 +61,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbocode { get; set; }
         public int agencyid { get; set; }
         public string userid { get; set; }
+        public string actiontakendatetime { get; set; }
     }
     public class cbodetailsmobileListModel
     {
