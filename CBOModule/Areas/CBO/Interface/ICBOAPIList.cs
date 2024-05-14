@@ -242,6 +242,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProgressReportWorkType(DropdownModel obj);
         Result<string> GetProgressReportTenderListData(DropdownModel obj);
         Result<DataTable> InsertProgressReportDetail(ProgressReportModel obj);
+        Result<DataTable> DeleteProgressReport(ProgressReportModel obj);
         Result<string> GetProgressReportDetailList(ProgressReportModel obj);
         Result<string> GetProgressReportDataByID(ProgressReportModel obj);
         Result<DataTable> FormwardCBOProgressReportFormDetail(CBOFormActionModel obj, string authToken);
