@@ -1815,6 +1815,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            param.Add(_baseRepository.PrepareCommand("@p_cboformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboformid));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.username));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOFormLog>>(resultList.Data);
@@ -5331,6 +5333,35 @@ namespace CBOModule.Areas.CBO.Service
             return resultList1;
         }
 
+        public Result<DataTable> DeleteProgressReport(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_tenderid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderid));
+                param.Add(_baseRepository.PrepareCommand("@p_worktypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktypeid));
+                param.Add(_baseRepository.PrepareCommand("@p_workcompleteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.workcompleteid)));
+                param.Add(_baseRepository.PrepareCommand("@p_progressreportworkcompletemasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
         public Result<string> GetProgressReportDetailList(ProgressReportModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -7430,27 +7461,57 @@ namespace CBOModule.Areas.CBO.Service
             //string district = Convert.ToString(obj.districtid);
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.FormId));
-            param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StatusId));
-            
+            //param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.FormId));
+            //param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.StatusId));
+            if (obj.districtid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+            if (obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+
 
             resultList = _resultListDI.SelectResult("cbo.fngetcbolist", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
             var userDetail = GetActiveUserRoles(authToken);
+            //foreach (var item in resultDta)
+            //{
+            //    var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
+            //    if (item.ResponsibleDesignatedOfficer != null)
+            //    {
+            //        var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
+            //        var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+            //        string roleName = clientRoles["Smart_Maharashtra"][0];
+            //        item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
+            //        item.ResponsibleDesignatedOfficer = roleName;
+            //    }
+            //}
+            var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);
+            var clientRolesDict = new Dictionary<string, Dictionary<string, List<string>>>();
+
+            foreach (var user in activeUserRoleList)
+            {
+                if (!clientRolesDict.ContainsKey(user.Id))
+                {
+                    clientRolesDict[user.Id] = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                }
+            }
+
             foreach (var item in resultDta)
             {
-                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                if (item.ResponsibleDesignatedOfficer != null)
+                if (item.ResponsibleDesignatedOfficer != null && clientRolesDict.TryGetValue(item.ResponsibleDesignatedOfficer, out var clientRoles))
                 {
-                    var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
-                    var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
-                    string roleName = clientRoles["Smart_Maharashtra"][0];
-                    item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
-                    item.ResponsibleDesignatedOfficer = roleName;
+                    if (clientRoles.TryGetValue("Smart_Maharashtra", out var roles))
+                    {
+                        item.ResponsibleDesignatedOfficer = roles[0];
+                        var user = activeUserRoleList.FirstOrDefault(x => x.Id == item.ResponsibleDesignatedOfficer);
+                        if (user != null)
+                            item.ResponsibleDesignatedOfficerName = user.FirstName + " " + user.LastName;
+                    }
                 }
-
             }
+
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
             return resultList;
