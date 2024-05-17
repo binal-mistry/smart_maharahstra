@@ -32,6 +32,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using ZXing.QrCode;
 using static CBOModule.Areas.CBO.Models.EslipModel;
+using ExcelDataReader;
+using Microsoft.AspNetCore.Http;
+using DocumentFormat.OpenXml.Office2010.Excel;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -5672,6 +5675,331 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+
+        public Result<string> GetShareholderDetails(UserDetail obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetshareholderdetails", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetBoardOfDirectorsDetails(UserDetail obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetboardofdirectorsdetails", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> UploadExcelData(IFormCollection formCollection)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            #region Variable Declaration
+            var resultList = new Result<DataTable>();
+            DataSet dsexcelRecords = new DataSet();
+            IExcelDataReader reader = null;
+            #endregion
+
+            try
+            {
+                DataTable csvdataTable = new DataTable();
+                AttachmentDetails attachmentDetails = JsonConvert.DeserializeObject<AttachmentDetails>(formCollection["attachment"]);
+                var file = formCollection.Files.First();
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments/CBOUploadTemplates");
+                var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                if (file.Length > 0)
+                {
+                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    var fullPath = Path.Combine(pathToSave, fileName);
+                    var dbPath = Path.Combine(folderName, fileName);
+
+                    using (var stream = new FileStream(fullPath, FileMode.Create))
+                    {
+                        file.CopyTo(stream);
+                    }
+
+                    if (formCollection.Files.Count > 0)
+                    {
+                        var Inputfile = formCollection.Files[0];
+                        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+
+                        FileStream FileStream = System.IO.File.Open(fullPath, FileMode.Open, FileAccess.Read);
+
+                        if (Inputfile != null && FileStream != null)
+                        {
+                            if (Inputfile.FileName.EndsWith(".xls"))
+                                reader = ExcelReaderFactory.CreateBinaryReader(FileStream);
+                            else if (Inputfile.FileName.EndsWith(".xlsx"))
+                                reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
+
+                            else if (Inputfile.FileName.EndsWith(".csv"))
+                                reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
+                            else
+                                resultList.Message = "The file format is not supported.";
+
+                            dsexcelRecords = reader.AsDataSet();
+                            reader.Close();
+
+                            if (dsexcelRecords != null && dsexcelRecords.Tables.Count > 0)
+                            {
+                                DataTable dataTable = dsexcelRecords.Tables[0];
+                           
+                                if (attachmentDetails.typeOfData.ToString().ToLower() == ExcelUploadType.ShareholdersData.ToString().ToLower())
+                                {
+                                    return UploadShareholderData(attachmentDetails,dataTable);
+                                }
+
+                                if (attachmentDetails.typeOfData.ToString().ToLower() == ExcelUploadType.BoardOfDirectorsData.ToString().ToLower())
+                                {
+                                    return UploadBoardOfDirectorsData(attachmentDetails, dataTable);
+                                }
+                            }
+                            else
+                                resultList.Message = "Selected file is empty.";
+                                resultList.IsSuccess = false;
+                                return resultList;
+                        }
+                        else
+                            resultList.Message = "Invalid File.";
+                            resultList.IsSuccess = false;
+                            return resultList;
+                    }
+                }
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                resultList.IsSuccess = false;
+                resultList.Message = ex.Message.ToString();
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> UploadShareholderData(AttachmentDetails attachmentDetails,DataTable dtShareholdersRecords)
+        {
+            var resultList = new Result<DataTable>();
+            DataRow row = dtShareholdersRecords.Rows[0];
+            dtShareholdersRecords.Rows.Remove(row);
+            List<ShareholderDetails> shareholderList = new List<ShareholderDetails>();
+            StringBuilder errors = new StringBuilder();
+            for (var i = 0; i < dtShareholdersRecords.Rows.Count; i++)
+            {
+                try
+                {
+                    var isEmpty = dtShareholdersRecords.Rows[i].ItemArray.All(c => c is DBNull);
+                    if (!isEmpty)
+                    {
+                        ShareholderDetails shareholder = new ShareholderDetails
+                        {
+                            FpcName = dtShareholdersRecords.Rows[i].ItemArray[0].ToString(),
+                            MemberName = dtShareholdersRecords.Rows[i].ItemArray[1].ToString(),
+                            Gender = dtShareholdersRecords.Rows[i].ItemArray[2].ToString(),
+                            SmallOrMarginal = Convert.ToInt32(dtShareholdersRecords.Rows[i].ItemArray[3]),
+                            SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[4].ToString(),
+                            MobileNo = dtShareholdersRecords.Rows[i].ItemArray[5].ToString(),
+                            IsActive = true,
+                            CreatedBy = attachmentDetails.UserId,
+                            CreatedOn = DateTime.Now,
+                            ModifiedBy = attachmentDetails.UserId,
+                            ModifiedOn = DateTime.Now
+                        };
+                        shareholderList.Add(shareholder);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                    resultList.Message = ex.Message;
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+            }
+
+            for (int i = 0; i < shareholderList.Count; i++)
+            {
+                if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
+                {
+                    errors.Append("Please enter valid mobile number at line No. " + (i + 2) + "<br/>");
+                }
+            }
+
+            if (errors.Length == 0)
+            {
+                var param = new List<NpgsqlParameter>();
+
+                try
+                {
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                    if (attachmentDetails.UserId != null)
+                        param.Add(_baseRepository.PrepareCommand("@p_shareholderdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(shareholderList)));
+
+                    if (attachmentDetails.UserId != null)
+                        param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
+
+                    resultList = _resultListDI.InsertUpdateResult("cbo.fninsertupdateshareholderdetails", param);
+                }
+                catch (Exception ex)
+                {
+                    resultList.Message = ex.Message;
+                    return resultList;
+                }
+
+                if (resultList.IsSuccess)
+                {
+                    resultList.Message = "Docuement Uploaded Successfully";
+                }
+                else
+                {
+                    resultList.Message = "Something went wrong !!";
+                }
+                return resultList;
+            }
+            else
+            {
+                resultList.Message = errors.ToString();
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+        }
+
+
+        public Result<DataTable> UploadBoardOfDirectorsData(AttachmentDetails attachmentDetails, DataTable dtBoardOfDirectorRecords)
+        {
+            var resultList = new Result<DataTable>();
+            DataRow row = dtBoardOfDirectorRecords.Rows[0];
+            dtBoardOfDirectorRecords.Rows.Remove(row);
+            List<BoardOfDirectorDetails> BoardOfDirectorDetailsList = new List<BoardOfDirectorDetails>();
+            StringBuilder errors = new StringBuilder();
+
+            if (dtBoardOfDirectorRecords.Rows.Count > 2)
+            {
+                for (var i = 0; i < dtBoardOfDirectorRecords.Rows.Count; i++)
+                {
+                    try
+                    {
+                        var isEmpty = dtBoardOfDirectorRecords.Rows[i].ItemArray.All(c => c is DBNull);
+                        if (!isEmpty)
+                        {
+                            BoardOfDirectorDetails BoardOfDirector = new BoardOfDirectorDetails
+                            {
+                                BodName = dtBoardOfDirectorRecords.Rows[i].ItemArray[0].ToString(),
+                                Gender = dtBoardOfDirectorRecords.Rows[i].ItemArray[1].ToString(),
+                                SocialCategory = dtBoardOfDirectorRecords.Rows[i].ItemArray[2].ToString(),
+                                LandHolding = Convert.ToInt32(dtBoardOfDirectorRecords.Rows[i].ItemArray[3]),
+                                Designation = dtBoardOfDirectorRecords.Rows[i].ItemArray[4].ToString(),
+                                Education = dtBoardOfDirectorRecords.Rows[i].ItemArray[5].ToString(),
+                                PanNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[6].ToString(),
+                                AadharNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[7].ToString(),
+                                MobileNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[8].ToString(),
+                                Command = dtBoardOfDirectorRecords.Rows[i].ItemArray[9].ToString(),
+                                NumberOfWomenBodsWithSignature = Convert.ToInt32(dtBoardOfDirectorRecords.Rows[i].ItemArray[10].ToString()),
+                                IsActive = true,
+                                CreatedBy = attachmentDetails.UserId,
+                                CreatedOn = DateTime.Now,
+                                ModifiedBy = attachmentDetails.UserId,
+                                ModifiedOn = DateTime.Now
+                            };
+                            BoardOfDirectorDetailsList.Add(BoardOfDirector);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+
+                for (int i = 0; i < BoardOfDirectorDetailsList.Count; i++)
+                {
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].MobileNo) || !BoardOfDirectorDetailsList[i].MobileNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].MobileNo.Length != 10)
+                    {
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 2) + "<br/>");
+                    }
+
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].AadharNo) || !BoardOfDirectorDetailsList[i].AadharNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].AadharNo.Length != 12)
+                    {
+                        errors.Append("Please enter a valid Aadhar number at line No. " + (i + 2) + "<br/>");
+                    }
+                }
+
+                if (errors.Length == 0)
+                {
+                    var param = new List<NpgsqlParameter>();
+
+                    try
+                    {
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                        if (attachmentDetails.UserId != null)
+                            param.Add(_baseRepository.PrepareCommand("@p_boardofdirectordetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(BoardOfDirectorDetailsList)));
+
+                        if (attachmentDetails.UserId != null)
+                            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
+
+                        resultList = _resultListDI.InsertUpdateResult("cbo.fninsertupdateboardofdirectordetails", param);
+                    }
+                    catch (Exception ex)
+                    {
+                        resultList.Message = ex.Message;
+                        return resultList;
+                    }
+
+                    if (resultList.IsSuccess)
+                    {
+                        resultList.Message = "Docuement Uploaded Successfully";
+                    }
+                    else
+                    {
+                        resultList.Message = "Something went wrong !!";
+                    }
+                    return resultList;
+                }
+                else
+                {
+                    resultList.Message = errors.ToString();
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+            }
+            else
+            {
+                resultList.Message = "No data found to upload";
+                resultList.IsSuccess = false;
+                return resultList;
+            }
         }
 
         public Result<string> GetCboProposalsanctionDetails(string id)

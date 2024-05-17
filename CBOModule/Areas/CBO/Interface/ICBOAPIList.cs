@@ -1,4 +1,5 @@
 ﻿using CBOModule.Areas.CBO.Models;
+using Microsoft.AspNetCore.Http;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
@@ -252,6 +253,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
         Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
+        Result<DataTable> UploadExcelData(IFormCollection form);
+        Result<string> GetShareholderDetails(UserDetail obj);
+        Result<string> GetBoardOfDirectorsDetails(UserDetail obj);
         Result<string> GetCboProposalsanctionDetails(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);

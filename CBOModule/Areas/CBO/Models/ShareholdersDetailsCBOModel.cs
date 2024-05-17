@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -35,4 +36,65 @@ namespace CBOModule.Areas.CBO
         public int totalfemale { get; set; }
         public string cbonumber { get; set; }
     }
+
+    public class ShareholderDetails
+    {
+        public int? Id { get; set; }
+        public string FpcName { get; set; }
+        public string MemberName { get; set; }
+        public string Gender { get; set; }
+        public int? SmallOrMarginal { get; set; }
+        public string SocialCategory { get; set; }
+        public string MobileNo { get; set; }
+        public bool IsActive { get; set; }
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+    public class BoardOfDirectorDetails
+    {
+        public int? Id { get; set; }
+        public string BodName { get; set; }
+        public string Gender { get; set; }
+        public string SocialCategory { get; set; }
+        public decimal? LandHolding { get; set; }
+        public string Designation { get; set; }
+        public string Education { get; set; }
+        public string PanNo { get; set; }
+        public string AadharNo { get; set; }
+        public string MobileNo { get; set; }
+        public string Command { get; set; }
+        public int? NumberOfWomenBodsWithSignature { get; set; }
+        public bool? IsActive { get; set; }
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+
+    public class AttachmentDetails
+    {
+        public string filename { get; set; }
+        public string UserId { get; set; }
+        public string typeOfData { get; set; }
+    }
+
+    public enum ExcelUploadType
+    {
+        [Description("ShareholdersData")]
+        ShareholdersData,
+        [Description("BoardOfDirectorsData")]
+        BoardOfDirectorsData
+    }
+
+    public class UserDetail
+    {
+        public int check { get; set; }
+        public string userId { get; set; }
+    }
+
+
 }
