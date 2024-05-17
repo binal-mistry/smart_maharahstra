@@ -1818,6 +1818,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            param.Add(_baseRepository.PrepareCommand("@p_cboformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboformid));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.username));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOFormLog>>(resultList.Data);
