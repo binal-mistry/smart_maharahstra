@@ -84,8 +84,8 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string surveyNo { get; set; }
         public string subDistrictName { get; set; }
         public string activityType { get; set; }
-        public farmerCropDetailsExtsList farmerCropDetailsExtsList { get; set; }
-        public farmerCropSurveyImageList farmerCropSurveyImageList { get; set; }
+        public List<farmerCropDetailsExtsList> farmerCropDetailsExtsList { get; set; }
+        public List<farmerCropSurveyImageList> farmerCropSurveyImageList { get; set; }
     }
     public class farmerCropDetailsExtsList
     {
@@ -113,5 +113,35 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     public class SoilSHCFarmerData
     {
         public List<SHCFarmerDetail> data { get; set; }
+    }
+    public class Farmer
+    {
+        public string farmerId { get; set; }
+    }
+
+    public class SoilSHCDetail
+    {
+        public List<SHCDDataByFarmerId> data { get; set; }
+    }
+    public class SHCDDataByFarmerId
+    {
+        public string schemeName { get; set; }
+        public string surveyNo { get; set; }
+        public string stateName { get; set; }
+        public string districtName { get; set; }
+        public string villageName { get; set; }
+        public string farmerName { get; set; }
+        public string farmerAddress { get; set; }
+        public string soilColor { get; set; }
+        public string soilTexture { get; set; }
+        public string soilStatus { get; set; }
+        public string resultsPH { get; set; }
+        public List<fertilizerRecommendation> fertilizerRecommendation { get; set; }
+        
+    }
+
+    public class fertilizerRecommendation
+    {
+        public string fertilizerName { get; set; }
     }
 }
