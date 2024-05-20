@@ -5025,6 +5025,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
             //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, false));
+            param.Add(_baseRepository.PrepareCommand("@p_approvedsubcomponentsid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubcomponentsid));
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param);
             return resultList;
         }
