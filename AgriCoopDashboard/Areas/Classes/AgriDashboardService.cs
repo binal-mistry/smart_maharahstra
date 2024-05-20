@@ -23,6 +23,7 @@ namespace AgriCoopDashboard.Areas.Classes
             services.AddTransient<IAgriDashboardAPI, AgriDashboardAPIService>();
             services.AddTransient<IEParwanaDashboardAPI, EParwanaDashboardAPIService>();
             services.AddTransient<IMahaDBTDashboardAPI, MahaDBTDashboardAPIService>();
+            services.AddTransient<ISoilHealthCardAPI, SoilHealthCardAPIService>();
             //services.AddTransient<ICBOregistration, CBOregistrationService>();
             //services.AddTransient<ICBOFPPAPIList, CBOFPPAPIListService>();
             //services.AddTransient<IMnEForms, MnEFormsService>();
