@@ -81,6 +81,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
         public List<SHCFarmerDetail> getSHCFarmerAPIData(SHCFarmerAPIModel obj)
         {
+            List<SHCDDataByFarmerId> SHCDDataByFarmerId = new List<SHCDDataByFarmerId>();
             HTTPRequestModel objhttp = new HTTPRequestModel();
             objhttp.URL = _baseSoilTestLabAPIUrl + "Reverse/CommonAPI/SHCFarmerLatLong";
             objhttp.MethodType = "POST";
@@ -88,6 +89,21 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             apidata.Wait();
             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
             SoilSHCFarmerData result = JsonConvert.DeserializeObject<SoilSHCFarmerData>(apidata.Result);
+            Farmer farmerObj = new Farmer();
+            if (result != null && result.data != null && result.data.Count > 0)
+            {
+                foreach(var farmerData in result.data)
+                {
+                    farmerObj.farmerId = farmerData.farmerId;
+                    HTTPRequestModel httpobj = new HTTPRequestModel();
+                    httpobj.URL = _baseSoilTestLabAPIUrl + "Reverse/CommonAPI/SHCFarmerDetailsbyFarmerID";
+                    httpobj.MethodType = "POST";
+                    var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, farmerObj, "text/plain"));
+                    apidata.Wait();
+                    //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+                    SoilSHCDetail result1 = JsonConvert.DeserializeObject<SoilSHCDetail>(apidataObj.Result);
+                }
+            }
             return result.data;
         }
 
