@@ -223,7 +223,14 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     //var data = JsonConvert.SerializeObject(resultList.Data);
                     var output = JsonConvert.DeserializeObject<List<GeneralinformationModel>>(resultList.Data);
-                    result2.generalinformation = output[0];
+                    result.fppsection1detailsresponse.generalinformation = new GeneralinformationModel();
+                    if (output.Count > 0)
+                    {
+                        result2.generalinformation = output[0];
+
+                        result.fppsection1detailsresponse.generalinformation = result2.generalinformation;
+                    }
+                    
                     //result2.generalinformation = (new GeneralinformationModel()
                     //{
                     //    id = output[0].id,
@@ -238,8 +245,6 @@ namespace CBOModule.Areas.CBO.Controllers
                     //    userId = "test",
                     //    createdon = "test"
                     //});
-                    result.fppsection1detailsresponse.generalinformation = new GeneralinformationModel();
-                    result.fppsection1detailsresponse.generalinformation = result2.generalinformation;
                     //result1.data = result;
                     //result1.ReturnStatus = true;
                     //result1.ReturnMessage = "Success";
@@ -254,9 +259,12 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList1.IsSuccess && resultList1.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<AboutRegistrationOrganizationModel>>(resultList1.Data);
-                    result2.aboutregistrationorganizationmodel = output[0];
                     result.fppsection1detailsresponse.aboutregistrationorganizationmodel = new AboutRegistrationOrganizationModel();
-                    result.fppsection1detailsresponse.aboutregistrationorganizationmodel = result2.aboutregistrationorganizationmodel;
+                    if (output.Count > 0)
+                    {
+                        result2.aboutregistrationorganizationmodel = output[0];
+                        result.fppsection1detailsresponse.aboutregistrationorganizationmodel = result2.aboutregistrationorganizationmodel;
+                    }
                 }
 
                 ShareholdersDetailsCBOModel obj3 = new ShareholdersDetailsCBOModel();
@@ -314,13 +322,16 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList6.IsSuccess && resultList6.Data != null)
                 {
                     //result4.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
-                    var resultdata = JsonConvert.DeserializeObject<dynamic>(resultList6.Data);
-                    result.fppsection3detailsresponse.proposedsubprojectname = resultdata[0].proposedsubjectname;
-                    result.fppsection3detailsresponse.decidedpriceofcommodity = resultdata[0].decidedpriceofcommodity;
-                    result.fppsection3detailsresponse.proposedsubjecttypeid = resultdata[0].proposedsubjecttypeid;
-                    result.fppsection3detailsresponse.proposedsubjecttypename = resultdata[0].proposedsubjecttypename;
-                    result.fppsection3detailsresponse.fincancialyearid = resultdata[0].fincancialyearid;
-                    result.fppsection3detailsresponse.financialyear = resultdata[0].financialyear;
+                    var resultdata = JsonConvert.DeserializeObject<List<FPPSection3DetailsResponse>>(resultList6.Data);
+                    if(resultdata.Count > 0)
+                    {
+                        result.fppsection3detailsresponse.proposedsubprojectname = resultdata[0].proposedsubprojectname;
+                        result.fppsection3detailsresponse.decidedpriceofcommodity = resultdata[0].decidedpriceofcommodity;
+                        result.fppsection3detailsresponse.proposedsubjecttypeid = resultdata[0].proposedsubjecttypeid;
+                        result.fppsection3detailsresponse.proposedsubjecttypename = resultdata[0].proposedsubjecttypename;
+                        result.fppsection3detailsresponse.fincancialyearid = resultdata[0].fincancialyearid;
+                        result.fppsection3detailsresponse.financialyear = resultdata[0].financialyear;
+                    }
                     //result.fppsection3detailsresponse.majorcropsdetailsselectedsubprojectmodel = result3.majorcropsdetailsselectedsubprojectmodel;
                 }
 
@@ -329,7 +340,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<InfrastructureDetails>>(resultList7.Data);
                     result4.InfrastructureDetails = new InfrastructureDetails();
-                    result4.InfrastructureDetails = output[0];
+                    if(output.Count > 0)
+                    {
+                        result4.InfrastructureDetails = output[0];
+                    }
                     //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
                     result.fppsection3detailsresponse.InfrastructureDetails = new InfrastructureDetails();
                     result.fppsection3detailsresponse.InfrastructureDetails = result4.InfrastructureDetails;
@@ -340,7 +354,10 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<BuyersDetails>>(resultList8.Data);
                     result4.BuyersDetails = new BuyersDetails();
-                    result4.BuyersDetails = output[0];
+                    if(output.Count > 0)
+                    {
+                        result4.BuyersDetails = output[0];
+                    }
                     //result4.InfrastructureDetails = JsonConvert.DeserializeObject<InfrastructureDetails>(resultList7.Data);
                     result.fppsection3detailsresponse.BuyersDetails = new BuyersDetails();
                     result.fppsection3detailsresponse.BuyersDetails = result4.BuyersDetails;
