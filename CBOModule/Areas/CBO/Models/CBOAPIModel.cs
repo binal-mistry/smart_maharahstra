@@ -175,7 +175,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Production1 { get; set; }
 
         public bool isActive { get; set; }
-
+        public string cbouserid { get; set; }
         //public string Year2 { get; set; }
         //public string Area2 { get; set; }
         //public string Productivity2 { get; set; }

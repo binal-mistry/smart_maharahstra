@@ -312,5 +312,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> LastUpdatedReport(LastUpdatedRequestModel lastUpdatedObj);
         Result<string> GetDocumentPendencyFormRoles(DocumentPendencyRequestModel documentPendencyObj);
         Result<string> GetDocumentPendencyData(DocumentPendencyRequestModel obj, string authToken);
+        Result<DataTable> DeletecboCropproductionDetails(CBOCropProductionShareholdersDetailModel obj);
     }
 }
