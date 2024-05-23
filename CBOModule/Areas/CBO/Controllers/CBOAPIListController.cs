@@ -4792,6 +4792,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpGet, Route("GetCBODetailsByCBONumber{cbonumber}")]
+        public IActionResult GetCBODetailsByCBONumber(string cbonumber)
+        {
+            var jString = JsonConvert.SerializeObject(cbonumber);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsByCBONumber(cbonumber);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("getDIUListDetails")]
         public IActionResult getDIUListDetails(DIUDropdown obj)
         {

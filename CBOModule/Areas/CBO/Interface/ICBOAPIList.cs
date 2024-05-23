@@ -257,6 +257,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetShareholderDetails(UserDetail obj);
         Result<string> GetBoardOfDirectorsDetails(UserDetail obj);
         Result<string> GetCboProposalsanctionDetails(string id);
+        Result<string> GetCBODetailsByCBONumber(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
