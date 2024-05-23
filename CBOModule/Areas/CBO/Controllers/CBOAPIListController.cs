@@ -3941,13 +3941,13 @@ namespace CBOModule.Areas.CBO.Controllers
 
 
         [HttpPost, Route("GetMNEIndicatorCount")]
-        public IActionResult GetMNEIndicatorCount()
+        public IActionResult GetMNEIndicatorCount(mneModel obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetMNEIndicatorCount(authToken);
+                var resultList = _ICBOAPIList.GetMNEIndicatorCount(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

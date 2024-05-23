@@ -13,4 +13,135 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string season { get; set; }
         public string district { get; set; }
     }
+    public class ClsTokeninfo
+    {
+
+        public string refresh_Token { get; set; }
+        public string access_Token { get; set; }
+        public string realm_id { get; set; }
+        public string client_id { get; set; }
+        public string client_secret { get; set; }
+        public string grant_type { get; set; }
+    }
+    public class SoilHealthCardAPIModel
+    {
+        public string aadharnumber { get; set; }
+        public string districtCode { get; set; }
+        public string email { get; set; }
+        public string farmerName { get; set; }
+        public string phone { get; set; }
+        public string stateCode { get; set; }
+        public string villageCode { get; set; }
+        public int blockCode { get; set; }
+        public string farmerId { get; set; }
+        public int subDistrictCode { get; set; }
+        
+    }
+    public class SHCFarmerAPIModel
+    {
+        public int blockCode { get; set; }
+        public int districtCode { get; set; }
+        public string farmerId { get; set; }
+        public string stateCode { get; set; } 
+        public int subDistrictCode { get; set; }
+        public int villageCode { get; set; }
+
+    }
+
+    public class PDMCAPIModel
+    {
+        public int SurveyUserCode { get; set; }
+        public int blockCode { get; set; }
+        public int districtCode { get; set; }
+        public int orgTypeCode { get; set; }
+        public int schemeCode { get; set; }
+        public string stateCode { get; set; }
+        public int subDistrictValue { get; set; }
+        public int villageCode { get; set; }
+
+    }
+    public class HTTPRequestModel
+    {
+        public string URL { get; set; }
+        public string MethodType { get; set; }
+        public List<KeyValuePair<string, string>> Header { get; set; }
+    }
+    public class TestLabData
+    {
+        public int stLid { get; set; }
+        public string farmerName { get; set; }
+        public string email { get; set; }
+        public string phone { get; set; }
+        public string farmerAddress { get; set; }
+        public string labType { get; set; }
+        public string latitude { get; set; }
+        public string longitude { get; set; }
+        public string stateName { get; set; }
+        public string createdate { get; set; }
+        public string testCenterName { get; set; }
+        public string districtName { get; set; }
+        public string schemeName { get; set; }
+        public string surveyNo { get; set; }
+        public string subDistrictName { get; set; }
+        public string activityType { get; set; }
+        public List<farmerCropDetailsExtsList> farmerCropDetailsExtsList { get; set; }
+        public List<farmerCropSurveyImageList> farmerCropSurveyImageList { get; set; }
+    }
+    public class farmerCropDetailsExtsList
+    {
+        public string finYear { get; set; }
+        public string cropName { get; set; }
+        public string cropVarietyName { get; set; }
+        public string seasonName { get; set; }
+    }
+    public class farmerCropSurveyImageList
+    {
+        public string attPath { get; set; }
+    }
+    public class SoilTestLabData
+    {
+        public List<TestLabData> dataContent { get; set; }
+    }
+
+    public class SHCFarmerDetail
+    {
+        public string farmerId { get; set; }
+        public string coordinatesLatitude { get; set; }
+        public string coordinateslogitude { get; set; }
+    }
+
+    public class SoilSHCFarmerData
+    {
+        public List<SHCFarmerDetail> data { get; set; }
+    }
+    public class Farmer
+    {
+        public string farmerId { get; set; }
+    }
+
+    public class SoilSHCDetail
+    {
+        public List<SHCDDataByFarmerId> data { get; set; }
+    }
+    public class SHCDDataByFarmerId
+    {
+        public string schemeName { get; set; }
+        public string surveyNo { get; set; }
+        public string stateName { get; set; }
+        public string districtName { get; set; }
+        public string villageName { get; set; }
+        public string farmerName { get; set; }
+        public string farmerAddress { get; set; }
+        public string soilColor { get; set; }
+        public string soilTexture { get; set; }
+        public string soilStatus { get; set; }
+        public string resultsPH { get; set; }
+        public List<fertilizerRecommendation> fertilizerRecommendation { get; set; }
+        
+    }
+
+    public class fertilizerRecommendation
+    {
+        public string fertilizerName { get; set; }
+    }
 }

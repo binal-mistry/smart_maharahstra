@@ -343,4 +343,10 @@ namespace CBOModule.Areas.CBO.Models
     {
         public List<ProcurementStagesData> procurementstagesdata { get; set; }
     }
+
+    public class mneModel
+    {
+        public string userid { get; set; }
+        public string districtid { get; set; }
+    }
 }

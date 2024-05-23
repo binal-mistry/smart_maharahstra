@@ -98,6 +98,7 @@ namespace AgriCoopDashboard
 
             //For VAPT Change on --- 20-02-2023
             Constant.siteConfiguration.CORSSite = Configuration["SiteConfiguration:CORSSite"];
+            Constant.siteConfiguration.SoilTestLabAPIUrl = Configuration["SiteConfiguration:SoilTestLabAPIUrl"];
 
             string accessURLS = Convert.ToString(Constant.siteConfiguration.CORSSite);
             var array = accessURLS.Split(',');
