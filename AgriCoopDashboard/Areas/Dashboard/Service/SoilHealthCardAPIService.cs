@@ -1,10 +1,15 @@
 ﻿using AgriCoopDashboard.Areas.Dashboard.Interface;
 using AgriCoopDashboard.Areas.Dashboard.Model;
+using AgriCoopDashboard.Areas.Shared.Services;
 using Newtonsoft.Json;
+using Npgsql;
 using SmartMaharashtra.Business.Common;
+using SmartMaharashtra.Business.Logger.ELK;
+using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -15,6 +20,17 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
     public class SoilHealthCardAPIService : ISoilHealthCardAPI
     {
         private readonly string _baseSoilTestLabAPIUrl = Constant.siteConfiguration.SoilTestLabAPIUrl;
+        private readonly INpgRepository _baseRepository;
+        private readonly IResultListDI _resultListDI;
+        ICustomLogger _customLogger;
+        string page = "ISoilHealthCardServices";
+
+        public SoilHealthCardAPIService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        {
+            _customLogger = customLogger;
+            _baseRepository = baseRepository.ElementAt(0);
+            _resultListDI = resultList.ElementAt(0);
+        }
         public  List<TestLabData> getSoilTestLabAPIData(SoilHealthCardAPIModel obj)
         {
             try
@@ -26,6 +42,30 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                 apidata.Wait();
                 //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
                 SoilTestLabData result = JsonConvert.DeserializeObject<SoilTestLabData>(apidata.Result);
+                foreach(var res in result.dataContent)
+                {
+                    res.schemeName = "Soil Testing Lab";
+                }
+
+                var param = new List<NpgsqlParameter>();
+                var resultList1 = new Result<DataTable>();
+
+                var jString = JsonConvert.SerializeObject(obj);
+                string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                try
+                {
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result.dataContent)));
+                    
+                    resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                    //resultList.Message = ex.Message;
+                   
+                }
                 return result.dataContent;
             }
             catch (Exception ex)
@@ -79,8 +119,9 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return content;
         }
 
-        public List<SHCFarmerDetail> getSHCFarmerAPIData(SHCFarmerAPIModel obj)
+        public Result<DataTable> getSHCFarmerAPIData(SHCFarmerAPIModel obj)
         {
+            var resultList1 = new Result<DataTable>();
             List<SHCDDataByFarmerId> SHCDDataByFarmerId = new List<SHCDDataByFarmerId>();
             HTTPRequestModel objhttp = new HTTPRequestModel();
             objhttp.URL = _baseSoilTestLabAPIUrl + "Reverse/CommonAPI/SHCFarmerLatLong";
@@ -90,9 +131,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
             SoilSHCFarmerData result = JsonConvert.DeserializeObject<SoilSHCFarmerData>(apidata.Result);
             Farmer farmerObj = new Farmer();
+            List<SHCDDataByFarmerId> SoilSHCDetailLst = new List<SHCDDataByFarmerId>();
             if (result != null && result.data != null && result.data.Count > 0)
             {
-                foreach(var farmerData in result.data)
+                foreach (var farmerData in result.data)
                 {
                     farmerObj.farmerId = farmerData.farmerId;
                     HTTPRequestModel httpobj = new HTTPRequestModel();
@@ -102,12 +144,47 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     apidata.Wait();
                     //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
                     SoilSHCDetail result1 = JsonConvert.DeserializeObject<SoilSHCDetail>(apidataObj.Result);
+
+                    foreach (var res in result1.data)
+                    {
+                        res.schemeName = "SHC-Farmer";
+                        res.farmerID = farmerObj.farmerId;
+                        res.latitude = res.coordinatesLatitude;
+                        res.longitude = res.coordinatesLongitude;
+                        foreach (var crop in res.fertilizerRecommendation)
+                        {
+                            res.fertilizerName = crop.fertilizerName;
+                        }
+                    }
+                    SoilSHCDetailLst.Add(result1.data[0]);
+
+                    // return resultList1;
                 }
             }
-            return result.data;
+                var param = new List<NpgsqlParameter>();
+
+
+                var jString = JsonConvert.SerializeObject(obj);
+                string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                try
+                {
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(SoilSHCDetailLst)));
+
+                    //resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
+                }
+                catch (Exception ex)
+                {
+                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                    //resultList.Message = ex.Message;
+
+                }
+            
+            return resultList1;
         }
 
-        public List<TestLabData> getPDMCAPIData(PDMCAPIModel obj)
+        public Result<DataTable> getPDMCAPIData(PDMCAPIModel obj)
         {
             HTTPRequestModel objhttp = new HTTPRequestModel();
             objhttp.URL = _baseSoilTestLabAPIUrl + "Nature/FarmerDetails/getFarmerDetailsList";
@@ -116,7 +193,44 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             apidata.Wait();
             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
             SoilTestLabData result = JsonConvert.DeserializeObject<SoilTestLabData>(apidata.Result);
-            return result.dataContent;
+
+            foreach(var res in result.dataContent)
+            {
+                foreach (var crop in res.farmerCropDetailsExtsList)
+                {
+                    res.cropName = crop.cropName;
+                    res.cropVarietyName = crop.cropVarietyName;
+                    res.finYear = crop.finYear;
+                    res.seasonName = crop.seasonName;
+                }
+                foreach (var img in res.farmerCropSurveyImageList)
+                {
+                    res.attPath = img.attPath;
+                }
+
+            }
+            var param = new List<NpgsqlParameter>();
+            var resultList1 = new Result<DataTable>();
+
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result.dataContent)));
+
+                resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                //resultList.Message = ex.Message;
+
+            }
+            return resultList1;
         }
+
+        
     }
 }

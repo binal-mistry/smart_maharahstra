@@ -84,6 +84,13 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string surveyNo { get; set; }
         public string subDistrictName { get; set; }
         public string activityType { get; set; }
+        public string blockName { get; set; }
+        public string farmerID { get; set; }
+        public string finYear { get; set; }
+        public string cropName { get; set; }
+        public string cropVarietyName { get; set; }
+        public string seasonName { get; set; }
+        public string attPath { get; set; }
         public List<farmerCropDetailsExtsList> farmerCropDetailsExtsList { get; set; }
         public List<farmerCropSurveyImageList> farmerCropSurveyImageList { get; set; }
     }
@@ -136,6 +143,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string soilTexture { get; set; }
         public string soilStatus { get; set; }
         public string resultsPH { get; set; }
+        public string coordinatesLatitude { get; set; }
+        public string coordinatesLongitude { get; set; }
+        public string latitude { get; set; }
+        public string longitude { get; set; }
+        public string fertilizerName { get; set; }
+        public string farmerID { get; set; }
         public List<fertilizerRecommendation> fertilizerRecommendation { get; set; }
         
     }
