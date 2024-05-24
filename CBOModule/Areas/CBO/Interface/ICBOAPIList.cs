@@ -221,7 +221,7 @@ namespace CBOModule.Areas.CBO.Interface
         #endregion
         Result<string> GetKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> GetCBOUserWiseFormStatusData(CBOGEOTaggingModel obj);
-        Result<string> GetMNEIndicatorCount(string authToken);
+        Result<string> GetMNEIndicatorCount(mneModel obj, string authToken);
         Result<DataTable> GetDistrictAndCBODetails(CboAndDistrictDetails obj);
         Result<string> GetKPICBOLevelReport(CbodashboarddataModel obj, string authToken);
         Result<DataTable> DeleteProposedobjective(ProposedobjectiveModel obj);
@@ -257,6 +257,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetShareholderDetails(UserDetail obj);
         Result<string> GetBoardOfDirectorsDetails(UserDetail obj);
         Result<string> GetCboProposalsanctionDetails(string id);
+        Result<string> GetCBODetailsByCBONumber(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
@@ -312,5 +313,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> LastUpdatedReport(LastUpdatedRequestModel lastUpdatedObj);
         Result<string> GetDocumentPendencyFormRoles(DocumentPendencyRequestModel documentPendencyObj);
         Result<string> GetDocumentPendencyData(DocumentPendencyRequestModel obj, string authToken);
+        Result<DataTable> DeletecboCropproductionDetails(CBOCropProductionShareholdersDetailModel obj);
     }
 }

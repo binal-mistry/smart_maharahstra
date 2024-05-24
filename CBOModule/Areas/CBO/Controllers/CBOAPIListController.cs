@@ -3941,13 +3941,13 @@ namespace CBOModule.Areas.CBO.Controllers
 
 
         [HttpPost, Route("GetMNEIndicatorCount")]
-        public IActionResult GetMNEIndicatorCount()
+        public IActionResult GetMNEIndicatorCount(mneModel obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetMNEIndicatorCount(authToken);
+                var resultList = _ICBOAPIList.GetMNEIndicatorCount(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -4779,6 +4779,27 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetCboProposalsanctionDetails(id);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetCBODetailsByCBONumber{cbonumber}")]
+        public IActionResult GetCBODetailsByCBONumber(string cbonumber)
+        {
+            var jString = JsonConvert.SerializeObject(cbonumber);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsByCBONumber(cbonumber);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -5796,5 +5817,26 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+
+        [HttpPost, Route("DeletecboCropproductionDetails")]
+        public IActionResult DeletecboCropproductionDetails(CBOCropProductionShareholdersDetailModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.DeletecboCropproductionDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

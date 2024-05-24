@@ -78,7 +78,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
             try
             {
                 var resultList = _ISoilHealthCardAPI.getSHCFarmerAPIData(obj);
-                if (resultList != null && resultList.Count > 0)
+                if (resultList.IsSuccess != null && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }
@@ -102,7 +102,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
             try
             {
                 var resultList = _ISoilHealthCardAPI.getPDMCAPIData(obj);
-                if (resultList != null && resultList.Count > 0)
+                if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }
