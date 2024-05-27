@@ -35,6 +35,8 @@ using static CBOModule.Areas.CBO.Models.EslipModel;
 using ExcelDataReader;
 using Microsoft.AspNetCore.Http;
 using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -5824,86 +5826,97 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> UploadShareholderData(AttachmentDetails attachmentDetails,DataTable dtShareholdersRecords)
         {
             var resultList = new Result<DataTable>();
-            DataRow row = dtShareholdersRecords.Rows[0];
-            dtShareholdersRecords.Rows.Remove(row);
+            DataRow row1 = dtShareholdersRecords.Rows[0];
+            DataRow row2 = dtShareholdersRecords.Rows[1];
+            dtShareholdersRecords.Rows.Remove(row1);
+            dtShareholdersRecords.Rows.Remove(row2);
             List<ShareholderDetails> shareholderList = new List<ShareholderDetails>();
             StringBuilder errors = new StringBuilder();
-            for (var i = 0; i < dtShareholdersRecords.Rows.Count; i++)
+            if (dtShareholdersRecords.Rows.Count > 1)
             {
-                try
+                for (var i = 0; i < dtShareholdersRecords.Rows.Count; i++)
                 {
-                    var isEmpty = dtShareholdersRecords.Rows[i].ItemArray.All(c => c is DBNull);
-                    if (!isEmpty)
+                    try
                     {
-                        ShareholderDetails shareholder = new ShareholderDetails
+                        var isEmpty = dtShareholdersRecords.Rows[i].ItemArray.All(c => c is DBNull);
+                        if (!isEmpty)
                         {
-                            FpcName = dtShareholdersRecords.Rows[i].ItemArray[0].ToString(),
-                            MemberName = dtShareholdersRecords.Rows[i].ItemArray[1].ToString(),
-                            Gender = dtShareholdersRecords.Rows[i].ItemArray[2].ToString(),
-                            SmallOrMarginal = Convert.ToInt32(dtShareholdersRecords.Rows[i].ItemArray[3]),
-                            SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[4].ToString(),
-                            MobileNo = dtShareholdersRecords.Rows[i].ItemArray[5].ToString(),
-                            IsActive = true,
-                            CreatedBy = attachmentDetails.UserId,
-                            CreatedOn = DateTime.Now,
-                            ModifiedBy = attachmentDetails.UserId,
-                            ModifiedOn = DateTime.Now
-                        };
-                        shareholderList.Add(shareholder);
+                            ShareholderDetails shareholder = new ShareholderDetails
+                            {
+                                FpcName = dtShareholdersRecords.Rows[i].ItemArray[0].ToString(),
+                                MemberName = dtShareholdersRecords.Rows[i].ItemArray[1].ToString(),
+                                Gender = dtShareholdersRecords.Rows[i].ItemArray[2].ToString(),
+                                SmallOrMarginal = dtShareholdersRecords.Rows[i].ItemArray[3].ToString(),
+                                SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[4].ToString(),
+                                MobileNo = dtShareholdersRecords.Rows[i].ItemArray[5].ToString(),
+                                IsActive = true,
+                                CreatedBy = attachmentDetails.UserId,
+                                CreatedOn = DateTime.Now,
+                                ModifiedBy = attachmentDetails.UserId,
+                                ModifiedOn = DateTime.Now
+                            };
+                            shareholderList.Add(shareholder);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
                     }
                 }
-                catch (Exception ex)
+
+                for (int i = 0; i < shareholderList.Count; i++)
                 {
-                    _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
-                    resultList.Message = ex.Message;
+                    if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
+                    {
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
+                    }
+                }
+
+                if (errors.Length == 0)
+                {
+                    var param = new List<NpgsqlParameter>();
+
+                    try
+                    {
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                        if (attachmentDetails.UserId != null)
+                            param.Add(_baseRepository.PrepareCommand("@p_shareholderdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(shareholderList)));
+
+                        if (attachmentDetails.UserId != null)
+                            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
+
+                        resultList = _resultListDI.InsertUpdateResult("cbo.fninsertupdateshareholderdetails", param);
+                    }
+                    catch (Exception ex)
+                    {
+                        resultList.Message = ex.Message;
+                        return resultList;
+                    }
+
+                    if (resultList.IsSuccess)
+                    {
+                        resultList.Message = "Docuement Uploaded Successfully";
+                    }
+                    else
+                    {
+                        resultList.Message = "Something went wrong !!";
+                    }
+                    return resultList;
+                }
+                else
+                {
+                    resultList.Message = errors.ToString();
                     resultList.IsSuccess = false;
                     return resultList;
                 }
             }
-
-            for (int i = 0; i < shareholderList.Count; i++)
-            {
-                if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
-                {
-                    errors.Append("Please enter valid mobile number at line No. " + (i + 2) + "<br/>");
-                }
-            }
-
-            if (errors.Length == 0)
-            {
-                var param = new List<NpgsqlParameter>();
-
-                try
-                {
-                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                    if (attachmentDetails.UserId != null)
-                        param.Add(_baseRepository.PrepareCommand("@p_shareholderdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(shareholderList)));
-
-                    if (attachmentDetails.UserId != null)
-                        param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
-
-                    resultList = _resultListDI.InsertUpdateResult("cbo.fninsertupdateshareholderdetails", param);
-                }
-                catch (Exception ex)
-                {
-                    resultList.Message = ex.Message;
-                    return resultList;
-                }
-
-                if (resultList.IsSuccess)
-                {
-                    resultList.Message = "Docuement Uploaded Successfully";
-                }
-                else
-                {
-                    resultList.Message = "Something went wrong !!";
-                }
-                return resultList;
-            }
             else
             {
-                resultList.Message = errors.ToString();
+                resultList.Message = "No data found to upload";
                 resultList.IsSuccess = false;
                 return resultList;
             }
@@ -5913,12 +5926,14 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> UploadBoardOfDirectorsData(AttachmentDetails attachmentDetails, DataTable dtBoardOfDirectorRecords)
         {
             var resultList = new Result<DataTable>();
-            DataRow row = dtBoardOfDirectorRecords.Rows[0];
-            dtBoardOfDirectorRecords.Rows.Remove(row);
+            DataRow row1 = dtBoardOfDirectorRecords.Rows[0];
+            DataRow row2 = dtBoardOfDirectorRecords.Rows[1];
+            dtBoardOfDirectorRecords.Rows.Remove(row1);
+            dtBoardOfDirectorRecords.Rows.Remove(row2);
             List<BoardOfDirectorDetails> BoardOfDirectorDetailsList = new List<BoardOfDirectorDetails>();
             StringBuilder errors = new StringBuilder();
 
-            if (dtBoardOfDirectorRecords.Rows.Count > 2)
+            if (dtBoardOfDirectorRecords.Rows.Count > 1)
             {
                 for (var i = 0; i < dtBoardOfDirectorRecords.Rows.Count; i++)
                 {
@@ -5932,14 +5947,14 @@ namespace CBOModule.Areas.CBO.Service
                                 BodName = dtBoardOfDirectorRecords.Rows[i].ItemArray[0].ToString(),
                                 Gender = dtBoardOfDirectorRecords.Rows[i].ItemArray[1].ToString(),
                                 SocialCategory = dtBoardOfDirectorRecords.Rows[i].ItemArray[2].ToString(),
-                                LandHolding = Convert.ToInt32(dtBoardOfDirectorRecords.Rows[i].ItemArray[3]),
+                                LandHolding = Convert.ToDecimal(dtBoardOfDirectorRecords.Rows[i].ItemArray[3]),
                                 Designation = dtBoardOfDirectorRecords.Rows[i].ItemArray[4].ToString(),
                                 Education = dtBoardOfDirectorRecords.Rows[i].ItemArray[5].ToString(),
                                 PanNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[6].ToString(),
                                 AadharNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[7].ToString(),
                                 MobileNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[8].ToString(),
                                 Command = dtBoardOfDirectorRecords.Rows[i].ItemArray[9].ToString(),
-                                NumberOfWomenBodsWithSignature = Convert.ToInt32(dtBoardOfDirectorRecords.Rows[i].ItemArray[10].ToString()),
+                                NumberOfWomenBodsWithSignature = dtBoardOfDirectorRecords.Rows[i].ItemArray[10].ToString(),
                                 IsActive = true,
                                 CreatedBy = attachmentDetails.UserId,
                                 CreatedOn = DateTime.Now,
@@ -5962,13 +5977,22 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].MobileNo) || !BoardOfDirectorDetailsList[i].MobileNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].MobileNo.Length != 10)
                     {
-                        errors.Append("Please enter valid mobile number at line No. " + (i + 2) + "<br/>");
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
                     }
 
                     if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].AadharNo) || !BoardOfDirectorDetailsList[i].AadharNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].AadharNo.Length != 12)
                     {
-                        errors.Append("Please enter a valid Aadhar number at line No. " + (i + 2) + "<br/>");
+                        errors.Append("Please enter a valid Aadhar number at line No. " + (i + 3) + "<br/>");
                     }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].PanNo) ||
+                        BoardOfDirectorDetailsList[i].PanNo.Length != 10 ||
+                        !BoardOfDirectorDetailsList[i].PanNo.Substring(0, 5).All(char.IsLetter) ||
+                        !BoardOfDirectorDetailsList[i].PanNo.Substring(5, 4).All(char.IsDigit) ||
+                        !char.IsLetter(BoardOfDirectorDetailsList[i].PanNo[9]))
+                    {
+                        errors.Append("Please enter a valid PAN number at line No. " + (i + 3) + "<br/>");
+                    }
+
                 }
 
                 if (errors.Length == 0)
