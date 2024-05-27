@@ -43,7 +43,7 @@ namespace CBOModule.Areas.CBO
         public string FpcName { get; set; }
         public string MemberName { get; set; }
         public string Gender { get; set; }
-        public int? SmallOrMarginal { get; set; }
+        public string SmallOrMarginal { get; set; }
         public string SocialCategory { get; set; }
         public string MobileNo { get; set; }
         public bool IsActive { get; set; }
@@ -66,7 +66,7 @@ namespace CBOModule.Areas.CBO
         public string AadharNo { get; set; }
         public string MobileNo { get; set; }
         public string Command { get; set; }
-        public int? NumberOfWomenBodsWithSignature { get; set; }
+        public string NumberOfWomenBodsWithSignature { get; set; }
         public bool? IsActive { get; set; }
         public string CreatedBy { get; set; }
         public DateTime? CreatedOn { get; set; }
