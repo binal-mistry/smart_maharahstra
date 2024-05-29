@@ -256,6 +256,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UploadExcelData(IFormCollection form);
         Result<string> GetShareholderDetails(UserDetail obj);
         Result<string> GetBoardOfDirectorsDetails(UserDetail obj);
+        Result<DataTable> DeleteShareholder(ShareholderOrBoDModel obj);
+        Result<DataTable> DeleteBoardOfDirector(ShareholderOrBoDModel obj);
         Result<string> GetCboProposalsanctionDetails(string id);
         Result<string> GetCBODetailsByCBONumber(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);

@@ -96,5 +96,12 @@ namespace CBOModule.Areas.CBO
         public string userId { get; set; }
     }
 
+    public class ShareholderOrBoDModel
+    {
+        public int? Check { get; set; }
+        public string ModifiedBy { get; set; }
+        public int id { get; set; }
+    }
+
 
 }
