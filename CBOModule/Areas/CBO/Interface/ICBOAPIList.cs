@@ -146,16 +146,28 @@ namespace CBOModule.Areas.CBO.Interface
 
         #region Post Implementation Api
         Result<string> GetMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
+        Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
         Result<string> GetFinanceDetail(PostImplementationModel obj);
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
+        Result<string> GetFinanceList(PostImplementationModel obj);
+        Result<DataTable> DeleteFinanceDetail(PostImplementationModel obj);
         Result<string> GetFarmerReachDetail(PostImplementationModel obj);
         Result<string> GetComponentDetail();
         Result<DataTable> SaveFarmerReachDetail(PostImplementationModel obj);
+        Result<string> GetFarmerReachList(PostImplementationModel obj);
+        Result<DataTable> DeleteFarmerReachDetail(PostImplementationModel obj);
+
         Result<string> GetMarketLinkageCMADetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageCMADetail(PostImplementationModel obj);
+        Result<string> GetMarketLinkageCMAList(PostImplementationModel obj);
+        Result<DataTable> DeleteMarketLinkageCMADetail(PostImplementationModel obj);
         Result<string> GetEmploymentcategoryList();
         Result<string> GetEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<string> GetEmploymentGenerationList(PostImplementationModel obj);
+        Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
+
         Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
 
         #endregion
@@ -191,6 +203,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> DeleteCSATechnologyadoptedDetail(CSATechnologyDetail obj);
         Result<DataTable> SaveCSATechnologyDetail(PostImplementationModel obj);
         Result<string> GetCSATechnologyName(PostImplementationModel obj);
+        Result<string> GetCSATechnologyList(PostImplementationModel obj);
+        Result<DataTable> DeleteCSATechnologyDetail(PostImplementationModel obj);
+
         Result<string> GetMonthData();
         Result<string> GetYearData();
 
@@ -208,6 +223,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj, string authToken);
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
+        Result<string> GetRenewableEnergyList(PostImplementationModel obj);
+        Result<DataTable> DeleteRenewableEnergyDetail(PostImplementationModel obj);
+
         Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
@@ -256,6 +274,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UploadExcelData(IFormCollection form);
         Result<string> GetShareholderDetails(UserDetail obj);
         Result<string> GetBoardOfDirectorsDetails(UserDetail obj);
+        Result<DataTable> DeleteShareholder(ShareholderOrBoDModel obj);
+        Result<DataTable> DeleteBoardOfDirector(ShareholderOrBoDModel obj);
         Result<string> GetCboProposalsanctionDetails(string id);
         Result<string> GetCBODetailsByCBONumber(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
