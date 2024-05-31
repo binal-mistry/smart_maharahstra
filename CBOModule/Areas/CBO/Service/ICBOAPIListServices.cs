@@ -37,6 +37,7 @@ using Microsoft.AspNetCore.Http;
 using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -53,9 +54,10 @@ namespace CBOModule.Areas.CBO.Service
         private string refresh_token = string.Empty;
         private string user_detail = string.Empty;
         private IHostingEnvironment _hostingEnvironment;
+        private readonly IMemoryCache _memoryCache;
 
         public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory,
-            IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment)
+            IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IMemoryCache memoryCache)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
@@ -64,6 +66,7 @@ namespace CBOModule.Areas.CBO.Service
             Constant.EmailSettings = emailsettings.Value;
             Constant.smsSettings = smsSettings.Value;
             _hostingEnvironment = environment;
+            _memoryCache = memoryCache;
         }
 
         public Result<string> GenerateUniqueCBOCOde(CBOAPIModel obj)
@@ -1805,18 +1808,30 @@ namespace CBOModule.Areas.CBO.Service
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
             var userDetail = GetActiveUserRoles(authToken);
+
+            var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);
+            var clientRolesDict = new Dictionary<string, Dictionary<string, List<string>>>();
+
+            foreach (var user in activeUserRoleList)
+            {
+                if (!clientRolesDict.ContainsKey(user.Id))
+                {
+                    clientRolesDict[user.Id] = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                }
+            }
+
             foreach (var item in resultDta)
             {
-                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
-                var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
-                string roleName = clientRoles["Smart_Maharashtra"][0];
-                item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
-                item.ResponsibleDesignatedOfficer = roleName;
-                //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
-                //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
-                //item.email = user.email;
-                //item.mobileNo = user.mobileNo;
+                if (item.ResponsibleDesignatedOfficer != null && clientRolesDict.TryGetValue(item.ResponsibleDesignatedOfficer, out var clientRoles))
+                {
+                    if (clientRoles.TryGetValue("Smart_Maharashtra", out var roles))
+                    {
+                        item.ResponsibleDesignatedOfficer = roles[0];
+                        var user = activeUserRoleList.FirstOrDefault(x => x.Id == item.ResponsibleDesignatedOfficer);
+                        if (user != null)
+                            item.ResponsibleDesignatedOfficerName = user.FirstName + " " + user.LastName;
+                    }
+                }
             }
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
@@ -1901,38 +1916,42 @@ namespace CBOModule.Areas.CBO.Service
 
         string GetActiveUserRoles(string authToken)
         {
-            var userRoles = new List<string>();
-            var detail = "";
-            var requestUrl = "";
-            var RealmID = "Smart_Maharashtra";
+            var cacheKey = $"ActiveUserDetails_{authToken}";
 
-            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/Identity/FetchUsers?realmname=" + RealmID;
-
-            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
-            httpWebRequest.ContentType = "application/json";
-            httpWebRequest.Method = "GET";
-
-            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            if (!_memoryCache.TryGetValue(cacheKey, out string apiResponse))
             {
-                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                var RealmID = "Smart_Maharashtra";
+                var requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/Identity/FetchUsers?realmname=" + RealmID;
+
+                var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+                httpWebRequest.ContentType = "application/json";
+                httpWebRequest.Method = "GET";
+
+                using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
                 {
-                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    if (httpResponse.StatusCode == HttpStatusCode.OK)
                     {
-                        var apiResponse = reader.ReadToEnd();
-                        detail = apiResponse;
-                        // var userList = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(apiResponse);// Conversion.ConvertJSonToObject<IDictionary<string, object>>(apiResponse).ToList(); //(IDictionary<string, object>)JsonConvert.DeserializeObject(apiResponse);
-                        //userRoles.Add(JsonConvert.SerializeObject(userList));
-                        //foreach (var u in userList)
-                        //{
-                        //    userRoles.Add(u);
-                        //}
-                        //userRoles = string.Join(",", properties);
+                        using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                        {
+                            apiResponse = reader.ReadToEnd();
+                            var cacheEntryOptions = new MemoryCacheEntryOptions
+                            {
+                                AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(60), // Cache for 60 minutes
+                                SlidingExpiration = TimeSpan.FromMinutes(30) // Reset the cache if accessed within this time
+                            };
+
+                            _memoryCache.Set(cacheKey, apiResponse, cacheEntryOptions);
+                        }
+                    }
+                    else
+                    {
+                        throw new Exception("Failed to retrieve active user details");
                     }
                 }
             }
-            return detail;
+            return apiResponse;
         }
 
         public Result<DataTable> GetDistrictListByUserId(string authToken, string userId)
@@ -2937,21 +2956,32 @@ namespace CBOModule.Areas.CBO.Service
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
             var userDetail = GetActiveUserRoles(authToken);
+
+            var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);
+            var clientRolesDict = new Dictionary<string, Dictionary<string, List<string>>>();
+
+            foreach (var user in activeUserRoleList)
+            {
+                if (!clientRolesDict.ContainsKey(user.Id))
+                {
+                    clientRolesDict[user.Id] = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
+                }
+            }
+
             foreach (var item in resultDta)
             {
-                var activeUserRoleList = JsonConvert.DeserializeObject<List<CBOUserModel>>(userDetail);//= Conversion.JsonToObject<List<string>>(userDetail);
-                if (item.ResponsibleDesignatedOfficer != null && item.ResponsibleDesignatedOfficer != "")
+                if (item.ResponsibleDesignatedOfficer != null && clientRolesDict.TryGetValue(item.ResponsibleDesignatedOfficer, out var clientRoles))
                 {
-                    var user = activeUserRoleList.Where(x => x.Id == item.ResponsibleDesignatedOfficer).Select(x => x).FirstOrDefault();
-                    var clientRoles = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(user.ClientRoles);
-                    string roleName = clientRoles["Smart_Maharashtra"][0];
-                    item.ResponsibleDesignatedOfficerName = string.Format("{0} {1}", user.FirstName, user.LastName);
-                    item.ResponsibleDesignatedOfficer = roleName;
-                    //var cboUser = activeUserRoleList.Where(x => x.Id == item.Userid).Select(x => x).FirstOrDefault();
-                    //item.CBOName = string.Format("{0} {1}", cboUser.FirstName, cboUser.LastName);
+                    if (clientRoles.TryGetValue("Smart_Maharashtra", out var roles))
+                    {
+                        item.ResponsibleDesignatedOfficer = roles[0];
+                        var user = activeUserRoleList.FirstOrDefault(x => x.Id == item.ResponsibleDesignatedOfficer);
+                        if (user != null)
+                            item.ResponsibleDesignatedOfficerName = user.FirstName + " " + user.LastName;
+                    }
                 }
-
             }
+
             string gg = JsonConvert.SerializeObject(resultDta);
             resultList.Data = gg;
             return resultList;
