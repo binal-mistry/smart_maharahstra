@@ -31,7 +31,7 @@ namespace CBOModule
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddControllers();
-
+            services.AddMemoryCache();
             //Swagger with KeyCloak IDAM Wrapper API
             services.AddSwaggerGen(c =>
             {
