@@ -13,5 +13,6 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
         List<TestLabData> getSoilTestLabAPIData(SoilHealthCardAPIModel obj);
         Result<DataTable> getSHCFarmerAPIData(SHCFarmerAPIModel obj);
         Result<DataTable> getPDMCAPIData(PDMCAPIModel obj);
+        Result<string> GetSoilTestLabDashboardData(soilDashboardData obj);
     }
 }

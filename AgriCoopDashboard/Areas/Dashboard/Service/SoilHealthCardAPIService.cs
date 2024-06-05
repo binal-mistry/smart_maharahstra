@@ -56,6 +56,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                 try
                 {
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                     param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result.dataContent)));
                     
                     resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
@@ -170,7 +171,8 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                 try
                 {
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                    param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(SoilSHCDetailLst)));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(SoilSHCDetailLst)));
 
                     //resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
                 }
@@ -218,6 +220,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 param.Add(_baseRepository.PrepareCommand("@datajson_soilhealthdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result.dataContent)));
 
                 resultList1 = _resultListDI.InsertUpdateResult("soilhealthcard.fnsoilhealthcarddetail", param);
@@ -231,6 +234,19 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return resultList1;
         }
 
-        
+        public Result<string> GetSoilTestLabDashboardData(soilDashboardData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (obj.schemename != null)
+                param.Add(_baseRepository.PrepareCommand("@p_schemename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.schemename));
+            //if (obj.season != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.season));
+
+            var resultList = _resultListDI.SelectResult("soilhealthcard.fnsoilhealthcarddetail", param);
+            return resultList;
+        }
     }
 }

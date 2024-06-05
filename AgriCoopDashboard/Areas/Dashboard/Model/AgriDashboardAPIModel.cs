@@ -157,4 +157,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     {
         public string fertilizerName { get; set; }
     }
+
+    public class soilDashboardData
+    {
+        public int chk { get;  set; }
+        public string schemename { get; set; }
+    }
 }
