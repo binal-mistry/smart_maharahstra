@@ -242,11 +242,79 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             if (obj.schemename != null)
                 param.Add(_baseRepository.PrepareCommand("@p_schemename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.schemename));
-            //if (obj.season != null)
-            //    param.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.season));
+            if (obj.district != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (obj.taluka != null)
+                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.taluka));
+            if (obj.village != null)
+                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.village));
 
             var resultList = _resultListDI.SelectResult("soilhealthcard.fnsoilhealthcarddetail", param);
             return resultList;
         }
-    }
+        public List<ditrictData> GetDistrictList()
+        {
+            //soilDashboardFilterData soilDashboardFilterDataobj = new soilDashboardFilterData();
+            //soilDashboardFilterDataobj.stateCode = 27;
+            filterData filterDataobj = new filterData();
+            filterDataobj.stateCode = 27;
+            var resultList1 = new Result<DataTable>();
+            List<SHCDDataByFarmerId> SHCDDataByFarmerId = new List<SHCDDataByFarmerId>();
+            HTTPRequestModel objhttp = new HTTPRequestModel();
+            objhttp.URL = _baseSoilTestLabAPIUrl + "district";
+            objhttp.MethodType = "POST";
+            var apidata = Task.Run(() => GetRESTAPIResponse(objhttp, filterDataobj, "text/plain"));
+            apidata.Wait();
+            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+            filterData result = JsonConvert.DeserializeObject<filterData>(apidata.Result);
+            return result.dataContent;
+        }
+
+        public List<subDitrictData> GetSubDistrictList(soilDashboardFilterData obj)
+        {
+
+            SubDistrictLstData SubDistrictLstDataObj = new SubDistrictLstData();
+            SubDistrictLstDataObj.districtcode = obj.districtcode;
+
+            HTTPRequestModel objhttp = new HTTPRequestModel();
+            objhttp.URL = _baseSoilTestLabAPIUrl + "subdistrict";
+            objhttp.MethodType = "POST";
+            var apidata = Task.Run(() => GetRESTAPIResponse(objhttp, SubDistrictLstDataObj, "text/plain"));
+            apidata.Wait();
+            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+            SubDistrictLstData result = JsonConvert.DeserializeObject<SubDistrictLstData>(apidata.Result);
+            return result.dataContent;
+        }
+
+        public List<talukaData> GetTalukaList(soilDashboardFilterData obj)
+        {
+            talukatLstData talukatLstDataObj = new talukatLstData();
+            talukatLstDataObj.districtcode = obj.districtcode;
+            talukatLstDataObj.subdistrictcode = obj.subdistrictcode;
+
+            HTTPRequestModel objhttp = new HTTPRequestModel();
+            objhttp.URL = _baseSoilTestLabAPIUrl + "block";
+            objhttp.MethodType = "POST";
+            var apidata = Task.Run(() => GetRESTAPIResponse(objhttp, talukatLstDataObj, "text/plain"));
+            apidata.Wait();
+            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+            talukatLstData result = JsonConvert.DeserializeObject<talukatLstData>(apidata.Result);
+            return result.dataContent;
+        }
+
+        public List<villageData> GetVillageList(soilDashboardFilterData obj)
+        {
+            villageLstData villageLstDataObj = new villageLstData();
+            villageLstDataObj.blockcode = obj.blockcode;
+
+            HTTPRequestModel objhttp = new HTTPRequestModel();
+            objhttp.URL = _baseSoilTestLabAPIUrl + "village";
+            objhttp.MethodType = "POST";
+            var apidata = Task.Run(() => GetRESTAPIResponse(objhttp, villageLstDataObj, "text/plain"));
+            apidata.Wait();
+            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+            villageLstData result = JsonConvert.DeserializeObject<villageLstData>(apidata.Result);
+            return result.dataContent;
+        }
+    }  
 }

@@ -162,5 +162,59 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     {
         public int chk { get;  set; }
         public string schemename { get; set; }
+        public string district { get; set; }
+        public string taluka { get; set; }
+        public string village { get; set; }
+
     }
+    public class soilDashboardFilterData
+    {
+        public int? stateCode { get; set; }
+        public int? districtcode { get; set; }
+        public int? subdistrictcode { get; set; }
+        public int? blockcode { get; set; }
+
+    }
+    public class filterData
+    {
+        public int? stateCode { get; set; }
+        public List<ditrictData> dataContent { get; set; }        
+    }
+    public class ditrictData
+    {
+        public int districtCode { get; set; }
+        public string districtName { get; set; }
+    }
+    public class SubDistrictLstData
+    {
+        public int? districtcode { get; set; }
+        public List<subDitrictData> dataContent { get; set; }
+    }
+    public class subDitrictData
+    {
+        public int subDistrictCode { get; set; }
+        public string subDistrictName { get; set; }
+    }
+    public class talukatLstData
+    {
+        public int? districtcode { get; set; }
+        public int? subdistrictcode { get; set; }
+        public List<talukaData> dataContent { get; set; }
+    }
+    public class talukaData
+    {
+        public int blockCode { get; set; }
+        public string blockName { get; set; }
+    }
+    public class villageLstData
+    {
+        public int? blockcode { get; set; }
+        public List<villageData> dataContent { get; set; }
+    }
+    public class villageData
+    {
+        public int villageCode { get; set; }
+        public string villageName { get; set; }
+    }
+    
 }
