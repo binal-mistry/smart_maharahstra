@@ -114,5 +114,127 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+
+        
+        [HttpPost, Route("GetSoilTestLabDashboardData")]
+        public IActionResult GetSoilTestLabDashboardData(soilDashboardData obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetSoilTestLabDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetDistrictList")]
+        public IActionResult GetDistrictList()
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = ""; //JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetDistrictList();
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
+        [HttpPost, Route("GetSubDistrictList")]
+        public IActionResult GetSubDistrictList(soilDashboardFilterData obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = ""; //JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetSubDistrictList(obj);
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetTalukaList")]
+        public IActionResult GetTalukaList(soilDashboardFilterData obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = ""; //JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetTalukaList(obj);
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetVillageList")]
+        public IActionResult GetVillageList(soilDashboardFilterData obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = ""; //JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetVillageList(obj);
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }
