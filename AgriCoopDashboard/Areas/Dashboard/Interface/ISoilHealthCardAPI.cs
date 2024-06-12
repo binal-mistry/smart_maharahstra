@@ -18,5 +18,6 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
         List<subDitrictData> GetSubDistrictList(soilDashboardFilterData obj);
         List<talukaData> GetTalukaList(soilDashboardFilterData obj);
         List<villageData> GetVillageList(soilDashboardFilterData obj);
+        List<SHCDDataByFarmerId> GetSHCFarmerDataByFarmerId(Farmer obj);
     }
 }

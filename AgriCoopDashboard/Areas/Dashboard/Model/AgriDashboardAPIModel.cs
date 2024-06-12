@@ -35,14 +35,14 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public int blockCode { get; set; }
         public string farmerId { get; set; }
         public int subDistrictCode { get; set; }
-        
+
     }
     public class SHCFarmerAPIModel
     {
         public int blockCode { get; set; }
         public int districtCode { get; set; }
         public string farmerId { get; set; }
-        public string stateCode { get; set; } 
+        public string stateCode { get; set; }
         public int subDistrictCode { get; set; }
         public int villageCode { get; set; }
 
@@ -91,6 +91,8 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string cropVarietyName { get; set; }
         public string seasonName { get; set; }
         public string attPath { get; set; }
+        public string villageName { get; set; }
+        public string createdOn { get; set; }
         public List<farmerCropDetailsExtsList> farmerCropDetailsExtsList { get; set; }
         public List<farmerCropSurveyImageList> farmerCropSurveyImageList { get; set; }
     }
@@ -104,6 +106,8 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     public class farmerCropSurveyImageList
     {
         public string attPath { get; set; }
+        public string surveyorLat { get; set; }
+        public string surveyorLong { get; set; }
     }
     public class SoilTestLabData
     {
@@ -150,7 +154,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string fertilizerName { get; set; }
         public string farmerID { get; set; }
         public List<fertilizerRecommendation> fertilizerRecommendation { get; set; }
-        
+
     }
 
     public class fertilizerRecommendation
@@ -160,7 +164,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
 
     public class soilDashboardData
     {
-        public int chk { get;  set; }
+        public int chk { get; set; }
         public string schemename { get; set; }
         public string district { get; set; }
         public string taluka { get; set; }
@@ -178,7 +182,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     public class filterData
     {
         public int? stateCode { get; set; }
-        public List<ditrictData> dataContent { get; set; }        
+        public List<ditrictData> dataContent { get; set; }
     }
     public class ditrictData
     {
@@ -215,6 +219,5 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     {
         public int villageCode { get; set; }
         public string villageName { get; set; }
-    }
-    
+    } 
 }

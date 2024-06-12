@@ -236,5 +236,29 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        
+        [HttpPost, Route("GetSHCFarmerDataByFarmerId")]
+        public IActionResult GetSHCFarmerDataByFarmerId(Farmer obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ISoilHealthCardAPI.GetSHCFarmerDataByFarmerId(obj);
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }
