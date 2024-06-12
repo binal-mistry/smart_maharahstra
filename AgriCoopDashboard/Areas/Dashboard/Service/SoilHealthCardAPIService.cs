@@ -334,5 +334,29 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             villageLstData result = JsonConvert.DeserializeObject<villageLstData>(apidata.Result);
             return result.dataContent;
         }
+
+        public List<SHCDDataByFarmerId> getSHCFarmerDataByFarmerId(Farmer obj)
+        {
+            HTTPRequestModel httpobj = new HTTPRequestModel();
+            httpobj.URL = _baseSoilTestLabAPIUrl + "Reverse/CommonAPI/SHCFarmerDetailsbyFarmerID";
+            httpobj.MethodType = "POST";
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "text/plain"));
+            apidataObj.Wait();
+            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+            SoilSHCDetail result1 = JsonConvert.DeserializeObject<SoilSHCDetail>(apidataObj.Result);
+            
+            foreach (var res in result1.data)
+            {
+                res.schemeName = "SHC-Farmer";
+                res.farmerID = obj.farmerId;
+                res.latitude = res.coordinatesLatitude;
+                res.longitude = res.coordinatesLongitude;
+                foreach (var crop in res.fertilizerRecommendation)
+                {
+                    res.fertilizerName = crop.fertilizerName;
+                }
+            }
+            return result1.data;
+        }
     }  
 }
