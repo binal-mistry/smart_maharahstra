@@ -38,6 +38,14 @@ using DocumentFormat.OpenXml.Office2010.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Microsoft.Extensions.Caching.Memory;
+using MailKit.Net.Imap;
+using MailKit.Search;
+using MimeKit;
+using System.Net.Mail;
+using MimeKit.Cryptography;
+using ServiceStack;
+using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
+using MasterMS.Areas.Shared.Models;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -57,7 +65,7 @@ namespace CBOModule.Areas.CBO.Service
         private readonly IMemoryCache _memoryCache;
 
         public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory,
-            IOptions<SMSSettings> smsSettings, IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IMemoryCache memoryCache)
+            Microsoft.Extensions.Options.IOptions<SMSSettings> smsSettings, Microsoft.Extensions.Options.IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IMemoryCache memoryCache)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
@@ -6312,6 +6320,507 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
                 return resultList;
             }
+            return resultList;
+        }
+
+        public async Task<Result<string>> ReadBankAccountStatementFiles()
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            MailMetadata mailMetadata = new MailMetadata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                string email = Constant.EmailSettings.CBOSmartMisEmailId;
+                string password = Constant.EmailSettings.CBOSmartMisPassword;
+                string host = Constant.EmailSettings.ImapServer;
+                int port = Convert.ToInt32(Constant.EmailSettings.ImapPort);
+                var downloadFolder = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAttachments/CBOBankAccountStatements");
+                var newFolderPath = string.Empty;
+
+                using (var client = new ImapClient())
+                {
+                    client.Connect(host, port, true);
+                    client.Authenticate(email, password);
+
+                    var inbox = client.Inbox;
+                    inbox.Open(MailKit.FolderAccess.ReadOnly);
+
+                    var query = SearchQuery.SubjectContains("Accounts Summary");
+                    var results = inbox.Search(query);
+
+                    var fifteenDaysAgo = DateTime.Now.AddDays(-15);
+                    var metaDataListResult = await GetMailMetaDataList();
+
+                    if (!metaDataListResult.IsSuccess)
+                    {
+                        resultList.Message = metaDataListResult.Message;
+                        resultList.Exception = metaDataListResult.Exception;
+                        resultList.IsSuccess = metaDataListResult.IsSuccess;
+                        resultList.RowCount = 0; // Here RowCount is used as Mail Metadata Id
+                        return resultList;
+                    }
+
+                    List<MailMetadata> mailMetaDataList = metaDataListResult.Data;
+                    
+                    foreach (var uniqueId in results)
+                    {
+                        var message = inbox.GetMessage(uniqueId);
+
+                        var hasExcelAttachment = message.Attachments.OfType<MimePart>()
+                            .Any(attachment => attachment.FileName.EndsWith(".xls", StringComparison.OrdinalIgnoreCase) ||
+                            attachment.FileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase) ||
+                            attachment.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase) 
+                        );
+                        var senderEmail = message.From.Mailboxes.FirstOrDefault()?.Address ?? "unknown_sender";
+
+                        var isExistingEmail = mailMetaDataList.Any(m=> m.MailUniqueId ==uniqueId.Id && m.MailDate.Date == message.Date.Date && m.SenderEmail == senderEmail);
+
+                        if (hasExcelAttachment && (message.Date.DateTime >= fifteenDaysAgo) && !isExistingEmail)
+                        {
+                            #region InsertMailMetaData
+
+                                var mailMetadataToInsert = new MailMetadata()
+                                {
+                                    MailUniqueId = Convert.ToInt32(uniqueId.Id),
+                                    SenderEmail = senderEmail,
+                                    MailDate = Convert.ToDateTime(message.Date.DateTime),
+                                    Subject = message.Subject
+                                };
+
+                                var mailMetaDataResult = await InsertMailMetaData(mailMetadataToInsert); // returns MailMetaDataId of inserted record
+                                if (!mailMetaDataResult.IsSuccess)
+                                {
+                                    resultList.Message = mailMetaDataResult.Message;
+                                    resultList.Exception = mailMetaDataResult.Exception;
+                                    resultList.IsSuccess = mailMetaDataResult.IsSuccess;
+                                    resultList.RowCount = -1; // Here RowCount is used as Mail Metadata Id
+                                    return resultList;
+                                }
+                                var mapResult = await MapDataTableToMailMetadata(mailMetaDataResult.Data);
+
+                                if (!mapResult.IsSuccess)
+                                {
+                                    resultList.Message = mapResult.Message;
+                                    resultList.Exception = mapResult.Exception;
+                                    resultList.IsSuccess = mapResult.IsSuccess;
+                                    resultList.RowCount = mapResult.Data.Id; // Here RowCount is used as Mail Metadata Id
+                                    return resultList;
+                                }
+                                mailMetadata = mapResult.Data; 
+                            #endregion
+
+                            var mailDate = message.Date.DateTime.ToString("dd_MM_yyyy");
+                            var newFolderName = $"{mailDate}_{uniqueId.Id}_{senderEmail}";
+                            newFolderPath = Path.Combine(downloadFolder, newFolderName);
+                            Directory.CreateDirectory(newFolderPath);
+
+                            // Process and save Excel file attachments
+                            foreach (var attachment in message.Attachments.OfType<MimePart>())
+                            {
+                                if (attachment.FileName.EndsWith(".xls", StringComparison.OrdinalIgnoreCase) ||
+                                    attachment.FileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase) ||
+                                    attachment.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    var filePath = Path.Combine(newFolderPath, attachment.FileName);
+                                    using (var stream = File.Create(filePath))
+                                    {
+                                        attachment.Content.DecodeTo(stream);
+                                    }
+                                }
+                            }
+                         var insertBankStatementResult = await InsertCBOBankAccountSatementDetails(newFolderPath, mailMetadata.Id); // It will insert cbo statements data from all Excel files of single mail 
+                            if (!insertBankStatementResult.IsSuccess)
+                            {
+                                client.Disconnect(true);
+                                resultList.Message = insertBankStatementResult.Message;
+                                resultList.Exception = insertBankStatementResult.Exception;
+                                resultList.IsSuccess = insertBankStatementResult.IsSuccess;
+                                resultList.RowCount = mailMetadata.Id; // Here RowCount is used as Mail Metadata Id
+                                return resultList;
+                            }
+                        }
+                    }
+                    client.Disconnect(true);
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = "Error occured while fetching Bank account statement files from email, " + ex.Message;
+                resultList.Exception = ex.InnerException;
+                resultList.IsSuccess = false;
+                resultList.RowCount = mailMetadata.Id; // Here RowCount is used as Mail Metadata Id
+                return resultList;
+            }
+            resultList.IsSuccess = true;
+            resultList.RowCount = mailMetadata.Id;
+            return resultList;
+        }
+
+        public async Task<Result<DataTable>> InsertCBOBankAccountSatementDetails(string folderPath, int mailMetadataId)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var allCBOBankAccountStatementDetails = new List<CBOBankAccountStatementModel>();
+            try
+            {
+                var excelProcessResult = await ProcessExcelFiles(folderPath, mailMetadataId); // It will process Excel files of single mail 
+                if (!excelProcessResult.IsSuccess)
+                {
+                    resultList.Message = excelProcessResult.Message;
+                    resultList.Exception = excelProcessResult.Exception;
+                    resultList.IsSuccess = excelProcessResult.IsSuccess;
+                    return resultList;
+                }
+                allCBOBankAccountStatementDetails = excelProcessResult.Data;
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1)); // 1 fro insert
+                param.Add(_baseRepository.PrepareCommand("@p_allcbobankaccountstatements", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, allCBOBankAccountStatementDetails));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fncbobankaccountstatementcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = "Error occured while Insert CBO Bank account satements , " + ex.Message;
+                resultList.Exception = ex.InnerException;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            return resultList;
+        }
+        public async Task<Result<List<CBOBankAccountStatementModel>>> ProcessExcelFiles(string folderPath, int mailMetadataId)
+        {
+            var resultList = new Result<List<CBOBankAccountStatementModel>>();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var excelFiles = Directory.GetFiles(folderPath, "*.xls")
+                                .Concat(Directory.GetFiles(folderPath, "*.xlsx"))
+                                .Concat(Directory.GetFiles(folderPath, "*.csv"))
+                                .ToList();
+
+                var allCBOBankAccountStatementDetails = new List<CBOBankAccountStatementModel>();
+                var cboBankStatementDetails = new List<CBOBankAccountStatementModel>();
+
+                //var accountFilesDict = new Dictionary<string, string>();  // Dictionary<accountNumber, filePath>
+
+                //foreach (var file in excelFiles)
+                //{
+                //    var accountNumber = await GetAccountNumberFromFileName(file);
+                //    if (accountNumber != null)
+                //    {
+                //        accountFilesDict[accountNumber] = file;
+                //    }
+                //}
+                //var temp = accountFilesDict.Keys.ToList();
+                //var tempA = JSON.stringify(temp);
+
+                //var CBOUserDetailsResult = await GetCBODetailsByBankAccountNumber(accountFilesDict.Keys.ToList());
+                //List<CBOUserDetails> cboUserDetails = CBOUserDetailsResult.Data;
+
+
+                //var userDetailsDict = cboUserDetails.ToDictionary(u => u.BankAccountNumber);
+                //var userDetailsDict = cboUserDetails
+                //                        .GroupBy(u => u.BankAccountNumber)
+                //                        .ToDictionary(g => g.Key, g => g.First());
+
+                //foreach (var accountFile in accountFilesDict)
+                //{
+                //    var accountNumber = accountFile.Key;
+                //    var file = accountFile.Value;
+
+                //    var cboUser1 = cboUserDetails.FirstOrDefault(u => u.BankAccountNumber == accountNumber);
+
+                //    if (userDetailsDict.TryGetValue(accountNumber, out var cboUser))
+                //    {
+                //        var cboBankStatementDetails = await ReadExcelFile(file, cboUser.UserId, mailMetadataId);
+                //        allCBOBankAccountStatementDetails.AddRange(cboBankStatementDetails);
+                //    }
+                //}
+
+                foreach (var file in excelFiles)
+                {
+                    var cboBankStatementDetailsResult = await ReadExcelFile(file, mailMetadataId);
+                    if (!cboBankStatementDetailsResult.IsSuccess)
+                    {
+                        resultList.Message = cboBankStatementDetailsResult.Message;
+                        resultList.Exception = cboBankStatementDetailsResult.Exception;
+                        resultList.IsSuccess = cboBankStatementDetailsResult.IsSuccess;
+                        return resultList;
+                    }
+
+                    cboBankStatementDetails = cboBankStatementDetailsResult.Data;
+                    allCBOBankAccountStatementDetails.AddRange(cboBankStatementDetails);
+                }
+                resultList.Data = allCBOBankAccountStatementDetails;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = "Error occured while Processing Excel files, " + ex.Message;
+                resultList.Exception = ex.InnerException;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.IsSuccess = true;
+            resultList.RowCount = mailMetadataId; // Here RowCount is used as Mail Metadata Id
+            return resultList;
+        }
+
+        private async Task<Result<List<CBOBankAccountStatementModel>>> ReadExcelFile(string filePath, int mailMetaDataId)
+        {
+            var resultList = new Result<List<CBOBankAccountStatementModel>>();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var bankAccountStatementDetails = new List<CBOBankAccountStatementModel>();
+            try
+            {
+                DataSet dsexcelRecords = new DataSet();
+                IExcelDataReader reader = null;
+
+                System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+                FileStream FileStream = System.IO.File.Open(filePath, FileMode.Open, FileAccess.Read);
+
+                if (filePath.EndsWith(".xls") || filePath.EndsWith(".xlsx") || filePath.EndsWith(".csv"))
+                {
+                    try
+                    {
+                        reader = ExcelReaderFactory.CreateBinaryReader(FileStream); // Attempt to create binary reader
+                    }
+                    catch (ExcelDataReader.Exceptions.HeaderException) // If it fails, it might be an Open XML file
+                    {
+                        FileStream.Position = 0; // Reset stream position
+                        reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
+                    }
+                }
+                dsexcelRecords = reader.AsDataSet();
+                reader.Close();
+
+                if (dsexcelRecords != null && dsexcelRecords.Tables.Count > 0)
+                {
+                    DataTable dataTable = dsexcelRecords.Tables[0];
+                    DataRow row1 = dataTable.Rows[0];
+                    dataTable.Rows.Remove(row1);
+                    StringBuilder errors = new StringBuilder();
+
+                    if (dataTable.Rows.Count > 1)
+                    {
+                        for (var i = 0; i < dataTable.Rows.Count; i++)
+                        {
+                            var isEmpty = dataTable.Rows[i].ItemArray.All(c => c is DBNull);
+                            if (!isEmpty)
+                            {
+                                CBOBankAccountStatementModel cboBankAccountStatement = new CBOBankAccountStatementModel
+                                {
+                                    ActNo = Convert.ToString(dataTable.Rows[i].ItemArray[0]),
+                                    ActName = Convert.ToString(dataTable.Rows[i].ItemArray[1]),
+                                    ActTranDate = Convert.ToString(dataTable.Rows[i].ItemArray[2]),
+                                    Branch = Convert.ToString(dataTable.Rows[i].ItemArray[3]),
+                                    ChequeNo = Convert.ToString(dataTable.Rows[i].ItemArray[4]),
+                                    CrAmt = Convert.ToString(dataTable.Rows[i].ItemArray[5]),
+                                    DrAmt = Convert.ToString(dataTable.Rows[i].ItemArray[6]),
+                                    Balance = Convert.ToString(dataTable.Rows[i].ItemArray[7]),
+                                    BrName = Convert.ToString(dataTable.Rows[i].ItemArray[8]),
+                                    Zone = Convert.ToString(dataTable.Rows[i].ItemArray[9]),
+                                    MailMetaDataId = mailMetaDataId,
+                                    IsActive = true,
+                                    CreatedOn = DateTime.Now,
+                                    ModifiedOn = DateTime.Now
+                                };
+                                bankAccountStatementDetails.Add(cboBankAccountStatement);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = "Error occured while Reading Excel files, " + ex.Message;
+                resultList.Exception = ex.InnerException;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.Data = bankAccountStatementDetails;
+            resultList.IsSuccess = true;
+            return resultList;
+        }
+
+        public async Task<Result<DataTable>> InsertMailMetaData(MailMetadata mailMetadata)
+        {
+            var resultList = new Result<DataTable>();
+            var jString = JsonConvert.SerializeObject(mailMetadata);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1)); // check 1 for insert
+                param.Add(_baseRepository.PrepareCommand("@p_mailuniqueid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, mailMetadata.MailUniqueId));
+                if (mailMetadata.SenderEmail != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_senderemail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, mailMetadata.SenderEmail));
+                if (mailMetadata.MailDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_maildate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, mailMetadata.MailDate));
+                if (mailMetadata.Subject != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, mailMetadata.Subject));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnmailmetadatacrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public async Task<Result<DataTable>> UpdateMailMetaData(MailMetadata mailMetadata)
+        {
+            var resultList = new Result<DataTable>();
+            var jString = JsonConvert.SerializeObject(mailMetadata);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1)); // check 1 for insert
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, mailMetadata.Id));
+                param.Add(_baseRepository.PrepareCommand("@p_mailuniqueid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, mailMetadata.MailUniqueId));
+                if (mailMetadata.SenderEmail != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_senderemail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, mailMetadata.SenderEmail));
+                if (mailMetadata.MailDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_maildate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, mailMetadata.MailDate));
+                if (mailMetadata.Subject != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, mailMetadata.Subject));
+                param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, mailMetadata.IsActive));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnmailmetadatacrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = "Error occured while Update Mail MetaData status, " + ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.Message = "Error occured while Update Mail MetaData status, " + resultList.Message;
+            return resultList;
+        }
+
+        private async Task<string> GetAccountNumberFromFileName(string filePath)
+        {
+            var fileName = Path.GetFileNameWithoutExtension(filePath);
+            return fileName.Trim().ToString();
+        }
+
+        private async Task<Result<List<CBOUserDetails>>> GetCBODetailsByBankAccountNumber(List<string> accountnumbers)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<List<CBOUserDetails>>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_accountnumbers", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, accountnumbers));
+
+                resultList = _resultListDI.SelectResultToModel<CBOUserDetails>("cbo.fngetcbodetailsbybankaccountnumber", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public async Task<Result<List<MailMetadata>>> GetMailMetaDataList()
+        {
+            var resultList = new Result<List<MailMetadata>>();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0)); // check 0 for Get
+
+                resultList = _resultListDI.SelectResultToModel<MailMetadata>("cbo.fnmailmetadatacrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public async Task<Result<string>> GetCBOBankAccountSatementDetails(CBOBankStatementModel cboBankStatementModel)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0)); // 0 for select
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, cboBankStatementModel.UserId));
+                if (cboBankStatementModel.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, cboBankStatementModel.FromDate));
+                if (cboBankStatementModel.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, cboBankStatementModel.ToDate));
+
+                resultList = await _resultListDI.SelectResultAsync("cbo.fncbobankaccountstatementcrud", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public async Task<Result<MailMetadata>> MapDataTableToMailMetadata(DataTable dataTable)
+        {
+            var resultList = new Result<MailMetadata>();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                if (dataTable == null || dataTable.Rows.Count == 0)
+                {
+                    resultList.Message = "Error occured while mapping mail metadata";
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+
+                var row = dataTable.Rows[0];
+                var mailMetadata = new MailMetadata
+                {
+                    Id = Convert.ToInt32(row["id"]),
+                    MailUniqueId = Convert.ToInt32(row["mailuniqueid"]),
+                    SenderEmail = row["senderemail"].ToString(),
+                    MailDate = Convert.ToDateTime(row["maildate"]),
+                    Subject = row["subject"].ToString(),
+                    IsActive = Convert.ToBoolean(row["isactive"]),
+                    CreatedOn = Convert.ToDateTime(row["createdon"]),
+                    ModifiedOn = Convert.ToDateTime(row["modifiedon"])
+                };
+                resultList.IsSuccess = true;
+                resultList.Message = string.Empty;
+                resultList.Data = mailMetadata;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, string.Empty);
+                resultList.Message = "Error occured while mapping mail metadata, " + ex.Message;
+                resultList.Exception = ex.InnerException;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.IsSuccess = true;
             return resultList;
         }
 
