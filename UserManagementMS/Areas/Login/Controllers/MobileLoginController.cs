@@ -361,7 +361,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                             {
                                 //response = Ok(new { message = "Invalid Credentials" });
                                 response.ReturnStatus = false;
-                                response.ReturnMessage = "Invalid Credentials";
+                                response.ReturnMessage = "Invalid username and password";
                                 response.ResponseCode = (int)HttpStatusCode.Unauthorized;
                                 return Unauthorized(response);
                             }
@@ -395,7 +395,7 @@ namespace UserManagementMS.Areas.Login.Controllers
                     {
                         //response = Ok(new { message = "Invalid Credentials" });
                         response.ReturnStatus = false;
-                        response.ReturnMessage = "Invalid Credentials";
+                        response.ReturnMessage = "Invalid username and password";
                         response.ResponseCode = (int)HttpStatusCode.Unauthorized;
                         return Unauthorized(response);
                     }

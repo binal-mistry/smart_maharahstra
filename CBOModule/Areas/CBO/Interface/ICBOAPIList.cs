@@ -169,6 +169,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
 
         Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<string> GetGhgEmissionGoatList(PostImplementationModel obj);
+        Result<DataTable> DeleteGhgEmissionGoatDetail(PostImplementationModel obj);
+
 
         #endregion
 
