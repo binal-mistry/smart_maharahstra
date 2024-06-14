@@ -169,6 +169,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
 
         Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<string> GetGhgEmissionGoatList(PostImplementationModel obj);
+        Result<DataTable> DeleteGhgEmissionGoatDetail(PostImplementationModel obj);
+
 
         #endregion
 
@@ -277,6 +280,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteShareholder(ShareholderOrBoDModel obj);
         Result<DataTable> DeleteBoardOfDirector(ShareholderOrBoDModel obj);
         Result<string> GetCboProposalsanctionDetails(string id);
+        Task<Result<string>> ReadBankAccountStatementFiles();
+        Task<Result<string>> GetCBOBankAccountSatementDetails(CBOBankStatementModel cboBankStatementModel);
+        Task<Result<DataTable>> UpdateMailMetaData(MailMetadata mailMetadata);
         Result<string> GetCBODetailsByCBONumber(string id);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);

@@ -13,7 +13,10 @@ namespace SmartMaharashtra.Business.Common
         public string Password { get; set; }
         public string EnableSsl { get; set; }
         public string SmtpUseDefaultCredentials { get; set; }
-
+        public string ImapServer { get; set; }
+        public string ImapPort { get; set; }
+        public string CBOSmartMisEmailId { get; set; }
+        public string CBOSmartMisPassword { get; set; }
 
         public int SendEmail(string to, string cc, string bcc, string body, string subject, List<string> attachmentpath=null)
         {

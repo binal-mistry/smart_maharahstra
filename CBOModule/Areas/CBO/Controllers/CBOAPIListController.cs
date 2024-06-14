@@ -3944,6 +3944,47 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetGhgEmissionGoatList")]
+        public IActionResult GetGhgEmissionGoatList(PostImplementationModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetGhgEmissionGoatList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("DeleteGhgEmissionGoatDetail")]
+        public IActionResult DeleteGhgEmissionGoatDetail(PostImplementationModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteGhgEmissionGoatDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("GetCSATechnologyReport")]
         public IActionResult GetCSATechnologyReport(CSATechnologyDetail obj)
         {
@@ -5120,6 +5161,66 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("ReadBankAccountStatementFiles")]
+        public async Task<IActionResult> ReadBankAccountStatementFiles()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = await _ICBOAPIList.ReadBankAccountStatementFiles();
+                if (!resultList.IsSuccess)
+                {
+                    if (resultList.RowCount > 0)
+                    {
+                        var mailMetadata  = new MailMetadata();
+                        mailMetadata.Id = resultList.RowCount;
+                        mailMetadata.IsActive = false;
+                        var updateMailMetaDataResult = await _ICBOAPIList.UpdateMailMetaData(mailMetadata);
+                        if (!updateMailMetaDataResult.IsSuccess)
+                        {
+                            resultList.Message = updateMailMetaDataResult.Message;
+                            resultList.Exception = updateMailMetaDataResult.Exception;
+                            resultList.IsSuccess = updateMailMetaDataResult.IsSuccess;
+                            return BadRequest(JsonConvert.SerializeObject(resultList));
+                        }
+                        return BadRequest(JsonConvert.SerializeObject(resultList));
+                    }
+                    if (resultList.RowCount < 0)
+                    {
+                        resultList.Message = "Mail Metadata status needs to change manually, " + resultList.Message;
+                        return BadRequest(JsonConvert.SerializeObject(resultList));
+                    }
+                }
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetCBOBankAccountSatementDetails")]
+        public async Task<IActionResult> GetCBOBankAccountSatementDetails(CBOBankStatementModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = await _ICBOAPIList.GetCBOBankAccountSatementDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "");
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
