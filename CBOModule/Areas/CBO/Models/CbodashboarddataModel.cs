@@ -25,6 +25,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? districtid { get; set; }
         public string statusid { get; set; }
         public string implementingagencyid { get; set; }
+        public string form { get; set; }
     }
     public class ProcurementDistrictWiseCBOReport
     {
