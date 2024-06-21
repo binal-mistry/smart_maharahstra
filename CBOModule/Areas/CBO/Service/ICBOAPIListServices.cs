@@ -9178,8 +9178,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
-                param.Add(_baseRepository.PrepareCommand("@p_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.form));
+                if (obj.riuid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (!string.IsNullOrEmpty(obj.form))
+                    param.Add(_baseRepository.PrepareCommand("@p_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.form));
+                if(!string.IsNullOrEmpty(obj.piuname))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piuname));
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 //resultList = _resultListDI.InsertUpdateResult("cbo.fngetkpireportdata", param);
                 resultList = _resultListDI.SelectResult("cbo.fngetcbowisemneindicatordetails", param);
