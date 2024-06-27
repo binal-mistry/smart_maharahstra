@@ -5938,6 +5938,160 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public async Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var result = new Result<string>();
+            //var resultList = new Result<CBODashboardChartsModel>();
+            var resultList = new Result<CBODashboardChartsModel>
+            {
+                Data = new CBODashboardChartsModel() // Initialize the Data property
+            };
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                if(obj.PIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                if(obj.RIU != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if(obj.DIU != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                if(obj.Taluka != null)
+                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Taluka));
+                if(obj.Village != null)
+                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Village));
+                if(obj.Category != null)
+                param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
+                if(obj.Crop != null)
+                param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
+
+
+                result = _resultListDI.SelectResult("cbo.fngetpubliccbodashboardchartdata", param);
+
+                var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
+
+                resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktypeid == 1 && 
+                                                                                       r.ProgressReportWorkCompleteMasterId != null && 
+                                                                                       r.PercentageWorkComplete != null)
+                                                            .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
+                                                            .Select(x => new ProgressWorkStatusModel
+                                                            {
+                                                                ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
+                                                                ProgressReportWorkCompleteMasterCount = x.Count(),
+                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty
+                                                            })
+                                                            .ToList();
+
+                resultList.Data.ProgressWorkStatusOfMechanicalElectricalWork = resultData.Where(r => r.worktypeid == 2 &&
+                                                                                        r.ProgressReportWorkCompleteMasterId != null &&
+                                                                                        r.PercentageWorkComplete != null)
+                                                            .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
+                                                            .Select(x => new ProgressWorkStatusModel
+                                                            {
+                                                                ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
+                                                                ProgressReportWorkCompleteMasterCount = x.Count(),
+                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty
+                                                            })
+                                                            .ToList();
+
+                resultList.Data.WorkCompletionChart = resultData.Where(r => (r.worktypeid == 1 || r.worktypeid == 2) &&
+                                                                                        r.ProgressReportWorkCompleteMasterId != null &&
+                                                                                        r.PercentageWorkComplete != null)
+                                                            .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
+                                                            .Select(x => new ProgressWorkStatusModel
+                                                            {
+                                                                ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
+                                                                ProgressReportWorkCompleteMasterCount = x.Count(),
+                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty
+                                                            })
+                                                            .ToList();
+
+                resultList.Data.AmountOfLoanCase = resultData.Where(r => r.UniqueTender == 1 && 
+                                                                        (r.CaseId == 1 || r.CaseId == 2) && r.TotalTranche != null)
+                                                             .GroupBy(g => g.CaseId)
+                                                             .Select(x => new AmountOfLoanCaseModel()
+                                                             {
+                                                                 CaseId = Convert.ToInt32(x.Key),
+                                                                 CaseOfLoan = x.FirstOrDefault()?.CaseOfLoan ?? string.Empty,
+                                                                 TotalTranche = x.Sum(s => s.TotalTranche)
+                                                             }).ToList();
+
+                resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)
+                                      .GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
+                                      ).Select(x => new ProposedAndApprovedCostChartModel()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Taluka :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                          TotalProposalCost = x.Sum(s=>s.ProposalCost),
+                                          TotalApprovalCost = x.Sum(s=>s.ApprovalCost)
+                                      }).ToList();
+
+                resultList.Data.ApprovalOfCBOvsTrancheReleased = resultData.Where(r => r.UniqueTender == 1)
+                                      .GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
+                                      ).Select(x => new ApprovalOfCBOvsTrancheReleasedModel()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Taluka :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                          CBOUserCount = x.Count(),
+                                          Tranche1Count = x.Where(t => t.Tranche1Date.HasValue).Count(),
+                                          Tranche2Count = x.Where(t => t.Tranche2Date.HasValue).Count(),
+                                          Tranche3Count = x.Where(t => t.Tranche3Date.HasValue).Count(),
+                                          Tranche4Count = x.Where(t => t.Tranche4Date.HasValue).Count()
+                                      }).ToList();
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.IsSuccess = true;
+            return resultList;
+        }
+
+        public Result<string> GetGeometry(GeometryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                if (obj.Check != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+                if (obj.RIUList != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (obj.DIUList != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (obj.TalukaList != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TalukaList));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetgeometrydetails", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
         public Result<string> GetShareholderDetails(UserDetail obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -6936,7 +7090,10 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.riuidlist != null && obj.riuidlist != string.Empty)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuidlist", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuidlist));
                 if (obj.role != null)
                     param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
                 if (obj.userid != null)

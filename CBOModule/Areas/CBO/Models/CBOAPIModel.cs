@@ -598,6 +598,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int check { get; set; }
         public int? riuid { get; set; }
+        public string riuidlist { get; set; } = string.Empty;
         public string role { get; set; }
         public string userid { get; set; }
     }
@@ -680,6 +681,102 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
     }
 
+    public class CBODashboardChartParamsModel
+    {
+        public int? Check {  get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string Taluka { get; set; }
+        public string Village { get; set; }
+        public string Category { get; set; }
+        public string Crop { get; set; }
+    }
+
+    public class CBODashboardChartDataModel
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public int? SrNo { get; set; }
+        public int? TenderId1 { get; set; }
+        public int? TenderId2 { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string Taluka { get; set; }
+        public int? TalukaId { get; set; }
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public decimal? TotalTranche { get; set; }
+        public int? CaseId { get; set; }
+        public string CaseOfLoan { get; set; }
+        public int? ProgressReportWorkCompleteMasterId { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public int? worktypeid { get; set; }
+    }
+
+    public class CBODashboardChartsModel
+    {
+        public List<ProgressWorkStatusModel> ProgressWorkStatusOfCivilWork { get; set; }
+        public List<ProgressWorkStatusModel> ProgressWorkStatusOfMechanicalElectricalWork { get; set; }
+        public List<ProgressWorkStatusModel> WorkCompletionChart { get; set; }
+        public List<AmountOfLoanCaseModel> AmountOfLoanCase { get; set; }
+        public List<ProposedAndApprovedCostChartModel> ProposedAndApprovedCostChart { get; set; }
+        public List<ApprovalOfCBOvsTrancheReleasedModel> ApprovalOfCBOvsTrancheReleased { get; set; }
+    }
+
+    public class ProgressWorkStatusModel
+    {
+        public int ProgressReportWorkCompleteMasterId { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public int ProgressReportWorkCompleteMasterCount { get; set; }
+    }
+
+    public class AmountOfLoanCaseModel
+    {
+        public int? CaseId { get; set; }
+        public string CaseOfLoan { get; set; }
+        public decimal? TotalTranche { get; set; }
+    }
+
+    public class ProposedAndApprovedCostChartModel
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public decimal? TotalProposalCost { get; set; }
+        public decimal? TotalApprovalCost { get; set; }
+    }
+
+    public class ApprovalOfCBOvsTrancheReleasedModel
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int CBOUserCount { get; set; }
+        public int Tranche1Count { get; set; }
+        public int Tranche2Count { get; set; }
+        public int Tranche3Count { get; set; }
+        public int Tranche4Count { get; set; }
+    }
+
+    public class GeometryModel
+    {
+        public int Check { get; set; }
+        public string RIUList { get; set; }
+        public string DIUList { get; set; }
+        public string TalukaList { get; set; }
+    }
     public class ProjectMonitoringReportDetailsList
     {
         public int? UniqueCBO { get; set; }
