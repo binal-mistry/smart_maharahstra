@@ -51,6 +51,6 @@ namespace MasterMS.Areas.Master.Models
     {
         public VendorRegistrationDetailsModel vendorRegistrationDetailsModel { get; set; }
 
-        public TechnichalMachinedetailModel technichalMachinedetailModel { get; set; }
+        public List<TechnichalMachinedetailModel> technichalMachinedetailModel { get; set; }
     }
 }

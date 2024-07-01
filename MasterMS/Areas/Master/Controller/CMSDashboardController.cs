@@ -7807,25 +7807,39 @@ namespace MasterMS.Areas.Master.Controller
         [HttpPost, Route("SaveVendorRegisterDetails")]
         public IActionResult SaveVendorRegisterDetails(BidderRegistrationDetails bidderRegistrationDetails)
         {
-            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
                 var resultList = _ICMSDashboard.SaveVendorRegisterDetails(bidderRegistrationDetails);
-                if (resultList != null)
+                if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = resultList;
-                    result1.ReturnStatus = true;
-                    result1.ReturnMessage = "Success";
-                    result1.ResponseCode = (int)HttpStatusCode.OK;
-                    return Ok(result1);
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.IsSuccess = true;
+                        result.ReturnMessage = "Registration Data save sucessfully.";
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = 200;
+                        return Ok(result);
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while saving details.";
+                        resultList.IsSuccess = false;
+                        result.data = null;
+                        result.ReturnMessage = resultList.Message;
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.BadRequest);
+                        return Ok(result);
+                    }
                 }
-                result1.data = resultList;
-                result1.ReturnStatus = false;
-                result1.ReturnMessage = "Record Not Found!";
-                result1.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(result1);
+                resultList.Message = "Error while saving details.";
+                result.data = null;
+                result.ReturnMessage = resultList.Message;
+                result.ReturnStatus = resultList.IsSuccess;
+                result.ResponseCode = Convert.ToInt32(HttpStatusCode.InternalServerError);
+                return Ok(result);
             }
             catch (Exception ex)
             {

@@ -3605,8 +3605,9 @@ namespace MasterMS.Areas.Master.Service
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
-            param.Add(_baseRepository.PrepareCommand("@datajson_vendorregdetailsdetail", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, bidderRegistrationDetails.vendorRegistrationDetailsModel));
-            param.Add(_baseRepository.PrepareCommand("@datajson_technichalmachinedetail", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, bidderRegistrationDetails.technichalMachinedetailModel));
+            param.Add(_baseRepository.PrepareCommand("@datajson_vendorregdetailsdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(bidderRegistrationDetails.vendorRegistrationDetailsModel)));
+            param.Add(_baseRepository.PrepareCommand("@datajson_technichalmachinedetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(bidderRegistrationDetails.technichalMachinedetailModel)));
+
             var resultList = ResultList.InsertUpdateResult("masterms.fnvendordatacrud", param);
 
             return resultList;
