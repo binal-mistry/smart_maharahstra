@@ -20,6 +20,7 @@ namespace GrievanceMS.Areas.Classes
             public string roleid { get; set; }
             public string loginuser { get; set; }
             public string district { get; set; }
+            public string taluka { get; set; } = string.Empty;
         }
         
         public class CommonGetListModel

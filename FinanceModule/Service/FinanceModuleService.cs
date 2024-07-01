@@ -1148,7 +1148,8 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
                 param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.fromdate));
                 param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.todate));
-                param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+                if(obj.accountcenterid != null && obj.accountcenterid != 0) 
+                    param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
                 //resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetComponentWiseReport_V1", param);
                 resultList = _resultListDI.InsertUpdateResult("masterms.fngetphyfinachievementsformreporttally", param);
             }
