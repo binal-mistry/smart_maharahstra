@@ -18,8 +18,8 @@ namespace MasterMS.Areas.Master.Models
         public string registrationno { get; set; }
         public string firmregistrationdate { get; set; }
         public string contractpersonname { get; set; }
-        public Int32 mobileno { get; set; }
-        public Int32 alternatemobileno { get; set; }
+        public string mobileno { get; set; }
+        public string alternatemobileno { get; set; }
         public string emailid { get; set; }
         public string companyaddress { get; set; }
         public int compnaystate { get; set; }
