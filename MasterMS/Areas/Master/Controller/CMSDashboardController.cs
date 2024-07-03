@@ -7823,6 +7823,14 @@ namespace MasterMS.Areas.Master.Controller
                         result.ResponseCode = 200;
                         return Ok(result);
                     }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.IsSuccess = false;
+                        result.ReturnMessage = "Register No already Register.";
+                        result.ReturnStatus = resultList.IsSuccess;
+                        result.ResponseCode = Convert.ToInt32(HttpStatusCode.Found);
+                        return Ok(result);
+                    }
                     else
                     {
                         resultList.Message = "Error while saving details.";
