@@ -33,6 +33,9 @@ namespace MasterMS.Areas.Master.Models
         public int manufacturedistrict { get; set; }
         public bool ismachinemanufactureservice { get; set; }
         public int machineservicedistrict { get; set; }
+        public string othermachine { get; set; }
+        public string othermachinetype { get; set; }
+        public string othercapacity { get; set; }
     }
 
     public class TechnichalMachinedetailModel
