@@ -36,6 +36,13 @@ namespace MasterMS.Areas.Master.Models
         public string othermachine { get; set; }
         public string othermachinetype { get; set; }
         public string othercapacity { get; set; }
+        public string companystateother { get; set; }
+        public string companyregionother { get; set; }
+        public string companydistrictother { get; set; }
+        public string manufacturerstateother { get; set; }
+        public string manufacturerregionother { get; set; }
+        public string manufacturerdistrictother { get; set; }
+        public Int32 manufracturingpincode { get; set; }
     }
 
     public class TechnichalMachinedetailModel
