@@ -220,6 +220,7 @@ namespace FinanceModule.Models
         public DateTime fromdate { get; set; }
         public DateTime todate { get; set; }
         public int? accountcenterid { get; set; }
+        public string roleid { get; set; }
     }
     public class ViewActivityUnitWiseReportTally
     {
