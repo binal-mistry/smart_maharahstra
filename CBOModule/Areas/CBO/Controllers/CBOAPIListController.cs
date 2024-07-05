@@ -5151,7 +5151,7 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetGeometry(obj);
-                if (resultList.IsSuccess && resultList.Data != null)
+                if (resultList.IsSuccess)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
                 }

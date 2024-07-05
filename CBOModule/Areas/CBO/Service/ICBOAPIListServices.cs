@@ -46,6 +46,9 @@ using MimeKit.Cryptography;
 using ServiceStack;
 using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
 using MasterMS.Areas.Shared.Models;
+using DocumentFormat.OpenXml.Drawing.Diagrams;
+using Microsoft.EntityFrameworkCore.Internal;
+using CBOModule.Areas.Classes;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -5942,6 +5945,7 @@ namespace CBOModule.Areas.CBO.Service
         {
             var param = new List<NpgsqlParameter>();
             var result = new Result<string>();
+            var categoryResult = new Result<string>();
             //var resultList = new Result<CBODashboardChartsModel>();
             var resultList = new Result<CBODashboardChartsModel>
             {
@@ -5969,7 +5973,31 @@ namespace CBOModule.Areas.CBO.Service
 
                 result = _resultListDI.SelectResult("cbo.fngetpubliccbodashboardchartdata", param);
 
-                var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
+                var categoryParams = new List<NpgsqlParameter>();
+
+                categoryParams.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                categoryParams.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                if (obj.PIU != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                if (obj.RIU != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if (obj.DIU != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                if (obj.Taluka != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Taluka));
+                if (obj.Village != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Village));
+                if (obj.Category != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
+                if (obj.Crop != null)
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
+
+                categoryResult = _resultListDI.SelectResult("cbo.fngetcbotendercategorydata", categoryParams);
+
+               var categoryResultData = JsonConvert.DeserializeObject<List<CBOTenderCategoryDetailsModel>>(categoryResult.Data);
+
+
+               var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
 
                 resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktypeid == 1 && 
                                                                                        r.ProgressReportWorkCompleteMasterId != null && 
@@ -6019,16 +6047,19 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)
                                       .GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                             !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Taluka :
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village : 
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
-                                          OrgType = !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
                                                     !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
                                           TotalProposalCost = x.Sum(s=>s.ProposalCost),
@@ -6037,16 +6068,19 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList.Data.ApprovalOfCBOvsTrancheReleased = resultData.Where(r => r.UniqueTender == 1)
                                       .GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                             !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
                                       ).Select(x => new ApprovalOfCBOvsTrancheReleasedModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Taluka :
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
-                                          OrgType = !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
                                                     !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
                                           CBOUserCount = x.Count(),
@@ -6055,6 +6089,71 @@ namespace CBOModule.Areas.CBO.Service
                                           Tranche3Count = x.Where(t => t.Tranche3Date.HasValue).Count(),
                                           Tranche4Count = x.Where(t => t.Tranche4Date.HasValue).Count()
                                       }).ToList();
+
+                resultList.Data.CategoryDetailsChart = categoryResultData.GroupBy(g => g.Categoryid)
+                                                             .Select(x => new CategoryDetailsChartModel()
+                                                             {
+                                                                 CategoryId = Convert.ToInt32(x.Key),
+                                                                 CategoryName = x.FirstOrDefault()?.ComponentCategoryName ?? string.Empty,
+                                                                 CategoryCount = x.Count()
+                                                             }).ToList();
+
+                  
+
+                resultList.Data.CBODashboardMapDetails = resultData.Where(r => r.UniqueTender == 1).Select(p=> new CBODashboardMapDetailsModel()
+                {
+                    UniqueCBO = p.UniqueCBO,
+                    UniqueTender = p.UniqueTender,
+                    CboCode = p.CboCode,
+                    PIUId = p.PIUId,
+                    PIU = p.PIU,
+                    RIUId = p.RIUId,
+                    RIU = p.RIU,
+                    DIUId = p.DIUId,
+                    DIU = p.DIU,
+                    TalukaName = p.TalukaName,
+                    TalukaId = p.TalukaId,
+                    Village = p.Village,
+                    VillageId = p.VillageId,
+                    CboName = p.CboName,
+                    VillageLatitude = p.VillageLatitude,
+                    VillageLongitude = p.VillageLongitude,
+                    ProposalCost = p.ProposalCost,
+                    ApprovalCost = p.ApprovalCost,
+                    TotalTranche = p.TotalTranche,
+
+                }).ToList();
+
+                //var categoryColorList = categoryResultData.Select(cr => new CategoryCounts()
+                //{
+                //    PIUCount = 
+                //}).ToList();
+
+                resultList.Data.CBOTenderCategoryMapDetails = categoryResultData.Where(cr => cr.Srno == 1).Select(r => new TendorCBODetails()
+                {
+                    Srno = r.Srno,
+                    Cbogroup = r.Cbogroup,
+                    Cbonumber = r.Cbonumber,
+                    Cboname = r.Cboname,
+                    VillageLatitude = r.VillageLatitude,
+                    VillageLongitude = r.VillageLongitude,
+                    PIUId = r.PIUId,
+                    PIU = r.PIU,
+                    RIUId = r.RIUId,
+                    RIU = r.RIU,
+                    DIUId = r.DIUId,
+                    DIU = r.DIU,
+                    TalukaName = r.TalukaName,
+                    TalukaId = r.TalukaId,
+                    Village = r.Village,
+                    VillageId = r.VillageId,
+                    TendorCategories = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup).AsEnumerable()
+                                        .Select(tc => new TendorCategoryDetails()
+                                        {
+                                            Categoryid = tc.Categoryid,
+                                            ComponentCategoryName = tc.ComponentCategoryName
+                                        }).DistinctBy(z => z.Categoryid).ToList()
+                }).ToList();
             }
             catch (Exception ex)
             {
@@ -6075,11 +6174,11 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 if (obj.Check != null)
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
-                if (obj.RIUList != null)
+                if ( !string.IsNullOrEmpty(obj.RIUList))
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
-                if (obj.DIUList != null)
+                if (!string.IsNullOrEmpty(obj.DIUList))
                     param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
-                if (obj.TalukaList != null)
+                if (!string.IsNullOrEmpty(obj.TalukaList))
                     param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TalukaList));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetgeometrydetails", param);

@@ -707,8 +707,12 @@ namespace CBOModule.Areas.CBO.Models
         public int? RIUId { get; set; }
         public string DIU { get; set; }
         public int? DIUId { get; set; }
-        public string Taluka { get; set; }
+        public string TalukaName { get; set; }
         public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
         public string CboName { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovalCost { get; set; }
@@ -724,6 +728,58 @@ namespace CBOModule.Areas.CBO.Models
         public string PercentageWorkComplete { get; set; }
         public int? worktypeid { get; set; }
     }
+    public class CBOTenderCategoryDetailsModel
+    {
+        public int? Srno { get; set; }
+        public int? Cbogroup { get; set; }
+        public string Cbonumber { get; set; }
+        public string Cboname { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string TalukaName { get; set; }
+        public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public int? Statusid { get; set; }
+        public int? Tenderid { get; set; }
+        public int? Categoryid { get; set; }
+        public string ComponentCategoryName { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
+    }
+
+
+    public class TendorCBODetails
+    {
+        public int? Srno { get; set; }
+        public int? Cbogroup { get; set; }
+        public string Cbonumber { get; set; }
+        public string Cboname { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string TalukaName { get; set; }
+        public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
+        public List<TendorCategoryDetails> TendorCategories { get; set; }
+    }
+    public class TendorCategoryDetails
+    {
+        //public int? Tenderid { get; set; }
+        //public int? Statusid { get; set; }
+        public int? Categoryid { get; set; }
+        public string ComponentCategoryName { get; set; }
+    }
 
     public class CBODashboardChartsModel
     {
@@ -733,6 +789,9 @@ namespace CBOModule.Areas.CBO.Models
         public List<AmountOfLoanCaseModel> AmountOfLoanCase { get; set; }
         public List<ProposedAndApprovedCostChartModel> ProposedAndApprovedCostChart { get; set; }
         public List<ApprovalOfCBOvsTrancheReleasedModel> ApprovalOfCBOvsTrancheReleased { get; set; }
+        public List<CategoryDetailsChartModel> CategoryDetailsChart { get; set; }
+        public List<CBODashboardMapDetailsModel> CBODashboardMapDetails { get; set; }
+        public List<TendorCBODetails> CBOTenderCategoryMapDetails { get; set; }
     }
 
     public class ProgressWorkStatusModel
@@ -768,6 +827,45 @@ namespace CBOModule.Areas.CBO.Models
         public int Tranche2Count { get; set; }
         public int Tranche3Count { get; set; }
         public int Tranche4Count { get; set; }
+    }
+
+    public class CategoryDetailsChartModel
+    {
+        public int? CategoryId { get; set; }
+        public string CategoryName { get; set; }
+        public int? CategoryCount { get; set; }
+    }
+
+    public class CategoryCounts
+    {
+        public int? PIUCount { get; set; }
+        public int? RIUCount { get; set; }
+        public int? DIUCount { get; set; }
+        public int? TalukaCount { get; set; }
+    }
+
+    public class CBODashboardMapDetailsModel
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string TalukaName { get; set; }
+        public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
+        
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public decimal? TotalTranche { get; set; }
     }
 
     public class GeometryModel
