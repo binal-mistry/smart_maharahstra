@@ -329,6 +329,18 @@ namespace MasterMS.Areas.Master.Interface
 
         Result<DataTable> SavedViewedNocification(List<EventTraningDetails> eventDetailsMobileModels, string mobileNumber);
         List<versionDetails> GetversionDetail();
+
+        Result<string> GetOrganizationTypeList();
+
+        Result<string> GetNatureOfBusinessList();
+
+        Result<string> GetMachineList();
+
+        Result<string> GetCapacityList(BidderRegistrationModel bidderRegistrationModel);
+
+        Result<string> GetMachineTypeList(BidderRegistrationModel bidderRegistrationModel);
+
+        Result<DataTable> SaveVendorRegisterDetails(BidderRegistrationDetails bidderRegistrationDetails);
         #endregion
     }
 }

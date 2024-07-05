@@ -1,5 +1,6 @@
 ﻿using MasterMS.Areas.Master.Interface;
 using MasterMS.Areas.Master.Models;
+using MasterMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
@@ -3546,5 +3547,70 @@ namespace MasterMS.Areas.Master.Service
             return versionDetails;
         }
         #endregion
+
+        public Result<string> GetOrganizationTypeList()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            var resultList = ResultList.SelectResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
+        public Result<string> GetNatureOfBusinessList()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            var resultList = ResultList.SelectResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
+
+        public Result<string> GetMachineList()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            var resultList = ResultList.SelectResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
+
+        public Result<string> GetMachineTypeList(BidderRegistrationModel bidderRegistrationModel)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_machineid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, bidderRegistrationModel.machineid));
+            var resultList = ResultList.SelectResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
+
+        public Result<string> GetCapacityList(BidderRegistrationModel bidderRegistrationModel)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_machineid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, bidderRegistrationModel.machineid));
+            param.Add(_baseRepository.PrepareCommand("@p_machinetypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, bidderRegistrationModel.machinetypeid));
+            var resultList = ResultList.SelectResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
+
+        public Result<DataTable> SaveVendorRegisterDetails(BidderRegistrationDetails bidderRegistrationDetails)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+            param.Add(_baseRepository.PrepareCommand("@datajson_vendorregdetailsdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(bidderRegistrationDetails.vendorRegistrationDetailsModel)));
+            param.Add(_baseRepository.PrepareCommand("@datajson_technichalmachinedetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(bidderRegistrationDetails.technichalMachinedetailModel)));
+
+            var resultList = ResultList.InsertUpdateResult("masterms.fnvendordatacrud", param);
+
+            return resultList;
+        }
     }
 }
