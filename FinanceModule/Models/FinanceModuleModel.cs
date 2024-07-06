@@ -220,6 +220,7 @@ namespace FinanceModule.Models
         public DateTime fromdate { get; set; }
         public DateTime todate { get; set; }
         public int? accountcenterid { get; set; }
+        public string roleid { get; set; }
     }
     public class ViewActivityUnitWiseReportTally
     {
@@ -230,6 +231,27 @@ namespace FinanceModule.Models
         public DateTime todate { get; set; }
         public int usertypeids { get; set; }
         public int componenttypeids { get; set; }
+    }
+    public class ActivityPregressReportData
+    {
+        public int chk { get; set; }
+        public string UserId { get; set; }
+        public List<ActivityProgressReportLstData> ActivityProgressReportLstData { get; set; }
+    }
+    public class ActivityProgressReportLstData
+    {
+        public int? subactivityid { get; set; }
+        public string activityname { get; set; }
+        public string SubComponentName { get; set; }
+        public string subactivityname { get; set; }
+        public string financialachievementinlacs { get; set; }
+        public int? physicaltargetno { get; set; }
+        public int? financialtarget { get; set; }
+        public string UserId { get; set; }
+        public string roleid { get; set; }
+        public int accountcenterid { get; set; }
+        public int orgstructureid { get; set; }
+        public string remark { get; set; }
     }
     #endregion
 }
