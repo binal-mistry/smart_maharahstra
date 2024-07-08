@@ -6124,10 +6124,51 @@ namespace CBOModule.Areas.CBO.Service
 
                 }).ToList();
 
-                //var categoryColorList = categoryResultData.Select(cr => new CategoryCounts()
-                //{
-                //    PIUCount = 
-                //}).ToList();
+                var categoryCounts = categoryResultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                            .Select(cr => new CategoryCounts()
+                                            {
+                                                OrgID = Convert.ToInt32(cr.Key),
+                                                OrgName = !string.IsNullOrEmpty(obj.Village) ? cr.FirstNonDefault()?.Village :
+                                                        !string.IsNullOrEmpty(obj.Taluka) ? cr.FirstNonDefault()?.TalukaName :
+                                                        !string.IsNullOrEmpty(obj.DIU) ? cr.FirstNonDefault()?.TalukaName :
+                                                        !string.IsNullOrEmpty(obj.RIU) ? cr.FirstNonDefault()?.DIU : cr.FirstNonDefault()?.DIU,
+                                                OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                        !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                        !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                        !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "DIU",
+                                                CategoryCount = cr.Count()
+
+                                            }).ToList();
+
+                var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
+
+                int groupSize = sortedCounts.Count / 4;
+
+                var ColorShadesId = new List<int>
+                {
+                    1, //"#7b83e3",
+                    2, //"#4953c9",
+                    3, //"#2b389e",
+                    4  //"#1e1475"
+                };
+
+                for (int i = 0; i < sortedCounts.Count; i++)
+                {
+                    if (i < groupSize)
+                        sortedCounts[i].ColorId = ColorShadesId[0];
+                    else if (i < 2 * groupSize)
+                        sortedCounts[i].ColorId = ColorShadesId[1];
+                    else if (i < 3 * groupSize)
+                        sortedCounts[i].ColorId = ColorShadesId[2];
+                    else
+                        sortedCounts[i].ColorId = ColorShadesId[3];
+                }
+                resultList.Data.CategoryCountsColorDetails = sortedCounts;
+
 
                 resultList.Data.CBOTenderCategoryMapDetails = categoryResultData.Where(cr => cr.Srno == 1).Select(r => new TendorCBODetails()
                 {
