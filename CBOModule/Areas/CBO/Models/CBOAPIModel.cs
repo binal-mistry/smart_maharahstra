@@ -793,6 +793,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<CBODashboardMapDetailsModel> CBODashboardMapDetails { get; set; }
         public List<TendorCBODetails> CBOTenderCategoryMapDetails { get; set; }
         public List<CategoryCounts> CategoryCountsColorDetails { get; set; }
+        public List<CategoryLegendsModel> CategoryLegendsDetails { get; set; }
     }
 
     public class ProgressWorkStatusModel
@@ -844,6 +845,13 @@ namespace CBOModule.Areas.CBO.Models
         public string OrgType { get; set; }
         public int? CategoryCount { get; set; }
         public int? ColorId { get; set; }
+        public string CategoryCountRange { get; set; }
+    }
+
+    public class CategoryLegendsModel
+    {
+        public int? ColorId { get; set; }
+        public int? CategoryCountRange { get; set; }
     }
 
     public class CBODashboardMapDetailsModel

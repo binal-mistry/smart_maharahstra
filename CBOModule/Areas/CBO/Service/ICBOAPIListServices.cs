@@ -6148,6 +6148,32 @@ namespace CBOModule.Areas.CBO.Service
 
                 int groupSize = sortedCounts.Count / 4;
 
+
+
+                //var distinctCategoryCountList = categoryCounts.DistinctBy(t => t.CategoryCount).Select(c=>c.CategoryCount).ToList();
+
+                //var categoryCountGroupSize = distinctCategoryCountList.Count / 4;
+
+                //List<List<int>> categoryGroups = new List<List<int>>();
+                //for (int i = 0; i < 4; i++)
+                //{
+                //    var categoryGroup = distinctCategoryCountList.Skip(i * categoryCountGroupSize).Take(categoryCountGroupSize).ToList();
+                //    categoryGroups.Add(categoryGroup);
+                //}
+
+                //for (int i = 0; i < categoryCounts.Count; i++)
+                //{
+                //    for (int j = 0; j < categoryGroups.Count; j++)
+                //    {
+                //        if (categoryGroups[j].Contains(categoryCounts[i].CategoryCount))
+                //        {
+                //            categoryCounts[i].ColorId = ColorShadesId[j];
+                //            break;
+                //        }
+                //    }
+                //}
+
+
                 var ColorShadesId = new List<int>
                 {
                     1, //"#7b83e3",
@@ -6159,15 +6185,33 @@ namespace CBOModule.Areas.CBO.Service
                 for (int i = 0; i < sortedCounts.Count; i++)
                 {
                     if (i < groupSize)
+                    {
                         sortedCounts[i].ColorId = ColorShadesId[0];
+                        var groupedCategoryList = sortedCounts.Take(groupSize).ToList();
+                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                    }
                     else if (i < 2 * groupSize)
+                    {
                         sortedCounts[i].ColorId = ColorShadesId[1];
+                        var groupedCategoryList = sortedCounts.Skip(groupSize).Take(groupSize).ToList();
+                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                    }
                     else if (i < 3 * groupSize)
+                    {
                         sortedCounts[i].ColorId = ColorShadesId[2];
+                        var groupedCategoryList = sortedCounts.Skip(groupSize * 2).Take(groupSize).ToList();
+                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                    }
                     else
+                    {
                         sortedCounts[i].ColorId = ColorShadesId[3];
+                        var groupedCategoryList = sortedCounts.Skip(groupSize * 3).Take(groupSize).ToList();
+                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                    }
                 }
                 resultList.Data.CategoryCountsColorDetails = sortedCounts;
+
+                //resultList.Data.CategoryLegendsDetails = sortedCounts.DistinctBy(x => x.ColorId).Select(c => c.CategoryCountRange).ToList();
 
 
                 resultList.Data.CBOTenderCategoryMapDetails = categoryResultData.Where(cr => cr.Srno == 1).Select(r => new TendorCBODetails()
