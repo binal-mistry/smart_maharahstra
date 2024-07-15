@@ -110,6 +110,8 @@ namespace CBOModule.Areas.CBO.Models
         public string typeofwork { get; set; }
         public decimal? estimatedcost { get; set; }
         public string cbomobile { get; set; }
+
+        public bool isforwardrevert { get; set; }
     }
     public class CBOUserModel
     {
