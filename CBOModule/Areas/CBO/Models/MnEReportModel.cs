@@ -15,9 +15,9 @@ namespace CBOModule.Areas.CBO.Models
 
     public class MnEMahacotReportModel
     {
-        public int fromyear { get; set; }
+        public string fromyear { get; set; }
         public int frommonth { get; set; }
-        public int toyear { get; set; }
+        public string toyear { get; set; }
         public int tomonth { get; set; }
         public string userid { get; set; }
     }
