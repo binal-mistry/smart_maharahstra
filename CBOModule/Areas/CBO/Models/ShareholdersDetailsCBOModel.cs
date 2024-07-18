@@ -87,7 +87,10 @@ namespace CBOModule.Areas.CBO
         [Description("ShareholdersData")]
         ShareholdersData,
         [Description("BoardOfDirectorsData")]
-        BoardOfDirectorsData
+        BoardOfDirectorsData,
+        [Description("BankStatementData")]
+        BankStatementData,
+
     }
 
     public class UserDetail
