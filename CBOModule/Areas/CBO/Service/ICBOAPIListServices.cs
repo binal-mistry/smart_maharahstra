@@ -6380,6 +6380,13 @@ namespace CBOModule.Areas.CBO.Service
                                 {
                                     return UploadBoardOfDirectorsData(attachmentDetails, dataTable);
                                 }
+
+                                if (attachmentDetails.typeOfData.ToString().ToLower() == ExcelUploadType.BankStatementData.ToString().ToLower())
+                                {
+                                    return UploadBankStatementsData(attachmentDetails, dataTable);
+                                }
+
+                                
                             }
                             else
                                 resultList.Message = "Selected file is empty.";
@@ -6400,6 +6407,104 @@ namespace CBOModule.Areas.CBO.Service
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
                 resultList.IsSuccess = false;
                 resultList.Message = ex.Message.ToString();
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> UploadBankStatementsData(AttachmentDetails attachmentDetails, DataTable dtBankStatementsRecords)
+        {
+            var resultList = new Result<DataTable>();
+            DataTable dataTable = dtBankStatementsRecords;
+            DataRow row1 = dataTable.Rows[0];
+            dataTable.Rows.Remove(row1);
+            StringBuilder errors = new StringBuilder();
+            var bankAccountStatementDetails = new List<CBOBankAccountStatementModel>();
+
+            if (dataTable.Rows.Count > 1)
+            {
+                if (dataTable.Rows[0].ItemArray.Length < 15)
+                {
+                    resultList.Message = "Excel format is not valid";
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+                for (var i = 0; i < dataTable.Rows.Count; i++)
+                {
+                    try
+                    {
+                        var isEmpty = dataTable.Rows[i].ItemArray.All(c => c is DBNull);
+                        if (!isEmpty)
+                        {
+                            CBOBankAccountStatementModel cboBankAccountStatement = new CBOBankAccountStatementModel
+                            {
+                                
+                                // ItemArray[0] skipped as empty column
+                                ActNo = Convert.ToString(dataTable.Rows[i].ItemArray[1]),
+                                ActName = Convert.ToString(dataTable.Rows[i].ItemArray[2]),
+                                ActTranDate = Convert.ToString(dataTable.Rows[i].ItemArray[4]),
+                                Branch = Convert.ToString(dataTable.Rows[i].ItemArray[6]),
+                                ChequeNo = Convert.ToString(dataTable.Rows[i].ItemArray[9]),
+                                CrAmt = Convert.ToString(dataTable.Rows[i].ItemArray[10]),
+                                DrAmt = Convert.ToString(dataTable.Rows[i].ItemArray[11]),
+                                Balance = Convert.ToString(dataTable.Rows[i].ItemArray[12]),
+                                BrName = Convert.ToString(dataTable.Rows[i].ItemArray[14]).Trim(),
+                                //Zone = Convert.ToString(dataTable.Rows[i].ItemArray[]),
+                                IsActive = true,
+                                CreatedOn = DateTime.Now,
+                                ModifiedOn = DateTime.Now
+                            };
+                            bankAccountStatementDetails.Add(cboBankAccountStatement);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+
+                if (errors.Length == 0)
+                {
+                    var param = new List<NpgsqlParameter>();
+
+                    try
+                    {
+                        param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1)); // 1 fro insert
+                        if(bankAccountStatementDetails != null)
+                            param.Add(_baseRepository.PrepareCommand("@p_allcbobankaccountstatements", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, bankAccountStatementDetails));
+
+                        resultList = _resultListDI.InsertUpdateResult("cbo.fncbobankaccountstatementcrud", param);
+                    }
+                    catch (Exception ex)
+                    {
+                        resultList.Message = ex.Message;
+                        return resultList;
+                    }
+
+                    if (resultList.IsSuccess)
+                    {
+                        resultList.Message = "Docuement Uploaded Successfully";
+                    }
+                    else
+                    {
+                        resultList.Message = "Something went wrong !!";
+                    }
+                    return resultList;
+                }
+                else
+                {
+                    resultList.Message = errors.ToString();
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+            }
+            else
+            {
+                resultList.Message = "No data found to upload";
+                resultList.IsSuccess = false;
                 return resultList;
             }
         }
