@@ -5958,17 +5958,17 @@ namespace CBOModule.Areas.CBO.Service
                 if(obj.PIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
                 if(obj.RIU != null)
-                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
                 if(obj.DIU != null)
-                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
                 if(obj.Taluka != null)
-                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Taluka));
+                    param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Taluka));
                 if(obj.Village != null)
-                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Village));
+                    param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Village));
                 if(obj.Category != null)
-                param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
+                    param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
                 if(obj.Crop != null)
-                param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
+                    param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
 
 
                 result = _resultListDI.SelectResult("cbo.fngetpubliccbodashboardchartdata", param);
@@ -6044,45 +6044,59 @@ namespace CBOModule.Areas.CBO.Service
                                                                  CaseOfLoan = x.FirstOrDefault()?.CaseOfLoan ?? string.Empty,
                                                                  TotalTranche = x.Sum(s => s.TotalTranche)
                                                              }).ToList();
+                resultList.Data.AmountDetails = new AmountDetailsModel()
+                                                {
+                                                    ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
+                                                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && ( r.ProposalCost != null && r.ProposalCost > 0)).Count(),
+                                                    ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
+                                                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && r.ApprovalCost != null && r.ApprovalCost > 0).Count(),
+                                                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
+                                                    TotalTeancheCBOCount = resultData.Where(r => r.UniqueTender == 1 && r.TotalTranche != null && r.TotalTranche > 0).Count()
+                                                };
 
+                // Set respective Id to group by to get data based on filter value
                 resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)
                                       .GroupBy(g =>
-                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.Village) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village : 
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU : 
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
-                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
-                                                    !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.DIU,
+                                          OrgType = "DIU",
+                                          //OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                          //          !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                          //          !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
+                                          //          !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
                                           TotalProposalCost = x.Sum(s=>s.ProposalCost),
                                           TotalApprovalCost = x.Sum(s=>s.ApprovalCost)
                                       }).ToList();
 
+
+                // Set respective Id to group by to get data based on filter value
                 resultList.Data.ApprovalOfCBOvsTrancheReleased = resultData.Where(r => r.UniqueTender == 1)
                                       .GroupBy(g =>
-                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.Village) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.RIU) ? g.RIUId : g.PIUId
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId
                                       ).Select(x => new ApprovalOfCBOvsTrancheReleasedModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.RIU : x.FirstNonDefault()?.PIU,
-                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
-                                                    !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.DIU,
+                                          OrgType = "DIU",
+                                          //OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                          //          !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                          //          !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
+                                          //          !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
                                           CBOUserCount = x.Count(),
                                           Tranche1Count = x.Where(t => t.Tranche1Date.HasValue).Count(),
                                           Tranche2Count = x.Where(t => t.Tranche2Date.HasValue).Count(),
@@ -6144,17 +6158,85 @@ namespace CBOModule.Areas.CBO.Service
 
                                             }).ToList();
 
-                var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
+                //var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
 
-                int groupSize = sortedCounts.Count / 4;
+                //int groupSize = sortedCounts.Count / 4;
+
+                var ColorShadesId = new List<int>
+                {
+                    1, //"#7b83e3",
+                    2, //"#4953c9",
+                    3, //"#2b389e",
+                    4  //"#1e1475"
+                };
+
+                var distinctCategoryCountList = categoryCounts.DistinctBy(t => t.CategoryCount).Select(c => c.CategoryCount).OrderBy(c=>c.Value).ToList();
+
+                var categoryCountGroupSize = distinctCategoryCountList.Count / 4;
+
+                List<List<int>> categoryGroups = new List<List<int>>
+                {
+                    new List<int>(),
+                    new List<int>(),
+                    new List<int>(),
+                    new List<int>()
+                };
+
+                if(categoryCountGroupSize == 0)
+                {
+                    for (int i = 0; i < distinctCategoryCountList.Count; i++)
+                    {
+                        categoryGroups[i].Add((int)distinctCategoryCountList[i]);
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < distinctCategoryCountList.Count; i++)
+                    {
+                        if(i < categoryCountGroupSize)
+                        {
+                            categoryGroups[0].Add((int)distinctCategoryCountList[i]);
+                        }
+                        else if (i < 2 * categoryCountGroupSize)
+                        {
+                            categoryGroups[1].Add((int)distinctCategoryCountList[i]);
+                        }
+                        else if (i < 3 * categoryCountGroupSize)
+                        {
+                            categoryGroups[2].Add((int)distinctCategoryCountList[i]);
+                        }
+                        else
+                        {
+                            categoryGroups[3].Add((int)distinctCategoryCountList[i]);
+                        }
+                    }
+                }
 
 
+                for (int i = 0; i < categoryCounts.Count; i++)
+                {
+                    if (categoryGroups[0].Contains((int)categoryCounts[i].CategoryCount))
+                    {
+                        categoryCounts[i].ColorId = ColorShadesId[0];
+                        categoryCounts[i].CategoryCountRange = $"0 - {categoryGroups[0].Max()}";
+                    }
+                    else if (categoryGroups[1].Contains((int)categoryCounts[i].CategoryCount))
+                    {
+                        categoryCounts[i].ColorId = ColorShadesId[1];
+                        categoryCounts[i].CategoryCountRange = $"{categoryGroups[1].Min()} - {categoryGroups[1].Max()}";
+                    }
+                    else if (categoryGroups[2].Contains((int)categoryCounts[i].CategoryCount))
+                    {
+                        categoryCounts[i].ColorId = ColorShadesId[2];
+                        categoryCounts[i].CategoryCountRange = $"{categoryGroups[2].Min()} - {categoryGroups[2].Max()}";
+                    }
+                    else
+                    {
+                        categoryCounts[i].ColorId = ColorShadesId[3];
+                        categoryCounts[i].CategoryCountRange = $"{categoryGroups[3].Min()} - {categoryGroups[3].Max()}";
+                    }
+                }
 
-                //var distinctCategoryCountList = categoryCounts.DistinctBy(t => t.CategoryCount).Select(c=>c.CategoryCount).ToList();
-
-                //var categoryCountGroupSize = distinctCategoryCountList.Count / 4;
-
-                //List<List<int>> categoryGroups = new List<List<int>>();
                 //for (int i = 0; i < 4; i++)
                 //{
                 //    var categoryGroup = distinctCategoryCountList.Skip(i * categoryCountGroupSize).Take(categoryCountGroupSize).ToList();
@@ -6174,44 +6256,40 @@ namespace CBOModule.Areas.CBO.Service
                 //}
 
 
-                var ColorShadesId = new List<int>
-                {
-                    1, //"#7b83e3",
-                    2, //"#4953c9",
-                    3, //"#2b389e",
-                    4  //"#1e1475"
-                };
+                //for (int i = 0; i < sortedCounts.Count; i++)
+                //{
+                //    if (i < groupSize)
+                //    {
+                //        sortedCounts[i].ColorId = ColorShadesId[0];
+                //        var groupedCategoryList = sortedCounts.Take(groupSize).ToList();
+                //        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                //    }
+                //    else if (i < 2 * groupSize)
+                //    {
+                //        sortedCounts[i].ColorId = ColorShadesId[1];
+                //        var groupedCategoryList = sortedCounts.Skip(groupSize).Take(groupSize).ToList();
+                //        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                //    }
+                //    else if (i < 3 * groupSize)
+                //    {
+                //        sortedCounts[i].ColorId = ColorShadesId[2];
+                //        var groupedCategoryList = sortedCounts.Skip(groupSize * 2).Take(groupSize).ToList();
+                //        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                //    }
+                //    else
+                //    {
+                //        sortedCounts[i].ColorId = ColorShadesId[3];
+                //        var groupedCategoryList = sortedCounts.Skip(groupSize * 3).Take(groupSize).ToList();
+                //        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
+                //    }
+                //}
+                resultList.Data.CategoryCountsColorDetails = categoryCounts;
 
-                for (int i = 0; i < sortedCounts.Count; i++)
-                {
-                    if (i < groupSize)
-                    {
-                        sortedCounts[i].ColorId = ColorShadesId[0];
-                        var groupedCategoryList = sortedCounts.Take(groupSize).ToList();
-                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
-                    }
-                    else if (i < 2 * groupSize)
-                    {
-                        sortedCounts[i].ColorId = ColorShadesId[1];
-                        var groupedCategoryList = sortedCounts.Skip(groupSize).Take(groupSize).ToList();
-                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
-                    }
-                    else if (i < 3 * groupSize)
-                    {
-                        sortedCounts[i].ColorId = ColorShadesId[2];
-                        var groupedCategoryList = sortedCounts.Skip(groupSize * 2).Take(groupSize).ToList();
-                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
-                    }
-                    else
-                    {
-                        sortedCounts[i].ColorId = ColorShadesId[3];
-                        var groupedCategoryList = sortedCounts.Skip(groupSize * 3).Take(groupSize).ToList();
-                        sortedCounts[i].CategoryCountRange = $"{groupedCategoryList.Min(c => c.CategoryCount)}-{groupedCategoryList.Max(c => c.CategoryCount)}";
-                    }
-                }
-                resultList.Data.CategoryCountsColorDetails = sortedCounts;
-
-                //resultList.Data.CategoryLegendsDetails = sortedCounts.DistinctBy(x => x.ColorId).Select(c => c.CategoryCountRange).ToList();
+                resultList.Data.CategoryLegendsDetails = categoryCounts.DistinctBy(x => x.ColorId).Select(c => new CategoryLegendsModel()
+                                                                        {
+                                                                            ColorId = c.ColorId,
+                                                                            CategoryCountRange = c.CategoryCountRange
+                                                                        }).OrderBy(o=>o.ColorId).ToList();
 
 
                 resultList.Data.CBOTenderCategoryMapDetails = categoryResultData.Where(cr => cr.Srno == 1).Select(r => new TendorCBODetails()
@@ -6236,7 +6314,9 @@ namespace CBOModule.Areas.CBO.Service
                                         .Select(tc => new TendorCategoryDetails()
                                         {
                                             Categoryid = tc.Categoryid,
-                                            ComponentCategoryName = tc.ComponentCategoryName
+                                            ComponentCategoryName = tc.ComponentCategoryName,
+                                            CategoryCount = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup)
+                                                                              .GroupBy(g=>g.Categoryid).Count()
                                         }).DistinctBy(z => z.Categoryid).ToList()
                 }).ToList();
             }
