@@ -1,5 +1,6 @@
 ﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
+using MasterMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
 using Newtonsoft.Json;
 using Npgsql;
@@ -374,17 +375,12 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.Id != null)
                     param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
-                param.Add(_baseRepository.PrepareCommand("@p_quarter", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quarter));
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.District));
-                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Taluka));
-                param.Add(_baseRepository.PrepareCommand("@p_activitydate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ActivityDate));
-                param.Add(_baseRepository.PrepareCommand("@p_croptype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CropType));
-                param.Add(_baseRepository.PrepareCommand("@p_activitytypevcds", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ActivityTypeVCDS));
-                param.Add(_baseRepository.PrepareCommand("@p_activitythemevcds", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ActivityThemeVCDS));
-                param.Add(_baseRepository.PrepareCommand("@p_nofarmers", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoFarmers));
-                if (!string.IsNullOrEmpty(obj.Remarks))
-                    param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
-
+                param.Add(_baseRepository.PrepareCommand("@p_nofarmers", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.nofarmers));
+                param.Add(_baseRepository.PrepareCommand("@p_noofffs", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofffs));
+                param.Add(_baseRepository.PrepareCommand("@p_noofattendinginstate", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofattendinginstate));
+                param.Add(_baseRepository.PrepareCommand("@p_noofattendingoutstate", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofattendingoutstate));
+                
                 resultList = _resultListDI.InsertUpdateResult("MnE.CRUDFieldAndHorticultureCropsDetails", param);
             }
             catch (Exception ex)
@@ -5286,5 +5282,69 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #endregion
+
+        public Result<DataTable> saveFarmersReachedCottonVCDS(FarmersReachedCottonVCDSModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            if(obj.ID > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            else
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@datajson_fermersreacheddetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj)));
+
+            var resultList = ResultList.InsertUpdateResult("MnE.fnfarmersreachedcottonvcds", param);
+
+            return resultList;
+        }
+
+        public Result<string> GetFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.SelectResult("MnE.fnfarmersreachedcottonvcds", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ID));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fnfarmersreachedcottonvcds", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
