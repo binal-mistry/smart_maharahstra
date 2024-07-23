@@ -65,15 +65,11 @@ namespace CBOModule.Areas.CBO.Models
         public string UserId { get; set; }
         public int? Id { get; set; }
         public string year { get; set; }
-        public int Quarter { get; set; }
         public int District { get; set; }
-        public int Taluka { get; set; }
-        public string ActivityDate { get; set; }
-        public int CropType { get; set; }
-        public int ActivityTypeVCDS { get; set; }
-        public string ActivityThemeVCDS { get; set; }
-        public int NoFarmers { get; set; }
-        public string Remarks { get; set; }
+        public int nofarmers { get; set; }
+        public int noofffs { get; set; }
+        public int noofattendinginstate { get; set; }
+        public int noofattendingoutstate { get; set; }
     }
 
     public class MarketLedCropDemosTrainingsModel
@@ -936,5 +932,25 @@ namespace CBOModule.Areas.CBO.Models
         public int month { get; set; }
         public string year { get; set; }
         public string userid { get; set; }
+    }
+
+    public class FarmersReachedCottonVCDSModel
+    {
+        public int check { get; set; }
+        public string userid { get; set; }
+        public int ID { get; set; }
+        public string year { get; set; }
+        public int quaterly { get; set; }
+        public int district { get; set; }
+        public int talukaname { get; set; }
+        public int typeofactivity { get; set; }
+        public string themeofactivity { get; set; }
+        public int male { get; set; }
+        public int female { get; set; }
+        public int scst { get; set; }
+        public int totalfarmertrained { get; set; }
+        public string expenditure { get; set; }
+        public string remarks { get; set; }
+
     }
 }

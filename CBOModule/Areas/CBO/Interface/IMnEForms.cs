@@ -351,5 +351,11 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetMneDashboardComponentaData(MneDashboardModelCompa obj);
         #endregion
+
+        Result<DataTable> saveFarmersReachedCottonVCDS(FarmersReachedCottonVCDSModel obj);
+
+        Result<string> GetFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj);
+
+        Result<DataTable> DeleteFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj);
     }
 }
