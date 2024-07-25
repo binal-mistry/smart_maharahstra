@@ -6050,9 +6050,12 @@ namespace CBOModule.Areas.CBO.Service
                                                     ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && ( r.ProposalCost != null && r.ProposalCost > 0)).Count(),
                                                     ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
                                                     ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && r.ApprovalCost != null && r.ApprovalCost > 0).Count(),
+                                                    GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
                                                     TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
-                                                    TotalTeancheCBOCount = resultData.Where(r => r.UniqueTender == 1 && r.TotalTranche != null && r.TotalTranche > 0).Count()
-                                                };
+                                                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
+                                                    TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
+                                                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count()
+                };
 
                 // Set respective Id to group by to get data based on filter value
                 resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)

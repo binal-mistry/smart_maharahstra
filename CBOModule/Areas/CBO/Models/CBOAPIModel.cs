@@ -724,6 +724,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? TotalTranche { get; set; }
         public int? CaseId { get; set; }
         public string CaseOfLoan { get; set; }
+        public int? TypeofWorkId { get; set; }
         public int? ProgressReportWorkCompleteMasterId { get; set; }
         public string PercentageWorkComplete { get; set; }
         public int? worktypeid { get; set; }
@@ -804,8 +805,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ProposedCostCBOCount { get; set; }
         public decimal? ApprovedCost { get; set; }
         public decimal? ApprovedCostCBOCount { get; set; }
+        public decimal? GrantSanction { get; set; }
         public decimal? TotalTeanche { get; set; }
-        public decimal? TotalTeancheCBOCount { get; set; }
+        public decimal? Tranche1CBOCount { get; set; }
+        public int? TotalGoodsTenderWorkIdCount { get; set; }
+        public int? TotalWorksTenderWorkIdCount { get; set; }
     }
 
     public class ProgressWorkStatusModel
