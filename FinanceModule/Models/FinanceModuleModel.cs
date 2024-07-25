@@ -252,6 +252,7 @@ namespace FinanceModule.Models
         public int accountcenterid { get; set; }
         public int orgstructureid { get; set; }
         public string remark { get; set; }
+        public string actualphyachievement { get; set; }
     }
     #endregion
 }
