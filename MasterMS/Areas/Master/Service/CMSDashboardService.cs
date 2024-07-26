@@ -11,6 +11,7 @@ using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
@@ -1036,9 +1037,9 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datetime)));
-            if (obj.datetimelocal != null)
-                param.Add(_baseRepository.PrepareCommand("@p_datetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.datetimelocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_datetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.datetime));
+            //if (obj.datetimelocal != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_datetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.datetimelocal));
             param.Add(_baseRepository.PrepareCommand("@p_title", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.title));
             param.Add(_baseRepository.PrepareCommand("@p_titlelocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.titleLocal));
             param.Add(_baseRepository.PrepareCommand("@p_description", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tenderDesc));
@@ -1049,11 +1050,11 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_estimatedcost", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.estimatedCost));
             if(obj.estimatedCostLocal != null)
                 param.Add(_baseRepository.PrepareCommand("@p_estimatedcostlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.estimatedCostLocal));
-            param.Add(_baseRepository.PrepareCommand("@p_closedatetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.closingDateTime)));
-            if (obj.closingDateTimeLocal != null)
-                param.Add(_baseRepository.PrepareCommand("@p_closedatetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.closingDateTimeLocal)));
+            param.Add(_baseRepository.PrepareCommand("@p_closedatetime", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.closingDateTime));
+            //if (obj.closingDateTimeLocal != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_closedatetimelocal", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.closingDateTimeLocal));
             if (obj.bidopeningdate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_bidopeningdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.bidopeningdate)));
+                param.Add(_baseRepository.PrepareCommand("@p_bidopeningdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.bidopeningdate));
             //param.Add(_baseRepository.PrepareCommand("@p_linktext", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.linktext));
             //param.Add(_baseRepository.PrepareCommand("@p_linktextlocal", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.linktextlocal));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
@@ -1089,6 +1090,11 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_proposalsactioncboid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboproposalsaction));
             }
+            if(obj.machine != null)
+                param.Add(_baseRepository.PrepareCommand("@p_machine", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.machine));
+            if(obj.othermachine != null)
+                param.Add(_baseRepository.PrepareCommand("@p_othermachine", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.othermachine));
+
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
         }
@@ -1154,6 +1160,11 @@ namespace MasterMS.Areas.Master.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@p_proposalsactioncboid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboproposalsaction));
             }
+            if(obj.machine != null)
+                param.Add(_baseRepository.PrepareCommand("@p_machine", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.machine));
+            if(obj.othermachine != null)
+                param.Add(_baseRepository.PrepareCommand("@p_othermachine", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.othermachine));
+
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
             return resultList;
         }

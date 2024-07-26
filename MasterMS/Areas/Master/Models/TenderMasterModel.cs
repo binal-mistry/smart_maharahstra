@@ -8,8 +8,8 @@ namespace MasterMS.Areas.Master.Models
     public class TenderMasterModel
     {
         public int id { get; set; }
-        public string datetime { get; set; }
-        public string datetimelocal { get; set; }
+        public DateTime datetime { get; set; }
+        public DateTime datetimelocal { get; set; }
         public string title { get; set; }
         public string titleLocal { get; set; }
         public string tenderDesc { get; set; }
@@ -18,7 +18,7 @@ namespace MasterMS.Areas.Master.Models
         public string docuploadlocal { get; set; }
         public string estimatedCost { get; set; }
         public string estimatedCostLocal { get; set; }
-        public string closingDateTime { get; set; }
+        public DateTime closingDateTime { get; set; }
         public string closingDateTimeLocal { get; set; }
         public string linktext { get; set; }
         public string linktextlocal { get; set; }
@@ -40,7 +40,7 @@ namespace MasterMS.Areas.Master.Models
         public string formofcontractname { get; set; }
         public string tendercategoryname { get; set; }
         public string tendertypename { get; set; }
-        public string bidopeningdate { get; set; }
+        public DateTime bidopeningdate { get; set; }
         public string loginUserRole { get; set; }
         public string loginUserId { get; set; }
         public int? cbodistrict { get; set; }
@@ -48,6 +48,9 @@ namespace MasterMS.Areas.Master.Models
         public int? implementingunit { get; set; }
         public string implementingunitname { get; set; }
         public int? cboproposalsaction { get; set; }
+
+        public int? machine { get; set; }
+        public string othermachine { get; set; }
 
     }
     public class TenderDocumentValidateModel
