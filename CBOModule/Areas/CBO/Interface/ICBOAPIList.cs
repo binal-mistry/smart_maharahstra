@@ -274,6 +274,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
         Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
+        Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
         Result<DataTable> UploadExcelData(IFormCollection form);
