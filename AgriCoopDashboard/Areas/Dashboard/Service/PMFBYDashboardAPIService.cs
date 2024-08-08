@@ -163,7 +163,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, null, "text/plain"));
             apidataObj.Wait();
             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
-            PMFBYAPIData result1 = JsonConvert.DeserializeObject<PMFBYAPIData>(apidataObj.Result);
+             PMFBYAPIData result1 = JsonConvert.DeserializeObject<PMFBYAPIData>(apidataObj.Result);
 
             if (result1.Data.Count > 0)
             {
@@ -173,6 +173,8 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     data.stateName = "Maharastra";
                     data.year = obj.year.ToString();
                     data.season = obj.seasonCode.ToString();
+                    data.districtCode = obj.levelCode.ToString();
+                    data.scheme = obj.schemeCode;
                 }
                 var param = new List<NpgsqlParameter>();
                 var resultList1 = new Result<DataTable>();
@@ -216,6 +218,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     data.stateName = null;
                     data.year = obj.year.ToString();
                     data.season = obj.seasonCode.ToString();
+                    data.scheme = obj.schemeCode;
+                    data.level4Code = obj.levelCode;
+                    data.districtCode = obj.level_3_code.ToString();
+
                 }
                 var param = new List<NpgsqlParameter>();
                 var resultList1 = new Result<DataTable>();
