@@ -71,6 +71,11 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
         public List<StateData> GePMFBYDistrictData(PMFBYAPIModel obj)
         {
+            var subDistrictArr = new List<StateData>();
+            var blockArr = new List<StateData>();
+            var grampanchayatArr = new List<StateData>();
+            var villageArr = new List<StateData>();
+
             HTTPRequestModel httpobj = new HTTPRequestModel();
             httpobj.URL = _basePMFBYAPIUrl + "get_districts?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode;
             httpobj.MethodType = "GET";
@@ -78,7 +83,100 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             apidataObj.Wait();
             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
             PMFBYAPIData result1 = JsonConvert.DeserializeObject<PMFBYAPIData>(apidataObj.Result);
+            if (result1 != null && result1.Data != null && result1.Data.Count > 0)
+            {
+                foreach (var districtData in result1.Data)
+                {
+                    //subdistrict data
+                    HTTPRequestModel subdisthttpobj = new HTTPRequestModel();
+                    subdisthttpobj.URL = _basePMFBYAPIUrl + "get_subdistricts?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 3 + "&levelCode=" + districtData.districtCode;
+                    subdisthttpobj.MethodType = "GET";
+                    var apidatasubdistObj = Task.Run(() => GetRESTAPIResponse(subdisthttpobj, null, "text/plain"));
+                    apidatasubdistObj.Wait();
+                    //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+                    PMFBYAPIData subdistresult1 = JsonConvert.DeserializeObject<PMFBYAPIData>(apidatasubdistObj.Result);
+                    if (subdistresult1 != null && subdistresult1.Data != null && subdistresult1.Data.Count > 0)
+                    {
+                        foreach (var subdistData in subdistresult1.Data)
+                        {
+                            subdistData.districtCode = districtData.districtCode;
+                            subdistData.stateCode = obj.stateCode.ToString();
+                            subdistData.scheme = obj.schemeCode;
+                            subdistData.year = obj.year.ToString();
+                            subdistData.season = obj.seasonCode;
+                            subDistrictArr.Add(subdistData);
 
+                            HTTPRequestModel blockhttpobj = new HTTPRequestModel();
+                            httpobj.URL = _basePMFBYAPIUrl + "get_blocks?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 4 + "&level_3_code=" + districtData.districtCode + "&levelCode=" + subdistData.level4Code;
+                            httpobj.MethodType = "GET";
+                            var blockapidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, null, "text/plain"));
+                            blockapidataObj.Wait();
+                            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+                            PMFBYAPIData blockresult = JsonConvert.DeserializeObject<PMFBYAPIData>(blockapidataObj.Result);
+                            if (blockresult != null && blockresult.Data != null && blockresult.Data.Count > 0)
+                            {
+                                foreach (var blockData in blockresult.Data)
+                                {
+                                    blockData.stateCode = obj.stateCode.ToString();
+                                    blockData.stateName = null;
+                                    blockData.year = obj.year.ToString();
+                                    blockData.season = obj.seasonCode.ToString();
+                                    blockData.scheme = obj.schemeCode;
+                                    blockData.level4Code = subdistData.level4Code;
+                                    blockData.districtCode = districtData.districtCode.ToString();
+                                    blockArr.Add(blockData);
+
+                                    HTTPRequestModel grampanchayathttpobj = new HTTPRequestModel();
+                                    grampanchayathttpobj.URL = _basePMFBYAPIUrl + "get_grampanchayats?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 5 + "&level_3_code=" + districtData.districtCode + "&level_4_code=" + subdistData.level4Code + "&levelCode=" + blockData.level5Code;
+                                    grampanchayathttpobj.MethodType = "GET";
+                                    var apidatagrampanchayatObj = Task.Run(() => GetRESTAPIResponse(grampanchayathttpobj, null, "text/plain"));
+                                    apidatagrampanchayatObj.Wait();
+                                    //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+                                    PMFBYAPIData grampanchayatresult = JsonConvert.DeserializeObject<PMFBYAPIData>(apidatagrampanchayatObj.Result);
+                                    if (grampanchayatresult != null && grampanchayatresult.Data != null && grampanchayatresult.Data.Count > 0)
+                                    {
+                                        foreach (var grampanchayatData in grampanchayatresult.Data)
+                                        {
+                                            grampanchayatData.stateCode = obj.stateCode.ToString();
+                                            grampanchayatData.year = obj.year.ToString();
+                                            grampanchayatData.season = obj.seasonCode.ToString();
+                                            grampanchayatData.districtCode = districtData.districtCode.ToString();
+                                            grampanchayatData.level4Code = subdistData.level4Code;
+                                            grampanchayatData.level5Code = blockData.level5Code;
+                                            grampanchayatData.scheme = obj.schemeCode;
+                                            grampanchayatArr.Add(grampanchayatData);
+
+                                            HTTPRequestModel villagehttpobj = new HTTPRequestModel();
+                                            villagehttpobj.URL = _basePMFBYAPIUrl + "get_villages?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 6 + "&level_3_code=" + districtData.districtCode + "&level_4_code=" + subdistData.level4Code + "&level_5_code=" + blockData.level5Code + "&levelCode=" + grampanchayatData.level6Code;
+                                            villagehttpobj.MethodType = "GET";
+                                            var villageapidataObj = Task.Run(() => GetRESTAPIResponse(villagehttpobj, null, "text/plain"));
+                                            villageapidataObj.Wait();
+                                            //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
+                                            PMFBYAPIData villageresult = JsonConvert.DeserializeObject<PMFBYAPIData>(villageapidataObj.Result);
+                                            if (villageresult != null && villageresult.Data != null && villageresult.Data.Count > 0)
+                                            {
+                                                foreach (var villageData in villageresult.Data)
+                                                {
+                                                    villageData.stateCode = obj.stateCode.ToString();
+                                                    villageData.year = obj.year.ToString();
+                                                    villageData.season = obj.seasonCode.ToString();
+                                                    villageData.districtCode = districtData.districtCode.ToString();
+                                                    villageData.level4Code = subdistData.level4Code;
+                                                    villageData.level5Code = blockData.level5Code;
+                                                    villageData.level6Code = grampanchayatData.level6Code;
+                                                    villageData.scheme = obj.schemeCode;
+                                                    villageArr.Add(villageData);
+                                                }
+                                            }
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             if (result1.Data.Count > 0)
             {
                 foreach(var data in result1.Data)
@@ -86,6 +184,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     data.season = obj.seasonCode;
                     data.stateName = "Maharastra";
                     data.year = obj.year.ToString();
+                    data.stateCode = obj.stateCode.ToString();
                 }
                 var param = new List<NpgsqlParameter>();
                 var resultList1 = new Result<DataTable>();
@@ -99,6 +198,64 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     param.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result1.Data)));
 
                     resultList1 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param);
+
+                    if(subDistrictArr.Count > 0)
+                    {
+                        var param1 = new List<NpgsqlParameter>();
+                        var resultList2 = new Result<DataTable>();
+
+                        var jString1 = JsonConvert.SerializeObject(obj);
+                        string operation1 = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                        param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                        param1.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(subDistrictArr)));
+
+                        resultList2 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param1);
+                    }
+
+                    if (blockArr.Count > 0)
+                    {
+                        var param2 = new List<NpgsqlParameter>();
+                        var resultList3 = new Result<DataTable>();
+
+                        var jString1 = JsonConvert.SerializeObject(obj);
+                        string operation1 = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                        param2.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param2.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                        param2.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(blockArr)));
+
+                        resultList3 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param2);
+                    }
+                    if (grampanchayatArr.Count > 0)
+                    {
+                        var param3 = new List<NpgsqlParameter>();
+                        var resultList4 = new Result<DataTable>();
+
+                        var jString1 = JsonConvert.SerializeObject(obj);
+                        string operation1 = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                        param3.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param3.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                        param3.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(grampanchayatArr)));
+
+                        resultList4 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param3);
+                    }
+                    if (villageArr.Count > 0)
+                    {
+                        var param4 = new List<NpgsqlParameter>();
+                        var resultList5 = new Result<DataTable>();
+
+                        var jString1 = JsonConvert.SerializeObject(obj);
+                        string operation1 = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+                        param4.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                        param4.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+                        param4.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(villageArr)));
+
+                        resultList5 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param4);
+                    }
                 }
                 catch (Exception ex)
                 {
