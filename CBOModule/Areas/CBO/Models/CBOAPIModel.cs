@@ -572,6 +572,35 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
     }
 
+    public class InspectionReportObjectModel
+    {
+        public int? check { get; set; }
+        public string cbouserid { get; set; }
+        public string userid { get; set; }
+        public int? districtid { get; set; }
+        public int? riuid { get; set; }
+        public int? piuid { get; set; }
+        public InspectionReportDetails? inspectionreportobj { get; set; }
+
+    }
+    public class InspectionReportDetails
+    {
+        public int id { get; set; }
+        public string cboid { get; set; }
+        public string photoname { get; set; }
+        public string photosize { get; set; }
+        public string photolatlong { get; set; }
+        public string inspectedby { get; set; }
+        public string inspectedbyname { get; set; }
+        public string filename { get; set; }
+        public string filesize { get; set; }
+        public string remarks { get; set; }
+        public bool isactive { get; set; }
+        public string createdby { get; set; }
+        public string userid { get; set; }
+        public bool isdraft { get; set; }
+        public int noofmemberpresent { get; set; }
+    }
     public class ProjectSteps
     {
         public string cbouserid { get; set; }
