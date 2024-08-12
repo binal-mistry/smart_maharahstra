@@ -1088,6 +1088,8 @@ namespace CBOModule.Areas.CBO.Models
         public string diu { get; set; }
         public string piu { get; set; }
         public string userid { get; set; }
+        public string worktype { get; set; }
+        public int tenderrange { get; set; }
     }
 
     public class DashboardURLModel
