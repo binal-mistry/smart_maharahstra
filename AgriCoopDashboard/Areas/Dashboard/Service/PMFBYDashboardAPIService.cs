@@ -107,9 +107,9 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                             subDistrictArr.Add(subdistData);
 
                             HTTPRequestModel blockhttpobj = new HTTPRequestModel();
-                            httpobj.URL = _basePMFBYAPIUrl + "get_blocks?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 4 + "&level_3_code=" + districtData.districtCode + "&levelCode=" + subdistData.level4Code;
-                            httpobj.MethodType = "GET";
-                            var blockapidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, null, "text/plain"));
+                            blockhttpobj.URL = _basePMFBYAPIUrl + "get_blocks?year=" + obj.year + "&seasonCode=" + obj.seasonCode + "&schemeCode=" + obj.schemeCode + "&stateCode=" + obj.stateCode + "&levelNo=" + 4 + "&level_3_code=" + districtData.districtCode + "&levelCode=" + subdistData.level4Code;
+                            blockhttpobj.MethodType = "GET";
+                            var blockapidataObj = Task.Run(() => GetRESTAPIResponse(blockhttpobj, null, "text/plain"));
                             blockapidataObj.Wait();
                             //var apidata = APICommons.GetRESTAPIResponse(objhttp, model, "text/plain");
                             PMFBYAPIData blockresult = JsonConvert.DeserializeObject<PMFBYAPIData>(blockapidataObj.Result);
