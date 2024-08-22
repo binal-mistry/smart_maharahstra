@@ -560,6 +560,14 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+            if (obj.spacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_spacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacapprovalfile));
+            param.Add(_baseRepository.PrepareCommand("@p_revisedspac", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspac));
+            if (obj.remark != null)
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            if (obj.revisedspacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_revisedspacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspacapprovalfile));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
 
@@ -592,6 +600,13 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+            if(obj.spacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_spacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacapprovalfile));
+            param.Add(_baseRepository.PrepareCommand("@p_revisedspac", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspac));
+            if (obj.remark != null)
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            if (obj.revisedspacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_revisedspacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspacapprovalfile));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
 
@@ -1689,6 +1704,22 @@ namespace CBOModule.Areas.CBO.Service
             //}
             //string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " Application Reverted to Previous " + obj.role_name + " level " + senEmailDetailObj[0].deskname;
             //var d = Constant.smsSettings.SendSMS(strMessage, senEmailDetailObj[0].mobileNo);
+            return resultList;
+        }
+        
+        public Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
+        {
+           
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            param.Add(_baseRepository.PrepareCommand("@p_cancel_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            param.Add(_baseRepository.PrepareCommand("@p_cancel_doc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncbocanceldetail", param);
             return resultList;
         }
         private int SendEmailNotification(ForwardEmailDetail obj, int StatusId, string level)
