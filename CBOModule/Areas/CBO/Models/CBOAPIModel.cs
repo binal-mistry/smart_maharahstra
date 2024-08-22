@@ -56,6 +56,13 @@ namespace CBOModule.Areas.CBO.Models
         public string RegistrationNo { get; set; }
         public string RegistrationCertificate { get; set; }
         public decimal ShareCapital { get; set; }
+        public string Annexure_A { get; set; }
+        public string Project_concept_note { get; set; }
+        public string It_return_with_acknowledgement { get; set; }
+        public string Declaration_of_sister_concern_if_any { get; set; }
+        public string Self_funding_declaration { get; set; }
+        public string Ration_sheet_proof_of_family_separation { get; set; }
+
         public decimal NoofShareholders { get; set; }
         public string Commodity1 { get; set; }
         public string Commodity2 { get; set; }
