@@ -83,6 +83,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+
+        Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+
         #endregion
 
         #region CBO logs Detail
