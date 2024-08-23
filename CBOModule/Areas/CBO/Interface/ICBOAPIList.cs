@@ -289,7 +289,7 @@ namespace CBOModule.Areas.CBO.Interface
         Task<Result<string>> ReadBankAccountStatementFiles();
         Task<Result<string>> GetCBOBankAccountSatementDetails(CBOBankStatementModel cboBankStatementModel);
         Task<Result<DataTable>> UpdateMailMetaData(MailMetadata mailMetadata);
-        Result<string> GetCBODetailsByCBONumber(string id);
+        Result<string> GetCBODetailsByCBONumberOrId(cbodetails obj);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
