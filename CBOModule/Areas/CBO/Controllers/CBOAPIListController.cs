@@ -5288,14 +5288,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpGet, Route("GetCBODetailsByCBONumber{cbonumber}")]
-        public IActionResult GetCBODetailsByCBONumber(string cbonumber)
+        [HttpPost, Route("GetCBODetailsByCBONumberOrId")]
+        public IActionResult GetCBODetailsByCBONumberOrId(cbodetails obj)
         {
-            var jString = JsonConvert.SerializeObject(cbonumber);
+            var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBODetailsByCBONumber(cbonumber);
+                var resultList = _ICBOAPIList.GetCBODetailsByCBONumberOrId(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
