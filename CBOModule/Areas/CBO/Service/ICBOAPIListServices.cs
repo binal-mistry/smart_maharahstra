@@ -296,6 +296,30 @@ namespace CBOModule.Areas.CBO.Service
                     var MajorCommoditiesForm3 = JsonConvert.SerializeObject(obj.MajorCommoditiesForm3);
                     param.Add(_baseRepository.PrepareCommand("@p_majorcommoditiesform3", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, MajorCommoditiesForm3));
                 }
+                if (obj.Annexure_A != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_annexure_a", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Annexure_A));
+                }
+                if (obj.Project_concept_note != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_project_concept_note", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Project_concept_note));
+                }
+                if (obj.It_return_with_acknowledgement != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_it_return_with_acknowledgement", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.It_return_with_acknowledgement));
+                }
+                if (obj.Declaration_of_sister_concern_if_any != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_declaration_of_sister_concern_if_any", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Declaration_of_sister_concern_if_any));
+                }
+                if (obj.Self_funding_declaration != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_self_funding_declaration", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Self_funding_declaration));
+                }
+                if (obj.Ration_sheet_proof_of_family_separation != null)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_ration_sheet_proof_of_family_separation", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Ration_sheet_proof_of_family_separation));
+                }
 
                 resultList = _resultListDI.InsertUpdateResult("CBO.FnInsertCBOFormatOneData", param);
             }
@@ -560,6 +584,14 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+            if (obj.spacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_spacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacapprovalfile));
+            param.Add(_baseRepository.PrepareCommand("@p_revisedspac", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspac));
+            if (obj.remark != null)
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            if (obj.revisedspacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_revisedspacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspacapprovalfile));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
 
@@ -592,6 +624,13 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+            if(obj.spacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_spacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacapprovalfile));
+            param.Add(_baseRepository.PrepareCommand("@p_revisedspac", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspac));
+            if (obj.remark != null)
+                param.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            if (obj.revisedspacapprovalfile != null)
+                param.Add(_baseRepository.PrepareCommand("@p_revisedspacapprovalfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspacapprovalfile));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
 
@@ -1689,6 +1728,22 @@ namespace CBOModule.Areas.CBO.Service
             //}
             //string strMessage = "CBO Number - " + senEmailDetailObj[0].registrationid + " Application Reverted to Previous " + obj.role_name + " level " + senEmailDetailObj[0].deskname;
             //var d = Constant.smsSettings.SendSMS(strMessage, senEmailDetailObj[0].mobileNo);
+            return resultList;
+        }
+        
+        public Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
+        {
+           
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            param.Add(_baseRepository.PrepareCommand("@p_cancel_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+            param.Add(_baseRepository.PrepareCommand("@p_cancel_doc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncbocanceldetail", param);
             return resultList;
         }
         private int SendEmailNotification(ForwardEmailDetail obj, int StatusId, string level)
@@ -4810,7 +4865,7 @@ namespace CBOModule.Areas.CBO.Service
                 //int chk = obj.riuid > 0 ? 0 : 1;
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, chk));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 //param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (!string.IsNullOrEmpty(obj.riu))
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
@@ -4818,6 +4873,10 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
                 if (!string.IsNullOrEmpty(obj.piu))
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                if (!string.IsNullOrEmpty(obj.worktype))
+                    param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.worktype));
+                if (obj.tenderrange != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementreportdata", param);
             }
@@ -7416,16 +7475,24 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<string> GetCBODetailsByCBONumber(string cbonumber)
+        public Result<string> GetCBODetailsByCBONumberOrId(cbodetails obj)
         {
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, cbonumber));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0)); 
+                if (!string.IsNullOrEmpty(obj.cbonumber))
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+                }
+                if (!string.IsNullOrEmpty(obj.userid))
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                }
 
-                resultList = _resultListDI.SelectResult("cbo.fngetcbodetailsbycbonumber", param);
+                resultList = _resultListDI.SelectResult("cbo.fngetcbodetailsbycbonumberorid", param);
             }
             catch (Exception ex)
             {
@@ -8878,6 +8945,9 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_typeofworkid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofworkid));
                 if(obj.riuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.tenderrange != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+
                 resultList = _resultListDI.SelectResult("cbo.fngetprocurementstatusdata", param);
             }
             catch (Exception ex)
@@ -9772,5 +9842,18 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetSectionWiseScrutinyActivity_new(CBOFormActionModel obj, string authToken)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
+            
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail_new", param);
+            
+            return resultList;
+        }
     }
 }

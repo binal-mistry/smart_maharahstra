@@ -19,5 +19,11 @@ namespace CBOModule
         public string cbonumber { get; set; }
         public string cbouserid { get; set; }
 
+        public string spacapprovalfile { get; set; }
+        public string revisedspac { get; set; }
+        public string remark { get; set; }
+
+        public string revisedspacapprovalfile { get; set; }
+
     }
 }

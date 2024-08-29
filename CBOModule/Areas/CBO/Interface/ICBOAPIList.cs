@@ -83,11 +83,15 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+
+        Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+
         #endregion
 
         #region CBO logs Detail
         Result<string> GetScrutinyFormList();
         Result<string> GetSectionWiseScrutinyActivity(CBOFormActionModel obj, string authToken);
+        Result<string> GetSectionWiseScrutinyActivity_new(CBOFormActionModel obj, string authToken);
         Result<string> GetCBOFormLog(CBOFormActionModel obj, string authToken);
         Result<string> GetCBODashboard(string authToken);
         #endregion
@@ -286,7 +290,7 @@ namespace CBOModule.Areas.CBO.Interface
         Task<Result<string>> ReadBankAccountStatementFiles();
         Task<Result<string>> GetCBOBankAccountSatementDetails(CBOBankStatementModel cboBankStatementModel);
         Task<Result<DataTable>> UpdateMailMetaData(MailMetadata mailMetadata);
-        Result<string> GetCBODetailsByCBONumber(string id);
+        Result<string> GetCBODetailsByCBONumberOrId(cbodetails obj);
         Result<DataTable> getDIUListDetails(DIUDropdown obj);
         Result<string> GetCBOLevelProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProcurementTednerComponentDetails(ProcurementTenderComponentDetails obj);
