@@ -1,5 +1,6 @@
 ﻿using CBOModule.Areas.CBO.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GenerateUniqueCBOCOde(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatOneDetails(CBOAPIModel obj);
         Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj);
+        Result<DataTable> UpdatePrimarySactionDocumentsDetails(UpdateDocModel obj);
         Result<DataTable> InsertCBOFormat4Details(CBOFormat4Model obj);
         Result<DataTable> DeletecbofinancialDetails(CBOFinancialDetailModel obj);
         #region CBO Registration      
