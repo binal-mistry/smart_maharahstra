@@ -1819,7 +1819,7 @@ namespace CBOModule.Areas.CBO.Controllers
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity(model, authToken);
+                var resultList = _ICBOAPIList.GetSectionWiseScrutinyActivity_new(model, authToken);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
