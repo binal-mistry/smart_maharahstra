@@ -332,6 +332,36 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<DataTable> UpdatePrimarySactionDocumentsDetails(UpdateDocModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                if(obj.Check != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+                if(!string.IsNullOrEmpty(obj.FileName))
+                    param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FileName));
+                if (!string.IsNullOrEmpty(obj.CboUserId))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CboUserId));
+                if (obj.CBOBasicDetailId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbobasicdetailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOBasicDetailId));
+               
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnupdateprimarysactiondocumentsdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
         public Result<DataTable> InsertCBOFormatTwoDetails(CBOFormat2Model obj)
         {
             var jString = JsonConvert.SerializeObject(obj);

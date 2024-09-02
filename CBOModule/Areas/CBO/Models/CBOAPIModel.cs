@@ -234,6 +234,14 @@ namespace CBOModule.Areas.CBO.Models
         public string SoldProduceValue { get; set; }
     }
 
+    public class UpdateDocModel
+    {
+        public int? Check { get; set; }
+        public string FileName { get; set; }
+        public string CboUserId { get; set; }
+        public int? CBOBasicDetailId { get; set; }
+    }
+
     public class CBOFormat2Model
     {
         public int check { get; set; }
