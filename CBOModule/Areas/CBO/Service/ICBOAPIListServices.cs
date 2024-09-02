@@ -9880,7 +9880,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
-            
+            param.Add(_baseRepository.PrepareCommand("@p_ispiu", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.role_name.ToLower().Contains("piu") ? true : false));
+            if(obj.role_name.ToLower().Contains("piu"))
+                param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
+
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail_new", param);
             
             return resultList;
