@@ -177,7 +177,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                     }
                 }
             }
-            if (result1.Data.Count > 0)
+            if (result1 != null && result1.Data != null && result1.Data.Count > 0)
             {
                 foreach(var data in result1.Data)
                 {
