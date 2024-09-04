@@ -16,7 +16,7 @@ namespace FinanceModule.Interface
         Result<DataTable> UpdatePFBudgetEstimateDetails(EstimateBudgetModelUpdate obj);
         Result<string> SendToNextLevel(BudgetModuleModel obj);
 
-        Result<DataTable> GetFourMonthBudgetDemandData(BudgetModuleModel obj);
+        Result<DataTable> GetFourMonthBudgetDemandData(BudgetModuleModel obj);        
         Result<DataTable> GetEightMonthBudgetDemandData(BudgetModuleModel obj);
         Result<DataTable> GetElevenMonthBudgetDemandData(BudgetModuleModel obj);
 
@@ -27,6 +27,7 @@ namespace FinanceModule.Interface
         Result<string> GetUnitWiseYearlyBudgetReportData(BudgetReportModel obj);
         Result<string> GetObjectWiseYearlyBudgetReportData(BudgetReportModel obj);
         Result<string> GetActivityWiseYearlyBudgetReportData(BudgetReportModel obj);
+        Result<DataTable> GetTallyFourMonthBudgetData(BudgetModuleModel obj);
 
     }
 }
