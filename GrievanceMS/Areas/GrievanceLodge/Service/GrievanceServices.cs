@@ -131,6 +131,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                             
                             param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Gender));
 
+                            if(obj.procurementsubcategory != null)
+                                param.Add(_baseRepository.PrepareCommand("@p_subprocurementid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.procurementsubcategory));
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
 
                             if(resultList.Data.Rows.Count > 0)
