@@ -768,6 +768,8 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? TotalTranche { get; set; }
         public int? CaseId { get; set; }
         public string CaseOfLoan { get; set; }
+        public int? Male { get; set; }
+        public int? Female { get; set; }
         public int? TypeofWorkId { get; set; }
         public int? ProgressReportWorkCompleteMasterId { get; set; }
         public string PercentageWorkComplete { get; set; }
@@ -793,6 +795,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Tenderid { get; set; }
         public int? Categoryid { get; set; }
         public string ComponentCategoryName { get; set; }
+        public string Icon { get; set; }
         public string VillageLatitude { get; set; }
         public string VillageLongitude { get; set; }
     }
@@ -825,6 +828,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Categoryid { get; set; }
         public string ComponentCategoryName { get; set; }
         public int CategoryCount { get; set; }
+        public string Icon { get; set; }
     }
 
     public class CBODashboardChartsModel
@@ -841,6 +845,13 @@ namespace CBOModule.Areas.CBO.Models
         public List<CategoryCounts> CategoryCountsColorDetails { get; set; }
         public List<CategoryLegendsModel> CategoryLegendsDetails { get; set; }
         public AmountDetailsModel AmountDetails { get; set; }
+        public ShareholdersDetailsModel ShareholdersDetails { get; set; }
+    }
+
+    public class ShareholdersDetailsModel
+    {
+        public int Male { get; set; }
+        public int Female { get; set; }
     }
 
     public class AmountDetailsModel
@@ -896,6 +907,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? CategoryId { get; set; }
         public string CategoryName { get; set; }
         public int? CategoryCount { get; set; }
+        public string Icon { get; set; }
+
     }
 
     public class CategoryCounts
