@@ -6225,12 +6225,21 @@ namespace CBOModule.Areas.CBO.Service
                                                                  CaseOfLoan = x.FirstOrDefault()?.CaseOfLoan ?? string.Empty,
                                                                  TotalTranche = x.Sum(s => s.TotalTranche)
                                                              }).ToList();
+
+                resultList.Data.ShareholdersDetails =  new ShareholdersDetailsModel()
+                                                        {
+                                                            Male = resultData.Where(r => r.UniqueTender == 1).Sum(s=> (int)s.Male),
+                                                            Female = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.Female)
+                                                        };
+
+                var aaa = resultData.Where(r => r.UniqueTender == 1).Count();
+
                 resultList.Data.AmountDetails = new AmountDetailsModel()
                                                 {
                                                     ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
-                                                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && ( r.ProposalCost != null && r.ProposalCost > 0)).Count(),
+                                                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& (r.ProposalCost != null && r.ProposalCost > 0)
                                                     ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
-                                                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1 && r.ApprovalCost != null && r.ApprovalCost > 0).Count(),
+                                                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
                                                     GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
                                                     TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
                                                     Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
@@ -6293,6 +6302,7 @@ namespace CBOModule.Areas.CBO.Service
                                                              {
                                                                  CategoryId = Convert.ToInt32(x.Key),
                                                                  CategoryName = x.FirstOrDefault()?.ComponentCategoryName ?? string.Empty,
+                                                                 Icon = x.FirstOrDefault()?.Icon ?? string.Empty,
                                                                  CategoryCount = x.Count()
                                                              }).ToList();
 
@@ -6499,6 +6509,7 @@ namespace CBOModule.Areas.CBO.Service
                                         {
                                             Categoryid = tc.Categoryid,
                                             ComponentCategoryName = tc.ComponentCategoryName,
+                                            Icon = tc.Icon,
                                             CategoryCount = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup)
                                                                               .GroupBy(g=>g.Categoryid).Count()
                                         }).DistinctBy(z => z.Categoryid).ToList()
