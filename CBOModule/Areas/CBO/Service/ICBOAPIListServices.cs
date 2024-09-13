@@ -773,6 +773,12 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_grantagreementdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.grantagreementdate)));
             param.Add(_baseRepository.PrepareCommand("@p_firstinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.firstinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_isaifcaseapproval", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaifcaseapproval));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if(obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
             return resultList;
@@ -834,6 +840,13 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_grantagreementdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.grantagreementdate)));
             param.Add(_baseRepository.PrepareCommand("@p_firstinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.firstinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_isaifcaseapproval", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isaifcaseapproval));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche1detailscrud", param);
             return resultList;
@@ -899,6 +912,13 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null && obj.insertedbyanotheruser != string.Empty)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_secondinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.secondinstallmentgrantdemanddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            if (obj.amountdisbursedpartb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
             return resultList;
@@ -939,6 +959,12 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_secondinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.secondinstallmentgrantdemanddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
             return resultList;
@@ -1067,6 +1093,13 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_thirdinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.thirdinstallmentgrantdemanddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            if (obj.amountdisbursedpartb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -1105,6 +1138,13 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_thirdinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.thirdinstallmentgrantdemanddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -1146,6 +1186,13 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_finalinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.finalinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_computationgrantdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.computationgrantdate)));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompleteddate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.projectcompleteddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            if (obj.amountdisbursedpartb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if(obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
@@ -1173,6 +1220,12 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_finalinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.finalinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_computationgrantdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.computationgrantdate)));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompleteddate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.projectcompleteddate)));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedparta", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedparta));
+            param.Add(_baseRepository.PrepareCommand("@p_amountdisbursedpartb", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.amountdisbursedpartb));
+            if (obj.dateb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
+            if (obj.ordercopyb != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
