@@ -29,5 +29,9 @@ namespace CBOModule.Areas.CBO.Models
         public string reportdocument { get; set; }
         public string insertedbyanotheruser { get; set; }
         public string thirdinstallmentgrantdemanddate { get; set; }
+        public string amountdisbursedparta { get; set; }
+        public string amountdisbursedpartb { get; set; }
+        public string dateb { get; set; }
+        public string ordercopyb { get; set; }
     }
 }

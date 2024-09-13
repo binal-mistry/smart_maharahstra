@@ -42,6 +42,11 @@ namespace CBOModule.Areas.CBO.Models
         public string grantagreementdate { get; set; }
         public string firstinstallmentgrantdemanddate { get; set; }
         public bool isaifcaseapproval { get; set; }
+
+        public string amountdisbursedparta { get; set; }
+        public string amountdisbursedpartb { get; set; }
+        public string dateb { get; set; }
+        public string ordercopyb { get; set; }
     }
 
     public class Tranche1details
