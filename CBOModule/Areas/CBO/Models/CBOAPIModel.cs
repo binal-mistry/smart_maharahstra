@@ -972,6 +972,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public DateTime? SPACDate { get; set; }
         public string Components { get; set; }
+        public string CropNames { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovalCost { get; set; }
         public decimal? GrantsReleased { get; set; }
@@ -1027,6 +1028,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public DateTime? SPACDate { get; set; }
         public string Components { get; set; }
+        public string CropNames { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovalCost { get; set; }
         public decimal? GrantsReleased { get; set; }

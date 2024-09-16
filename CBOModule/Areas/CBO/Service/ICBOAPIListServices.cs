@@ -6029,6 +6029,7 @@ namespace CBOModule.Areas.CBO.Service
                     CboName = p.CboName,
                     SPACDate = p.SPACDate,
                     Components = p.Components,
+                    CropNames = p.CropNames,
                     ProposalCost = p.ProposalCost,
                     ApprovalCost = p.ApprovalCost,
                     GrantsReleased = p.GrantsReleased,
