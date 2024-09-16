@@ -24,5 +24,9 @@ namespace CBOModule.Areas.CBO.Models
         public string finalinstallmentgrantdemanddate { get; set; }
         public string computationgrantdate { get; set; }
         public string projectcompleteddate { get; set; }
+        public string amountdisbursedparta { get; set; }
+        public string amountdisbursedpartb { get; set; }
+        public string dateb { get; set; }
+        public string ordercopyb { get; set; }
     }
 }
