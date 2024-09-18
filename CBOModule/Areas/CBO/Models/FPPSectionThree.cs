@@ -189,6 +189,7 @@ namespace CBOModule.Areas.CBO.Models
         public string approvedsubcomponentsid { get; set; }
         public string tendername { get; set; }
         public List<ProcurementKeyComponentMappingMaster> ProcurementKeyComponentMappingMaster { get; set; }
+        public bool isretender { get; set; }
     }
     public class ProcurementStages
     {
