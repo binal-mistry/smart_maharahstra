@@ -2858,6 +2858,8 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_typeofworkid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofworkid));
                 param1.Add(_baseRepository.PrepareCommand("@p_approvedsubcomponentsid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubcomponentsid));
                 param1.Add(_baseRepository.PrepareCommand("@p_tendername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tendername));
+                param1.Add(_baseRepository.PrepareCommand("@p_isretender", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isretender));
+
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param1);
                 if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj.ProcurementStages != null)
                 {
