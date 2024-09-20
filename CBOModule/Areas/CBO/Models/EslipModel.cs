@@ -73,6 +73,8 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? sharebcloandeductions { get; set; }
         public decimal? cbocontributionextraamountdeductions { get; set; }
         public decimal? totalbreakupamountdeductions { get; set; }
+        public decimal? totaltranche { get; set; }
+        public decimal? totalsharegrants { get; set; }
         //public string barcode { get; set; }
 
         //public EslipModel(long id_, int districtid_, string districtname_, string bankname_, string branchname_, string loanamount_, string currentaccountnumber_, string loanaccountnumber_, string vendorname_, string gstnumber_, string billno_, DateTime billdate_, decimal basic_, decimal gst_, decimal cgst_, decimal sgst_, decimal totalbillamount_, int paymentnature_, long tenderid_, decimal tendercost_, decimal totalcost_, decimal amountspent_, decimal balanceamount_, string sec94j94c_, decimal tdsamount_, decimal labourcess_, decimal royalty_, decimal labourinsurance_, decimal retentions_, string other_, decimal otheramount_, decimal netamount_, decimal sharegrants_, decimal sharebcloan_, decimal totalbreakupamount_, byte[] createdby_)
