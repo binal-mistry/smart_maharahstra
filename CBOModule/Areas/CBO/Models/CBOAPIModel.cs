@@ -762,6 +762,9 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ApprovalCost { get; set; }
         public DateTime? Tranche1Date { get; set; }
         public decimal? Tranche1Amount { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public decimal? Tranche4Amount { get; set; }
         public DateTime? Tranche2Date { get; set; }
         public DateTime? Tranche3Date { get; set; }
         public DateTime? Tranche4Date { get; set; }
@@ -772,6 +775,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? Female { get; set; }
         public int? TypeofWorkId { get; set; }
         public int? ProgressReportWorkCompleteMasterId { get; set; }
+        public decimal? ProgressWorkTenderCost { get; set; }
         public string PercentageWorkComplete { get; set; }
         public int? worktypeid { get; set; }
     }
@@ -872,6 +876,8 @@ namespace CBOModule.Areas.CBO.Models
         public int ProgressReportWorkCompleteMasterId { get; set; }
         public string PercentageWorkComplete { get; set; }
         public int ProgressReportWorkCompleteMasterCount { get; set; }
+        public decimal? ProgressWorkTenderCost { get; set; }
+
     }
 
     public class AmountOfLoanCaseModel
@@ -900,6 +906,10 @@ namespace CBOModule.Areas.CBO.Models
         public int Tranche2Count { get; set; }
         public int Tranche3Count { get; set; }
         public int Tranche4Count { get; set; }
+        public decimal? Tranche1Total { get; set; }
+        public decimal? Tranche2Total { get; set; }
+        public decimal? Tranche3Total { get; set; }
+        public decimal? Tranche4Total { get; set; }
     }
 
     public class CategoryDetailsChartModel
