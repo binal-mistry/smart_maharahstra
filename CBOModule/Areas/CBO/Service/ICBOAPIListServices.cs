@@ -6191,7 +6191,8 @@ namespace CBOModule.Areas.CBO.Service
                                                             {
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
                                                                 ProgressReportWorkCompleteMasterCount = x.Count(),
-                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty
+                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
+                                                                ProgressWorkTenderCost = x.Sum(s=>s.ProgressWorkTenderCost)
                                                             })
                                                             .ToList();
 
@@ -6203,7 +6204,8 @@ namespace CBOModule.Areas.CBO.Service
                                                             {
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
                                                                 ProgressReportWorkCompleteMasterCount = x.Count(),
-                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty
+                                                                PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
+                                                                ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost)
                                                             })
                                                             .ToList();
 
@@ -6297,7 +6299,11 @@ namespace CBOModule.Areas.CBO.Service
                                           Tranche1Count = x.Where(t => t.Tranche1Date.HasValue).Count(),
                                           Tranche2Count = x.Where(t => t.Tranche2Date.HasValue).Count(),
                                           Tranche3Count = x.Where(t => t.Tranche3Date.HasValue).Count(),
-                                          Tranche4Count = x.Where(t => t.Tranche4Date.HasValue).Count()
+                                          Tranche4Count = x.Where(t => t.Tranche4Date.HasValue).Count(),
+                                          Tranche1Total = x.Sum(s=>s.Tranche1Amount),
+                                          Tranche2Total = x.Sum(s=>s.Tranche2Amount),
+                                          Tranche3Total = x.Sum(s=>s.Tranche3Amount),
+                                          Tranche4Total = x.Sum(s=>s.Tranche4Amount)
                                       }).ToList();
 
                 resultList.Data.CategoryDetailsChart = categoryResultData.GroupBy(g => g.Categoryid)
@@ -8318,7 +8324,9 @@ namespace CBOModule.Areas.CBO.Service
                                      sharegrantsdeductions = dr.sharegrantsdeductions,
                                      sharebcloandeductions = dr.sharebcloandeductions,
                                      cbocontributionextraamountdeductions = dr.cbocontributionextraamountdeductions,
-                                     totalbreakupamountdeductions = dr.totalbreakupamountdeductions
+                                     totalbreakupamountdeductions = dr.totalbreakupamountdeductions,
+                                     totaltranche = dr.totaltranche,
+                                     totalsharegrants = dr.totalsharegrants
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
