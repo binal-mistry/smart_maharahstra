@@ -219,4 +219,12 @@ namespace TrainingModule.Models
         public string firstName { get; set; }
         public string roleId { get; set; }
     }
+
+    public class yearWiseTrainingReportModel
+    {
+        public string institute { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public bool isdefaultdata { get; set; }
+    }
 }
