@@ -1199,6 +1199,8 @@ namespace FinanceModule.Service
             if (obj.accountcenterid != null && obj.accountcenterid != 0)
                 param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
             param.Add(_baseRepository.PrepareCommand("@p_accountcenter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.accountcentername));
+            if(!string.IsNullOrEmpty(obj.roleid))
+                param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
             var resultList = _resultListDI.SelectResult("masterms.fngetactivityprogressreport", param);
             return resultList;
         }
