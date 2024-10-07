@@ -31,5 +31,8 @@ namespace CBOModule.Areas.CBO.Models
         public string amountdisbursedpartb { get; set; }
         public string dateb { get; set; }
         public string ordercopyb { get; set; }
+        public string ciiamount { get; set; }
+        public string ciidate { get; set; }
+        public string ciiordercopy { get; set; }
     }
 }
