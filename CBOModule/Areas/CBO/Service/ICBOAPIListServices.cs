@@ -8381,7 +8381,8 @@ namespace CBOModule.Areas.CBO.Service
                                      cbocontributionextraamountdeductions = dr.cbocontributionextraamountdeductions,
                                      totalbreakupamountdeductions = dr.totalbreakupamountdeductions,
                                      totaltranche = dr.totaltranche,
-                                     totalsharegrants = dr.totalsharegrants
+                                     totalsharegrants = dr.totalsharegrants,
+                                     totaltranchecii = dr.totaltranchecii
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
