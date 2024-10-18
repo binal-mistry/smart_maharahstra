@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.Extensions.Hosting;
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -1096,6 +1098,112 @@ namespace CBOModule.Areas.CBO.Models
         public string Remark { get; set; }
     }
 
+    public class ProcurementDashboardParamsModel
+    {
+        public int chk { get; set; }
+        public string RIUList { get; set; }
+        public string DIUList { get; set; }
+        public string PIUList { get; set; }
+        public string typeofwork { get; set; }
+        public int? tenderrange { get; set; }
+        public DateTime? FromDate { get; set;}
+        public DateTime? ToDate { get; set;}
+    }
+
+    public class ProcurementDashboardDataModel
+    {
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public int? TenderId { get; set; }
+        public string TenderName { get; set; }
+        public decimal? CBOCost { get; set; }
+        public string BOQSanction { get; set; }
+        public string AdvertiseStage { get; set; }
+        public string TechnicalBidStage { get; set; }
+        public string FianincialBidStage { get; set; }
+        public string WorkOrderStage { get; set; }
+        public decimal? TenderCost { get; set; }
+        public decimal? EstimatedCost { get; set; }
+        public DateTime? ActualDate { get; set; }
+        public DateTime? PlanDate { get; set; }
+        public int? TypeOfWorkId { get; set; }
+        public string TypeOfWorkName { get; set; }
+        public string NameOfAgencyOrContractor { get; set; }
+        public DateTime? DateOfWorkOrder { get; set; }
+        public int? Timelimit { get; set; }
+        public int? UpToTenLakhTenderDays { get; set; }
+        public int? TenToSeventyLakhTenderDays { get; set; }
+        public int? AboveSeventyLakhTenderDays { get; set; }
+        public int? TendersReceived { get; set; }
+        public int? QualifiedBidders { get; set; }
+        public decimal? CostCompliancePercentage { get; set; }
+        public DateTime? WorkCompletionPlannedDate { get; set; }
+        public DateTime? WorkCompletionActualDate { get; set; }
+
+    }
+
+    public class ProcurementDashboardChartsModel
+    {
+        public List<TenderPublishedChart> TenderPublishedChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedGoodsChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedWorksChartData { get; set; }
+        public List<ProcurementCycleChart> ProcurementCycleChartData { get; set; }
+        public List<TenderResponseChart> TenderResponseChartData { get; set; }
+        public List<CostComplianceChart> CostComplianceChartData { get; set; }
+        public List<TimeComplianceChart> TimeComplianceChartData { get; set; }
+    }
+    public class CostComplianceChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public decimal? CostCompliancePercentage { get; set; }
+    }
+    public class TimeComplianceChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? WorkCompletionPlannedDateCount { get; set; }
+        public int? WorkCompletionActualDateCount { get; set; }
+    }
+    public class TenderResponseChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TendersReceived { get; set; }
+        public int? TendersReceivedTenderCounts { get; set; }
+        public int? QualifiedBidders { get; set; }
+        public int? QualifiedBiddersTenderCounts { get; set; }
+    }
+
+    public class ProcurementCycleChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? UpToTenLakhTenderDays { get; set; }
+        public int? UpToTenLakhTendersCount { get; set; }
+        public int? TenToSeventyLakhTenderDays { get; set; }
+        public int? TenToSeventyLakhTendersCount { get; set; }
+        public int? AboveSeventyLakhTenderDays { get; set; }
+        public int? AboveSeventyLakhTendersCount { get; set; }
+    }
+    public class TenderPublishedChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TypeOfWorkId { get; set; }
+        public string TypeOfWorkName { get; set; }
+        public int PlannedTenderCount { get; set; }
+        public int ActualTenderCount { get; set; }
+    }
     public class eslipdata
     {
         public long? eslipid { get; set; }
