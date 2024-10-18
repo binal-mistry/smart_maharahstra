@@ -25,5 +25,15 @@ namespace CBOModule
 
         public string revisedspacapprovalfile { get; set; }
 
+        public string ciiapproved { get; set; }
+        public string ciiapprovedtotal { get; set; }
+        public string pcmugrant { get; set; }
+        public string cbocontribution { get; set; }
+        public int sanctiondatdetails { get; set; }
+        public string ciiapprovalfile { get; set; }
+        public string spacapprovalamount { get; set; }
+        public string revisedspacamount { get; set; }
+
+
     }
 }

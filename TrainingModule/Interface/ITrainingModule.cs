@@ -63,5 +63,7 @@ namespace TrainingModule.Interface
         Result<string> GetEventAttadanceAttachment(EventAttadanceAttachmentModel obj);        
         Result<DataTable> AddUpdateEventAttadanceAttachment(EventAttadanceAttachmentModel obj);
         Result<DataTable> DeleteEventAttadanceAttachment(EventAttadanceAttachmentModel obj);
+        public Result<string> GetYearWiseTrainingReportData(yearWiseTrainingReportModel obj);
+        public Result<string> GetRametiWiseTrainingReportData(yearWiseTrainingReportModel obj);
     }
 }
