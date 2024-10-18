@@ -6093,6 +6093,213 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultData = new List<ProcurementDashboardDataModel>();
+
+            var resultList = new Result<ProcurementDashboardChartsModel>
+            {
+                Data = new ProcurementDashboardChartsModel() // Initialize the Data property
+            };
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIUList));
+                if (!string.IsNullOrEmpty(obj.typeofwork))
+                    param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.typeofwork));
+                if (obj.tenderrange > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+                if (obj.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.FromDate));
+                if (obj.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.ToDate));
+
+                var result = _resultListDI.SelectResult("cbo.fngetprocurementdashboarddetails", param);
+
+                resultData = JsonConvert.DeserializeObject<List<ProcurementDashboardDataModel>>(result.Data);
+
+                resultList.Data.TenderPublishedChartData = resultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new TenderPublishedChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                          PlannedTenderCount = x.Where(p=>p.PlanDate != null).Count(),
+                                          ActualTenderCount = x.Where(p => p.ActualDate != null).Count(),
+                                          TypeOfWorkId = x.FirstOrDefault().TypeOfWorkId,
+                                          TypeOfWorkName = x.FirstOrDefault().TypeOfWorkName
+                                      }).ToList();
+
+                resultList.Data.TenderPublishedGoodsChartData = resultData.Where(r => r.TypeOfWorkId == 1).GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new TenderPublishedChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                          PlannedTenderCount = x.Where(p => p.PlanDate != null).Count(),
+                                          ActualTenderCount = x.Where(p => p.ActualDate != null).Count(),
+                                          TypeOfWorkId = x.FirstOrDefault().TypeOfWorkId,
+                                          TypeOfWorkName = x.FirstOrDefault().TypeOfWorkName
+                                      }).ToList();
+
+                resultList.Data.TenderPublishedWorksChartData = resultData.Where(r => r.TypeOfWorkId == 2).GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new TenderPublishedChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                          PlannedTenderCount = x.Where(p => p.PlanDate != null).Count(),
+                                          ActualTenderCount = x.Where(p => p.ActualDate != null).Count(),
+                                          TypeOfWorkId = x.FirstOrDefault().TypeOfWorkId,
+                                          TypeOfWorkName = x.FirstOrDefault().TypeOfWorkName
+                                      }).ToList();
+
+                resultList.Data.ProcurementCycleChartData = resultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.PIUList) ? g.RIUId : g.PIUId
+                                        ).Select(x => new ProcurementCycleChart()
+                                        {
+                                            OrgID = Convert.ToInt32(x.Key),
+                                            OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                                            !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU :
+                                                                            !string.IsNullOrEmpty(obj.PIUList) ? x.FirstNonDefault()?.RIU
+                                                                            : x.FirstNonDefault()?.PIU,
+                                            OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                                            !string.IsNullOrEmpty(obj.RIUList) ? "RIU" : "PIU",
+                                            UpToTenLakhTenderDays = x.Where(s => s.UpToTenLakhTenderDays != null).Any()
+                                                                    ? x.Sum(s => s.UpToTenLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.UpToTenLakhTenderDays != null)
+                                                                    : 0,
+                                            UpToTenLakhTendersCount = x.Count(s => s.UpToTenLakhTenderDays != null),
+
+                                            TenToSeventyLakhTenderDays = x.Where(s => s.TenToSeventyLakhTenderDays != null).Any()
+                                                                    ? x.Sum(s => s.TenToSeventyLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.TenToSeventyLakhTenderDays != null)
+                                                                    : 0,
+                                            TenToSeventyLakhTendersCount = x.Count(s => s.TenToSeventyLakhTenderDays != null),
+
+                                            AboveSeventyLakhTenderDays = x.Where(s => s.AboveSeventyLakhTenderDays != null).Any()
+                                                                    ? x.Sum(s => s.AboveSeventyLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.AboveSeventyLakhTenderDays != null)
+                                                                    : 0,
+                                            AboveSeventyLakhTendersCount = x.Count(s => s.AboveSeventyLakhTenderDays != null),
+                                        }).ToList();
+
+                resultList.Data.TenderResponseChartData = resultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new TenderResponseChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                          TendersReceived = x.Sum(p => p.TendersReceived),
+                                          TendersReceivedTenderCounts = x.Count(p => p.TendersReceived != null),
+                                          QualifiedBidders = x.Sum(p => p.QualifiedBidders),
+                                          QualifiedBiddersTenderCounts = x.Count(p => p.QualifiedBidders != null)
+                                      }).ToList();
+
+                resultList.Data.CostComplianceChartData = resultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new CostComplianceChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                          CostCompliancePercentage = Math.Round(
+                                                   x.Where(r => r.CostCompliancePercentage != null)
+                                                    .Select(r => Convert.ToDecimal(r.CostCompliancePercentage))
+                                                    .DefaultIfEmpty(0)
+                                                    .Average(), 4)
+                                      }).ToList();
+
+                resultList.Data.TimeComplianceChartData = resultData.GroupBy(g =>
+                                            !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                            !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                      ).Select(x => new TimeComplianceChart()
+                                      {
+                                          OrgID = Convert.ToInt32(x.Key),
+                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                         WorkCompletionPlannedDateCount = x.Count(r => r.WorkCompletionPlannedDate != null),
+                                         WorkCompletionActualDateCount = x.Count(r => r.WorkCompletionActualDate != null)
+                                      }).ToList();
+
+                resultList.IsSuccess = true;
+                return resultList;
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIUList));
+                if (!string.IsNullOrEmpty(obj.typeofwork))
+                    param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.typeofwork));
+                if (obj.tenderrange > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+                if (obj.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.FromDate));
+                if (obj.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.ToDate));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementdashboardreportandcounts", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         public Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -9343,6 +9550,12 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
                 if (obj.typeofworkid > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_typeofworkid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.typeofworkid));
+                if (obj.tenderrange > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+                if (obj.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.FromDate));
+                if (obj.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.ToDate));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetprocurementtenderprocessreportdata", param);
             }
