@@ -340,7 +340,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProcurementTenderDetail(ProcurementReportModel obj);
         Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj);
         Result<string> GetInspectionReportDetailList(InspectionReportModel obj);
-        Result<string> GetInspectedByList();
+        Result<string> GetInspectedByList(string ImplementationUnit);
+        Result<string> GetInspectionReportTenderList(InspectionReportModel obj);
+        List<InspectionUserRole> GetInspectionReportUserRole();
         Result<DataTable> DeleteEslipDetails(long id);
         Result<string> CheckEslipExists(long id);
         pendingListModel ApplicationsPendingListCount(string userId);
