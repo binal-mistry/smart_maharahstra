@@ -6234,16 +6234,16 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.ProcurementCycleChartData = resultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.PIUList) ? g.RIUId : g.PIUId
+                                            !string.IsNullOrEmpty(obj.PIUList) ? g.RIUId : g.RIUId
                                         ).Select(x => new ProcurementCycleChart()
                                         {
                                             OrgID = Convert.ToInt32(x.Key),
                                             OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
                                                                             !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU :
                                                                             !string.IsNullOrEmpty(obj.PIUList) ? x.FirstNonDefault()?.RIU
-                                                                            : x.FirstNonDefault()?.PIU,
+                                                                            : x.FirstNonDefault()?.RIU,
                                             OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
-                                                                            !string.IsNullOrEmpty(obj.RIUList) ? "RIU" : "PIU",
+                                                                            !string.IsNullOrEmpty(obj.RIUList) ? "RIU" : "RIU",
                                             UpToTenLakhTenderDays = x.Where(s => s.UpToTenLakhTenderDays != null).Any()
                                                                     ? x.Sum(s => s.UpToTenLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.UpToTenLakhTenderDays != null)
                                                                     : 0,
