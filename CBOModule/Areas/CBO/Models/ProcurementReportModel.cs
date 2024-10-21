@@ -15,5 +15,8 @@ namespace CBOModule.Areas.CBO.Models
         public int typeofworkid { get; set; }
         public string cbonumber { get; set; }
         public string status { get; set; }
+        public int? tenderrange { get; set; }
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
     }
 }
