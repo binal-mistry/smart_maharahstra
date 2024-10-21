@@ -26,11 +26,53 @@ namespace CBOModule.Areas.CBO.Models
 
         public bool isdraft { get; set; }
         public int noofmemberpresent { get; set; }
+
+        public string inspectionuserrole { get; set; }
+
+        public string inspectionofficername { get; set; }
+
+        public string inspectiondatetime { get; set; }
+
+        public string approvedsubproject { get; set; }
+
+        public string address { get; set; }
+
+        public string photoname2 { get; set; }
+        public List<dynamic> photonames2 { get; set; }
+        public string photosize2 { get; set; }
+        public List<dynamic> photosizes2 { get; set; }
+        public string photolatlong2 { get; set; }
+        public List<dynamic> photolatlongs2 { get; set; }
+
+
     }
 
     public class InspectedByListModel
     {
         public int id { get; set; }
         public string name { get; set; }
+    }
+
+    public class InspectionUserRole
+    {
+        public int id { get; set; }
+        public string name { get; set; }
+    }
+
+    public enum userrole
+    {
+        Directors = 1,
+        PCMU = 2,
+        PIU = 3,
+        RIU = 4,
+        DIU = 5
+
+    }
+
+    public class InspectionReportTenderModel
+    {
+        public int id { get; set; }
+
+        public string subprojectname { get; set; }
     }
 }

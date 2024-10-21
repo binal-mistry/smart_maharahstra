@@ -1677,6 +1677,18 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             inspectionReportModels[i].filesizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filesize.ToString());
                         }
+                        if (inspectionReportModels[i].photoname2 != null)
+                        {
+                            inspectionReportModels[i].photonames2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname2.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize2 != null)
+                        {
+                            inspectionReportModels[i].photosizes2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize2.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong2 != null)
+                        {
+                            inspectionReportModels[i].photolatlongs2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong2.ToString());
+                        }
                     }
                     result1.data = inspectionReportModels;
                     result1.ReturnStatus = true;
@@ -1699,14 +1711,14 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpGet, Route("GetInspectedByList")]
-        public IActionResult GetInspectedByList()
+        [HttpPost, Route("GetInspectedByList")]
+        public IActionResult GetInspectedByList(string ImplementationUnit)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
-                var resultList = _ICBOAPIList.GetInspectedByList();
+                var resultList = _ICBOAPIList.GetInspectedByList(ImplementationUnit);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result1.data = JsonConvert.DeserializeObject<List<InspectedByListModel>>(resultList.Data); ;
@@ -1729,6 +1741,68 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+
+        [HttpGet, Route("GetInspectionReportUserRole")]
+        public IActionResult GetInspectionReportUserRole()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectionReportUserRole();
+                if (resultList != null)
+                {
+                    result1.data = resultList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = resultList;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetInspectionReportTenderList")]
+        public IActionResult GetInspectionReportTenderList(InspectionReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectionReportTenderList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = JsonConvert.DeserializeObject<List<InspectionReportTenderModel>>(resultList.Data); ;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
         #endregion
 
         #region Pending list 
