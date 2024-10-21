@@ -9632,35 +9632,27 @@ namespace CBOModule.Areas.CBO.Service
             var photosize1 = String.Empty;
             var photolatlong1 = String.Empty;
 
-            if (obj.photoname != null || obj.photoname != "")
+            if (obj.photoname != null && obj.photoname != "")
             {
                 photoname = obj.photoname.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
-            if (obj.photosize != null || obj.photosize != "")
+            if (obj.photosize != null && obj.photosize != "")
             {
                 photosize = obj.photosize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
-            if (obj.photolatlong != null || obj.photolatlong != "")
+            if (obj.photolatlong != null && obj.photolatlong != "")
             {
                 photolatlong = obj.photolatlong.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
-            if (obj.filename != null || obj.filename != "")
-            {
-                filename = obj.filename.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
-            }
-            if (obj.filesize != null || obj.filesize != "")
-            {
-                filesize = obj.filesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
-            }
-            if (obj.photoname2 != null || obj.photoname2 != "")
+            if (obj.photoname2 != null && obj.photoname2 != "")
             {
                 photoname1 = obj.photoname2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
-            if (obj.photosize2 != null || obj.photosize2 != "")
+            if (obj.photosize2 != null && obj.photosize2 != "")
             {
                 photosize1 = obj.photosize2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
-            if (obj.photolatlong2 != null || obj.photolatlong2 != "")
+            if (obj.photolatlong2 != null && obj.photolatlong2 != "")
             {
                 photolatlong1 = obj.photolatlong2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
