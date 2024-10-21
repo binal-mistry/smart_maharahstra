@@ -6234,16 +6234,16 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.ProcurementCycleChartData = resultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
                                             !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.PIUList) ? g.RIUId : g.PIUId
+                                            !string.IsNullOrEmpty(obj.PIUList) ? g.RIUId : g.RIUId
                                         ).Select(x => new ProcurementCycleChart()
                                         {
                                             OrgID = Convert.ToInt32(x.Key),
                                             OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
                                                                             !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU :
                                                                             !string.IsNullOrEmpty(obj.PIUList) ? x.FirstNonDefault()?.RIU
-                                                                            : x.FirstNonDefault()?.PIU,
+                                                                            : x.FirstNonDefault()?.RIU,
                                             OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
-                                                                            !string.IsNullOrEmpty(obj.RIUList) ? "RIU" : "PIU",
+                                                                            !string.IsNullOrEmpty(obj.RIUList) ? "RIU" : "RIU",
                                             UpToTenLakhTenderDays = x.Where(s => s.UpToTenLakhTenderDays != null).Any()
                                                                     ? x.Sum(s => s.UpToTenLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.UpToTenLakhTenderDays != null)
                                                                     : 0,
@@ -9841,6 +9841,9 @@ namespace CBOModule.Areas.CBO.Service
             var photolatlong = String.Empty;
             var filename = String.Empty;
             var filesize = String.Empty;
+            var photoname1 = String.Empty;
+            var photosize1 = String.Empty;
+            var photolatlong1 = String.Empty;
 
             if (obj.photoname != null || obj.photoname != "")
             {
@@ -9861,6 +9864,18 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.filesize != null || obj.filesize != "")
             {
                 filesize = obj.filesize.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.photoname2 != null || obj.photoname2 != "")
+            {
+                photoname1 = obj.photoname2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.photosize2 != null || obj.photosize2 != "")
+            {
+                photosize1 = obj.photosize2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.photolatlong2 != null || obj.photolatlong2 != "")
+            {
+                photolatlong1 = obj.photolatlong2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             if(obj.id > 0)
@@ -9885,8 +9900,18 @@ namespace CBOModule.Areas.CBO.Service
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_isdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isdraft));
-            param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
+            if(obj.inspectedbyname != null)
+                param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
             param.Add(_baseRepository.PrepareCommand("@p_noofmemberpresent", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofmemberpresent));
+
+            param.Add(_baseRepository.PrepareCommand("@p_inspectionuserrole", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionuserrole));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectionofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionofficername));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectiondatetime", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectiondatetime));
+            param.Add(_baseRepository.PrepareCommand("@p_approvedsubproject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubproject));
+            param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.address));
+            param.Add(_baseRepository.PrepareCommand("@p_photoname2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photoname1));
+            param.Add(_baseRepository.PrepareCommand("@p_photosize2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photosize1));
+            param.Add(_baseRepository.PrepareCommand("@p_photolatlong2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photolatlong1));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
@@ -9915,7 +9940,7 @@ namespace CBOModule.Areas.CBO.Service
         }
 
 
-        public Result<string> GetInspectedByList()
+        public Result<string> GetInspectedByList(string ImplementationUnit)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var resultList = new Result<string>();
@@ -9924,6 +9949,7 @@ namespace CBOModule.Areas.CBO.Service
                 var param = new List<NpgsqlParameter>();
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_implementationunit", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, ImplementationUnit.ToLower()));
 
                 resultList = _resultListDI.SelectResult("CBO.fninspectionmastercrud", param);
             }
@@ -9933,6 +9959,34 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+
+        public Result<string> GetInspectionReportTenderList(InspectionReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var resultList = new Result<string>();
+            try
+            {
+                var param = new List<NpgsqlParameter>();
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboid));
+
+                resultList = _resultListDI.SelectResult("CBO.fninspectionmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public List<InspectionUserRole> GetInspectionReportUserRole()
+        {
+            List<InspectionUserRole> userRoleList = new List<InspectionUserRole>();
+            userRoleList = ((userrole[])Enum.GetValues(typeof(userrole))).Select(c => new InspectionUserRole() { id = (int)c, name = c.ToString() }).ToList();
+            return userRoleList;
         }
         public Result<DataTable> DeleteEslipDetails(long id)
         {
