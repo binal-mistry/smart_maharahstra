@@ -9839,11 +9839,11 @@ namespace CBOModule.Areas.CBO.Service
             var photoname = String.Empty;
             var photosize = String.Empty;
             var photolatlong = String.Empty;
-            var filename = String.Empty;
-            var filesize = String.Empty;
             var photoname1 = String.Empty;
             var photosize1 = String.Empty;
             var photolatlong1 = String.Empty;
+            var inspectedby = String.Empty;
+            var approvedsubproject = String.Empty;
 
             if (obj.photoname != null && obj.photoname != "")
             {
@@ -9869,6 +9869,14 @@ namespace CBOModule.Areas.CBO.Service
             {
                 photolatlong1 = obj.photolatlong2.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
+            if (obj.inspectedby != null && obj.inspectedby != "")
+            {
+                inspectedby = obj.inspectedby.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
+            if (obj.approvedsubproject != null && obj.approvedsubproject != "")
+            {
+                approvedsubproject = obj.approvedsubproject.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             if(obj.id > 0)
             {
@@ -9883,11 +9891,9 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_photosize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photosize));
             param.Add(_baseRepository.PrepareCommand("@p_photolatlong", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photolatlong));
             if (obj.inspectedby != null)
-                param.Add(_baseRepository.PrepareCommand("@p_inspectedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedby));
+                param.Add(_baseRepository.PrepareCommand("@p_inspectedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, inspectedby));
 
-            param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, filename));
-            param.Add(_baseRepository.PrepareCommand("@p_filesize", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, filesize));
-            if (obj.remarks != null)
+              if (obj.remarks != null)
                 param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
@@ -9899,7 +9905,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_inspectionuserrole", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionuserrole));
             param.Add(_baseRepository.PrepareCommand("@p_inspectionofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionofficername));
             param.Add(_baseRepository.PrepareCommand("@p_inspectiondatetime", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectiondatetime));
-            param.Add(_baseRepository.PrepareCommand("@p_approvedsubproject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubproject));
+            param.Add(_baseRepository.PrepareCommand("@p_approvedsubproject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, approvedsubproject));
             param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.address));
             param.Add(_baseRepository.PrepareCommand("@p_photoname2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photoname1));
             param.Add(_baseRepository.PrepareCommand("@p_photosize2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photosize1));
