@@ -46,7 +46,8 @@ namespace CBOModule.Areas.CBO.Models
         public string photolatlong2 { get; set; }
         public List<dynamic> photolatlongs2 { get; set; }
 
-
+        public string villagelatitude { get; set; }
+        public string villagelongitude { get; set; }
     }
 
     public class InspectedByListModel

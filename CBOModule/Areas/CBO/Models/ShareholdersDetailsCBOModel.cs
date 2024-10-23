@@ -43,6 +43,10 @@ namespace CBOModule.Areas.CBO
         public string FpcName { get; set; }
         public string MemberName { get; set; }
         public string Gender { get; set; }
+        public string District { get; set; }
+        public string Taluka { get; set; }
+        public string Village { get; set; }
+
         public string SmallOrMarginal { get; set; }
         public string SocialCategory { get; set; }
         public string MobileNo { get; set; }
