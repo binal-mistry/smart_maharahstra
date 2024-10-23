@@ -64,6 +64,8 @@ namespace CBOModule.Areas.CBO.Models
         public int agencyid { get; set; }
         public string userid { get; set; }
         public string actiontakendatetime { get; set; }
+        public string villagelatitude { get; set; }
+        public string villagelongitude { get; set; }
     }
     public class cbodetailsmobileListModel
     {
