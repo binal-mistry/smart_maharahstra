@@ -74,19 +74,29 @@ namespace CBOModule.Areas.CBO.Service
         public Result<DataTable> UpdateGeneralinformationMasterData(GeneralinformationModel obj)
         {
             var param = new List<NpgsqlParameter>();
-
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
-            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
-            param.Add(_baseRepository.PrepareCommand("@p_communitybasedorganizationname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.communitybasedorganizationname));
-            param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.address));
-            param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
-            param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
-            param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.mobilenumber));
-            param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.email));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
-            param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+           
+            if(obj.approvalshareholderlist != null)
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                param.Add(_baseRepository.PrepareCommand("@p_approvalshareholderlist", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvalshareholderlist));
+                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+            }
+            else
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbonumber));
+                param.Add(_baseRepository.PrepareCommand("@p_communitybasedorganizationname", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.communitybasedorganizationname));
+                param.Add(_baseRepository.PrepareCommand("@p_address", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.address));
+                param.Add(_baseRepository.PrepareCommand("@p_name", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.name));
+                param.Add(_baseRepository.PrepareCommand("@p_designation", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.designation));
+                param.Add(_baseRepository.PrepareCommand("@p_mobilenumber", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.mobilenumber));
+                param.Add(_baseRepository.PrepareCommand("@p_email", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.email));
+                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
+                param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
+            }
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngeneralinformationmastercrud", param);
             return resultList;

@@ -1411,6 +1411,8 @@ namespace CBOModule.Areas.CBO.Controllers
                         prcc.agencyid = Convert.ToInt32(row["agencyid"]);
                         prcc.userid = Convert.ToString(row["userid"]);
                         prcc.actiontakendatetime = Convert.ToString(row["actiontakendatetime"]);
+                        prcc.villagelatitude = Convert.ToString(row["villagelatitude"]);
+                        prcc.villagelongitude = Convert.ToString(row["villagelongitude"]);
                         result1.cbodetailsmobile.Add(prcc);
                     }
                     result.data = result1;
@@ -1669,14 +1671,6 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             inspectionReportModels[i].photolatlongs = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong.ToString());
                         }
-                        if (inspectionReportModels[i].filename != null)
-                        {
-                            inspectionReportModels[i].filenames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filename.ToString());
-                        }
-                        if (inspectionReportModels[i].filesize != null)
-                        {
-                            inspectionReportModels[i].filesizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].filesize.ToString());
-                        }
                         if (inspectionReportModels[i].photoname2 != null)
                         {
                             inspectionReportModels[i].photonames2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname2.ToString());
@@ -1688,6 +1682,14 @@ namespace CBOModule.Areas.CBO.Controllers
                         if (inspectionReportModels[i].photolatlong2 != null)
                         {
                             inspectionReportModels[i].photolatlongs2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong2.ToString());
+                        }
+                        if (inspectionReportModels[i].inspectedby != null)
+                        {
+                            inspectionReportModels[i].inspectedbys = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectedby.ToString());
+                        }
+                        if (inspectionReportModels[i].approvedsubproject != null)
+                        {
+                            inspectionReportModels[i].approvedsubprojects = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].approvedsubproject.ToString());
                         }
                     }
                     result1.data = inspectionReportModels;

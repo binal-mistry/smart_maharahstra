@@ -16,6 +16,7 @@ namespace CBOModule.Areas.CBO.Models
         public string photolatlong { get; set; }
         public List<dynamic> photolatlongs { get; set; }
         public string inspectedby { get; set; }
+        public List<dynamic> inspectedbys { get; set; }
         public string inspectedbyname { get; set; }
         public string filename { get; set; }
         public List<dynamic> filenames { get; set; }
@@ -34,6 +35,7 @@ namespace CBOModule.Areas.CBO.Models
         public string inspectiondatetime { get; set; }
 
         public string approvedsubproject { get; set; }
+        public List<dynamic> approvedsubprojects { get; set; }
 
         public string address { get; set; }
 
@@ -43,7 +45,6 @@ namespace CBOModule.Areas.CBO.Models
         public List<dynamic> photosizes2 { get; set; }
         public string photolatlong2 { get; set; }
         public List<dynamic> photolatlongs2 { get; set; }
-
 
     }
 
