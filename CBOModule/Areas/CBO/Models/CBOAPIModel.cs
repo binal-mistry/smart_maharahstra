@@ -1108,6 +1108,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? tenderrange { get; set; }
         public DateTime? FromDate { get; set;}
         public DateTime? ToDate { get; set;}
+        public string CBOUserIds { get; set; }
+        public string CBOCodes { get; set; }
+
     }
 
     public class ProcurementDashboardDataModel
@@ -1120,6 +1123,17 @@ namespace CBOModule.Areas.CBO.Models
         public int? DIUId { get; set; }
         public int? TenderId { get; set; }
         public string TenderName { get; set; }
+        public string CBOName { get; set; }
+        public DateTime? PlannedDate { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public string ApproveCostWithGSTR27 { get; set; }
+        public string ParticipatedBidderCountR13 { get; set; }
+        public string QualifiedBidderCountR16 { get; set; }
+        public string ActualAwardDateR28 { get; set; }
+        public string PlanBidPublishDateR6 { get; set; }
+        public string ActualBidPublishDateR6 { get; set; }
+        public string PlanAwardDateR28 { get; set; }
+        public string DelayInDays { get; set; }
         public decimal? CBOCost { get; set; }
         public string BOQSanction { get; set; }
         public string AdvertiseStage { get; set; }
@@ -1152,9 +1166,75 @@ namespace CBOModule.Areas.CBO.Models
         public List<TenderPublishedChart> TenderPublishedGoodsChartData { get; set; }
         public List<TenderPublishedChart> TenderPublishedWorksChartData { get; set; }
         public List<ProcurementCycleChart> ProcurementCycleChartData { get; set; }
+        public List<ProcurementCycleTenderWiseChart> ProcurementCycleTenderWiseChartData { get; set; }
         public List<TenderResponseChart> TenderResponseChartData { get; set; }
+        public List<TenderResponseTenderWiseChart> TenderResponseTenderWiseChartData { get; set; }
         public List<CostComplianceChart> CostComplianceChartData { get; set; }
+        public List<CostComplianceTenderWiseChart> CostComplianceTenderWiseChartData { get; set; }
         public List<TimeComplianceChart> TimeComplianceChartData { get; set; }
+        public List<TimeComplianceTenderWiseChart> TimeComplianceTenderWiseChartData { get; set; }
+    }
+
+    public class TimeComplianceExcelModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public decimal? ProposedCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? TenderCost { get; set; }
+        public DateTime? WorkCompletionPlannedDate { get; set; }
+        public DateTime? WorkCompletionActualDate { get; set; }
+    }
+
+    public class CostComplianceExcelModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public decimal? ProposedCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string ApproveCostWithGSTR27 { get; set; }
+        public decimal? CostCompliancePercentage { get; set; }
+    }
+
+    public class TenderResponseExcelModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public DateTime? PlannedDate { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string ApproveCostWithGSTR27 { get; set; }
+        public string ParticipatedBidderCountR13 { get; set; }
+        public string QualifiedBidderCountR16 { get; set; }
+        public string ActualAwardDateR28 { get; set; }
+    }
+
+    public class ProcurementCycleExcelModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public DateTime? PlannedDate { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string ApproveCostWithGSTR27 { get; set; }
+        public string PlanBidPublishDateR6 { get; set; }
+        public string ActualBidPublishDateR6 { get; set; }
+        public string PlanAwardDateR28 { get; set; }
+        public string ActualAwardDateR28 { get; set; }
+        public string DelayInDays { get; set; }
     }
     public class CostComplianceChart
     {
@@ -1162,6 +1242,19 @@ namespace CBOModule.Areas.CBO.Models
         public string OrgName { get; set; }
         public string OrgType { get; set; }
         public decimal? CostCompliancePercentage { get; set; }
+        public List<CostComplianceExcelModel> CostComplianceExcelData { get; set; }
+    }
+
+    public class CostComplianceTenderWiseChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TenderId { get; set; }
+        public string TenderName { get; set; }
+        public decimal? CostCompliancePercentage { get; set; }
+        public List<CostComplianceExcelModel> CostComplianceExcelData { get; set; }
+
     }
     public class TimeComplianceChart
     {
@@ -1170,7 +1263,35 @@ namespace CBOModule.Areas.CBO.Models
         public string OrgType { get; set; }
         public int? WorkCompletionPlannedDateCount { get; set; }
         public int? WorkCompletionActualDateCount { get; set; }
+        public List<TimeComplianceExcelModel> TimeComplianceExcelData { get; set; }
     }
+    public class TimeComplianceTenderWiseChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TenderId { get; set; }
+        public string TenderName { get; set; }
+        public DateTime? WorkCompletionPlannedDate { get; set; }
+        public DateTime? WorkCompletionActualDate { get; set; }
+        public List<TimeComplianceExcelModel> TimeComplianceExcelData { get; set; }
+    }
+
+    public class TenderResponseTenderWiseChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TenderId { get; set; }
+        public string TenderName { get; set; }
+        public int? TendersReceived { get; set; }
+        public int? TendersReceivedTenderCounts { get; set; }
+        public int? QualifiedBidders { get; set; }
+        public int? QualifiedBiddersTenderCounts { get; set; }
+        public List<TenderResponseExcelModel> TenderResponseExcelData { get; set; }
+
+    }
+
     public class TenderResponseChart
     {
         public int? OrgID { get; set; }
@@ -1180,6 +1301,24 @@ namespace CBOModule.Areas.CBO.Models
         public int? TendersReceivedTenderCounts { get; set; }
         public int? QualifiedBidders { get; set; }
         public int? QualifiedBiddersTenderCounts { get; set; }
+        public List<TenderResponseExcelModel> TenderResponseExcelData { get; set; }
+
+    }
+
+    public class ProcurementCycleTenderWiseChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? TenderId { get; set; }
+        public string TenderName { get; set; }
+        public int? UpToTenLakhTenderDays { get; set; }
+        public int? UpToTenLakhTendersCount { get; set; }
+        public int? TenToSeventyLakhTenderDays { get; set; }
+        public int? TenToSeventyLakhTendersCount { get; set; }
+        public int? AboveSeventyLakhTenderDays { get; set; }
+        public int? AboveSeventyLakhTendersCount { get; set; }
+        public List<ProcurementCycleExcelModel> ProcurementCycleExcelData { get; set; }
     }
 
     public class ProcurementCycleChart
@@ -1193,7 +1332,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? TenToSeventyLakhTendersCount { get; set; }
         public int? AboveSeventyLakhTenderDays { get; set; }
         public int? AboveSeventyLakhTendersCount { get; set; }
+        public List<ProcurementCycleExcelModel> ProcurementCycleExcelData { get; set; }
     }
+
     public class TenderPublishedChart
     {
         public int? OrgID { get; set; }

@@ -1411,6 +1411,8 @@ namespace CBOModule.Areas.CBO.Controllers
                         prcc.agencyid = Convert.ToInt32(row["agencyid"]);
                         prcc.userid = Convert.ToString(row["userid"]);
                         prcc.actiontakendatetime = Convert.ToString(row["actiontakendatetime"]);
+                        prcc.villagelatitude = Convert.ToString(row["villagelatitude"]);
+                        prcc.villagelongitude = Convert.ToString(row["villagelongitude"]);
                         result1.cbodetailsmobile.Add(prcc);
                     }
                     result.data = result1;
