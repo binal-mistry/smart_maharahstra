@@ -282,6 +282,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
+        Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
         Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
