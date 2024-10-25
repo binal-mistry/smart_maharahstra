@@ -10091,6 +10091,7 @@ namespace CBOModule.Areas.CBO.Service
             var photolatlong1 = String.Empty;
             var inspectedby = String.Empty;
             var approvedsubproject = String.Empty;
+            var inspectionuserrole = String.Empty;
 
             if (obj.photoname != null && obj.photoname != "")
             {
@@ -10124,6 +10125,10 @@ namespace CBOModule.Areas.CBO.Service
             {
                 approvedsubproject = obj.approvedsubproject.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
             }
+            if (obj.inspectionuserrole != null && obj.inspectionuserrole != "")
+            {
+                inspectionuserrole = obj.inspectionuserrole.Replace("\"[", "[").Replace("]\"", "]").Replace("\\", "");
+            }
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             if(obj.id > 0)
             {
@@ -10149,7 +10154,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_inspectedbyname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectedbyname));
             param.Add(_baseRepository.PrepareCommand("@p_noofmemberpresent", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noofmemberpresent));
 
-            param.Add(_baseRepository.PrepareCommand("@p_inspectionuserrole", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionuserrole));
+            param.Add(_baseRepository.PrepareCommand("@p_inspectionuserrole", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, inspectionuserrole));
             param.Add(_baseRepository.PrepareCommand("@p_inspectionofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionofficername));
             param.Add(_baseRepository.PrepareCommand("@p_inspectiondatetime", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectiondatetime));
             param.Add(_baseRepository.PrepareCommand("@p_approvedsubproject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, approvedsubproject));
