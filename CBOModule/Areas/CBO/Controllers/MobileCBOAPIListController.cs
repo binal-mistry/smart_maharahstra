@@ -1691,6 +1691,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             inspectionReportModels[i].approvedsubprojects = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].approvedsubproject.ToString());
                         }
+                        if (inspectionReportModels[i].inspectionuserrole != null)
+                        {
+                            inspectionReportModels[i].inspectionuserroles = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectionuserrole.ToString());
+                        }
                     }
                     result1.data = inspectionReportModels;
                     result1.ReturnStatus = true;
