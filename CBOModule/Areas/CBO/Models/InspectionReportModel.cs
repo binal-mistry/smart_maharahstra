@@ -30,6 +30,8 @@ namespace CBOModule.Areas.CBO.Models
 
         public string inspectionuserrole { get; set; }
 
+        public List<dynamic> inspectionuserroles { get; set; }
+
         public string inspectionofficername { get; set; }
 
         public string inspectiondatetime { get; set; }
