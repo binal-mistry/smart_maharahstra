@@ -142,5 +142,9 @@ namespace CBOModule.Areas.CBO.Interface
         public Result<string> GetcheckProcurementdetails(string userid);
         Result<DataTable> DeleteDetailsShareholdersDetailsCBOMasterData(shareholdersdetailscbomaster obj);
         Result<DataTable> DeleteLicensesObtainedCBODetailsMasterData(LicensesObtainedCBODetailslist obj);
+        Result<string> GetCropProductionMasterData();
+        Result<DataTable> AddProductionCropsDetails(ProductionCropsDetailsModel obj);
+        Result<DataTable> DeleteProductionCropsDetails(ProductionCropsDetailsModel obj);
+        Result<string> GetProductioncropsDetailsList(ProductionCropsDetailsModel obj);
     }
 }
