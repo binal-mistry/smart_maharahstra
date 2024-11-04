@@ -351,6 +351,7 @@ namespace CBOModule.Areas.CBO.Models
         public string districtid { get; set; }
         public int? taluka { get; set; }
         public int? village { get; set; }
+        public int? riuid { get; set; }
         public string implementingagencyid { get; set; }
     }
 }
