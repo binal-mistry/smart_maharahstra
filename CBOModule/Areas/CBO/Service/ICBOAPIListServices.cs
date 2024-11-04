@@ -49,6 +49,7 @@ using MasterMS.Areas.Shared.Models;
 using DocumentFormat.OpenXml.Drawing.Diagrams;
 using Microsoft.EntityFrameworkCore.Internal;
 using CBOModule.Areas.Classes;
+using ZXing;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -6602,6 +6603,112 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var resultList = new Result<ExpenditureAnalysisDashboardData>
+            {
+                Data = new ExpenditureAnalysisDashboardData() // Initialize the Data property
+            };
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (obj.diuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+
+                var webFormTallyResultList = _resultListDI.SelectResult("cbo.getwebformtallydashboarddetails", param);
+
+
+                var webFormTallyResultData = JsonConvert.DeserializeObject<List<WebFormTallyChartDataModel>>(webFormTallyResultList.Data);
+
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (obj.diuid != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diuid.ToString()));
+                if (obj.riuid != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid.ToString()));
+                if (obj.piuid != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piuid.ToString()));
+
+                var expenditureResultList = _resultListDI.SelectResult("cbo.fngetexpenditureanalysischartdetails", param1);
+
+                var expenditureResultData = JsonConvert.DeserializeObject<List<ExpenditureAnalysisChartDataModel>>(expenditureResultList.Data);
+
+                resultList.Data.ComponentWiseExpenditureChartData = webFormTallyResultData.Where(x=>x.ComponentName != null).GroupBy(g => g.ComponentName).Select(x => new ComponentWiseExpenditureChartData()
+                {
+                    ComponentName = x.Key,
+                    FinancialAchievementInLacs = x.Sum(s => s.FinancialAchievementInLacs)
+                }).ToList();
+
+                resultList.Data.ExpenditureAnalysisChartData = GetExpenditureAnalysisData(expenditureResultData);
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            resultList.IsSuccess = true;
+            return resultList;
+        }
+
+        public List<ExpenditureSixMonthIntervalData> GetExpenditureAnalysisData(List<ExpenditureAnalysisChartDataModel> data)
+       {
+            var sixMonthIntervals = new List<ExpenditureSixMonthIntervalData>();
+            DateTime baselineDate = new DateTime(2018, 1, 1);
+
+            //var startDate1 = data.Min(d => d.Tranche1Date) ?? DateTime.Now;
+            var startDate = data.Select(d => new DateTime?[] { d.Tranche1Date, d.AwardDate, d.EslipWorkStartDate, d.SanctionOrderDate }
+                                            .Where(date => date.HasValue && date > baselineDate)
+                                            .Min())
+                            .Min() ?? DateTime.Now;
+            startDate = new DateTime(startDate.Year, (startDate.Month - 1) / 6 * 6 + 1, 1); // Round down to nearest Jan or Jul
+
+            while (startDate <= DateTime.Now)
+            {
+                var intervalEndDate = startDate.AddMonths(6).AddDays(-1);
+
+                var tranche1Total = data
+                    .Where(d => d.Tranche1Date >= startDate && d.Tranche1Date <= intervalEndDate && d.Tranche1Row == 1)
+                    .Sum(d => d.Tranche1Amount) ?? 0;
+
+                var awardCostTotal = data
+                    .Where(d => d.AwardDate >= startDate && d.AwardDate <= intervalEndDate && d.AwardCostRow == 1)
+                    .Sum(d => d.AwardCost) ?? 0;
+
+                var eslipAmountTotal = data
+                    .Where(d => d.EslipWorkStartDate >= startDate && d.EslipWorkStartDate <= intervalEndDate && d.EslipRow == 1)
+                    .Sum(d => d.TotalEslipAmount) ?? 0;
+
+                var approvalCostTotal = data
+                    .Where(d => d.SanctionOrderDate >= startDate && d.SanctionOrderDate <= intervalEndDate && d.ApprovedProjectCostRow == 1)
+                    .Sum(d => d.ApprovalCost) ?? 0;
+
+                sixMonthIntervals.Add(new ExpenditureSixMonthIntervalData
+                {
+                    IntervalStartDate = startDate,
+                    IntervalEndDate = intervalEndDate,
+                    Tranche1Total = tranche1Total,
+                    AwardCostTotal = awardCostTotal,
+                    TotalEslipAmountTotal = eslipAmountTotal,
+                    ApprovalCostTotal = approvalCostTotal
+                });
+
+                startDate = startDate.AddMonths(6);
+            }
+
+            return sixMonthIntervals;
+        }
+
 
         public Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj)
         {

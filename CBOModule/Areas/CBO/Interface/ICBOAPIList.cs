@@ -284,6 +284,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
         Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
+        Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
         Result<DataTable> UploadExcelData(IFormCollection form);
