@@ -6958,6 +6958,74 @@ namespace CBOModule.Areas.CBO.Service
 
                 }).ToList();
 
+                resultList.Data.TrancheReleaseAfter30Days = resultData.Where(x => x.daysdiff > 30).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                       !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                       !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                               .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                               {
+                                                                                   DIU = td.FirstOrDefault()?.DIU,
+                                                                                   PIU = td.FirstOrDefault()?.PIU,
+                                                                                   RIU = td.FirstOrDefault()?.RIU,
+                                                                                   tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
+                                                                                   TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                   {
+                                                                                       CBOName = s.CboName,
+                                                                                       PIU = s.PIU,
+                                                                                       RIU = s.RIU,
+                                                                                       DIU = s.DIU,
+                                                                                       Tranche1Amount = s.Tranche1Amount,
+                                                                                       Tranche1Date = s.Tranche1Date,
+                                                                                       daysdiff = s.daysdiff,
+                                                                                       cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                   }).ToList()
+                                                                               }).ToList();
+
+                resultList.Data.TrancheReleaseAfter60Days = resultData.Where(x => x.daysdiff > 60).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                         !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)                                                                               
+                                                                                 .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                                 {
+                                                                                     DIU = td.FirstOrDefault()?.DIU,
+                                                                                     PIU = td.FirstOrDefault()?.PIU,
+                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
+                                                                                     TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                     {
+                                                                                         CBOName = s.CboName,
+                                                                                         PIU = s.PIU,
+                                                                                         RIU = s.RIU,
+                                                                                         DIU = s.DIU,
+                                                                                         Tranche1Amount = s.Tranche1Amount,
+                                                                                         Tranche1Date = s.Tranche1Date,
+                                                                                         daysdiff = s.daysdiff,
+                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                     }).ToList()
+                                                                                 }).ToList();
+                resultList.Data.TrancheReleaseAfter90Days = resultData.Where(x => x.daysdiff > 90).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                         !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                 .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                                 {
+                                                                                     DIU = td.FirstOrDefault()?.DIU,
+                                                                                     PIU = td.FirstOrDefault()?.PIU,
+                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
+                                                                                     TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                     {
+                                                                                         CBOName = s.CboName,
+                                                                                         PIU = s.PIU,
+                                                                                         RIU = s.RIU,
+                                                                                         DIU = s.DIU,
+                                                                                         Tranche1Amount = s.Tranche1Amount,
+                                                                                         Tranche1Date = s.Tranche1Date,
+                                                                                         daysdiff = s.daysdiff,
+                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                     }).ToList()
+                                                                                 }).ToList();
+               
                 var categoryCounts = categoryResultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                             !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
