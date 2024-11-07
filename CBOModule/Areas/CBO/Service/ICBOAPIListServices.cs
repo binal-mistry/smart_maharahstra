@@ -351,7 +351,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CboUserId));
                 if (obj.CBOBasicDetailId != null)
                     param.Add(_baseRepository.PrepareCommand("@p_cbobasicdetailid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.CBOBasicDetailId));
-               
+
                 resultList = _resultListDI.InsertUpdateResult("cbo.fnupdateprimarysactiondocumentsdetails", param);
             }
             catch (Exception ex)
@@ -1869,10 +1869,10 @@ namespace CBOModule.Areas.CBO.Service
             //var d = Constant.smsSettings.SendSMS(strMessage, senEmailDetailObj[0].mobileNo);
             return resultList;
         }
-        
+
         public Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
         {
-           
+
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
@@ -3533,7 +3533,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
             param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.year)));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-            
+
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnemploymentgenerationcrud", param);
             return resultList;
         }
@@ -3883,6 +3883,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodashboarddata", param);
             return resultList;
@@ -5240,6 +5242,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
 
                 resultList = _resultListDI.SelectResult("cbo.fngetpostimplemantationdashboardcount", param);
             }
@@ -6263,7 +6267,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                     ? x.Sum(s => s.AboveSeventyLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.AboveSeventyLakhTenderDays != null)
                                                                     : 0,
                                             AboveSeventyLakhTendersCount = x.Count(s => s.AboveSeventyLakhTenderDays != null),
-
+                                            
                                             ProcurementCycleExcelData = x.Select(s => new ProcurementCycleExcelModel()
                                             {
                                                 CBOName = s.CBOName,
@@ -6365,37 +6369,37 @@ namespace CBOModule.Areas.CBO.Service
                                       }).ToList();
 
                 resultList.Data.TenderResponseTenderWiseChartData = resultData.GroupBy(g =>
-                                           !string.IsNullOrEmpty(obj.CBOUserIds) ? g.TenderId : g.TenderId
-                                      ).Select(x => new TenderResponseTenderWiseChart()
-                                      {
-                                          OrgID = Convert.ToInt32(x.FirstOrDefault().DIUId),
-                                          OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
-                                          OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
-                                                    !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
-                                          TenderId = x.Key,
-                                          TenderName = x.FirstOrDefault().TenderName,
-                                          TendersReceived = x.Sum(p => p.TendersReceived),
-                                          TendersReceivedTenderCounts = x.Count(p => p.TendersReceived != null),
-                                          QualifiedBidders = x.Sum(p => p.QualifiedBidders),
-                                          QualifiedBiddersTenderCounts = x.Count(p => p.QualifiedBidders != null),
-                                          TenderResponseExcelData = x.Select(s => new TenderResponseExcelModel()
+                                               !string.IsNullOrEmpty(obj.CBOUserIds) ? g.TenderId : g.TenderId
+                                          ).Select(x => new TenderResponseTenderWiseChart()
                                           {
-                                              CBOName = s.CBOName,
-                                              PIU = s.PIU,
-                                              RIU = s.RIU,
-                                              DIU = s.DIU,
-                                              TenderName = s.TenderName,
-                                              TenderCost = s.TenderCost,
-                                              PlannedDate = s.PlannedDate,
-                                              ApprovedCost = s.ApprovedCost,
-                                              ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                              ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
-                                              QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
-                                              ActualAwardDateR28 = s.ActualAwardDateR28
-                                          }).ToList()
+                                              OrgID = Convert.ToInt32(x.FirstOrDefault().DIUId),
+                                              OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                        !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                              OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                        !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                              TenderId = x.Key,
+                                              TenderName = x.FirstOrDefault().TenderName,
+                                              TendersReceived = x.Sum(p => p.TendersReceived),
+                                              TendersReceivedTenderCounts = x.Count(p => p.TendersReceived != null),
+                                              QualifiedBidders = x.Sum(p => p.QualifiedBidders),
+                                              QualifiedBiddersTenderCounts = x.Count(p => p.QualifiedBidders != null),
+                                              TenderResponseExcelData = x.Select(s => new TenderResponseExcelModel()
+                                              {
+                                                  CBOName = s.CBOName,
+                                                  PIU = s.PIU,
+                                                  RIU = s.RIU,
+                                                  DIU = s.DIU,
+                                                  TenderName = s.TenderName,
+                                                  TenderCost = s.TenderCost,
+                                                  PlannedDate = s.PlannedDate,
+                                                  ApprovedCost = s.ApprovedCost,
+                                                  ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                  ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
+                                                  QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
+                                                  ActualAwardDateR28 = s.ActualAwardDateR28
+                                              }).ToList()
 
-                                      }).ToList();
+                                          }).ToList();
 
                 resultList.Data.CostComplianceChartData = resultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
@@ -6411,7 +6415,7 @@ namespace CBOModule.Areas.CBO.Service
                                                    x.Where(r => r.CostCompliancePercentage != null)
                                                     .Select(r => Convert.ToDecimal(r.CostCompliancePercentage))
                                                     .DefaultIfEmpty(0)
-                                                    .Average(), 4),
+                                                     .Average(), 4),
                                           CostComplianceExcelData = x.Select(s => new CostComplianceExcelModel()
                                           {
                                               CBOName = s.CBOName,
@@ -6755,7 +6759,7 @@ namespace CBOModule.Areas.CBO.Service
                 if(obj.PIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
                 if(obj.RIU != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                   param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
                 if(obj.DIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
                 if(obj.Taluka != null)
@@ -6791,13 +6795,13 @@ namespace CBOModule.Areas.CBO.Service
 
                 categoryResult = _resultListDI.SelectResult("cbo.fngetcbotendercategorydata", categoryParams);
 
-               var categoryResultData = JsonConvert.DeserializeObject<List<CBOTenderCategoryDetailsModel>>(categoryResult.Data);
+                var categoryResultData = JsonConvert.DeserializeObject<List<CBOTenderCategoryDetailsModel>>(categoryResult.Data);
 
 
-               var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
+                var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
 
-                resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktypeid == 1 && 
-                                                                                       r.ProgressReportWorkCompleteMasterId != null && 
+                resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktypeid == 1 &&
+                                                                                       r.ProgressReportWorkCompleteMasterId != null &&
                                                                                        r.PercentageWorkComplete != null)
                                                             .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
                                                             .Select(x => new ProgressWorkStatusModel
@@ -6834,7 +6838,7 @@ namespace CBOModule.Areas.CBO.Service
                                                             })
                                                             .ToList();
 
-                resultList.Data.AmountOfLoanCase = resultData.Where(r => r.UniqueTender == 1 && 
+                resultList.Data.AmountOfLoanCase = resultData.Where(r => r.UniqueTender == 1 &&
                                                                         (r.CaseId == 1 || r.CaseId == 2) && r.TotalTranche != null)
                                                              .GroupBy(g => g.CaseId)
                                                              .Select(x => new AmountOfLoanCaseModel()
@@ -6845,24 +6849,24 @@ namespace CBOModule.Areas.CBO.Service
                                                              }).ToList();
 
                 resultList.Data.ShareholdersDetails =  new ShareholdersDetailsModel()
-                                                        {
-                                                            Male = resultData.Where(r => r.UniqueTender == 1).Sum(s=> (int)s.Male),
-                                                            Female = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.Female)
-                                                        };
+                {
+                    Male = resultData.Where(r => r.UniqueTender == 1).Sum(s=> (int)s.Male),
+                    Female = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.Female)
+                };
 
                 var aaa = resultData.Where(r => r.UniqueTender == 1).Count();
 
                 resultList.Data.AmountDetails = new AmountDetailsModel()
-                                                {
-                                                    ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
-                                                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& (r.ProposalCost != null && r.ProposalCost > 0)
-                                                    ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
-                                                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
-                                                    GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
-                                                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
-                                                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
-                                                    TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
-                                                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count()
+                {
+                    ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
+                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& (r.ProposalCost != null && r.ProposalCost > 0)
+                    ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
+                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
+                    GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
+                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
+                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
+                    TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
+                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count()
                 };
 
                 // Set respective Id to group by to get data based on filter value
@@ -6875,7 +6879,7 @@ namespace CBOModule.Areas.CBO.Service
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU : 
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.DIU,
@@ -6928,7 +6932,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                  CategoryCount = x.Count()
                                                              }).ToList();
 
-                  
+
 
                 resultList.Data.CBODashboardMapDetails = resultData.Where(r => r.UniqueTender == 1).Select(p=> new CBODashboardMapDetailsModel()
                 {
@@ -6954,6 +6958,74 @@ namespace CBOModule.Areas.CBO.Service
 
                 }).ToList();
 
+                resultList.Data.TrancheReleaseAfter30Days = resultData.Where(x => x.daysdiff > 30).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                       !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                       !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                               .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                               {
+                                                                                   DIU = td.FirstOrDefault()?.DIU,
+                                                                                   PIU = td.FirstOrDefault()?.PIU,
+                                                                                   RIU = td.FirstOrDefault()?.RIU,
+                                                                                   tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
+                                                                                   TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                   {
+                                                                                       CBOName = s.CboName,
+                                                                                       PIU = s.PIU,
+                                                                                       RIU = s.RIU,
+                                                                                       DIU = s.DIU,
+                                                                                       Tranche1Amount = s.Tranche1Amount,
+                                                                                       Tranche1Date = s.Tranche1Date,
+                                                                                       daysdiff = s.daysdiff,
+                                                                                       cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                   }).ToList()
+                                                                               }).ToList();
+
+                resultList.Data.TrancheReleaseAfter60Days = resultData.Where(x => x.daysdiff > 60).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                         !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)                                                                               
+                                                                                 .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                                 {
+                                                                                     DIU = td.FirstOrDefault()?.DIU,
+                                                                                     PIU = td.FirstOrDefault()?.PIU,
+                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
+                                                                                     TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                     {
+                                                                                         CBOName = s.CboName,
+                                                                                         PIU = s.PIU,
+                                                                                         RIU = s.RIU,
+                                                                                         DIU = s.DIU,
+                                                                                         Tranche1Amount = s.Tranche1Amount,
+                                                                                         Tranche1Date = s.Tranche1Date,
+                                                                                         daysdiff = s.daysdiff,
+                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                     }).ToList()
+                                                                                 }).ToList();
+                resultList.Data.TrancheReleaseAfter90Days = resultData.Where(x => x.daysdiff > 90).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                                                                         !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                 .Select(td => new TrancheReleaseAfter30DaysModel()
+                                                                                 {
+                                                                                     DIU = td.FirstOrDefault()?.DIU,
+                                                                                     PIU = td.FirstOrDefault()?.PIU,
+                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
+                                                                                     TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
+                                                                                     {
+                                                                                         CBOName = s.CboName,
+                                                                                         PIU = s.PIU,
+                                                                                         RIU = s.RIU,
+                                                                                         DIU = s.DIU,
+                                                                                         Tranche1Amount = s.Tranche1Amount,
+                                                                                         Tranche1Date = s.Tranche1Date,
+                                                                                         daysdiff = s.daysdiff,
+                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                     }).ToList()
+                                                                                 }).ToList();
+               
                 var categoryCounts = categoryResultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                             !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
@@ -7102,10 +7174,10 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.CategoryCountsColorDetails = categoryCounts;
 
                 resultList.Data.CategoryLegendsDetails = categoryCounts.DistinctBy(x => x.ColorId).Select(c => new CategoryLegendsModel()
-                                                                        {
-                                                                            ColorId = c.ColorId,
-                                                                            CategoryCountRange = c.CategoryCountRange
-                                                                        }).OrderBy(o=>o.ColorId).ToList();
+                {
+                    ColorId = c.ColorId,
+                    CategoryCountRange = c.CategoryCountRange
+                }).OrderBy(o=>o.ColorId).ToList();
 
 
                 resultList.Data.CBOTenderCategoryMapDetails = categoryResultData.Where(cr => cr.Srno == 1).Select(r => new TendorCBODetails()
@@ -7283,7 +7355,7 @@ namespace CBOModule.Areas.CBO.Service
                                     return UploadBankStatementsData(attachmentDetails, dataTable);
                                 }
 
-                                
+
                             }
                             else
                                 resultList.Message = "Selected file is empty.";
@@ -7334,7 +7406,7 @@ namespace CBOModule.Areas.CBO.Service
                         {
                             CBOBankAccountStatementModel cboBankAccountStatement = new CBOBankAccountStatementModel
                             {
-                                
+
                                 // ItemArray[0] skipped as empty column
                                 ActNo = Convert.ToString(dataTable.Rows[i].ItemArray[1]),
                                 ActName = Convert.ToString(dataTable.Rows[i].ItemArray[2]),
@@ -7732,7 +7804,7 @@ namespace CBOModule.Areas.CBO.Service
                     }
 
                     List<MailMetadata> mailMetaDataList = metaDataListResult.Data;
-                    
+
                     foreach (var uniqueId in results)
                     {
                         var message = inbox.GetMessage(uniqueId);
@@ -7740,7 +7812,7 @@ namespace CBOModule.Areas.CBO.Service
                         var hasExcelAttachment = message.Attachments.OfType<MimePart>()
                             .Any(attachment => attachment.FileName.EndsWith(".xls", StringComparison.OrdinalIgnoreCase) ||
                             attachment.FileName.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase) ||
-                            attachment.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase) 
+                            attachment.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase)
                         );
                         var senderEmail = message.From.Mailboxes.FirstOrDefault()?.Address ?? "unknown_sender";
 
@@ -7750,34 +7822,34 @@ namespace CBOModule.Areas.CBO.Service
                         {
                             #region InsertMailMetaData
 
-                                var mailMetadataToInsert = new MailMetadata()
-                                {
-                                    MailUniqueId = Convert.ToInt32(uniqueId.Id),
-                                    SenderEmail = senderEmail,
-                                    MailDate = Convert.ToDateTime(message.Date.DateTime),
-                                    Subject = message.Subject
-                                };
+                            var mailMetadataToInsert = new MailMetadata()
+                            {
+                                MailUniqueId = Convert.ToInt32(uniqueId.Id),
+                                SenderEmail = senderEmail,
+                                MailDate = Convert.ToDateTime(message.Date.DateTime),
+                                Subject = message.Subject
+                            };
 
-                                var mailMetaDataResult = await InsertMailMetaData(mailMetadataToInsert); // returns MailMetaDataId of inserted record
-                                if (!mailMetaDataResult.IsSuccess)
-                                {
-                                    resultList.Message = mailMetaDataResult.Message;
-                                    resultList.Exception = mailMetaDataResult.Exception;
-                                    resultList.IsSuccess = mailMetaDataResult.IsSuccess;
-                                    resultList.RowCount = -1; // Here RowCount is used as Mail Metadata Id
-                                    return resultList;
-                                }
-                                var mapResult = await MapDataTableToMailMetadata(mailMetaDataResult.Data);
+                            var mailMetaDataResult = await InsertMailMetaData(mailMetadataToInsert); // returns MailMetaDataId of inserted record
+                            if (!mailMetaDataResult.IsSuccess)
+                            {
+                                resultList.Message = mailMetaDataResult.Message;
+                                resultList.Exception = mailMetaDataResult.Exception;
+                                resultList.IsSuccess = mailMetaDataResult.IsSuccess;
+                                resultList.RowCount = -1; // Here RowCount is used as Mail Metadata Id
+                                return resultList;
+                            }
+                            var mapResult = await MapDataTableToMailMetadata(mailMetaDataResult.Data);
 
-                                if (!mapResult.IsSuccess)
-                                {
-                                    resultList.Message = mapResult.Message;
-                                    resultList.Exception = mapResult.Exception;
-                                    resultList.IsSuccess = mapResult.IsSuccess;
-                                    resultList.RowCount = mapResult.Data.Id; // Here RowCount is used as Mail Metadata Id
-                                    return resultList;
-                                }
-                                mailMetadata = mapResult.Data; 
+                            if (!mapResult.IsSuccess)
+                            {
+                                resultList.Message = mapResult.Message;
+                                resultList.Exception = mapResult.Exception;
+                                resultList.IsSuccess = mapResult.IsSuccess;
+                                resultList.RowCount = mapResult.Data.Id; // Here RowCount is used as Mail Metadata Id
+                                return resultList;
+                            }
+                            mailMetadata = mapResult.Data;
                             #endregion
 
                             var mailDate = message.Date.DateTime.ToString("dd_MM_yyyy");
@@ -7799,7 +7871,7 @@ namespace CBOModule.Areas.CBO.Service
                                     }
                                 }
                             }
-                         var insertBankStatementResult = await InsertCBOBankAccountSatementDetails(newFolderPath, mailMetadata.Id); // It will insert cbo statements data from all Excel files of single mail 
+                            var insertBankStatementResult = await InsertCBOBankAccountSatementDetails(newFolderPath, mailMetadata.Id); // It will insert cbo statements data from all Excel files of single mail 
                             if (!insertBankStatementResult.IsSuccess)
                             {
                                 client.Disconnect(true);
@@ -8201,7 +8273,7 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0)); 
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
                 if (!string.IsNullOrEmpty(obj.cbonumber))
                 {
                     param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
@@ -10252,7 +10324,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.inspectedby != null)
                 param.Add(_baseRepository.PrepareCommand("@p_inspectedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, inspectedby));
 
-              if (obj.remarks != null)
+            if (obj.remarks != null)
                 param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
             if(obj.userid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userid",NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
@@ -10640,7 +10712,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail_new", param);
-            
+
             return resultList;
         }
 

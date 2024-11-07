@@ -28,4 +28,28 @@ namespace CBOModule.Areas.CBO
         public bool isactive { get; set; }
         public string cbonumber { get; set; }
     }
+
+    public class ProductionCropsDetailsModel
+    {
+        public int id { get; set; }
+        public string cbonumber { get; set; }
+        public List<ProductionCropsDetailsModellist> productionCropsDetailsSelectedsubProjectModellist { get; set; }
+        public bool isactive { get; set; }
+        public string userid { get; set; }
+        public string createdon { get; set; }
+    }
+
+    public class ProductionCropsDetailsModellist
+    {
+        public int productioncropmasterid { get; set; }
+        public string crop { get; set; }
+        public string cropcategory { get; set; }
+        public string unit { get; set; }
+        public string productionunit { get; set; }
+        public string areahector { get; set; }
+        public string marketableunit { get; set; }
+        public bool isactive { get; set; }
+        public string cbonumber { get; set; }
+        public int cropmasterid { get; set; }
+    }
 }
