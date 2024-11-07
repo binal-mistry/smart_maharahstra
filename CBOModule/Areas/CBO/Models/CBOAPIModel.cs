@@ -945,6 +945,24 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche1CBOCount { get; set; }
         public int? TotalGoodsTenderWorkIdCount { get; set; }
         public int? TotalWorksTenderWorkIdCount { get; set; }
+        public List<CBOExcelDataModel> ApprovedCostCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> ProposedCostCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> GrantSanctionCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> TotalTeancheCBOExcelData { get; set; }
+    }
+
+    public class CBOExcelDataModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public decimal? Tranche2Amount { get; set; }
     }
 
     public class ProgressWorkStatusModel

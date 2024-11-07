@@ -6862,28 +6862,84 @@ namespace CBOModule.Areas.CBO.Service
                                                     TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
                                                     Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
                                                     TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
-                                                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count()
+                                                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count(),
+                                                    ApprovedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                                                                                         .Select(s => new CBOExcelDataModel()
+                                                                                         {
+                                                                                             CBOName = s.CboName,
+                                                                                             PIU = s.PIU,
+                                                                                             RIU = s.RIU,
+                                                                                             DIU = s.DIU,
+                                                                                             ProposalCost = s.ProposalCost,
+                                                                                             ApprovalCost = s.ApprovalCost,
+                                                                                             Tranche1Date = s.Tranche1Date,
+                                                                                             Tranche1Amount = s.Tranche1Amount,
+                                                                                             Tranche2Date = s.Tranche2Date,
+                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                         }).ToList(),
+                                                    ProposedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                                                                                         .Select(s => new CBOExcelDataModel()
+                                                                                         {
+                                                                                             CBOName = s.CboName,
+                                                                                             PIU = s.PIU,
+                                                                                             RIU = s.RIU,
+                                                                                             DIU = s.DIU,
+                                                                                             ProposalCost = s.ProposalCost,
+                                                                                             ApprovalCost = s.ApprovalCost,
+                                                                                             Tranche1Date = s.Tranche1Date,
+                                                                                             Tranche1Amount = s.Tranche1Amount,
+                                                                                             Tranche2Date = s.Tranche2Date,
+                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                         }).ToList(),
+                                                    GrantSanctionCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                                                                                         .Select(s => new CBOExcelDataModel()
+                                                                                         {
+                                                                                             CBOName = s.CboName,
+                                                                                             PIU = s.PIU,
+                                                                                             RIU = s.RIU,
+                                                                                             DIU = s.DIU,
+                                                                                             ProposalCost = s.ProposalCost,
+                                                                                             ApprovalCost = s.ApprovalCost,
+                                                                                             Tranche1Date = s.Tranche1Date,
+                                                                                             Tranche1Amount = s.Tranche1Amount,
+                                                                                             Tranche2Date = s.Tranche2Date,
+                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                         }).ToList(),
+                                                    TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0)
+                                                                                         .Select(s => new CBOExcelDataModel()
+                                                                                         {
+                                                                                             CBOName = s.CboName,
+                                                                                             PIU = s.PIU,
+                                                                                             RIU = s.RIU,
+                                                                                             DIU = s.DIU,
+                                                                                             ProposalCost = s.ProposalCost,
+                                                                                             ApprovalCost = s.ApprovalCost,
+                                                                                             Tranche1Date = s.Tranche1Date,
+                                                                                             Tranche1Amount = s.Tranche1Amount,
+                                                                                             Tranche2Date = s.Tranche2Date,
+                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                         }).ToList()
                 };
 
                 // Set respective Id to group by to get data based on filter value
                 resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)
                                       .GroupBy(g =>
-                                            !string.IsNullOrEmpty(obj.Village) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId
+                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.VillageId :
+                                            !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU : 
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.DIU,
-                                          OrgType = "DIU",
-                                          //OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                          //          !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
-                                          //          !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
-                                          //          !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village : 
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.TalukaName :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          //OrgType = "DIU",
+                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                           TotalProposalCost = x.Sum(s=>s.ProposalCost),
                                           TotalApprovalCost = x.Sum(s=>s.ApprovalCost)
                                       }).ToList();
@@ -6892,22 +6948,22 @@ namespace CBOModule.Areas.CBO.Service
                 // Set respective Id to group by to get data based on filter value
                 resultList.Data.ApprovalOfCBOvsTrancheReleased = resultData.Where(r => r.UniqueTender == 1)
                                       .GroupBy(g =>
-                                            !string.IsNullOrEmpty(obj.Village) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.DIU) ? g.DIUId :
-                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId
+                                            !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.VillageId:
+                                            !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
+                                            !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId
                                       ).Select(x => new ApprovalOfCBOvsTrancheReleasedModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.DIU :
-                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.DIU,
-                                          OrgType = "DIU",
-                                          //OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                          //          !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
-                                          //          !string.IsNullOrEmpty(obj.DIU) ? "DIU" :
-                                          //          !string.IsNullOrEmpty(obj.RIU) ? "RIU" : "PIU",
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.TalukaName :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                          //OrgType = "DIU",
+                                          OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                    !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                           CBOUserCount = x.Count(),
                                           Tranche1Count = x.Where(t => t.Tranche1Date.HasValue).Count(),
                                           Tranche2Count = x.Where(t => t.Tranche2Date.HasValue).Count(),
@@ -7132,8 +7188,8 @@ namespace CBOModule.Areas.CBO.Service
                                             Categoryid = tc.Categoryid,
                                             ComponentCategoryName = tc.ComponentCategoryName,
                                             Icon = tc.Icon,
-                                            CategoryCount = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup)
-                                                                              .GroupBy(g=>g.Categoryid).Count()
+                                            CategoryCount = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup && cr.Categoryid == tc.Categoryid).Count()
+                                                                              //.GroupBy(g=>g.Categoryid).Count()
                                         }).DistinctBy(z => z.Categoryid).ToList()
                 }).ToList();
             }
