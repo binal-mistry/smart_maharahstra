@@ -854,6 +854,8 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ProgressWorkTenderCost { get; set; }
         public string PercentageWorkComplete { get; set; }
         public int? worktypeid { get; set; }
+        public int? tendercount { get; set; }
+        public int? daysdiff { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -926,6 +928,10 @@ namespace CBOModule.Areas.CBO.Models
         public List<CategoryLegendsModel> CategoryLegendsDetails { get; set; }
         public AmountDetailsModel AmountDetails { get; set; }
         public ShareholdersDetailsModel ShareholdersDetails { get; set; }
+        public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter30Days { get; set; }
+        public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter60Days { get; set; }
+        public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
+        
     }
 
     public class ShareholdersDetailsModel
@@ -945,6 +951,24 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche1CBOCount { get; set; }
         public int? TotalGoodsTenderWorkIdCount { get; set; }
         public int? TotalWorksTenderWorkIdCount { get; set; }
+        public List<CBOExcelDataModel> ApprovedCostCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> ProposedCostCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> GrantSanctionCBOExcelData { get; set; }
+        public List<CBOExcelDataModel> TotalTeancheCBOExcelData { get; set; }
+    }
+
+    public class CBOExcelDataModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public decimal? Tranche2Amount { get; set; }
     }
 
     public class ProgressWorkStatusModel
@@ -1035,6 +1059,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovalCost { get; set; }
         public decimal? TotalTranche { get; set; }
+        public int? tendercount { get; set; }
     }
 
     public class GeometryModel
@@ -1473,5 +1498,37 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string componentcategoryname { get; set; }
         public string piu { get; set; }
+    }
+    public class TrancheDataModel
+    {
+        public string DIU { get; set; }
+        public string RIU { get; set; }
+        public string PIU { get; set; }
+        public int? tendercount { get; set; }
+    }
+    public class TrancheReleaseAfter30DaysModel
+    {
+        public string DIU { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public int? tendercount { get; set; }
+        public string cboname { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public int? daysdiff { get; set; }
+        public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
+    }
+
+    public class TrancheReleaseExcelModel
+    {
+        public string DIU { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public int? tendercount { get; set; }
+        public string CBOName { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public int? daysdiff { get; set; }
+        public int? cbocount { get; set; }
     }
 }
