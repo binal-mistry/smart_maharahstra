@@ -7280,12 +7280,18 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheNotReleaseAfter60Days = resultData.GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                        !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                        !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)
                                                                                .Select(td => new TrancheNotReleaseAfter60DaysModel()
                                                                                {
-                                                                                   DIU = td.FirstOrDefault()?.DIU,
-                                                                                   PIU = td.FirstOrDefault()?.PIU,
-                                                                                   RIU = td.FirstOrDefault()?.RIU,
+                                                                                   OrgID = Convert.ToInt32(td.Key),
+                                                                                   OrgName = !string.IsNullOrEmpty(obj.Village) ? td.FirstNonDefault()?.Village :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? td.FirstNonDefault()?.DIU : td.FirstNonDefault()?.RIU,
+                                                                                   OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                    nooftrache2notreleasecbo = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
                                                                                    TrancheReleaseExcelData = 
                                                                                    td.DistinctBy(x=>x.CboName).Select(s => new TrancheReleaseExcelModel()

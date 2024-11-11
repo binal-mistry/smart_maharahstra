@@ -1556,9 +1556,9 @@ namespace CBOModule.Areas.CBO.Models
     public class TrancheNotReleaseAfter60DaysModel
     {
         public int? nooftrache2notreleasecbo { get; set; }
-        public string DIU { get; set; }
-        public string PIU { get; set; }
-        public string RIU { get; set; }
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
         public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
         public int? tranchediff { get; set; }
     }
