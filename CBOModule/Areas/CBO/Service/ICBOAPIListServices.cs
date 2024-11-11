@@ -6202,7 +6202,7 @@ namespace CBOModule.Areas.CBO.Service
                                                     !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
                                           OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
                                                     !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
-                                          PlannedTenderCount = x.Where(p=>p.PlanDate != null).Count(),
+                                          PlannedTenderCount = x.Where(p => p.PlanDate != null).Count(),
                                           ActualTenderCount = x.Where(p => p.ActualDate != null).Count(),
                                           TypeOfWorkId = x.FirstOrDefault().TypeOfWorkId,
                                           TypeOfWorkName = x.FirstOrDefault().TypeOfWorkName
@@ -6267,26 +6267,67 @@ namespace CBOModule.Areas.CBO.Service
                                                                     ? x.Sum(s => s.AboveSeventyLakhTenderDays.GetValueOrDefault()) / x.Count(s => s.AboveSeventyLakhTenderDays != null)
                                                                     : 0,
                                             AboveSeventyLakhTendersCount = x.Count(s => s.AboveSeventyLakhTenderDays != null),
-                                            
-                                            ProcurementCycleExcelData = x.Select(s => new ProcurementCycleExcelModel()
-                                            {
-                                                CBOName = s.CBOName,
-                                                PIU = s.PIU,
-                                                RIU = s.RIU,
-                                                DIU = s.DIU,
-                                                TenderName = s.TenderName,
-                                                TenderCost = s.TenderCost,
-                                                PlannedDate = s.PlannedDate,
-                                                ApprovedCost = s.ApprovedCost,
-                                                ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                                PlanBidPublishDateR6 = s.PlanBidPublishDateR6,
-                                                ActualBidPublishDateR6 = s.ActualBidPublishDateR6,
-                                                PlanAwardDateR28 = s.PlanAwardDateR28,
-                                                ActualAwardDateR28 = s.ActualAwardDateR28,
-                                                DelayInDays = s.DelayInDays
-                                            }).ToList()
 
+                                            ProcurementCycleTenderRangeWiseData = x.Select(s => new ProcurementCycleTenderRangeWiseData()
+                                            {
+                                                UpToTenLakhTenderExcelData = x.Where(r => r.UpToTenLakhTenderDays != null ).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList(),
+
+                                                TenToSeventyLakhTenderExcelData = x.Where(r => r.TenToSeventyLakhTenderDays != null).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList(),
+
+                                                AboveSeventyLakhTenderExcelData = x.Where(r => r.AboveSeventyLakhTenderDays != null).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList()
+
+
+                                            }).FirstOrDefault()
                                         }).ToList();
+
 
                 resultList.Data.ProcurementCycleTenderWiseChartData = resultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.CBOUserIds) ? g.TenderId : g.TenderId
@@ -6316,23 +6357,64 @@ namespace CBOModule.Areas.CBO.Service
                                                                     : 0,
                                             AboveSeventyLakhTendersCount = x.Count(s => s.AboveSeventyLakhTenderDays != null),
 
-                                            ProcurementCycleExcelData = x.Select(s => new ProcurementCycleExcelModel()
+                                            ProcurementCycleTenderRangeWiseData = x.Select(s => new ProcurementCycleTenderRangeWiseData()
                                             {
-                                                CBOName = s.CBOName,
-                                                PIU = s.PIU,
-                                                RIU = s.RIU,
-                                                DIU = s.DIU,
-                                                TenderName = s.TenderName,
-                                                TenderCost = s.TenderCost,
-                                                PlannedDate = s.PlannedDate,
-                                                ApprovedCost = s.ApprovedCost,
-                                                ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                                PlanBidPublishDateR6 = s.PlanBidPublishDateR6,
-                                                ActualBidPublishDateR6 = s.ActualBidPublishDateR6,
-                                                PlanAwardDateR28 = s.PlanAwardDateR28,
-                                                ActualAwardDateR28 = s.ActualAwardDateR28,
-                                                DelayInDays = s.DelayInDays
-                                            }).ToList()
+                                                UpToTenLakhTenderExcelData = x.Where(r => r.UpToTenLakhTenderDays != null).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList(),
+
+                                                TenToSeventyLakhTenderExcelData = x.Where(r => r.TenToSeventyLakhTenderDays != null).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList(),
+
+                                                AboveSeventyLakhTenderExcelData = x.Where(r => r.AboveSeventyLakhTenderDays != null).Select(s => new ProcurementCycleExcelModel()
+                                                {
+                                                    CBOName = s.CBOName,
+                                                    PIU = s.PIU,
+                                                    RIU = s.RIU,
+                                                    DIU = s.DIU,
+                                                    TenderName = s.TenderName,
+                                                    TenderCost = s.TenderCost,
+                                                    PlannedDate = s.PlannedDate,
+                                                    ApprovedCost = s.ApprovedCost,
+                                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                                    PlanAwardDateR28 = s.PlanAwardDateR28,
+                                                    ActualAwardDateR28 = s.ActualAwardDateR28,
+                                                    DelayInDays = s.DelayInDays
+                                                }).ToList()
+
+
+                                            }).FirstOrDefault()
 
                                         }).ToList();
 
@@ -6350,21 +6432,41 @@ namespace CBOModule.Areas.CBO.Service
                                           TendersReceivedTenderCounts = x.Count(p => p.TendersReceived != null),
                                           QualifiedBidders = x.Sum(p => p.QualifiedBidders),
                                           QualifiedBiddersTenderCounts = x.Count(p => p.QualifiedBidders != null),
-                                          TenderResponseExcelData = x.Select(s => new TenderResponseExcelModel()
+
+                                          TenderResponseWiseData = x.Select(s=> new TenderResponseWiseData()
                                           {
-                                              CBOName = s.CBOName,
-                                              PIU = s.PIU,
-                                              RIU = s.RIU,
-                                              DIU = s.DIU,
-                                              TenderName = s.TenderName,
-                                              TenderCost = s.TenderCost,
-                                              PlannedDate = s.PlannedDate,
-                                              ApprovedCost = s.ApprovedCost,
-                                              ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                              ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
-                                              QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
-                                              ActualAwardDateR28 = s.ActualAwardDateR28
-                                          }).ToList()
+                                              TendersReceivedExcelData = x.Where(r => r.TendersReceived != null).Select(s => new TenderResponseExcelModel()
+                                              {
+                                                  CBOName = s.CBOName,
+                                                  PIU = s.PIU,
+                                                  RIU = s.RIU,
+                                                  DIU = s.DIU,
+                                                  TenderName = s.TenderName,
+                                                  TenderCost = s.TenderCost,
+                                                  PlannedDate = s.PlannedDate,
+                                                  ApprovedCost = s.ApprovedCost,
+                                                  ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                  ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
+                                                  QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
+                                                  ActualAwardDateR28 = s.ActualAwardDateR28
+                                              }).ToList(),
+
+                                              QualifiedBiddersExcelData = x.Where(r => r.QualifiedBidders != null).Select(s => new TenderResponseExcelModel()
+                                              {
+                                                  CBOName = s.CBOName,
+                                                  PIU = s.PIU,
+                                                  RIU = s.RIU,
+                                                  DIU = s.DIU,
+                                                  TenderName = s.TenderName,
+                                                  TenderCost = s.TenderCost,
+                                                  PlannedDate = s.PlannedDate,
+                                                  ApprovedCost = s.ApprovedCost,
+                                                  ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                  ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
+                                                  QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
+                                                  ActualAwardDateR28 = s.ActualAwardDateR28
+                                              }).ToList()
+                                          }).FirstOrDefault()
 
                                       }).ToList();
 
@@ -6383,21 +6485,40 @@ namespace CBOModule.Areas.CBO.Service
                                               TendersReceivedTenderCounts = x.Count(p => p.TendersReceived != null),
                                               QualifiedBidders = x.Sum(p => p.QualifiedBidders),
                                               QualifiedBiddersTenderCounts = x.Count(p => p.QualifiedBidders != null),
-                                              TenderResponseExcelData = x.Select(s => new TenderResponseExcelModel()
+                                              TenderResponseWiseData = x.Select(s => new TenderResponseWiseData()
                                               {
-                                                  CBOName = s.CBOName,
-                                                  PIU = s.PIU,
-                                                  RIU = s.RIU,
-                                                  DIU = s.DIU,
-                                                  TenderName = s.TenderName,
-                                                  TenderCost = s.TenderCost,
-                                                  PlannedDate = s.PlannedDate,
-                                                  ApprovedCost = s.ApprovedCost,
-                                                  ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                                  ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
-                                                  QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
-                                                  ActualAwardDateR28 = s.ActualAwardDateR28
-                                              }).ToList()
+                                                  TendersReceivedExcelData = x.Where(r => r.TendersReceived != null).Select(s => new TenderResponseExcelModel()
+                                                  {
+                                                      CBOName = s.CBOName,
+                                                      PIU = s.PIU,
+                                                      RIU = s.RIU,
+                                                      DIU = s.DIU,
+                                                      TenderName = s.TenderName,
+                                                      TenderCost = s.TenderCost,
+                                                      PlannedDate = s.PlannedDate,
+                                                      ApprovedCost = s.ApprovedCost,
+                                                      ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                      ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
+                                                      QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
+                                                      ActualAwardDateR28 = s.ActualAwardDateR28
+                                                  }).ToList(),
+
+                                                  QualifiedBiddersExcelData = x.Where(r => r.QualifiedBidders != null).Select(s => new TenderResponseExcelModel()
+                                                  {
+                                                      CBOName = s.CBOName,
+                                                      PIU = s.PIU,
+                                                      RIU = s.RIU,
+                                                      DIU = s.DIU,
+                                                      TenderName = s.TenderName,
+                                                      TenderCost = s.TenderCost,
+                                                      PlannedDate = s.PlannedDate,
+                                                      ApprovedCost = s.ApprovedCost,
+                                                      ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                                      ParticipatedBidderCountR13 = s.ParticipatedBidderCountR13,
+                                                      QualifiedBidderCountR16 = s.QualifiedBidderCountR16,
+                                                      ActualAwardDateR28 = s.ActualAwardDateR28
+                                                  }).ToList()
+                                              }).FirstOrDefault()
 
                                           }).ToList();
 
@@ -6474,19 +6595,37 @@ namespace CBOModule.Areas.CBO.Service
                                                     !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
                                           WorkCompletionPlannedDateCount = x.Count(r => r.WorkCompletionPlannedDate != null),
                                           WorkCompletionActualDateCount = x.Count(r => r.WorkCompletionActualDate != null),
-                                          TimeComplianceExcelData = x.Select(s => new TimeComplianceExcelModel()
+
+                                          TimeCompliancePlannedActualData = x.Select(s => new TimeCompliancePlannedActualData()
                                           {
-                                              CBOName = s.CBOName,
-                                              PIU = s.PIU,
-                                              RIU = s.RIU,
-                                              DIU = s.DIU,
-                                              TenderName = s.TenderName,
-                                              TenderCost = s.TenderCost,
-                                              ApprovedCost = s.ApprovedCost,
-                                              ProposedCost = s.EstimatedCost,
-                                              WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
-                                              WorkCompletionActualDate = s.WorkCompletionActualDate
-                                          }).ToList()
+                                              TimeCompliancePlannedExcelData = x.Where(r => r.WorkCompletionPlannedDate != null).Select(s => new TimeComplianceExcelModel()
+                                              {
+                                                  CBOName = s.CBOName,
+                                                  PIU = s.PIU,
+                                                  RIU = s.RIU,
+                                                  DIU = s.DIU,
+                                                  TenderName = s.TenderName,
+                                                  TenderCost = s.TenderCost,
+                                                  ApprovedCost = s.ApprovedCost,
+                                                  ProposedCost = s.EstimatedCost,
+                                                  WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
+                                                  WorkCompletionActualDate = s.WorkCompletionActualDate
+                                              }).ToList(),
+
+                                              TimeComplianceActualExcelData = x.Where(r => r.WorkCompletionActualDate != null).Select(s => new TimeComplianceExcelModel()
+                                              {
+                                                  CBOName = s.CBOName,
+                                                  PIU = s.PIU,
+                                                  RIU = s.RIU,
+                                                  DIU = s.DIU,
+                                                  TenderName = s.TenderName,
+                                                  TenderCost = s.TenderCost,
+                                                  ApprovedCost = s.ApprovedCost,
+                                                  ProposedCost = s.EstimatedCost,
+                                                  WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
+                                                  WorkCompletionActualDate = s.WorkCompletionActualDate
+                                              }).ToList()
+                                          }).FirstOrDefault()
                                       }).ToList();
 
                 resultList.Data.TimeComplianceTenderWiseChartData = resultData.GroupBy(g =>
@@ -6502,19 +6641,38 @@ namespace CBOModule.Areas.CBO.Service
                                          TenderName = x.FirstOrDefault().TenderName,
                                          WorkCompletionPlannedDate = x.FirstOrDefault().WorkCompletionPlannedDate,
                                          WorkCompletionActualDate = x.FirstOrDefault().WorkCompletionActualDate,
-                                         TimeComplianceExcelData = x.Select(s => new TimeComplianceExcelModel()
+
+                                         TimeCompliancePlannedActualData = x.Select(s => new TimeCompliancePlannedActualData()
                                          {
-                                             CBOName = s.CBOName,
-                                             PIU = s.PIU,
-                                             RIU = s.RIU,
-                                             DIU = s.DIU,
-                                             TenderName = s.TenderName,
-                                             TenderCost = s.TenderCost,
-                                             ApprovedCost = s.ApprovedCost,
-                                             ProposedCost = s.EstimatedCost,
-                                             WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
-                                             WorkCompletionActualDate = s.WorkCompletionActualDate
-                                         }).ToList()
+                                             TimeCompliancePlannedExcelData = x.Where(r => r.WorkCompletionPlannedDate != null).Select(s => new TimeComplianceExcelModel()
+                                             {
+                                                 CBOName = s.CBOName,
+                                                 PIU = s.PIU,
+                                                 RIU = s.RIU,
+                                                 DIU = s.DIU,
+                                                 TenderName = s.TenderName,
+                                                 TenderCost = s.TenderCost,
+                                                 ApprovedCost = s.ApprovedCost,
+                                                 ProposedCost = s.EstimatedCost,
+                                                 WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
+                                                 WorkCompletionActualDate = s.WorkCompletionActualDate
+                                             }).ToList(),
+
+                                             TimeComplianceActualExcelData = x.Where(r => r.WorkCompletionActualDate != null).Select(s => new TimeComplianceExcelModel()
+                                             {
+                                                 CBOName = s.CBOName,
+                                                 PIU = s.PIU,
+                                                 RIU = s.RIU,
+                                                 DIU = s.DIU,
+                                                 TenderName = s.TenderName,
+                                                 TenderCost = s.TenderCost,
+                                                 ApprovedCost = s.ApprovedCost,
+                                                 ProposedCost = s.EstimatedCost,
+                                                 WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
+                                                 WorkCompletionActualDate = s.WorkCompletionActualDate
+                                             }).ToList()
+                                         }).FirstOrDefault()
+
                                      }).ToList();
 
                 resultList.IsSuccess = true;
@@ -6745,6 +6903,8 @@ namespace CBOModule.Areas.CBO.Service
         public async Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj)
         {
             var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+
             var result = new Result<string>();
             var categoryResult = new Result<string>();
             //var resultList = new Result<CBODashboardChartsModel>();
@@ -6794,6 +6954,24 @@ namespace CBOModule.Areas.CBO.Service
                     categoryParams.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
 
                 categoryResult = _resultListDI.SelectResult("cbo.fngetcbotendercategorydata", categoryParams);
+
+
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (!string.IsNullOrEmpty(obj.DIU))
+                    param1.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                if (!string.IsNullOrEmpty(obj.RIU))
+                    param1.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if (!string.IsNullOrEmpty(obj.PIU))
+                    param1.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+
+                var expenditureResultList = _resultListDI.SelectResult("cbo.fngetexpenditureanalysischartdetails", param1);
+
+                var expenditureResultData = JsonConvert.DeserializeObject<List<ExpenditureAnalysisChartDataModel>>(expenditureResultList.Data);
+
+                resultList.Data.ExpenditureAnalysisChartData = GetExpenditureAnalysisData(expenditureResultData);
+
+
 
                 var categoryResultData = JsonConvert.DeserializeObject<List<CBOTenderCategoryDetailsModel>>(categoryResult.Data);
 
@@ -6929,19 +7107,19 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.ProposedAndApprovedCostChart = resultData.Where(r=>r.UniqueTender == 1)
                                       .GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.VillageId :
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
                                           OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village : 
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
                                           //OrgType = "DIU",
                                           OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                           TotalProposalCost = x.Sum(s=>s.ProposalCost),
@@ -6953,19 +7131,19 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.ApprovalOfCBOvsTrancheReleased = resultData.Where(r => r.UniqueTender == 1)
                                       .GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
-                                            !string.IsNullOrEmpty(obj.Taluka) ? g.VillageId:
+                                            !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
                                             !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId
                                       ).Select(x => new ApprovalOfCBOvsTrancheReleasedModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
                                           OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.Village :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
                                           //OrgType = "DIU",
                                           OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
-                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Village" :
+                                                    !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
                                                     !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                           CBOUserCount = x.Count(),
@@ -7017,12 +7195,18 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheReleaseAfter30Days = resultData.Where(x => x.daysdiff > 30).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                        !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                        !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)
                                                                                .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                {
-                                                                                   DIU = td.FirstOrDefault()?.DIU,
-                                                                                   PIU = td.FirstOrDefault()?.PIU,
-                                                                                   RIU = td.FirstOrDefault()?.RIU,
+                                                                                   OrgID = Convert.ToInt32(td.Key),
+                                                                                   OrgName = !string.IsNullOrEmpty(obj.Village) ? td.FirstNonDefault()?.Village :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? td.FirstNonDefault()?.DIU : td.FirstNonDefault()?.RIU,
+                                                                                   OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                    tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
                                                                                    TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
                                                                                    {
@@ -7043,9 +7227,15 @@ namespace CBOModule.Areas.CBO.Service
                                                                                          !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)                                                                               
                                                                                  .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                  {
-                                                                                     DIU = td.FirstOrDefault()?.DIU,
-                                                                                     PIU = td.FirstOrDefault()?.PIU,
-                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     OrgID = Convert.ToInt32(td.Key),
+                                                                                     OrgName = !string.IsNullOrEmpty(obj.Village) ? td.FirstNonDefault()?.Village :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? td.FirstNonDefault()?.DIU : td.FirstNonDefault()?.RIU,
+                                                                                     OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                      tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
                                                                                      TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
                                                                                      {
@@ -7065,9 +7255,15 @@ namespace CBOModule.Areas.CBO.Service
                                                                                          !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
                                                                                  .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                  {
-                                                                                     DIU = td.FirstOrDefault()?.DIU,
-                                                                                     PIU = td.FirstOrDefault()?.PIU,
-                                                                                     RIU = td.FirstOrDefault()?.RIU,
+                                                                                     OrgID = Convert.ToInt32(td.Key),
+                                                                                     OrgName = !string.IsNullOrEmpty(obj.Village) ? td.FirstNonDefault()?.Village :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? td.FirstNonDefault()?.DIU : td.FirstNonDefault()?.RIU,
+                                                                                     OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                      tendercount = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount,
                                                                                      TrancheReleaseExcelData = td.Select(s => new TrancheReleaseExcelModel()
                                                                                      {
@@ -7084,12 +7280,18 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheNotReleaseAfter60Days = resultData.GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                        !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                        !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                       !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)
                                                                                .Select(td => new TrancheNotReleaseAfter60DaysModel()
                                                                                {
-                                                                                   DIU = td.FirstOrDefault()?.DIU,
-                                                                                   PIU = td.FirstOrDefault()?.PIU,
-                                                                                   RIU = td.FirstOrDefault()?.RIU,
+                                                                                   OrgID = Convert.ToInt32(td.Key),
+                                                                                   OrgName = !string.IsNullOrEmpty(obj.Village) ? td.FirstNonDefault()?.Village :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? td.FirstNonDefault()?.TalukaName :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? td.FirstNonDefault()?.DIU : td.FirstNonDefault()?.RIU,
+                                                                                   OrgType = !string.IsNullOrEmpty(obj.Village) ? "Village" :
+                                                                                            !string.IsNullOrEmpty(obj.Taluka) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
+                                                                                            !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                    nooftrache2notreleasecbo = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
                                                                                    TrancheReleaseExcelData = 
                                                                                    td.DistinctBy(x=>x.CboName).Select(s => new TrancheReleaseExcelModel()
