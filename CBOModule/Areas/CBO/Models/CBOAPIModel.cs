@@ -856,6 +856,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? worktypeid { get; set; }
         public int? tendercount { get; set; }
         public int? daysdiff { get; set; }
+        public int? tranchediff { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -931,6 +932,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter30Days { get; set; }
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter60Days { get; set; }
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
+        public List<TrancheNotReleaseAfter60DaysModel> TrancheNotReleaseAfter60Days { get; set; }
         public List<ExpenditureSixMonthIntervalData> ExpenditureAnalysisChartData { get; set; }
 
     }
@@ -1549,5 +1551,15 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? Tranche1Date { get; set; }
         public int? daysdiff { get; set; }
         public int? cbocount { get; set; }
+    }
+
+    public class TrancheNotReleaseAfter60DaysModel
+    {
+        public int? nooftrache2notreleasecbo { get; set; }
+        public string DIU { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
+        public int? tranchediff { get; set; }
     }
 }
