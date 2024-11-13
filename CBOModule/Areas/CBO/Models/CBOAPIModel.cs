@@ -972,6 +972,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche1Amount { get; set; }
         public DateTime? Tranche2Date { get; set; }
         public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public decimal? TotalTranche { get; set; }
     }
 
     public class ProgressWorkStatusModel
