@@ -7041,7 +7041,7 @@ namespace CBOModule.Areas.CBO.Service
                                                     ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
                                                     ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
                                                     GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
-                                                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 100), 2),
+                                                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 10000000), 2),
                                                     Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
                                                     TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
                                                     TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count(),
@@ -7057,7 +7057,12 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche1Date = s.Tranche1Date,
                                                                                              Tranche1Amount = s.Tranche1Amount,
                                                                                              Tranche2Date = s.Tranche2Date,
-                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                             Tranche2Amount = s.Tranche2Amount,
+                                                                                             Tranche3Date = s.Tranche3Date,
+                                                                                             Tranche3Amount = s.Tranche3Amount,
+                                                                                             Tranche4Date = s.Tranche4Date,
+                                                                                             Tranche4Amount = s.Tranche4Amount,
+                                                                                             TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
                                                     ProposedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
                                                                                          .Select(s => new CBOExcelDataModel()
@@ -7071,7 +7076,12 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche1Date = s.Tranche1Date,
                                                                                              Tranche1Amount = s.Tranche1Amount,
                                                                                              Tranche2Date = s.Tranche2Date,
-                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                             Tranche2Amount = s.Tranche2Amount,
+                                                                                             Tranche3Date = s.Tranche3Date,
+                                                                                             Tranche3Amount = s.Tranche3Amount,
+                                                                                             Tranche4Date = s.Tranche4Date,
+                                                                                             Tranche4Amount = s.Tranche4Amount,
+                                                                                             TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
                                                     GrantSanctionCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
                                                                                          .Select(s => new CBOExcelDataModel()
@@ -7085,7 +7095,12 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche1Date = s.Tranche1Date,
                                                                                              Tranche1Amount = s.Tranche1Amount,
                                                                                              Tranche2Date = s.Tranche2Date,
-                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                             Tranche2Amount = s.Tranche2Amount,
+                                                                                             Tranche3Date = s.Tranche3Date,
+                                                                                             Tranche3Amount = s.Tranche3Amount,
+                                                                                             Tranche4Date = s.Tranche4Date,
+                                                                                             Tranche4Amount = s.Tranche4Amount,
+                                                                                             TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
                                                     TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0)
                                                                                          .Select(s => new CBOExcelDataModel()
@@ -7099,7 +7114,12 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche1Date = s.Tranche1Date,
                                                                                              Tranche1Amount = s.Tranche1Amount,
                                                                                              Tranche2Date = s.Tranche2Date,
-                                                                                             Tranche2Amount = s.Tranche2Amount
+                                                                                             Tranche2Amount = s.Tranche2Amount,
+                                                                                             Tranche3Date = s.Tranche3Date,
+                                                                                             Tranche3Amount = s.Tranche3Amount,
+                                                                                             Tranche4Date = s.Tranche4Date,
+                                                                                             Tranche4Amount = s.Tranche4Amount,
+                                                                                             TotalTranche = s.TotalTranche,
                                                                                          }).ToList()
                 };
 
@@ -7224,7 +7244,7 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheReleaseAfter60Days = resultData.Where(x => x.daysdiff > 60).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                          !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                          !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)                                                                               
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)                                                                               
                                                                                  .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                  {
                                                                                      OrgID = Convert.ToInt32(td.Key),
@@ -7252,7 +7272,7 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheReleaseAfter90Days = resultData.Where(x => x.daysdiff > 90).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                          !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                          !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.DIUId)
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)
                                                                                  .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                  {
                                                                                      OrgID = Convert.ToInt32(td.Key),
