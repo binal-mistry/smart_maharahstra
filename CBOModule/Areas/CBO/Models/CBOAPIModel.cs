@@ -856,6 +856,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? worktypeid { get; set; }
         public int? tendercount { get; set; }
         public int? daysdiff { get; set; }
+        public int? tranchediff { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -931,7 +932,9 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter30Days { get; set; }
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter60Days { get; set; }
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
-        
+        public List<TrancheNotReleaseAfter60DaysModel> TrancheNotReleaseAfter60Days { get; set; }
+        public List<ExpenditureSixMonthIntervalData> ExpenditureAnalysisChartData { get; set; }
+
     }
 
     public class ShareholdersDetailsModel
@@ -969,6 +972,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche1Amount { get; set; }
         public DateTime? Tranche2Date { get; set; }
         public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public decimal? TotalTranche { get; set; }
     }
 
     public class ProgressWorkStatusModel
@@ -1229,10 +1237,10 @@ namespace CBOModule.Areas.CBO.Models
         public string ParticipatedBidderCountR13 { get; set; }
         public string QualifiedBidderCountR16 { get; set; }
         public string ActualAwardDateR28 { get; set; }
-        public string PlanBidPublishDateR6 { get; set; }
-        public string ActualBidPublishDateR6 { get; set; }
+        public string PlanBidPublishDateR5 { get; set; }
+        public string ActualBidPublishDateR5 { get; set; }
         public string PlanAwardDateR28 { get; set; }
-        public string DelayInDays { get; set; }
+        public int? DelayInDays { get; set; }
         public decimal? CBOCost { get; set; }
         public string BOQSanction { get; set; }
         public string AdvertiseStage { get; set; }
@@ -1288,6 +1296,12 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? WorkCompletionActualDate { get; set; }
     }
 
+    public class TimeCompliancePlannedActualData
+    {
+        public List<TimeComplianceExcelModel> TimeCompliancePlannedExcelData { get; set; }
+        public List<TimeComplianceExcelModel> TimeComplianceActualExcelData { get; set; }
+    }
+
     public class CostComplianceExcelModel
     {
         public string CBOName { get; set; }
@@ -1302,6 +1316,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? CostCompliancePercentage { get; set; }
     }
 
+    public class TenderResponseWiseData
+    {
+        public List<TenderResponseExcelModel> TendersReceivedExcelData { get; set; }
+        public List<TenderResponseExcelModel> QualifiedBiddersExcelData { get; set; }
+    }
     public class TenderResponseExcelModel
     {
         public string CBOName { get; set; }
@@ -1318,6 +1337,13 @@ namespace CBOModule.Areas.CBO.Models
         public string ActualAwardDateR28 { get; set; }
     }
 
+    public class ProcurementCycleTenderRangeWiseData
+    {
+        public List<ProcurementCycleExcelModel> UpToTenLakhTenderExcelData { get; set; }
+        public List<ProcurementCycleExcelModel> TenToSeventyLakhTenderExcelData { get; set; }
+        public List<ProcurementCycleExcelModel> AboveSeventyLakhTenderExcelData { get; set; }
+    }
+
     public class ProcurementCycleExcelModel
     {
         public string CBOName { get; set; }
@@ -1329,11 +1355,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ApprovedCost { get; set; }
         public decimal? TenderCost { get; set; }
         public string ApproveCostWithGSTR27 { get; set; }
-        public string PlanBidPublishDateR6 { get; set; }
-        public string ActualBidPublishDateR6 { get; set; }
+        public string PlanBidPublishDateR5 { get; set; }
+        public string ActualBidPublishDateR5 { get; set; }
         public string PlanAwardDateR28 { get; set; }
         public string ActualAwardDateR28 { get; set; }
-        public string DelayInDays { get; set; }
+        public int? DelayInDays { get; set; }
     }
     public class CostComplianceChart
     {
@@ -1362,7 +1388,7 @@ namespace CBOModule.Areas.CBO.Models
         public string OrgType { get; set; }
         public int? WorkCompletionPlannedDateCount { get; set; }
         public int? WorkCompletionActualDateCount { get; set; }
-        public List<TimeComplianceExcelModel> TimeComplianceExcelData { get; set; }
+        public TimeCompliancePlannedActualData TimeCompliancePlannedActualData { get; set; }
     }
     public class TimeComplianceTenderWiseChart
     {
@@ -1373,7 +1399,7 @@ namespace CBOModule.Areas.CBO.Models
         public string TenderName { get; set; }
         public DateTime? WorkCompletionPlannedDate { get; set; }
         public DateTime? WorkCompletionActualDate { get; set; }
-        public List<TimeComplianceExcelModel> TimeComplianceExcelData { get; set; }
+        public TimeCompliancePlannedActualData TimeCompliancePlannedActualData { get; set; }
     }
 
     public class TenderResponseTenderWiseChart
@@ -1387,7 +1413,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TendersReceivedTenderCounts { get; set; }
         public int? QualifiedBidders { get; set; }
         public int? QualifiedBiddersTenderCounts { get; set; }
-        public List<TenderResponseExcelModel> TenderResponseExcelData { get; set; }
+        public TenderResponseWiseData TenderResponseWiseData { get; set; }
 
     }
 
@@ -1400,7 +1426,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TendersReceivedTenderCounts { get; set; }
         public int? QualifiedBidders { get; set; }
         public int? QualifiedBiddersTenderCounts { get; set; }
-        public List<TenderResponseExcelModel> TenderResponseExcelData { get; set; }
+        public TenderResponseWiseData TenderResponseWiseData { get; set; }
 
     }
 
@@ -1417,7 +1443,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TenToSeventyLakhTendersCount { get; set; }
         public int? AboveSeventyLakhTenderDays { get; set; }
         public int? AboveSeventyLakhTendersCount { get; set; }
-        public List<ProcurementCycleExcelModel> ProcurementCycleExcelData { get; set; }
+        public ProcurementCycleTenderRangeWiseData ProcurementCycleTenderRangeWiseData { get; set; }
     }
 
     public class ProcurementCycleChart
@@ -1431,7 +1457,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TenToSeventyLakhTendersCount { get; set; }
         public int? AboveSeventyLakhTenderDays { get; set; }
         public int? AboveSeventyLakhTendersCount { get; set; }
-        public List<ProcurementCycleExcelModel> ProcurementCycleExcelData { get; set; }
+        public ProcurementCycleTenderRangeWiseData ProcurementCycleTenderRangeWiseData { get; set; }
     }
 
     public class TenderPublishedChart
@@ -1508,9 +1534,9 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class TrancheReleaseAfter30DaysModel
     {
-        public string DIU { get; set; }
-        public string PIU { get; set; }
-        public string RIU { get; set; }
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
         public int? tendercount { get; set; }
         public string cboname { get; set; }
         public decimal? Tranche1Amount { get; set; }
@@ -1530,5 +1556,15 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? Tranche1Date { get; set; }
         public int? daysdiff { get; set; }
         public int? cbocount { get; set; }
+    }
+
+    public class TrancheNotReleaseAfter60DaysModel
+    {
+        public int? nooftrache2notreleasecbo { get; set; }
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
+        public int? tranchediff { get; set; }
     }
 }
