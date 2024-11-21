@@ -7784,8 +7784,10 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = new Result<DataTable>();
             DataRow row1 = dtShareholdersRecords.Rows[0];
             DataRow row2 = dtShareholdersRecords.Rows[1];
+            DataRow row3 = dtShareholdersRecords.Rows[2];
             dtShareholdersRecords.Rows.Remove(row1);
             dtShareholdersRecords.Rows.Remove(row2);
+            dtShareholdersRecords.Rows.Remove(row3);
             List<ShareholderDetails> shareholderList = new List<ShareholderDetails>();
             StringBuilder errors = new StringBuilder();
             if (dtShareholdersRecords.Rows.Count > 1)
@@ -7806,8 +7808,12 @@ namespace CBOModule.Areas.CBO.Service
                                 Village = dtShareholdersRecords.Rows[i].ItemArray[4].ToString(),
                                 Gender = dtShareholdersRecords.Rows[i].ItemArray[5].ToString(),
                                 SmallOrMarginal = dtShareholdersRecords.Rows[i].ItemArray[6].ToString(),
-                                SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[7].ToString(),
-                                MobileNo = dtShareholdersRecords.Rows[i].ItemArray[8].ToString(),
+                                Tenants = dtShareholdersRecords.Rows[i].ItemArray[7].ToString(), 
+                                LandLease = dtShareholdersRecords.Rows[i].ItemArray[8].ToString(),
+                                SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[9].ToString(),
+                                MobileNo = dtShareholdersRecords.Rows[i].ItemArray[10].ToString(),
+                                extractBelongsToWomen = dtShareholdersRecords.Rows[i].ItemArray[11].ToString(),
+                                LandDetails = dtShareholdersRecords.Rows[i].ItemArray[12].ToString(),
                                 IsActive = true,
                                 CreatedBy = attachmentDetails.UserId,
                                 CreatedOn = DateTime.Now,
@@ -7887,8 +7893,10 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = new Result<DataTable>();
             DataRow row1 = dtBoardOfDirectorRecords.Rows[0];
             DataRow row2 = dtBoardOfDirectorRecords.Rows[1];
+            DataRow row3 = dtBoardOfDirectorRecords.Rows[2];
             dtBoardOfDirectorRecords.Rows.Remove(row1);
             dtBoardOfDirectorRecords.Rows.Remove(row2);
+            dtBoardOfDirectorRecords.Rows.Remove(row3);
             List<BoardOfDirectorDetails> BoardOfDirectorDetailsList = new List<BoardOfDirectorDetails>();
             StringBuilder errors = new StringBuilder();
 
@@ -7906,14 +7914,18 @@ namespace CBOModule.Areas.CBO.Service
                                 BodName = dtBoardOfDirectorRecords.Rows[i].ItemArray[0].ToString(),
                                 Gender = dtBoardOfDirectorRecords.Rows[i].ItemArray[1].ToString(),
                                 SocialCategory = dtBoardOfDirectorRecords.Rows[i].ItemArray[2].ToString(),
-                                LandHolding = Convert.ToDecimal(dtBoardOfDirectorRecords.Rows[i].ItemArray[3]),
-                                Designation = dtBoardOfDirectorRecords.Rows[i].ItemArray[4].ToString(),
-                                Education = dtBoardOfDirectorRecords.Rows[i].ItemArray[5].ToString(),
-                                PanNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[6].ToString(),
-                                AadharNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[7].ToString(),
-                                MobileNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[8].ToString(),
-                                Command = dtBoardOfDirectorRecords.Rows[i].ItemArray[9].ToString(),
-                                NumberOfWomenBodsWithSignature = dtBoardOfDirectorRecords.Rows[i].ItemArray[10].ToString(),
+                                LandHolding = dtBoardOfDirectorRecords.Rows[i].ItemArray[3].ToString(),
+                                Tenants = dtBoardOfDirectorRecords.Rows[i].ItemArray[4].ToString(),
+                                LandLease = dtBoardOfDirectorRecords.Rows[i].ItemArray[5].ToString(),
+                                Designation = dtBoardOfDirectorRecords.Rows[i].ItemArray[6].ToString(),
+                                Education = dtBoardOfDirectorRecords.Rows[i].ItemArray[7].ToString(),
+                                PanNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[8].ToString(),
+                                AadharNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[9].ToString(),
+                                MobileNo = dtBoardOfDirectorRecords.Rows[i].ItemArray[10].ToString(),
+                                Command = dtBoardOfDirectorRecords.Rows[i].ItemArray[11].ToString(),
+                                NumberOfWomenBodsWithSignature = dtBoardOfDirectorRecords.Rows[i].ItemArray[12].ToString(),
+                                extractBelongsToWomen = dtBoardOfDirectorRecords.Rows[i].ItemArray[13].ToString(),
+                                LandDetails = dtBoardOfDirectorRecords.Rows[i].ItemArray[14].ToString(),
                                 IsActive = true,
                                 CreatedBy = attachmentDetails.UserId,
                                 CreatedOn = DateTime.Now,
@@ -11047,6 +11059,36 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.SelectResult("cbo.fntranche1detailscrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetSocialInclusionReportDetails(SocialInclusionReportObjectModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                if (obj.check != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (obj.cbouserid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+                if (obj.userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.districtid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                
+                resultList = _resultListDI.SelectResult("cbo.fnsocialinclusioncrud", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
             return resultList;
         }
     }

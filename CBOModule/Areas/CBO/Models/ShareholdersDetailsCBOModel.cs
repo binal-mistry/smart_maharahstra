@@ -55,6 +55,10 @@ namespace CBOModule.Areas.CBO
         public DateTime? CreatedOn { get; set; }
         public string ModifiedBy { get; set; }
         public DateTime? ModifiedOn { get; set; }
+        public string Tenants { get; set; }
+        public string LandLease { get; set; }
+        public string extractBelongsToWomen { get; set; }
+        public string LandDetails { get; set; }
     }
 
     public class BoardOfDirectorDetails
@@ -63,7 +67,7 @@ namespace CBOModule.Areas.CBO
         public string BodName { get; set; }
         public string Gender { get; set; }
         public string SocialCategory { get; set; }
-        public decimal? LandHolding { get; set; }
+        public string LandHolding { get; set; }
         public string Designation { get; set; }
         public string Education { get; set; }
         public string PanNo { get; set; }
@@ -76,6 +80,10 @@ namespace CBOModule.Areas.CBO
         public DateTime? CreatedOn { get; set; }
         public string ModifiedBy { get; set; }
         public DateTime? ModifiedOn { get; set; }
+        public string Tenants { get; set; }
+        public string LandLease { get; set; }
+        public string extractBelongsToWomen { get; set; }
+        public string LandDetails { get; set; }
     }
 
 
