@@ -1567,4 +1567,15 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
         public int? tranchediff { get; set; }
     }
+
+    public class SocialInclusionReportObjectModel
+    {
+        public int? check { get; set; }
+        public string cbouserid { get; set; }
+        public string userid { get; set; }
+        public int? districtid { get; set; }
+        public int? riuid { get; set; }
+        public int? piuid { get; set; }
+
+    }
 }

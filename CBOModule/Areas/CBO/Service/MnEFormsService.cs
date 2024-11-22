@@ -2237,6 +2237,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_totalresearchinstitute", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfResearchInstitute));
                 param.Add(_baseRepository.PrepareCommand("@p_totalserviceprovider", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfServiceProvider));
                 param.Add(_baseRepository.PrepareCommand("@p_totalmembersinasc", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.TotalMembersASC));
+                param.Add(_baseRepository.PrepareCommand("@p_totalfinancebycsc", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.TotalFinanceByCSC));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 
