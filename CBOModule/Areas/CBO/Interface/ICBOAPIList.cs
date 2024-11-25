@@ -359,5 +359,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetDatsList();
 
         Result<string> GetCIIAmonutDetails(Tranche1Model obj);
+
+        Result<string> GetSocialInclusionReportDetails(SocialInclusionReportObjectModel obj);
     }
 }

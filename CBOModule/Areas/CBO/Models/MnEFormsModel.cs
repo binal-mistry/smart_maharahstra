@@ -400,6 +400,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal NoOfNonCBOMember { get; set; }
         public decimal TotalMembersASC { get; set; }
         public string Remarks { get; set; }
+        public decimal TotalFinanceByCSC { get; set; }
     }
 
     public class InstitutionalRealignmentStregtheningModel
