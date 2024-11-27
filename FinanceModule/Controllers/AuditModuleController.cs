@@ -954,7 +954,7 @@ namespace FinanceModule.Controllers
                                             //}
                                             //else
                                             //{
-                                            param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0].ToString()));
                                             //}
 
                                             if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
@@ -966,7 +966,7 @@ namespace FinanceModule.Controllers
                                             }
                                             else
                                             {
-                                                param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[1].ToString()));
+                                                param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Parse(dtAuditParaRecords.Rows[i].ItemArray[1].ToString()).ToString("yyyy-MM-dd hh:mm:ss")));
                                             }
 
                                             //if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
