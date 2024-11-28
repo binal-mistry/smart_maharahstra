@@ -7865,7 +7865,19 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
                     {
-                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 4) + "<br/>");
+                    }
+                    if(string.IsNullOrEmpty(shareholderList[i].SmallOrMarginal) || !decimal.TryParse(shareholderList[i].SmallOrMarginal,out _))
+                    {
+                        errors.Append("Please enter valid small & marginal at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(shareholderList[i].Tenants) || !decimal.TryParse(shareholderList[i].Tenants, out _))
+                    {
+                        errors.Append("Please enter valid Tenants at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(shareholderList[i].LandLease) || !decimal.TryParse(shareholderList[i].LandLease, out _))
+                    {
+                        errors.Append("Please enter valid LandLease at line No. " + (i + 4) + "<br/>");
                     }
                 }
 
@@ -7977,12 +7989,12 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].MobileNo) || !BoardOfDirectorDetailsList[i].MobileNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].MobileNo.Length != 10)
                     {
-                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 4) + "<br/>");
                     }
 
                     if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].AadharNo) || !BoardOfDirectorDetailsList[i].AadharNo.All(char.IsDigit) || BoardOfDirectorDetailsList[i].AadharNo.Length != 12)
                     {
-                        errors.Append("Please enter a valid Aadhar number at line No. " + (i + 3) + "<br/>");
+                        errors.Append("Please enter a valid Aadhar number at line No. " + (i + 4) + "<br/>");
                     }
                     if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].PanNo) ||
                         BoardOfDirectorDetailsList[i].PanNo.Length != 10 ||
@@ -7990,7 +8002,27 @@ namespace CBOModule.Areas.CBO.Service
                         !BoardOfDirectorDetailsList[i].PanNo.Substring(5, 4).All(char.IsDigit) ||
                         !char.IsLetter(BoardOfDirectorDetailsList[i].PanNo[9]))
                     {
-                        errors.Append("Please enter a valid PAN number at line No. " + (i + 3) + "<br/>");
+                        errors.Append("Please enter a valid PAN number at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].LandHolding) || !decimal.TryParse(BoardOfDirectorDetailsList[i].LandHolding, out _))
+                    {
+                        errors.Append("Please enter valid LandHolding at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].Tenants) || !decimal.TryParse(BoardOfDirectorDetailsList[i].Tenants, out _))
+                    {
+                        errors.Append("Please enter valid Tenants at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].LandLease) || !decimal.TryParse(BoardOfDirectorDetailsList[i].LandLease, out _))
+                    {
+                        errors.Append("Please enter valid LandLease at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].NumberOfWomenBodsWithSignature) || !decimal.TryParse(BoardOfDirectorDetailsList[i].NumberOfWomenBodsWithSignature, out _))
+                    {
+                        errors.Append("Please enter valid Number Of Women Bods With Signature at line No. " + (i + 4) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(BoardOfDirectorDetailsList[i].LandDetails) || !decimal.TryParse(BoardOfDirectorDetailsList[i].LandDetails, out _))
+                    {
+                        errors.Append("Please enter valid Land Details at line No. " + (i + 4) + "<br/>");
                     }
 
                 }
