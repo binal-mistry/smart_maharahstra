@@ -6124,6 +6124,7 @@ namespace CBOModule.Areas.CBO.Service
                         FianincialBidStage = t.FianincialBidStage,
                         WorkOrderStage = t.WorkOrderStage,
                         TenderCost = t.TenderCost,
+                        AwardCost = t.AwardCost,
                         NameOfAgencyOrContractor = t.NameOfAgencyOrContractor,
                         DateOfWorkOrder = t.DateOfWorkOrder,
                         Timelimit = t.Timelimit,
@@ -6993,7 +6994,17 @@ namespace CBOModule.Areas.CBO.Service
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
                                                                 ProgressReportWorkCompleteMasterCount = x.Count(),
                                                                 PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
-                                                                ProgressWorkTenderCost = x.Sum(s=>s.ProgressWorkTenderCost)
+                                                                ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost),
+                                                                ProgressWorkStatusExcelModel = x.Select(s => new ProgressWorkStatusExcelModel()
+                                                                {
+                                                                    CBOName = s.CboName,
+                                                                    PIU = s.PIU,
+                                                                    DIU = s.DIU,
+                                                                    TenderName = s.TenderName,
+                                                                    WorkType = s.TypeofWorkName,
+                                                                    Stage = s.PercentageWorkComplete,
+                                                                    Photo = s.ProgressReportFileName
+                                                                }).ToList()
                                                             })
                                                             .ToList();
 
@@ -7006,7 +7017,17 @@ namespace CBOModule.Areas.CBO.Service
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
                                                                 ProgressReportWorkCompleteMasterCount = x.Count(),
                                                                 PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
-                                                                ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost)
+                                                                ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost),
+                                                                ProgressWorkStatusExcelModel = x.Select(s => new ProgressWorkStatusExcelModel()
+                                                                {
+                                                                    CBOName = s.CboName,
+                                                                    PIU = s.PIU,
+                                                                    DIU = s.DIU,
+                                                                    TenderName = s.TenderName,
+                                                                    WorkType = s.TypeofWorkName,
+                                                                    Stage = s.PercentageWorkComplete,
+                                                                    Photo = s.ProgressReportFileName
+                                                                }).ToList()
                                                             })
                                                             .ToList();
 
@@ -7035,7 +7056,9 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.ShareholdersDetails =  new ShareholdersDetailsModel()
                 {
                     Male = resultData.Where(r => r.UniqueTender == 1).Sum(s=> (int)s.Male),
-                    Female = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.Female)
+                    Female = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.Female),
+                    SC = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.ScheduledCastes),
+                    ST = resultData.Where(r => r.UniqueTender == 1).Sum(s => (int)s.ScheduledTribes)
                 };
 
                 var aaa = resultData.Where(r => r.UniqueTender == 1).Count();
