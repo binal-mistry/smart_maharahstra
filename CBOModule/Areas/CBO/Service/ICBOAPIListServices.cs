@@ -3415,6 +3415,60 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnfarmerreachcrud", param);
             return resultList;
         }
+
+        public Result<string> GetFarmerReachDetailNew(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            if (obj.month != null)
+                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnfarmerreachcrudnew", param);
+            return resultList;
+        }
+        public Result<DataTable> SaveFarmerReachDetailNew(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            param.Add(_baseRepository.PrepareCommand("@datajson_farmaerreachdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.FarmerReachDetails)));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fnfarmerreachcrudnew", param);
+            return resultList;
+        }
+        public Result<string> GetFarmerReachListNew(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnfarmerreachcrudnew", param);
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteFarmerReachDetailNew(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fnfarmerreachcrudnew", param);
+            return resultList;
+        }
         public Result<string> GetComponentDetail()
         {
             var param = new List<NpgsqlParameter>();
@@ -4811,10 +4865,14 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            if (obj.month != 0)
-                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-            if (obj.year != 0)
-                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            if (obj.fromyear != null)
+                param.Add(_baseRepository.PrepareCommand("@p_fromyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.fromyear)));
+            if (obj.toyear != null)
+                param.Add(_baseRepository.PrepareCommand("@p_toyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.toyear)));
+            if (obj.frommonth != null)
+                param.Add(_baseRepository.PrepareCommand("@p_frommonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.frommonth)));
+            if (obj.tomonth != null)
+                param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.tomonth)));
             if (userIds != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userIds));
 
@@ -11031,6 +11089,15 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
+                if (obj.fromyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.fromyear)));
+                if (obj.toyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_toyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.toyear)));
+                if (obj.frommonth != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_frommonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.frommonth)));
+                if (obj.tomonth != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.tomonth)));
+
 
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 //resultList = _resultListDI.InsertUpdateResult("cbo.fngetkpireportdata", param);
