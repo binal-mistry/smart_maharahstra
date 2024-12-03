@@ -155,7 +155,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
-        Result<string> GetFinanceDetail(PostImplementationModel obj);
+        Result<string> GetFinanceDetail(PostImplementationModel obj);        
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
         Result<string> GetFinanceList(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetail(PostImplementationModel obj);
@@ -361,5 +361,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCIIAmonutDetails(Tranche1Model obj);
 
         Result<string> GetSocialInclusionReportDetails(SocialInclusionReportObjectModel obj);
+        Result<string> GetMnEFinanceMasterDetail(PostImplementationModel obj);
+        
     }
 }
