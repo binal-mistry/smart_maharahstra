@@ -849,11 +849,16 @@ namespace CBOModule.Areas.CBO.Models
         public string CaseOfLoan { get; set; }
         public int? Male { get; set; }
         public int? Female { get; set; }
+        public int? ScheduledCastes { get; set; }
+        public int? ScheduledTribes { get; set; }
         public int? TypeofWorkId { get; set; }
+        public string TypeofWorkName { get; set; }
+        public string TenderName{ get; set; }
         public int? ProgressReportWorkCompleteMasterId { get; set; }
         public decimal? ProgressWorkTenderCost { get; set; }
         public string PercentageWorkComplete { get; set; }
         public int? worktypeid { get; set; }
+        public string ProgressReportFileName { get; set; }
         public int? tendercount { get; set; }
         public int? daysdiff { get; set; }
         public int? tranchediff { get; set; }
@@ -941,6 +946,8 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int Male { get; set; }
         public int Female { get; set; }
+        public int SC { get; set; }
+        public int ST { get; set; }
     }
 
     public class AmountDetailsModel
@@ -985,7 +992,18 @@ namespace CBOModule.Areas.CBO.Models
         public string PercentageWorkComplete { get; set; }
         public int ProgressReportWorkCompleteMasterCount { get; set; }
         public decimal? ProgressWorkTenderCost { get; set; }
+        public List<ProgressWorkStatusExcelModel> ProgressWorkStatusExcelModel { get; set; }
+    }
 
+    public class ProgressWorkStatusExcelModel
+    {
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public string WorkType { get; set; }
+        public string Stage { get; set; }
+        public string Photo { get; set; }
     }
 
     public class AmountOfLoanCaseModel
@@ -1113,6 +1131,7 @@ namespace CBOModule.Areas.CBO.Models
         public string FianincialBidStage { get; set; }
         public string WorkOrderStage { get; set; }
         public decimal? TenderCost { get; set; }
+        public decimal? AwardCost { get; set; }
         public string NameOfAgencyOrContractor { get; set; }
         public DateTime? DateOfWorkOrder { get; set; }
         public int? Timelimit { get; set; }
@@ -1181,6 +1200,7 @@ namespace CBOModule.Areas.CBO.Models
         public string FianincialBidStage { get; set; }
         public string WorkOrderStage { get; set; }
         public decimal? TenderCost { get; set; }
+        public decimal? AwardCost { get; set; }
         public string NameOfAgencyOrContractor { get; set; }
         public DateTime? DateOfWorkOrder { get; set; }
         public int? Timelimit { get; set; }
