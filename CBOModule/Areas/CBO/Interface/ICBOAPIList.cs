@@ -165,6 +165,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFarmerReachList(PostImplementationModel obj);
         Result<DataTable> DeleteFarmerReachDetail(PostImplementationModel obj);
 
+        Result<string> GetFarmerReachDetailNew(PostImplementationModel obj);
+        Result<DataTable> SaveFarmerReachDetailNew(PostImplementationModel obj);
+        Result<string> GetFarmerReachListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteFarmerReachDetailNew(PostImplementationModel obj);
+
         Result<string> GetMarketLinkageCMADetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageCMADetail(PostImplementationModel obj);
         Result<string> GetMarketLinkageCMAList(PostImplementationModel obj);

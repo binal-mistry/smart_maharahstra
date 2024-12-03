@@ -130,6 +130,10 @@ namespace CBOModule.Areas.CBO.Models
         public int month { get; set; }
         public int year { get; set; }
         public string userid { get; set; }
+        public string fromyear { get; set; }
+        public string frommonth { get; set; }
+        public string toyear { get; set; }
+        public string tomonth { get; set; }
     }
     public class CSAUserDetailModel
     {
