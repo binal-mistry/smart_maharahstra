@@ -27,6 +27,10 @@ namespace CBOModule.Areas.CBO.Models
         public string implementingagencyid { get; set; }
         public string form { get; set; }
         public string piuname { get; set; }
+        public string fromyear { get; set; }
+        public string frommonth { get; set; }
+        public string toyear { get; set; }
+        public string tomonth { get; set; }
     }
     public class ProcurementDistrictWiseCBOReport
     {
