@@ -1143,7 +1143,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-            param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
+            if (obj.ispolicycompletedornot != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
             if (obj.reportdocument != null)
                 param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
             if (obj.insertedbyanotheruser != null)
@@ -1188,7 +1189,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopy));
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isactive));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-            param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
+            if (obj.ispolicycompletedornot != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ispolicycompletedornot", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ispolicycompletedornot));
             if (obj.reportdocument != null)
                 param.Add(_baseRepository.PrepareCommand("@p_reportdocument", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.reportdocument));
             if (obj.insertedbyanotheruser != null)
@@ -1239,6 +1241,8 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_auditdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.auditdate)));
+            if (!string.IsNullOrEmpty(obj.auditreports))
+                param.Add(_baseRepository.PrepareCommand("@p_auditreports", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditreports));
             param.Add(_baseRepository.PrepareCommand("@p_finalinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.finalinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_computationgrantdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.computationgrantdate)));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompleteddate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.projectcompleteddate)));
@@ -1273,6 +1277,8 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.insertedbyanotheruser != null)
                 param.Add(_baseRepository.PrepareCommand("@p_insertedbyanotheruser", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.insertedbyanotheruser));
             param.Add(_baseRepository.PrepareCommand("@p_auditdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.auditdate)));
+            if (!string.IsNullOrEmpty(obj.auditreports))
+                param.Add(_baseRepository.PrepareCommand("@p_auditreports", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditreports));
             param.Add(_baseRepository.PrepareCommand("@p_finalinstallmentdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.finalinstallmentgrantdemanddate)));
             param.Add(_baseRepository.PrepareCommand("@p_computationgrantdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.computationgrantdate)));
             param.Add(_baseRepository.PrepareCommand("@p_projectcompleteddate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.projectcompleteddate)));
@@ -9418,7 +9424,18 @@ namespace CBOModule.Areas.CBO.Service
                                      totalbreakupamountdeductions = dr.totalbreakupamountdeductions,
                                      totaltranche = dr.totaltranche,
                                      totalsharegrants = dr.totalsharegrants,
-                                     totaltranchecii = dr.totaltranchecii
+                                     totaltranchecii = dr.totaltranchecii,
+                                     trancheonetwoandthreetotal = dr.trancheonetwoandthreetotal,
+                                     trancheoneandtwototal = dr.trancheoneandtwototal,
+                                     totalsharegrantsdeductions = dr.totalsharegrantsdeductions,
+                                     actualtotalsharegrants = dr.actualtotalsharegrants,
+                                     actualtotalsharegrantsdeductions = dr.actualtotalsharegrantsdeductions,
+                                     ispolicycompletedornot = dr.ispolicycompletedornot,
+                                     reportdocument = dr.reportdocument,
+                                     auditdate = dr.auditdate,
+                                     auditreports = dr.auditreports,
+                                     isauditbythecaappointedbytheproject = dr.isauditbythecaappointedbytheproject
+
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
