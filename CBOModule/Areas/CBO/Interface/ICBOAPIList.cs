@@ -366,7 +366,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCIIAmonutDetails(Tranche1Model obj);
 
         Result<string> GetSocialInclusionReportDetails(SocialInclusionReportObjectModel obj);
-        Result<string> GetMnEFinanceMasterDetail(PostImplementationModel obj);
-        
+        Result<string> GetMnEFinanceMasterDetailNew(PostImplementationModel obj);
+        Result<DataTable> SaveFinanceDetailNew(PostImplementationModel obj);
+        Result<string> GetFinanceListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteFinanceDetailNew(PostImplementationModel obj);
     }
 }
