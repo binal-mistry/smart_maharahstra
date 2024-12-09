@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = http://10.195.82.144:8080/tfs/Smart_Maharashtra/_git/Smart_Maharashtra_Backend
+[remote "new-origin"]
+	url = http://10.195.82.243:8080/agriculture/smart_mh/smart_maharashtra_backend
+	fetch = +refs/heads/*:refs/remotes/new-origin/*

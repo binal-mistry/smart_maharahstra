@@ -155,7 +155,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
-        Result<string> GetFinanceDetail(PostImplementationModel obj);
+        Result<string> GetFinanceDetail(PostImplementationModel obj);        
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
         Result<string> GetFinanceList(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetail(PostImplementationModel obj);
@@ -164,6 +164,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveFarmerReachDetail(PostImplementationModel obj);
         Result<string> GetFarmerReachList(PostImplementationModel obj);
         Result<DataTable> DeleteFarmerReachDetail(PostImplementationModel obj);
+
+        Result<string> GetFarmerReachDetailNew(PostImplementationModel obj);
+        Result<DataTable> SaveFarmerReachDetailNew(PostImplementationModel obj);
+        Result<string> GetFarmerReachListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteFarmerReachDetailNew(PostImplementationModel obj);
 
         Result<string> GetMarketLinkageCMADetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageCMADetail(PostImplementationModel obj);
@@ -365,5 +370,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCIIAmonutDetails(Tranche1Model obj);
 
         Result<string> GetSocialInclusionReportDetails(SocialInclusionReportObjectModel obj);
+        Result<string> GetMnEFinanceMasterDetailNew(PostImplementationModel obj);
+        Result<DataTable> SaveFinanceDetailNew(PostImplementationModel obj);
+        Result<string> GetFinanceListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteFinanceDetailNew(PostImplementationModel obj);
     }
 }
