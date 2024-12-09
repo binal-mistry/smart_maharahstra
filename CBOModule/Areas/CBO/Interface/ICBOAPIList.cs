@@ -171,10 +171,14 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteMarketLinkageCMADetail(PostImplementationModel obj);
         Result<string> GetEmploymentcategoryList();
         Result<string> GetEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<string> GetEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetEmploymentGenerationList(PostImplementationModel obj);
+        Result<string> GetEmploymentGenerationListNew(EmploymentGenerationObjectModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteEmploymentGenerationDetailNew(PostImplementationModel obj);
 
         Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<DataTable> SaveEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetGhgEmissionGoatList(PostImplementationModel obj);
         Result<DataTable> DeleteGhgEmissionGoatDetail(PostImplementationModel obj);
 
