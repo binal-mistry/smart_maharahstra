@@ -284,7 +284,7 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.UploadExcelData(Request.Form);
-               
+
                 return Ok(JsonConvert.SerializeObject(resultList));
             }
             catch (Exception ex)
@@ -2631,7 +2631,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("GetFinanceDetail")]
         public IActionResult GetFinanceDetail(PostImplementationModel obj)
         {
@@ -2653,7 +2653,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("SaveFinanceDetail")]
         public IActionResult SaveFinanceDetail(PostImplementationModel obj)
         {
@@ -2981,6 +2981,91 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.DeleteMarketLinkageCMADetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetMarketLinkageCMADetailNew")]
+        public IActionResult GetMarketLinkageCMADetailNew(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageCMADetailNew(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("SaveMarketLinkageCMADetailNew")]
+        public IActionResult SaveMarketLinkageCMADetailNew(PostImplementationModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveMarketLinkageCMADetailNew(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetMarketLinkageCMAListNew")]
+        public IActionResult GetMarketLinkageCMAListNew(PostImplementationModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageCMAListNew(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("DeleteMarketLinkageCMADetailNew")]
+        public IActionResult DeleteMarketLinkageCMADetailNew(PostImplementationModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteMarketLinkageCMADetailNew(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -5510,7 +5595,7 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("InsertUpdateStagesOfActionForProjectConstruction")]
         public IActionResult InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj)
         {
-           
+
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -6788,7 +6873,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("GetFinanceMasterDetailNew")]
         public IActionResult GetMnEFinanceMasterDetailNew(PostImplementationModel obj)
         {
@@ -6811,7 +6896,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        
+
         [HttpPost, Route("SaveFinanceDetailNew")]
         public IActionResult SaveFinanceDetailNew(PostImplementationModel obj)
         {
