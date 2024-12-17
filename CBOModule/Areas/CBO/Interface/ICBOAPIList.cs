@@ -155,7 +155,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
-        Result<string> GetFinanceDetail(PostImplementationModel obj);        
+        Result<string> GetFinanceDetail(PostImplementationModel obj);
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
         Result<string> GetFinanceList(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetail(PostImplementationModel obj);
@@ -174,12 +174,20 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveMarketLinkageCMADetail(PostImplementationModel obj);
         Result<string> GetMarketLinkageCMAList(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageCMADetail(PostImplementationModel obj);
+        Result<string> GetMarketLinkageCMADetailNew(PostImplementationModel obj);
+        Result<DataTable> SaveMarketLinkageCMADetailNew(PostImplementationModel obj);
+        Result<string> GetMarketLinkageCMAListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteMarketLinkageCMADetailNew(PostImplementationModel obj);
         Result<string> GetEmploymentcategoryList();
         Result<string> GetEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<string> GetEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetEmploymentGenerationList(PostImplementationModel obj);
+        Result<string> GetEmploymentGenerationListNew(EmploymentGenerationObjectModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteEmploymentGenerationDetailNew(PostImplementationModel obj);
 
         Result<DataTable> SaveEmploymentGenerationDetail(PostImplementationModel obj);
+        Result<DataTable> SaveEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetGhgEmissionGoatList(PostImplementationModel obj);
         Result<DataTable> DeleteGhgEmissionGoatDetail(PostImplementationModel obj);
 

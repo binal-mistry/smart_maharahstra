@@ -76,6 +76,24 @@ namespace CBOModule.Areas.CBO.Models
         public string date { get; set; }
         public List<List<categoryModel>> categoryData { get; set; }
     }
+    public class EmploymentGenerationDetailModel
+    {
+        public int empgenerationmasterid { get; set; }
+        public int? empgenerationdetailid { get; set; }
+        public int? year { get; set; }
+        public string response { get; set; }
+        public string cbouserid { get; set; }
+        public string createdby { get; set; }
+    }
+    public class EmploymentGenerationObjectModel
+    {
+        public int? check { get; set; }
+        public string description { get; set; }
+        public int? year { get; set; }
+        public string cbouserid { get; set; }
+        public string userid { get; set; }
+        public List<EmploymentGenerationDetailModel> EmploymentGenerationDetails { get; set; }
+    }
     public class categoryModel
     {
         public int empgenerationmasterid { get; set; }
@@ -129,7 +147,7 @@ namespace CBOModule.Areas.CBO.Models
     public class PostImplementationReport
     {
         public int month { get; set; }
-        public int year { get; set; }
+        public int? year { get; set; }
         public string userid { get; set; }
         public string fromyear { get; set; }
         public string frommonth { get; set; }
