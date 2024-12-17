@@ -10,6 +10,9 @@ namespace MasterMS.Areas.Master.Interface
 {
     public interface IBuyerSellerEvent
     {
-        Result<DataTable> SaveBuyerSellerEventData(BuyerSellerEventModel obj);
+        Result<DataTable> SaveBuyerSellerEventData(BuyerSellerEventModel obj);        
+        Result<DataTable> DeleteBuyerSellerEvent(BuyerSellerEventModel obj);
+        Result<string> GetBuyerSellerEventDetail();
+        Result<string> GetCompleteEventDetail(BuyerSellerEventModel obj);
     }
 }
