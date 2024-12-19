@@ -22,5 +22,19 @@ namespace MasterMS.Areas.Master.Models
         public string facilitationbycbo { get; set; }
         public string userid { get; set; }
         public int completeeventid { get; set; }
+        public List<CompleteEvenetModel> completeEventDetails { get; set; }
+    }
+    public class CompleteEvenetModel
+    {
+        public int? id { get; set; }
+        public int eventmasterid { get; set; }
+        public string projectimplementationroom { get; set; }
+        public string communityname { get; set; }
+        public string purchaseraddress { get; set; }
+        public string isbuyerregwithapprovedsubcomponent { get; set; }
+        public string agrigoodspurchase { get; set; }
+        public string purchasevolume { get; set; }
+        public string estimatedcost { get; set; }
+        
     }
 }

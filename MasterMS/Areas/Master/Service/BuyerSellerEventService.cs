@@ -55,7 +55,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@p_completeeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.completeeventid));
             var resultList = ResultList.SelectResult("masterms.fnbuyersellereventdata", param);
             return resultList;
-        }
+        }        
 
         public Result<DataTable> SaveBuyerSellerEventData(BuyerSellerEventModel obj)
         {
@@ -66,6 +66,32 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@datajson_buyersellereventdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj)));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnbuyersellereventdata", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveCompleteEventData(BuyerSellerEventModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@datajson_buyersellercompleteeventdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.completeEventDetails)));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.InsertUpdateResult("masterms.fnbuyersellereventdata", param);
+            return resultList;
+        }
+
+        public Result<DataTable> RemoveCompleteEventDetail(CompleteEvenetModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+            param.Add(_baseRepository.PrepareCommand("@p_completeeventid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventmasterid));
+
             var resultList = _resultListDI.InsertUpdateResult("masterms.fnbuyersellereventdata", param);
             return resultList;
         }
