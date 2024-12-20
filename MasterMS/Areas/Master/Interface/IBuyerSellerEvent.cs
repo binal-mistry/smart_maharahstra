@@ -12,7 +12,7 @@ namespace MasterMS.Areas.Master.Interface
     {
         Result<DataTable> SaveBuyerSellerEventData(BuyerSellerEventModel obj);
         Result<DataTable> DeleteBuyerSellerEvent(BuyerSellerEventModel obj);
-        Result<string> GetBuyerSellerEventDetail();
+        Result<string> GetBuyerSellerEventDetail(BuyerSellerEventModel obj);
         Result<string> GetCompleteEventDetail(BuyerSellerEventModel obj);
         Result<DataTable> SaveCompleteEventData(BuyerSellerEventModel obj);
         Result<DataTable> RemoveCompleteEventDetail(CompleteEvenetModel obj);

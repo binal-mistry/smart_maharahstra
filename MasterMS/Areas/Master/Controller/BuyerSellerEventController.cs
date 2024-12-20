@@ -55,14 +55,14 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
-        [HttpGet, Route("GetBuyerSellerEventDetail")]
-        public IActionResult GetBuyerSellerEventDetail()
+        [HttpPost, Route("GetBuyerSellerEventDetail")]
+        public IActionResult GetBuyerSellerEventDetail(BuyerSellerEventModel obj)
         {
             //var jString = JsonConvert.SerializeObject();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IBuyerSellerEvent.GetBuyerSellerEventDetail();
+                var resultList = _IBuyerSellerEvent.GetBuyerSellerEventDetail(obj);
 
                 if (resultList.IsSuccess && resultList.Data != null)
                 {

@@ -38,11 +38,11 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
 
-        public Result<string> GetBuyerSellerEventDetail()
+        public Result<string> GetBuyerSellerEventDetail(BuyerSellerEventModel obj)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
-            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             var resultList = ResultList.SelectResult("masterms.fnbuyersellereventdata", param);
             return resultList;
         }

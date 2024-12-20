@@ -8,6 +8,7 @@ namespace MasterMS.Areas.Master.Models
     public class BuyerSellerEventModel
     {
         public int? id { get; set; }
+        public int? chk { get; set; }
         public string eventdate { get; set; }
         public string eventtime { get; set; }
         public string communityname { get; set; }
