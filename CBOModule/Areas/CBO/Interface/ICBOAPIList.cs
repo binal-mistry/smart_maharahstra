@@ -246,7 +246,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
         Result<string> GetRenewableEnergyList(PostImplementationModel obj);
+        Result<string> GetRenewableEnergyListNew(PostImplementationModel obj);
         Result<DataTable> DeleteRenewableEnergyDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteRenewableEnergyDetailNew(PostImplementationModel obj);
 
         Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
