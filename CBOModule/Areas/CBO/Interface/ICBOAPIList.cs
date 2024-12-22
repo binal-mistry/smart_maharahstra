@@ -183,6 +183,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetEmploymentGenerationList(PostImplementationModel obj);
         Result<string> GetEmploymentGenerationListNew(EmploymentGenerationObjectModel obj);
+        Result<string> GetEmploymentGenerationYearWiseListNew(EmploymentGenerationObjectModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetailNew(PostImplementationModel obj);
 
