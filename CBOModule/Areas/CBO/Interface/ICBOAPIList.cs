@@ -382,5 +382,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFinanceListNew(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceBankMasterDetail();
+
+
+        Result<string> GetCSATechnologyDetailNew(CSATechnologyDetail obj);
+        Result<string> GetCSATechnologyadoptedDetailNew(CSATechnologyDetail obj);
+        Result<string> DeleteCSATechnologyadoptedDetailNew(CSATechnologyDetail obj);
+        Result<DataTable> SaveCSATechnologyDetailNew(PostImplementationModel obj);
+        Result<string> GetCSATechnologyListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
     }
 }
