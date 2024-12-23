@@ -379,5 +379,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFinanceListNew(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceBankMasterDetail();
+        Result<string> GetPPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
+        Result<string> GetPPWarehouseList(PostImplementationModel obj);
+        Result<DataTable> DeletePPWarehouseDetail(PostImplementationModel obj);
     }
 }
