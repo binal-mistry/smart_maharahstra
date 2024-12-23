@@ -390,5 +390,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveCSATechnologyDetailNew(PostImplementationModel obj);
         Result<string> GetCSATechnologyListNew(PostImplementationModel obj);
         Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
+        Result<string> GetPPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
+        Result<string> GetPPWarehouseList(PostImplementationModel obj);
+        Result<DataTable> DeletePPWarehouseDetail(PostImplementationModel obj);
     }
 }
