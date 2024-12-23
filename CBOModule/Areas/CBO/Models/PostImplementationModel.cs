@@ -82,6 +82,7 @@ namespace CBOModule.Areas.CBO.Models
         public int empgenerationmasterid { get; set; }
         public int? empgenerationdetailid { get; set; }
         public int? year { get; set; }
+        public int? month { get; set; }
         public string response { get; set; }
         public string cbouserid { get; set; }
         public string createdby { get; set; }
@@ -91,6 +92,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? check { get; set; }
         public string description { get; set; }
         public int? year { get; set; }
+        public int? month { get; set; }
         public string cbouserid { get; set; }
         public string userid { get; set; }
         public List<EmploymentGenerationDetailModel> EmploymentGenerationDetails { get; set; }

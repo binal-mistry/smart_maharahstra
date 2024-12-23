@@ -18,7 +18,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         #region Renewable energy source infrast Detail
         Result<string> GetRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
+        Result<string> GetRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj);
         Result<DataTable> CreateUpdateRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj);
+        Result<DataTable> CreateUpdateRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj);
         Result<string> GetYearDetails();
         Result<string> GetMonthdetails(bool? isquarterly);
 

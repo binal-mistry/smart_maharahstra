@@ -32,6 +32,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IMonthlyReport, MonthlyReportService>();
             services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
             services.AddTransient<IDesignationMaster, DesignationMasterService>();
+            services.AddTransient<IBuyerSellerEvent, BuyerSellerEventService>();
 
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();

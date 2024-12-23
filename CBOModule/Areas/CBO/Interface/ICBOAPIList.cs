@@ -183,6 +183,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEmploymentGenerationDetailNew(EmploymentGenerationObjectModel obj);
         Result<string> GetEmploymentGenerationList(PostImplementationModel obj);
         Result<string> GetEmploymentGenerationListNew(EmploymentGenerationObjectModel obj);
+        Result<string> GetEmploymentGenerationYearWiseListNew(EmploymentGenerationObjectModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetail(PostImplementationModel obj);
         Result<DataTable> DeleteEmploymentGenerationDetailNew(PostImplementationModel obj);
 
@@ -246,7 +247,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyReport(CSATechnologyDetail obj, string authToken);
         Result<string> GetRenewableEnergySourceInfrastReport(PostImplementationReport obj, string authToken);
         Result<string> GetRenewableEnergyList(PostImplementationModel obj);
+        Result<string> GetRenewableEnergyListNew(PostImplementationModel obj);
         Result<DataTable> DeleteRenewableEnergyDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteRenewableEnergyDetailNew(PostImplementationModel obj);
 
         Result<string> GetFinanceReport(PostImplementationReport obj, string authToken);
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
@@ -379,6 +382,14 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFinanceListNew(PostImplementationModel obj);
         Result<DataTable> DeleteFinanceDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceBankMasterDetail();
+
+
+        Result<string> GetCSATechnologyDetailNew(CSATechnologyDetail obj);
+        Result<string> GetCSATechnologyadoptedDetailNew(CSATechnologyDetail obj);
+        Result<string> DeleteCSATechnologyadoptedDetailNew(CSATechnologyDetail obj);
+        Result<DataTable> SaveCSATechnologyDetailNew(PostImplementationModel obj);
+        Result<string> GetCSATechnologyListNew(PostImplementationModel obj);
+        Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
         Result<string> GetPPWarehouseDetail(PostImplementationModel obj);
         Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
         Result<string> GetPPWarehouseList(PostImplementationModel obj);

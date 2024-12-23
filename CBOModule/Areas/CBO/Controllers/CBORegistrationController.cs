@@ -205,6 +205,26 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetRenewableenergysourceinfrastDetailNew")]
+        public IActionResult GetRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOregistration.GetRenewableenergysourceinfrastDetailNew(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
 
         [HttpPost, Route("CreateUpdateRenewableenergysourceinfrastDetail")]
         public IActionResult CreateUpdateRenewableenergysourceinfrastDetail(RnewableenergysourceinfrastModel obj)
@@ -214,6 +234,48 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOregistration.CreateUpdateRenewableenergysourceinfrastDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        resultList.Message = "Renewable energy source added successfully";
+                        return Created("", UtilityHelper.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "2")
+                    {
+                        resultList.Message = "Renewable energy source updated successfully";
+                        resultList.IsSuccess = false;
+                        return Ok(JsonConvert.SerializeObject(resultList));
+                    }
+                    else if (resultList.Data.Rows[0][0].ToString() == "3")
+                    {
+                        resultList.Message = "Error while creating Renewable energy source";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                    else
+                    {
+                        resultList.Message = "Error while creating Renewable energy source ";
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                    }
+                }
+                resultList.Message = "Renewable energy source already exists";
+                return Ok(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("CreateUpdateRenewableenergysourceinfrastDetailNew")]
+        public IActionResult CreateUpdateRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOregistration.CreateUpdateRenewableenergysourceinfrastDetailNew(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (resultList.Data.Rows[0][0].ToString() == "1")
