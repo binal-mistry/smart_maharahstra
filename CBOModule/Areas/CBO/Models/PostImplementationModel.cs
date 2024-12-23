@@ -185,4 +185,17 @@ namespace CBOModule.Areas.CBO.Models
         public int month { get; set; }
         public int year { get; set; }
     }
+
+
+    public class CIIFormDetail
+    {
+        public int ciiformmasterid { get; set; }
+        public string response { get; set; }
+        public int ciiformdetailid { get; set; }
+        public string date { get; set; }
+        public int? month { get; set; }
+        public int? year { get; set; }
+        public string userid { get; set; }
+        
+    }
 }
