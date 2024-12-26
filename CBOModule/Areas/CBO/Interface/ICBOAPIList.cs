@@ -392,5 +392,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
         
         Result<string> GetCIIFormDetail(CIIFormDetail obj);
+        Result<DataTable> SaveCIIFormDetail(PostImplementationModel obj);
+        
     }
 }
