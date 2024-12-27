@@ -26,6 +26,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<GHGGoatRearingDetails> ghgGoatRearingDetails { get; set; }
         public List<CSATechnologyAdoptedModel> csaTechnologyAdoptedDetails { get; set; }
         public List<PPWarehouseDetail> pPWarehouseDetails { get; set; }
+        public List<CIIFormDetail> CIIFormDetails { get; set; }
         public string loginuserid { get; set; }
         public bool? isquarterly { get; set; }
     }
@@ -194,5 +195,18 @@ namespace CBOModule.Areas.CBO.Models
         public int year { get; set; }
         public string monthremark { get; set; }
         public int ppwarehousedetailid { get; set; }
+    }
+
+
+    public class CIIFormDetail
+    {
+        public int ciiformmasterid { get; set; }
+        public string response { get; set; }
+        public int ciiformdetailid { get; set; }
+        public string date { get; set; }
+        public int? month { get; set; }
+        public int? year { get; set; }
+        public string userid { get; set; }
+        
     }
 }
