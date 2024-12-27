@@ -142,6 +142,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpGet, Route("GetMonthdetailsMonthly")]
+        public IActionResult GetMonthdetailsMonthly(bool? isquarterly)
+        {
+            var jString = JsonConvert.SerializeObject(isquarterly);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOregistration.GetMonthdetailsMonthly(isquarterly);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpGet, Route("GetCategoryInfrastructureDetails")]
         public IActionResult GetCategoryInfrastructureDetails()
         {
@@ -206,7 +227,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetRenewableenergysourceinfrastDetailNew")]
-        public IActionResult GetRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj)
+        public IActionResult GetRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModelNew obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -269,7 +290,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("CreateUpdateRenewableenergysourceinfrastDetailNew")]
-        public IActionResult CreateUpdateRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModel obj)
+        public IActionResult CreateUpdateRenewableenergysourceinfrastDetailNew(RnewableenergysourceinfrastModelNew obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
