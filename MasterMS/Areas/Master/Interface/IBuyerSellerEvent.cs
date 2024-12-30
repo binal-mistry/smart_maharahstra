@@ -16,5 +16,6 @@ namespace MasterMS.Areas.Master.Interface
         Result<string> GetCompleteEventDetail(BuyerSellerEventModel obj);
         Result<DataTable> SaveCompleteEventData(BuyerSellerEventModel obj);
         Result<DataTable> RemoveCompleteEventDetail(CompleteEvenetModel obj);
+        Result<DataTable> SaveBuyerRegistrationDetail(BuyerSellerRegistrationModel obj);
     }
 }

@@ -38,4 +38,62 @@ namespace MasterMS.Areas.Master.Models
         public string estimatedcost { get; set; }
         
     }
+
+    public class BuyerSellerRegistrationModel
+    {
+        public int id { get; set; }
+        public string userid { get; set; }
+        public int chk { get; set; }
+        public BuyerRegistrationModel BuyerRegistrationModel { get; set; }
+        public List<monthwisequantitydetail> monthwisequantitydetail { get; set; }
+    }
+
+    public class BuyerRegistrationModel
+    {
+
+        public int? id { get; set; }
+        public string buyername { get; set; }
+        public string companyaddress { get; set; }
+        public int talukaid { get; set; }
+        public int districtid { get; set; }
+        public string emailid { get; set; }
+        public string dmllicense { get; set; }
+        public string contactperssonname { get; set; }
+        public string contactno { get; set; }
+        public string retailer { get; set; }
+        public string wholesaler { get; set; }
+        public string processor { get; set; }
+        public string institutionbuyer { get; set; }
+        public string exporter { get; set; }
+        public string othercategorydetail { get; set; }
+        public string procurementarea { get; set; }
+        public string keycommodities { get; set; }
+        public int iscbosignedwithcbo { get; set; }
+        public string mousignedcboname { get; set; }
+        public int istradingcarriedout { get; set; }
+        public int quatitytradingyear { get; set; }
+        public string commodityname { get; set; }
+        public string quantity { get; set; }
+        public string reasonofnontrading { get; set; }
+    }
+
+    public class monthwisequantitydetail
+    {
+        public int? id { get; set; }
+        public int? buyersellerregid { get; set; }
+        public string jan { get; set; }
+        public string feb { get; set; }
+        public string march { get; set; }
+        public string april { get; set; }
+        public string may { get; set; }
+        public string june { get; set; }
+        public string july { get; set; }
+        public string aug { get; set; }
+        public string sep { get; set; }
+        public string oct { get; set; }
+        public string nov { get; set; }
+        public string dec { get; set; }
+        public bool isactive { get; set; }
+        public string total { get; set; }
+    }
 }
