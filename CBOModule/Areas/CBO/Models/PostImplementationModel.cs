@@ -150,7 +150,7 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class PostImplementationReport
     {
-        public int month { get; set; }
+        public int? month { get; set; }
         public int? year { get; set; }
         public string userid { get; set; }
         public string fromyear { get; set; }
