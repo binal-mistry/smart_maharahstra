@@ -17,7 +17,7 @@ namespace MasterMS.Areas.Master.Models
         public string responsiblepersonname { get; set; }
         public string responsiblepersonnumber { get; set; }
         public int? numberofmember { get; set; }
-        public int? cropid { get; set; }
+        public string cropid { get; set; }
         public string grade { get; set; }
         public string quantity { get; set; }
         public string facilitationbycbo { get; set; }
