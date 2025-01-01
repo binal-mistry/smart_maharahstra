@@ -394,5 +394,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
         Result<string> GetPPWarehouseList(PostImplementationModel obj);
         Result<DataTable> DeletePPWarehouseDetail(PostImplementationModel obj);
+        
+        
+        Result<string> GetCIIFormDetail(CIIFormDetail obj);
+        Result<DataTable> SaveCIIFormDetail(PostImplementationModel obj);        
+        Result<string> GetCIIFormList(PostImplementationModel obj);
+        Result<DataTable> DeleteCIIFormDetail(PostImplementationModel obj);
     }
 }

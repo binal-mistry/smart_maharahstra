@@ -19,5 +19,6 @@ namespace MasterMS.Areas.Master.Interface
         Result<string> GetNameOfFpc();
         Result<string> GetSellerCboBasicDetails(string cbocode);
         Result<DataTable> SaveSellerRegistrationDetail(SellerRegistrationModel obj);
+        Result<DataTable> SaveBuyerRegistrationDetail(BuyerSellerRegistrationModel obj);
     }
 }
