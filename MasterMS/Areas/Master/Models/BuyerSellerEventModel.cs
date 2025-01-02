@@ -50,6 +50,7 @@ namespace MasterMS.Areas.Master.Models
         public int chk { get; set; }
         public BuyerRegistrationModel BuyerRegistrationModel { get; set; }
         public List<monthwisequantitydetail> monthwisequantitydetail { get; set; }
+        public ProcurementPolicyModel ProcurementPolicyModel { get; set; }
     }
 
     public class BuyerRegistrationModel
@@ -62,8 +63,9 @@ namespace MasterMS.Areas.Master.Models
         public int districtid { get; set; }
         public string emailid { get; set; }
         public string dmllicense { get; set; }
-        public string contactperssonname { get; set; }
+        public string contactpersonname { get; set; }
         public string contactno { get; set; }
+        public string contactpersonemail { get; set; }
         public string retailer { get; set; }
         public string wholesaler { get; set; }
         public string processor { get; set; }
@@ -71,13 +73,18 @@ namespace MasterMS.Areas.Master.Models
         public string exporter { get; set; }
         public string othercategorydetail { get; set; }
         public string procurementarea { get; set; }
-        public string keycommodities { get; set; }
+        public int keycommodities { get; set; }
+        public string othercommodity { get; set; }
         public int iscbosignedwithcbo { get; set; }
         public string mousignedcboname { get; set; }
         public int istradingcarriedout { get; set; }
-        public int quatitytradingyear { get; set; }
-        public string commodityname { get; set; }
-        public string quantity { get; set; }
+        //public int quatitytradingyear { get; set; }
+        public string commoditynameq1 { get; set; }
+        public string quantityq1 { get; set; }
+        public string priceq1 { get; set; }
+        public string commoditynameq2 { get; set; }
+        public string quantityq2 { get; set; }
+        public string priceq2 { get; set; }
         public string reasonofnontrading { get; set; }
     }
 
@@ -85,6 +92,8 @@ namespace MasterMS.Areas.Master.Models
     {
         public int? id { get; set; }
         public int? buyersellerregid { get; set; }
+        public string grade { get; set; }
+        public int? commodity { get; set; }
         public string jan { get; set; }
         public string feb { get; set; }
         public string march { get; set; }
@@ -175,4 +184,12 @@ namespace MasterMS.Areas.Master.Models
         public string commodity { get; set; }
     }
 
+    public class ProcurementPolicyModel
+    {
+        public int? id { get; set; }
+        public string compliancerequirement { get; set; }
+        public string procurementpolicy { get; set; }
+        public string commoditycollection { get; set; }
+        public string payment { get; set; }
+    }
 }
