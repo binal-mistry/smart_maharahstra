@@ -23,6 +23,7 @@ namespace MasterMS.Areas.Master.Models
         public string facilitationbycbo { get; set; }
         public string userid { get; set; }
         public int completeeventid { get; set; }
+        public string district { get; set; }
         public List<CompleteEvenetModel> completeEventDetails { get; set; }
     }
     public class CompleteEvenetModel
@@ -36,7 +37,11 @@ namespace MasterMS.Areas.Master.Models
         public string agrigoodspurchase { get; set; }
         public string purchasevolume { get; set; }
         public string estimatedcost { get; set; }
-        
+        public string actualparticipate { get; set; }
+        public string participatelist { get; set; }
+        public string eventphoto { get; set; }
+        public string eventexpenditure { get; set; }
+
     }
 
     public class BuyerSellerRegistrationModel
@@ -69,7 +74,7 @@ namespace MasterMS.Areas.Master.Models
         public string exporter { get; set; }
         public string othercategorydetail { get; set; }
         public string procurementarea { get; set; }
-        public int keycommodities { get; set; }
+        public string keycommodities { get; set; }
         public string othercommodity { get; set; }
         public int iscbosignedwithcbo { get; set; }
         public string mousignedcboname { get; set; }
@@ -82,6 +87,7 @@ namespace MasterMS.Areas.Master.Models
         public string quantityq2 { get; set; }
         public string priceq2 { get; set; }
         public string reasonofnontrading { get; set; }
+        public int eventid { get; set; }
     }
 
     public class monthwisequantitydetail
@@ -156,6 +162,7 @@ namespace MasterMS.Areas.Master.Models
         public string newbuyercrop2 { get; set; }
         public string newbuyerquantity2 { get; set; }
         public string newbuyerprice2 { get; set; }
+        public int eventid { get; set; }
     }
 
     public class sellermonthwisequantitydetail
