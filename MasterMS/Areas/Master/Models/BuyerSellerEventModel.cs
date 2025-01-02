@@ -160,6 +160,7 @@ namespace MasterMS.Areas.Master.Models
         public string newbuyercrop2 { get; set; }
         public string newbuyerquantity2 { get; set; }
         public string newbuyerprice2 { get; set; }
+        public int eventid { get; set; }
     }
 
     public class sellermonthwisequantitydetail
