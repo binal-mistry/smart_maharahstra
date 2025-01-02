@@ -36,7 +36,11 @@ namespace MasterMS.Areas.Master.Models
         public string agrigoodspurchase { get; set; }
         public string purchasevolume { get; set; }
         public string estimatedcost { get; set; }
-        
+        public string actualparticipate { get; set; }
+        public string participatelist { get; set; }
+        public string eventphoto { get; set; }
+        public string eventexpenditure { get; set; }
+
     }
 
     public class BuyerSellerRegistrationModel
