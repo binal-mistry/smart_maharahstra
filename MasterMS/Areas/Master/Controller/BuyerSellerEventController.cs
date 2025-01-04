@@ -246,5 +246,26 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
 
+
+        [HttpGet, Route("GetBuyerSellerQuater")]
+        public IActionResult GetBuyerSellerQuater()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IBuyerSellerEvent.GetBuyerSellerQuater();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 }
