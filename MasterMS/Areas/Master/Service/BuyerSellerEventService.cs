@@ -140,6 +140,7 @@ namespace MasterMS.Areas.Master.Service
             param.Add(_baseRepository.PrepareCommand("@datajson_buyerregistrationdata", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.BuyerRegistrationModel)));
             param.Add(_baseRepository.PrepareCommand("@datajson_monthwisequantitydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.monthwisequantitydetail)));
             param.Add(_baseRepository.PrepareCommand("@datajson_procurementpolicydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.ProcurementPolicyModel)));
+            param.Add(_baseRepository.PrepareCommand("@datajson_buyertradingqtydata", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.TradingQuantityModel)));
             //param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fninsertbuyersellerregistrationdata", param);

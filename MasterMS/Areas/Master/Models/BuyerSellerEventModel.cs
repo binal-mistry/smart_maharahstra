@@ -52,6 +52,7 @@ namespace MasterMS.Areas.Master.Models
         public BuyerRegistrationModel BuyerRegistrationModel { get; set; }
         public List<monthwisequantitydetail> monthwisequantitydetail { get; set; }
         public ProcurementPolicyModel ProcurementPolicyModel { get; set; }
+        public List<TradingQuantityModel> TradingQuantityModel { get; set; }
     }
 
     public class BuyerRegistrationModel
