@@ -23,6 +23,7 @@ namespace MasterMS.Areas.Master.Models
         public string facilitationbycbo { get; set; }
         public string userid { get; set; }
         public int completeeventid { get; set; }
+        public string district { get; set; }
         public List<CompleteEvenetModel> completeEventDetails { get; set; }
     }
     public class CompleteEvenetModel
@@ -51,6 +52,7 @@ namespace MasterMS.Areas.Master.Models
         public BuyerRegistrationModel BuyerRegistrationModel { get; set; }
         public List<monthwisequantitydetail> monthwisequantitydetail { get; set; }
         public ProcurementPolicyModel ProcurementPolicyModel { get; set; }
+        public List<TradingQuantityModel> TradingQuantityModel { get; set; }
     }
 
     public class BuyerRegistrationModel
@@ -73,7 +75,7 @@ namespace MasterMS.Areas.Master.Models
         public string exporter { get; set; }
         public string othercategorydetail { get; set; }
         public string procurementarea { get; set; }
-        public int keycommodities { get; set; }
+        public string keycommodities { get; set; }
         public string othercommodity { get; set; }
         public int iscbosignedwithcbo { get; set; }
         public string mousignedcboname { get; set; }
@@ -86,6 +88,7 @@ namespace MasterMS.Areas.Master.Models
         public string quantityq2 { get; set; }
         public string priceq2 { get; set; }
         public string reasonofnontrading { get; set; }
+        public int eventid { get; set; }
     }
 
     public class monthwisequantitydetail
@@ -116,6 +119,8 @@ namespace MasterMS.Areas.Master.Models
         public int chk { get; set; }
         public SellerRegistrationDetail sellerRegistrationDetail { get; set; }
         public List<sellermonthwisequantitydetail> sellermonthwisequantitydetails { get; set; }
+        public List<TradingQuantityModel> tradingQuantityModel { get; set; }
+        public List<SoldQuantityModel> soldQuantityModel { get; set; }
     }
 
     public class SellerRegistrationDetail
@@ -192,5 +197,25 @@ namespace MasterMS.Areas.Master.Models
         public string procurementpolicy { get; set; }
         public string commoditycollection { get; set; }
         public string payment { get; set; }
+    }
+
+    public class TradingQuantityModel
+    {
+        public int? id { get; set; }
+        public int? quater { get; set; }
+        public int? commodity { get; set; }
+        public string unit { get; set; }
+        public string quantity { get; set; }
+        public string price { get; set; }
+    }
+
+    public class SoldQuantityModel
+    {
+        public int? id { get; set; }
+        public int? quater { get; set; }
+        public int? commodity { get; set; }
+        public string unit { get; set; }
+        public string quantity { get; set; }
+        public string price { get; set; }
     }
 }
