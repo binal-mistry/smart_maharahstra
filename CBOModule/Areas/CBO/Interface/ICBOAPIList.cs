@@ -152,9 +152,12 @@ namespace CBOModule.Areas.CBO.Interface
 
         #region Post Implementation Api
         Result<string> GetMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapDetailNew(PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapMasterDataNew(PostImplementationModel obj);
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<DataTable> SaveMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceDetail(PostImplementationModel obj);
         Result<DataTable> SaveFinanceDetail(PostImplementationModel obj);
         Result<string> GetFinanceList(PostImplementationModel obj);
@@ -255,7 +258,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFarmerReachReport(PostImplementationReport obj, string authToken);
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
-
+        Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken);
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
         Result<DataTable> GetProcurementReport(EslipReportModel obj, string authToken);
