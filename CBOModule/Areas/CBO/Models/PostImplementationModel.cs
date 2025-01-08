@@ -32,12 +32,17 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class MarketLinkageMapDetail
     {
-        public int marketlinkagemasterid { get; set; }
+        public int? marketlinkagemasterid { get; set; }
+        public int? masterid { get; set; }
         public int? month { get; set; }
         public string year { get; set; }
         public string date { get; set; }
         public string monthremark { get; set; }
-        public int marketlinkagedetailid { get; set; }
+        public int? marketlinkagedetailid { get; set; }
+        public string response { get; set; }
+        public int? cropid { get; set; }
+        public int? mltypeid { get; set; }
+
     }
     public class FinanceDetail
     {
