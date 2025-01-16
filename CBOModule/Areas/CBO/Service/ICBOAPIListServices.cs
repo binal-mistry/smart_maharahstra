@@ -5250,6 +5250,22 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetCIIReport(PostImplementationReport obj, string authToken)
+        {
+            var param1 = new List<NpgsqlParameter>();
+            param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if (obj.month != 0 && obj.month != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            if (obj.year != 0 && obj.year != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+            if (obj.approvedSubProject != 0 && obj.approvedSubProject != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_approvedsubproject", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.approvedSubProject));
+            var resultList = _resultListDI.SelectResult("cbo.fnciiformreport", param1);
+
+            return resultList;
+        }
+
         public Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj)
         {
             var param = new List<NpgsqlParameter>();
