@@ -259,6 +259,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken);
+        Result<string> GetCIIReport(PostImplementationReport obj, string authToken);
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
         Result<DataTable> GetProcurementReport(EslipReportModel obj, string authToken);
