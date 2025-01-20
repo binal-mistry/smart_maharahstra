@@ -155,7 +155,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<string> GetMarketLinkageMapMasterDataNew(PostImplementationModel obj);
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapListNew(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceDetail(PostImplementationModel obj);
@@ -259,6 +261,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEmploymentGenerationReport(PostImplementationReport obj, string authToken);
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken);
+        Result<string> GetCIIReport(PostImplementationReport obj, string authToken);
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
         Result<DataTable> GetProcurementReport(EslipReportModel obj, string authToken);
