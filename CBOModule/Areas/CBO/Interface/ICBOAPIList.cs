@@ -155,7 +155,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<string> GetMarketLinkageMapMasterDataNew(PostImplementationModel obj);
         Result<string> GetMarketLinkageMapList(PostImplementationModel obj);
+        Result<string> GetMarketLinkageMapListNew(PostImplementationModel obj);
         Result<DataTable> DeleteMarketLinkageMapDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetail(PostImplementationModel obj);
         Result<DataTable> SaveMarketLinkageMapDetailNew(PostImplementationModel obj);
         Result<string> GetFinanceDetail(PostImplementationModel obj);
