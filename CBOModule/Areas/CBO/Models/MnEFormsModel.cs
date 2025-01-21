@@ -473,6 +473,12 @@ namespace CBOModule.Areas.CBO.Models
         public string StateWarehousingGrid { get; set; }
         public string IntegrationDate { get; set; }
         public string Remarks { get; set; }
+        public string enwrsoperational { get; set; }
+        public string male { get; set; }
+        public string female { get; set; }
+        public string scst { get; set; }
+        public string nooffarmerpladgeloan { get; set; }
+        public string amountofpledgeloan { get; set; }
     }
 
     public class MarketRegulationsPublicationReleasedModel
