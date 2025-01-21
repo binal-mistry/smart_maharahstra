@@ -2669,7 +2669,18 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_integrationdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.IntegrationDate));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
-
+                if (!string.IsNullOrEmpty(obj.enwrsoperational))
+                    param.Add(_baseRepository.PrepareCommand("@p_enwrsoperational", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.enwrsoperational));
+                if (!string.IsNullOrEmpty(obj.male))
+                    param.Add(_baseRepository.PrepareCommand("@p_male", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.male)));
+                if (!string.IsNullOrEmpty(obj.female))
+                    param.Add(_baseRepository.PrepareCommand("@p_female", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.female)));
+                if (!string.IsNullOrEmpty(obj.scst))
+                    param.Add(_baseRepository.PrepareCommand("@p_scst", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.scst)));
+                if (!string.IsNullOrEmpty(obj.nooffarmerpladgeloan))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffarmerpladgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffarmerpladgeloan)));
+                if (!string.IsNullOrEmpty(obj.amountofpledgeloan))
+                    param.Add(_baseRepository.PrepareCommand("@p_amountofpledgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.amountofpledgeloan)));
                 resultList = _resultListDI.InsertUpdateResult("MnE.fnstatewarehousingintegrationcrud", param);
             }
             catch (Exception ex)
