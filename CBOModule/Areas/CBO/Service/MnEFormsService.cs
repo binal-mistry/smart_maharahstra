@@ -5179,7 +5179,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 if (obj.month != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                resultList = _resultListDI.SelectResult("MnE.getmnedashboardfinaldata", param);
+                resultList = _resultListDI.SelectResult("MnE.getmnedashboardfinaldata_new", param);
             }
             catch (Exception ex)
             {
