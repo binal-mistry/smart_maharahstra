@@ -5201,11 +5201,11 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                if (obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (obj.year != null && obj.year != 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 if (obj.month != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                resultList = _resultListDI.SelectResult("MnE.mnecomponentbdatafinal", param);
+                resultList = _resultListDI.SelectResult("MnE.mnecomponentdata_b_new", param);
             }
             catch (Exception ex)
             {
@@ -5227,11 +5227,11 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                if (obj.year != 0)
+                if (obj.year != 0 && obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 if (obj.month != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                resultList = _resultListDI.SelectResult("MnE.mnecomponentcdatafinal", param);
+                resultList = _resultListDI.SelectResult("MnE.mnecomponentdata_c_new", param);
             }
             catch (Exception ex)
             {
@@ -5258,7 +5258,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 if (obj.month != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                resultList = _resultListDI.SelectResult("MnE.mnecomponentddatafinal", param);
+                resultList = _resultListDI.SelectResult("MnE.mnecomponentdata_d_new", param);
             }
             catch (Exception ex)
             {
@@ -5279,11 +5279,11 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                if (obj.year != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (obj.year != 0 && obj.year != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 if (obj.month != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
-                resultList = _resultListDI.SelectResult("MnE.mnecomponentadatafinal", param);
+                resultList = _resultListDI.SelectResult("MnE.mnecomponentdata_a_new", param);
             }
             catch (Exception ex)
             {
