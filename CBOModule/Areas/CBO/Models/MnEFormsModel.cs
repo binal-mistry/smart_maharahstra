@@ -960,4 +960,11 @@ namespace CBOModule.Areas.CBO.Models
         public string remarks { get; set; }
 
     }
+
+    public class frddashboardModel
+    {
+        public string userid { get; set; }
+        public int check { get; set; }
+        public int year { get; set; }
+    }
 }
