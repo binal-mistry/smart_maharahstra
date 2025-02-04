@@ -403,5 +403,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveCIIFormDetail(PostImplementationModel obj);        
         Result<string> GetCIIFormList(PostImplementationModel obj);
         Result<DataTable> DeleteCIIFormDetail(PostImplementationModel obj);
+
+        Result<string> GetApprovedCBOList(CBOWiseProgressModel obj);
+        Result<DataTable> SaveCBoWiseCurrentProgressDetail(CBOWiseProgressModel obj);
+        Result<string> GetCBoWiseCurrentProgressDetail(CBOWiseProgressModel obj);
     }
 }
