@@ -473,6 +473,12 @@ namespace CBOModule.Areas.CBO.Models
         public string StateWarehousingGrid { get; set; }
         public string IntegrationDate { get; set; }
         public string Remarks { get; set; }
+        public string enwrsoperational { get; set; }
+        public string male { get; set; }
+        public string female { get; set; }
+        public string scst { get; set; }
+        public string nooffarmerpladgeloan { get; set; }
+        public string amountofpledgeloan { get; set; }
     }
 
     public class MarketRegulationsPublicationReleasedModel
@@ -910,7 +916,7 @@ namespace CBOModule.Areas.CBO.Models
     public class MneDashboardModelCompb
     {
         public int month { get; set; }
-        public string year { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
     }
 
@@ -931,7 +937,7 @@ namespace CBOModule.Areas.CBO.Models
     public class MneDashboardModelCompa
     {
         public int month { get; set; }
-        public string year { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
     }
 
@@ -953,5 +959,12 @@ namespace CBOModule.Areas.CBO.Models
         public string expenditure { get; set; }
         public string remarks { get; set; }
 
+    }
+
+    public class frddashboardModel
+    {
+        public string userid { get; set; }
+        public int check { get; set; }
+        public int year { get; set; }
     }
 }

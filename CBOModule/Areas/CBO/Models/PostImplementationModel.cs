@@ -162,6 +162,7 @@ namespace CBOModule.Areas.CBO.Models
         public string frommonth { get; set; }
         public string toyear { get; set; }
         public string tomonth { get; set; }
+        public int? approvedSubProject { get; set; }
     }
     public class CSAUserDetailModel
     {
