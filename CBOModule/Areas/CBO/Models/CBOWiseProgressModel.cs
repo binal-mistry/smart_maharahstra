@@ -21,7 +21,7 @@ namespace CBOModule.Areas.CBO.Models
         public string remark { get; set; }
         public string file { get; set; }
         public int workcompletionid { get; set; }
-        public int userid { get; set; }
+        public string userid { get; set; }
         
     }
 }
