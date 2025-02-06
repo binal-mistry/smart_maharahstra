@@ -163,6 +163,7 @@ namespace CBOModule.Areas.CBO.Models
         public string toyear { get; set; }
         public string tomonth { get; set; }
         public int? approvedSubProject { get; set; }
+        public int? crop { get; set; }
     }
     public class CSAUserDetailModel
     {
