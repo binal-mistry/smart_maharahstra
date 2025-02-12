@@ -35,6 +35,7 @@ namespace MasterMS.Areas.Master.Models
         public string purchaseraddress { get; set; }
         public string isbuyerregwithapprovedsubcomponent { get; set; }
         public string agrigoodspurchase { get; set; }
+        public string crop { get; set; }
         public string purchasevolume { get; set; }
         public string estimatedcost { get; set; }
         public string actualparticipate { get; set; }
