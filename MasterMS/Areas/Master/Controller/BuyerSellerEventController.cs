@@ -76,6 +76,49 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("GetCropwiseBuyerSellerReportData")]
+        public IActionResult GetCropwiseBuyerSellerReportData(BuyerSellerEventModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IBuyerSellerEvent.GetCropwiseBuyerSellerReportData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        [HttpPost, Route("GetDistrictwiseBuyerSellerReportData")]
+        public IActionResult GetDistrictwiseBuyerSellerReportData(BuyerSellerEventModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IBuyerSellerEvent.GetDistrictwiseBuyerSellerReportData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpPost, Route("DeleteBuyerSellerEvent")]
         public IActionResult DeleteBuyerSellerEvent(BuyerSellerEventModel obj)
         {
