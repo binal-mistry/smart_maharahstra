@@ -49,6 +49,28 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
 
+        public Result<string> GetCropwiseBuyerSellerReportData(BuyerSellerEventModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            var resultList = ResultList.SelectResult("masterms.fncropwiswbuyersellereventdata", param);
+            return resultList;
+        }
+
+        public Result<string> GetDistrictwiseBuyerSellerReportData(BuyerSellerEventModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if (obj.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            var resultList = ResultList.SelectResult("masterms.fndistrictwiswbuyersellereventdata", param);
+            return resultList;
+        }
+
         public Result<string> GetCompleteEventDetail(BuyerSellerEventModel obj)
         {
             var param = new List<NpgsqlParameter>();
