@@ -25,6 +25,7 @@ namespace MasterMS.Areas.Master.Models
         public int completeeventid { get; set; }
         public string district { get; set; }
         public List<CompleteEvenetModel> completeEventDetails { get; set; }
+        public string year { get; set; }
     }
     public class CompleteEvenetModel
     {

@@ -303,6 +303,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
         Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
+        Result<string> GetDiuWiseCBOCurrentProgressReport(SocialInclusionReportObjectModel obj);
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
