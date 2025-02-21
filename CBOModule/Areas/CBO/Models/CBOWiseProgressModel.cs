@@ -17,7 +17,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? id { get; set; }
         public string approvedcbo { get; set; }
         public string date { get; set; }
-        public int worktype { get; set; }
+        public string worktype { get; set; }
         public string remark { get; set; }
         public string file { get; set; }
         public int workcompletionid { get; set; }
