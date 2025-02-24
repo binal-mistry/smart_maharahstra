@@ -10902,7 +10902,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-            param.Add(_baseRepository.PrepareCommand("@p_usertype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.usertype));
+            if(!string.IsNullOrEmpty(obj.usertype))
+                param.Add(_baseRepository.PrepareCommand("@p_usertype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.usertype));
             var resultList = _resultListDI.SelectResult("cbo.getloginuserdetails", param);
             return resultList;
         }
