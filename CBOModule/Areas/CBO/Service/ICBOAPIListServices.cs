@@ -1887,6 +1887,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.form_id));
             param.Add(_baseRepository.PrepareCommand("@p_cancel_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
             param.Add(_baseRepository.PrepareCommand("@p_cancel_doc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.document));
+            if(obj.cbo_user_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbo_user_id));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fncbocanceldetail", param);
             return resultList;
