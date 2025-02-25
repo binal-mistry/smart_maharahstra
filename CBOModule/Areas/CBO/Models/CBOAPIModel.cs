@@ -672,6 +672,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? riuid { get; set; }
         public int? piuid { get; set; }
         public InspectionReportDetails? inspectionreportobj { get; set; }
+        public string role { get; set; }
 
     }
     public class InspectionReportDetails
