@@ -428,7 +428,7 @@ namespace SmartMaharashtra.Database.Domain
             }
             return resultList;
         }
-        public Result<DataTable> ExecuteDataTableResult(string queryText, string connectionString, List<NpgsqlParameter> parameterList, string connectionstrings = "", int timeOut = 3000)
+        public Result<DataTable> ExecuteDataTableResult(string queryText, string connectionString, List<NpgsqlParameter> parameterList, string connectionstrings = "", int timeOut = 600000)
         {
             Result<DataTable> resultList = new Result<DataTable>();
             try
