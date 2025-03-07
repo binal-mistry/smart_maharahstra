@@ -114,6 +114,7 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
                 param.Add(_baseRepository.PrepareCommand("@p_eventtype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
                 param.Add(_baseRepository.PrepareCommand("@p_eventtitle", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventtitle));
+                param.Add(_baseRepository.PrepareCommand("@p_implemetingagency", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingagency));
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
                 param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
                 if(obj.institute == 18)
@@ -518,6 +519,26 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
                 param.Add(_baseRepository.PrepareCommand("@p_iscbotype", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, iscbotype));
                 resultList = _resultListDI.InsertUpdateResult("usermanagement.fngetinplementationunitlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> GetImplementAgencyWithEventTitle()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                resultList = _resultListDI.InsertUpdateResult("Training.fngetimplementagencywitheventlist", param);
             }
             catch (Exception ex)
             {

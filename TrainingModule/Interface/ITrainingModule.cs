@@ -33,6 +33,8 @@ namespace TrainingModule.Interface
         #endregion
 
         Result<DataTable> GetImplementationUnitList(bool iscbotype);
+
+        Result<DataTable> GetImplementAgencyWithEventTitle();
         Result<DataTable> GetDesignationListBasedonImplementationUnit(ImplementationUnitDetails obj);
 
         Result<string> GetTrainingAttedance(AttedanceModel obj);

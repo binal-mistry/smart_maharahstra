@@ -1599,4 +1599,18 @@ namespace CBOModule.Areas.CBO.Models
         public int? piuid { get; set; }
 
     }
+
+    public class PendingActionModel
+    {
+        public int? UniqueForm { get; set; }
+        public string AssignedUserId { get; set; }
+        public int? CboFormId { get; set; }
+        public string FormName { get; set; } 
+        public int? PendingCounts { get; set; }
+        public string UserId { get; set; } 
+        public string Username { get; set; }  
+        public string OriginalEmail { get; set; }  
+        public string FinalEmail { get; set; } 
+    }
+
 }

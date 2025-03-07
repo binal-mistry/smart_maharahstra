@@ -12,6 +12,7 @@ namespace TrainingModule.Models
         public int? id { get; set; }
         public int eventtype { get; set; }
         public string eventtitle { get; set; }
+        public string implemetingagency { get; set; }
         public int month { get; set; }
         public int institute { get; set; }
         public string institutename { get; set; }
