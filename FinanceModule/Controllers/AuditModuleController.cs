@@ -966,7 +966,8 @@ namespace FinanceModule.Controllers
                                             }
                                             else
                                             {
-                                                param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Parse(dtAuditParaRecords.Rows[i].ItemArray[1].ToString()).ToString("yyyy-MM-dd hh:mm:ss")));
+                                                if(dtAuditParaRecords.Rows[i].ItemArray[1].ToString() != "")
+                                                    param.Add(_baseRepository.PrepareCommand("@p_billdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, DateTime.Parse(dtAuditParaRecords.Rows[i].ItemArray[1].ToString()).ToString("yyyy-MM-dd hh:mm:ss")));
                                             }
 
                                             //if (dtAuditParaRecords.Rows[i].ItemArray[2].ToString().GetType() != typeof(string))
@@ -1082,14 +1083,14 @@ namespace FinanceModule.Controllers
 
                                             var output = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
 
-                                            if (output.Data.Rows[0][0].ToString() == "1")
+                                            if (output.Data.Rows.Count > 0 && output.Data.Rows[0][0].ToString() == "1")
                                             {
                                                 message = "Audit Para Uploaded Successfully";
                                                 //return Created("", UtilityHelper.SerializeObject(message));
                                             }
                                             else
                                             {
-                                                message = "Something Went Wrong!, The Excel file uploaded has failed.";
+                                                    message = "Something Went Wrong!, The Excel file uploaded has failed.";
                                                 //return BadRequest(JsonConvert.SerializeObject(message));
                                             }
                                         }
@@ -1117,7 +1118,7 @@ namespace FinanceModule.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
-                // return BadRequest(new { message = ex.Message });
+                //return BadRequest(new { message = ex.Message });
                 return null;
             }
         }
