@@ -2,7 +2,9 @@
 using CBOModule.Areas.CBO.Service;
 using MasterMS.Areas.Shared.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -17,7 +19,7 @@ namespace Microsoft.Extensions.DependencyInjection
 {
     public static class CBOServiceCollectionExtension
     {
-        public static IServiceCollection AddCBOIServiceCollection(this IServiceCollection services, IConfiguration config)
+        public static IServiceCollection AddCBOIServiceCollection(this IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
         {
             services.AddTransient<ICBOAPIList, ICBOAPIListServices>();
             services.AddTransient<ICBOregistration, CBOregistrationService>();
@@ -39,8 +41,12 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
-            services.AddSingleton<IEmailService, EmailService>();
-            services.AddHostedService<EmailSchedulerService>();
+
+            if (env.IsProduction())
+            {
+                services.AddSingleton<IEmailService, EmailService>();
+                services.AddHostedService<EmailSchedulerService>();
+            }
 
             return services;
         }
