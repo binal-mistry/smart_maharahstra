@@ -20,11 +20,12 @@ namespace CBOModule
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+        public Startup(IConfiguration configuration, IWebHostEnvironment env)
         {
             Configuration = configuration;
+            _env = env;
         }
-
+        private readonly IWebHostEnvironment _env;
         public IConfiguration Configuration { get; }
 
         // This method gets called by the runtime. Use this method to add services to the container.
@@ -165,7 +166,7 @@ namespace CBOModule
 
             services.AddScoped<IAccountCenterWiseCBODataList, AccountCenterService>();
 
-            services.AddCBOIServiceCollection(Configuration);
+            services.AddCBOIServiceCollection(Configuration,_env);
 
             services.AddControllersWithViews();
             services.AddHttpClient();

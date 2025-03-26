@@ -32,6 +32,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? productgalleryheaderid { get; set; }
 
         public int? agencyid { get; set; }
+
+        public string district { get; set; }
     }
     public class ForwardEmailDetail
     {
