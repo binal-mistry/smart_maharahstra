@@ -11509,6 +11509,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_ispiu", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.role_name.ToLower().Contains("piu") ? true : false));
             if(obj.role_name.ToLower().Contains("piu"))
                 param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.agencyid));
+            if(obj.district != null)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetcbologsdetail_new", param);
 
