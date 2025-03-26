@@ -195,6 +195,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
                 {
                     param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                     param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, result1.Data[0].year));
+                    param.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, result1.Data[0].season));
+                    param.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, result1.Data[0].scheme));
+                    param.Add(_baseRepository.PrepareCommand("@p_statecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, result1.Data[0].stateCode));
                     param.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(result1.Data)));
 
                     resultList1 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param);
@@ -209,6 +213,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
                         param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                         param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                        param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, subDistrictArr[0].year));
+                        param1.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, subDistrictArr[0].season));
+                        param1.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, subDistrictArr[0].scheme));
+                        param1.Add(_baseRepository.PrepareCommand("@p_statecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, subDistrictArr[0].stateCode));
                         param1.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(subDistrictArr)));
 
                         resultList2 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param1);
@@ -224,6 +232,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
                         param2.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                         param2.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                        param2.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, blockArr[0].year));
+                        param2.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, blockArr[0].season));
+                        param2.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, blockArr[0].scheme));
+                        param2.Add(_baseRepository.PrepareCommand("@p_statecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, blockArr[0].stateCode));
                         param2.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(blockArr)));
 
                         resultList3 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param2);
@@ -238,6 +250,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
                         param3.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                         param3.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                        param3.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, grampanchayatArr[0].year));
+                        param3.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, grampanchayatArr[0].season));
+                        param3.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, grampanchayatArr[0].scheme));
+                        param3.Add(_baseRepository.PrepareCommand("@p_statecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, grampanchayatArr[0].stateCode));
                         param3.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(grampanchayatArr)));
 
                         resultList4 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param3);
@@ -252,6 +268,10 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
                         param4.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                         param4.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+                        param4.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, villageArr[0].year));
+                        param4.Add(_baseRepository.PrepareCommand("@p_season", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, villageArr[0].season));
+                        param4.Add(_baseRepository.PrepareCommand("@p_scheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, villageArr[0].scheme));
+                        param4.Add(_baseRepository.PrepareCommand("@p_statecode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, villageArr[0].stateCode));
                         param4.Add(_baseRepository.PrepareCommand("@datajson_pmfbydetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(villageArr)));
 
                         resultList5 = _resultListDI.InsertUpdateResult("pmfby.fnpmfbydashboarddetail", param4);
