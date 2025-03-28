@@ -204,6 +204,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
+        Result<string> GetOverallShareHolderCBODetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetFinancialYearList();
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
