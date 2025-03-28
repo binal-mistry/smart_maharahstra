@@ -281,6 +281,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetRIUKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> getFPPSectionThreeBusinessActivityApprovalDetails(FPPSectionThree obj);
         Result<string> GetGrantWiseReport(CbodashboarddataModel obj, string authToken);
+        Result<string> getGrantwiseReportCBOwise(CbodashboarddataModel obj, string authToken);
         Result<DataTable> ProcurementApprovedSubComponentDropDownList(ProcurementApprovedSubComponentDropDownModel obj);
         Result<DataTable> GetProcurementTenderList(ProcurementtendorlistModel obj);
         Result<DataTable> DeleteProcurementTender(ProcurementStagesModel obj);

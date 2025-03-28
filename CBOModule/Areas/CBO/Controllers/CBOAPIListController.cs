@@ -5175,6 +5175,26 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        [HttpPost, Route("getGrantwiseReportCBOwise")]
+        public IActionResult getGrantwiseReportCBOwise(CbodashboarddataModel obj)
+        {
+            string authToken = Request.Headers["authToken"].ToString();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.getGrantwiseReportCBOwise(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "getGrantwiseReportCBOwise");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         [HttpPost, Route("ProcurementApprovedSubComponentDropDownList")]
         public IActionResult ProcurementApprovedSubComponentDropDownList(ProcurementApprovedSubComponentDropDownModel obj)
         {
