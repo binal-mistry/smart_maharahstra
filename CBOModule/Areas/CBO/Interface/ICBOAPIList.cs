@@ -204,6 +204,7 @@ namespace CBOModule.Areas.CBO.Interface
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
+        Result<string> GetOverallShareHolderCBODetail(CBOReportFilterDetail obj, string authToken);
         #endregion
         Result<DataTable> GetFinancialYearList();
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
@@ -281,6 +282,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetRIUKPIReport(CbodashboarddataModel obj, string authToken);
         Result<string> getFPPSectionThreeBusinessActivityApprovalDetails(FPPSectionThree obj);
         Result<string> GetGrantWiseReport(CbodashboarddataModel obj, string authToken);
+        Result<string> getGrantwiseReportCBOwise(CbodashboarddataModel obj, string authToken);
         Result<DataTable> ProcurementApprovedSubComponentDropDownList(ProcurementApprovedSubComponentDropDownModel obj);
         Result<DataTable> GetProcurementTenderList(ProcurementtendorlistModel obj);
         Result<DataTable> DeleteProcurementTender(ProcurementStagesModel obj);

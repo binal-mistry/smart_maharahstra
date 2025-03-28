@@ -109,6 +109,9 @@ namespace CBOModule.Areas.CBO
     {
         public int check { get; set; }
         public string userId { get; set; }
+        public string districtid { get; set; }
+        public int riu { get; set; }
+        public int agencyid { get; set; }
     }
 
     public class ShareholderOrBoDModel
