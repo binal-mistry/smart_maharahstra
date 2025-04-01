@@ -563,6 +563,7 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string districtid { get; set; }
         public int? riu { get; set; }
+        public string cbouserid { get; set; }
     }
     public class CBOGEOTaggingModel
     {
