@@ -1151,6 +1151,7 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? FinalRABillDate { get; set; }
         public string Remark { get; set; }
         public decimal? ExpenditureAsPerESlip { get; set; }
+        public decimal? TrancheDaysDiff { get; set; }
 
     }
 
@@ -1185,6 +1186,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProjectMonitoringCboTenderAndProgressReportDetails> TenderAndProgressReportDetails { get; set;}
         //public List<ProjectMonitoringCboProgressReportDetails> ProgressReportDetails { get; set;}
         public decimal? ExpenditureAsPerESlip { get; set; }
+        public decimal? TrancheDaysDiff { get; set; }
 
     }
 

@@ -6444,6 +6444,9 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.piuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                if (obj.tranchedays != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tranchedays", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchedays));
+
                 resultList = _resultListDI.SelectResult("cbo.fngetprogressmonitoringreport", param);
 
                 var result = JsonConvert.DeserializeObject<List<ProjectMonitoringReportDetailsList>>(resultList.Data);
@@ -6476,6 +6479,7 @@ namespace CBOModule.Areas.CBO.Service
                     TotalTranche = p.TotalTranche,
                     SanctionOrderDate = p.SanctionOrderDate,
                     ExpenditureAsPerESlip = p.ExpenditureAsPerESlip,
+                    TrancheDaysDiff = p.TrancheDaysDiff,
                     TenderAndProgressReportDetails = result.Where(r => r.UniqueCBO == p.UniqueCBO).AsEnumerable().
                     Select(t=>new ProjectMonitoringCboTenderAndProgressReportDetails()
                     {
