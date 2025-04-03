@@ -1,0 +1,44 @@
+﻿using System.Collections.Generic;
+
+namespace CBOModule.Areas.CBO.Models
+{
+    public class CBOStorageAvailability
+    {
+        public int id { get; set; }
+        public string userid { get; set; }
+
+        public string cbocode { get; set; }
+
+        public storageavailabilityinfo storageavailabilityinfo { get; set; }
+
+        public List<productQuantityAvailibilities> productQuantityAvailibilities { get; set; }
+    }
+
+    public class storageavailabilityinfo
+    {
+        public int id { get; set; }
+
+        public string cboname { get; set; }
+        public string address { get; set; }
+        public string contactperson { get; set; }
+        public string contactnumber { get; set; }
+        public string typeofstorage { get; set; }
+        public string capacity { get; set; }
+        public string certification { get; set; }
+        public int totalquantityavailable { get; set; }
+        public int storagespaceavailable { get; set; }
+
+    }
+
+    public class productQuantityAvailibilities
+    {
+        public int productioncropmasterid { get; set; }
+        public string cbonumber { get; set; }
+
+        public string crop { get; set; }
+
+        public string cropcategory { get; set; }
+        public string quantity { get; set; }
+    }
+
+}
