@@ -29,5 +29,10 @@ namespace CBOModule.Areas.CBO.Models
         public string dateb { get; set; }
         public string ordercopyb { get; set; }
         public string auditreports { get; set; }
+        public string fieldvisitreport { get; set; }
+        public string geotaggedphoto { get; set; }
+        public string audituc { get; set; }
+        public string piurecommendationlatter { get; set; }
+        public string attestedcopyofinvoice { get; set; }
     }
 }

@@ -416,5 +416,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveCBoWiseCurrentProgressDetail(CBOWiseProgressModel obj);
         Result<string> GetCBoWiseCurrentProgressDetail(CBOWiseProgressModel obj);
         Result<DataTable> DeleteCBOCurrentProgressData(CBOWiseProgressDetail obj);
+
+        Result<DataTable> SaveAvailabilityOfStorageDetails(CBOStorageAvailability obj);
+
+        Result<string> GetStorageAvailabilityDetails(CBOStorageAvailability obj);
+
+        Result<string> GetStorageAvailabilityCropDetails(CBOStorageAvailability obj);
+        Result<DataTable> DeleteStorageAvailabilityCrop(CBOStorageAvailability obj);
     }
 }
