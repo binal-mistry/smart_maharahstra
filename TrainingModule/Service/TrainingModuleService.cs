@@ -1345,6 +1345,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.fromdate)));
                 if (obj.todate != null)
                     param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.todate)));
+                if (obj.selectedyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_selectedyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.selectedyear));
 
                 resultList = _resultListDI.SelectResult("training.fngetyearwisetrainingreport", param);
             }
