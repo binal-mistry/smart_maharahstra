@@ -227,5 +227,6 @@ namespace TrainingModule.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public bool isdefaultdata { get; set; }
+        public string selectedyear { get; set; }
     }
 }
