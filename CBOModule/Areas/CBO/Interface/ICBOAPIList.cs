@@ -423,5 +423,6 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetStorageAvailabilityCropDetails(CBOStorageAvailability obj);
         Result<DataTable> DeleteStorageAvailabilityCrop(CBOStorageAvailability obj);
+        Result<string> GetTenderEslipVSRABillReportData(CboAndDistrictDetails obj);
     }
 }
