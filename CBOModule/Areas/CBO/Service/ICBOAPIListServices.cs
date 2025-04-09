@@ -7361,6 +7361,79 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public async Task<Result<List<StorageCapacityDetailsModel>>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+
+            var result = new Result<string>();
+            var resultList = new Result<List<StorageCapacityDetailsModel>>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                if (obj.PIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                if (obj.RIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if (obj.DIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                if (obj.Category != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
+                if (obj.Capacity != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_capacity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Capacity));
+
+                result = _resultListDI.SelectResult("cbo.fngetstoragecapacitydashboarddata", param);
+
+                var resultData = JsonConvert.DeserializeObject<List<StorageCapacityDataModel>>(result.Data);
+
+                resultList.Data = resultData.Where(r => r.UniqueCrop == 1).Select(p => new StorageCapacityDetailsModel()
+                {
+                    UniqueCBO = p.UniqueCBO,
+                    UniqueCrop = p.UniqueCrop,
+                    CboCode = p.CboCode,
+                    PIUId = p.PIUId,
+                    PIU = p.PIU,
+                    RIUId = p.RIUId,
+                    RIU = p.RIU,
+                    DIUId = p.DIUId,
+                    DIU = p.DIU,
+                    TalukaName = p.TalukaName,
+                    TalukaId = p.TalukaId,
+                    Village = p.Village,
+                    VillageId = p.VillageId,
+                    CboName = p.CboName,
+                    VillageLatitude = p.VillageLatitude,
+                    VillageLongitude = p.VillageLongitude,
+                    CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
+                                    {
+                                        CropId = r.CropId,
+                                        CropCategory = r.CropCategory,
+                                        CropName = r.CropName,
+                                        Quantity = r.Quantity
+                    }).ToList(),
+                    Address = p.Address,
+                    ContactPerson = p.ContactPerson ,
+                    ContactNumber = p.ContactNumber ,
+                    TypeOfStorage = p.TypeOfStorage ,
+                    Capacity = p.Capacity ,
+                    Certification = p.Certification ,
+                    TotalQuantityAvailable = p.TotalQuantityAvailable ,
+                    StorageSpaceAvailable = p.StorageSpaceAvailable ,
+                    LastUpdatedDate = p.LastUpdatedDate 
+    }).ToList();
+
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.IsSuccess = true;
+            return resultList;
+        }
+
         public async Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj)
         {
             var param = new List<NpgsqlParameter>();

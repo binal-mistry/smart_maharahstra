@@ -313,6 +313,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDIUWiseInspectionReport(InspectionReportObjectModel obj);
         Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
+        Task<Result<List<StorageCapacityDetailsModel>>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
         Result<DataTable> UploadExcelData(IFormCollection form);
         Result<string> GetShareholderDetails(UserDetail obj);
