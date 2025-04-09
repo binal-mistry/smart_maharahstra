@@ -1702,4 +1702,59 @@ namespace CBOModule.Areas.CBO.Models
         public string FinalEmail { get; set; } 
     }
 
+    public class EslipTenderVSRABillDetailsList
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public DateTime? AwardDate { get; set; }
+        public decimal? AwardCost { get; set; }
+        public string TenderName { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public decimal? RABillAmount { get; set; }
+        public decimal? EslipTotalAmount { get; set; }
+        public DateTime? RABillDate { get; set; }
+        public DateTime? WorkStartDate { get; set; }
+        public decimal? EslipPerRABill { get; set; }
+    }
+
+    public class EslipTenderVSRABillCBODetails
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public int? SrNo { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public DateTime? SanctionOrderDate { get; set; }
+        public List<CBOWiseTenderProgressReportANDEslipDetails> CBOWiseTenderProgressReportANDEslipDetails { get; set; }
+    }
+
+    public class CBOWiseTenderProgressReportANDEslipDetails
+    {
+        /// <summary>
+        /// Tender Details
+        /// </summary>
+        public string TenderName { get; set; }
+        public decimal? AwardCost { get; set; }
+        public DateTime? AwardDate { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public decimal? RABillAmount { get; set; }
+        public decimal? EslipTotalAmount { get; set; }
+        public DateTime? RABillDate { get; set; }
+        public DateTime? WorkStartDate { get; set; }
+        public decimal? EslipPerRABill { get; set; }
+    }
+
+
 }

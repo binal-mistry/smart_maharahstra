@@ -9929,8 +9929,8 @@ namespace CBOModule.Areas.CBO.Service
                                      reportdocument = dr.reportdocument,
                                      auditdate = dr.auditdate,
                                      auditreports = dr.auditreports,
-                                     isauditbythecaappointedbytheproject = dr.isauditbythecaappointedbytheproject
-
+                                     isauditbythecaappointedbytheproject = dr.isauditbythecaappointedbytheproject,
+                                     eslipexpirationdate = dr.eslipexpirationdate
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
@@ -12144,6 +12144,70 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.storageavailabilitydetailscrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetTenderEslipVSRABillReportData(CboAndDistrictDetails obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (obj.districtid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                if (obj.tranchedays != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_tranchedays", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchedays));
+
+                resultList = _resultListDI.SelectResult("cbo.fngettendereslipvsrabillreportdata", param);
+
+                var result = JsonConvert.DeserializeObject<List<EslipTenderVSRABillDetailsList>>(resultList.Data);
+
+                var projectMonitoringDetails = result.Where(p => p.UniqueTender == 1).Select(p => new EslipTenderVSRABillCBODetails()
+                {
+                    UniqueCBO = p.UniqueCBO,
+                    UniqueTender = p.UniqueTender,
+                    CboCode = p.CboCode,
+                    PIU = p.PIU,
+                    RIU = p.RIU,
+                    DIU = p.DIU,
+                    CboName = p.CboName,
+                    ProposalCost = p.ProposalCost,
+                    ApprovedCost = p.ApprovedCost,
+                    CBOWiseTenderProgressReportANDEslipDetails = result.Where(r => r.UniqueCBO == p.UniqueCBO).AsEnumerable().
+                    Select(t => new CBOWiseTenderProgressReportANDEslipDetails()
+                    {
+                        TenderName = t.TenderName,
+                        AwardCost = t.AwardCost,
+                        AwardDate = t.AwardDate,
+                        EslipPerRABill = t.EslipPerRABill,
+                        EslipTotalAmount = t.EslipTotalAmount,
+
+                        RABillAmount = t.RABillAmount,
+                        PercentageWorkComplete = t.PercentageWorkComplete,
+                        RABillDate = t.RABillDate,
+                        WorkStartDate = t.WorkStartDate                       
+                    }).ToList()
+                }).ToList();
+
+                var TempResult = new Result<string>();
+                TempResult.Data = JsonConvert.SerializeObject(projectMonitoringDetails);
+                TempResult.IsSuccess = true;
+                return TempResult;
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
             return resultList;
         }
     }
