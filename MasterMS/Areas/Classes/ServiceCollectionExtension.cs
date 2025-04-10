@@ -33,6 +33,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IUserEntityMaster, UserEntityMasterService>();
             services.AddTransient<IDesignationMaster, DesignationMasterService>();
             services.AddTransient<IBuyerSellerEvent, BuyerSellerEventService>();
+            services.AddTransient<IPilotLandEntitleWomen, PilotLandEntitleWomenService>();
 
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
