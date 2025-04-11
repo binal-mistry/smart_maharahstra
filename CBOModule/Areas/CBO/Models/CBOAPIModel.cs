@@ -1758,5 +1758,43 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? EslipPerRABill { get; set; }
     }
 
+    public class EslipEmailActionModel
+    {
+        public string cboname { get; set; }
+        public string tranchedaysdiff { get; set; }
+        public string cboemail { get; set; }
 
+        public string diu { get; set; }
+        public string diuemail { get; set; }
+    }
+
+    public class cboDetailsModel
+    {
+        public string cboname { get; set; }
+
+        public string district { get; set; }
+
+        public string cbocode { get; set; }
+    }
+
+    public class cboLatLongModel
+    {
+        public string cbonumber { get; set; }
+        public string villagelatitude { get; set; }
+        public string villagelongitude { get; set; }
+    }
+
+    public class storageComponentCategoryModel
+    {
+        public int id { get; set; }
+
+        public string componentcategoryname { get; set; }
+    }
+
+    public class cropProductionModel
+    {
+        public int id { get; set; }
+        public string cropcategory { get; set; }
+        public string crop { get; set; }
+    }
 }

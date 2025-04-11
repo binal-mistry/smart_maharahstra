@@ -32,6 +32,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class productQuantityAvailibilities
     {
+        public int id { get; set; }
         public int productioncropmasterid { get; set; }
         public string cbonumber { get; set; }
 
