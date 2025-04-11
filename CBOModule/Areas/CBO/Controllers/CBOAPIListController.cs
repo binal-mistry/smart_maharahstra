@@ -5832,6 +5832,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GeStorageCapacityDashboardData")]
+        public async Task<IActionResult> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = await _ICBOAPIList.GeStorageCapacityDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("GetGeometry")]
         public async Task<IActionResult> GetGeometry(GeometryModel obj)
         {
@@ -7765,6 +7786,27 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.DeleteStorageAvailabilityCrop(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetTenderEslipVSRABillReportData")]
+        public IActionResult GetTenderEslipVSRABillReportData(CboAndDistrictDetails obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetTenderEslipVSRABillReportData(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

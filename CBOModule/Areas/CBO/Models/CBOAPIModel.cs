@@ -803,6 +803,92 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
     }
 
+    public class StorageCapacityDataModel
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueCrop { get; set; }
+        public int? TenderId1 { get; set; }
+        public int? TenderId2 { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string TalukaName { get; set; }
+        public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
+        public string CboName { get; set; }
+        public int? ScheduledCastes { get; set; }
+        public int? ScheduledTribes { get; set; }
+        public int? TypeofWorkId { get; set; }
+        public string TypeofWorkName { get; set; }
+        public int? CropId { get; set; }
+        public string CropCategory { get; set; }
+        public string CropName { get; set; }
+        public string Quantity { get; set; }
+        public string Address { get; set; }
+        public string ContactPerson { get; set; }
+        public string ContactNumber { get; set; }
+        public string TypeOfStorage { get; set; }
+        public string Capacity { get; set; }
+        public string Certification { get; set; }
+        public string TotalQuantityAvailable { get; set; }
+        public string StorageSpaceAvailable { get; set; }
+        public string LastUpdatedDate { get; set; }
+    }
+    public class CropDetails
+    {
+        public int? CropId { get; set; }
+        public string CropCategory { get; set; }
+        public string CropName { get; set; }
+        public string Quantity { get; set; }
+    }
+    public class StorageCapacityDetailsModel
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueCrop { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public string TalukaName { get; set; }
+        public int? TalukaId { get; set; }
+        public string Village { get; set; }
+        public int? VillageId { get; set; }
+        public string VillageLatitude { get; set; }
+        public string VillageLongitude { get; set; }
+        public string CboName { get; set; }
+        public List<CropDetails> CropDetails { get; set; }
+        public string Address { get; set; }
+        public string ContactPerson { get; set; }
+        public string ContactNumber { get; set; }
+        public string TypeOfStorage { get; set; }
+        public string Capacity { get; set; }
+        public string Certification { get; set; }
+        public string TotalQuantityAvailable { get; set; }
+        public string StorageSpaceAvailable { get; set; }
+        public string LastUpdatedDate { get; set; }
+    }
+
+    public class StorageCapacityParamsModel
+    {
+        public int? Check { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string Category { get; set; }
+        public string Capacity { get; set; }
+    }
+
+
     public class CBODashboardChartParamsModel
     {
         public int? Check {  get; set; }
@@ -1614,6 +1700,60 @@ namespace CBOModule.Areas.CBO.Models
         public string Username { get; set; }  
         public string OriginalEmail { get; set; }  
         public string FinalEmail { get; set; } 
+    }
+
+    public class EslipTenderVSRABillDetailsList
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public DateTime? AwardDate { get; set; }
+        public decimal? AwardCost { get; set; }
+        public string TenderName { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public decimal? RABillAmount { get; set; }
+        public decimal? EslipTotalAmount { get; set; }
+        public DateTime? RABillDate { get; set; }
+        public DateTime? WorkStartDate { get; set; }
+        public decimal? EslipPerRABill { get; set; }
+    }
+
+    public class EslipTenderVSRABillCBODetails
+    {
+        public int? UniqueCBO { get; set; }
+        public int? UniqueTender { get; set; }
+        public int? SrNo { get; set; }
+        public string CboCode { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string CboName { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public DateTime? SanctionOrderDate { get; set; }
+        public List<CBOWiseTenderProgressReportANDEslipDetails> CBOWiseTenderProgressReportANDEslipDetails { get; set; }
+    }
+
+    public class CBOWiseTenderProgressReportANDEslipDetails
+    {
+        /// <summary>
+        /// Tender Details
+        /// </summary>
+        public string TenderName { get; set; }
+        public decimal? AwardCost { get; set; }
+        public DateTime? AwardDate { get; set; }
+        public string PercentageWorkComplete { get; set; }
+        public decimal? RABillAmount { get; set; }
+        public decimal? EslipTotalAmount { get; set; }
+        public DateTime? RABillDate { get; set; }
+        public DateTime? WorkStartDate { get; set; }
+        public decimal? EslipPerRABill { get; set; }
     }
 
     public class EslipEmailActionModel
