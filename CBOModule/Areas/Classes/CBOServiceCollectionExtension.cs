@@ -46,8 +46,9 @@ namespace Microsoft.Extensions.DependencyInjection
             {
                 services.AddSingleton<IEmailService, EmailService>();
                 services.AddHostedService<EmailSchedulerService>();
+                services.AddHostedService<EslipEmailSchedulerService>();
             }
-
+            
             return services;
         }
     }
