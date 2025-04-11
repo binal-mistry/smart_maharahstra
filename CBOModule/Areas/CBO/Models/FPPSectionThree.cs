@@ -288,6 +288,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? riuid { get; set; }
         public int? piuid { get; set; }
         public string tranchedays { get; set; }
+        public int? eslipstatus { get; set; }
     }
     public class ProcurementApprovedSubComponentDropDownModel
     {
