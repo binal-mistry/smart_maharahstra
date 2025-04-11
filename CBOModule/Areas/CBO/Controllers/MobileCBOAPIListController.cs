@@ -26,6 +26,8 @@ using static CBOModule.Areas.CBO.Models.EslipModel;
 using System.Dynamic;
 using System.Net;
 using System.Data;
+using MasterMS.Areas.Master.Interface;
+using DocumentFormat.OpenXml.Math;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -2918,6 +2920,298 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result1);
             }
         }
+        #endregion
+
+        #region Availability Of Storage
+
+        [HttpPost, Route("GetcboDetailsStorage")]
+        public IActionResult GetcboDetails(string userid)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<cboDetailsModel> data = new List<cboDetailsModel>();
+            var jString = JsonConvert.SerializeObject(userid);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetcboRegistrationDetails(userid);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<cboDetailsModel>>(resultList.Data);
+                   
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetcboLatLong")]
+        public IActionResult GetcboLatLong(FPPSectionThree cboLatLongdetails)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<cboLatLongModel> data = new List<cboLatLongModel>();
+            var jString = JsonConvert.SerializeObject(cboLatLongdetails);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.getFPPSectionThreeInfraStrtuctureDetails(cboLatLongdetails);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<cboLatLongModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
+        [HttpGet, Route("GetStorageComponentCategoryList")]
+        public IActionResult GetStorageComponentCategoryList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<storageComponentCategoryModel> result = new List<storageComponentCategoryModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetComponentCategoryList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result = JsonConvert.DeserializeObject<List<storageComponentCategoryModel>>(resultList.Data);
+                    var data = result.Where(t => t.id == 4 || t.id == 11 || t.id == 21).ToList();
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetCropProductionList")]
+        public IActionResult GetCropProductionList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<cropProductionModel> result = new List<cropProductionModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOFPPAPIList.GetCropProductionMasterData();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result = JsonConvert.DeserializeObject<List<cropProductionModel>>(resultList.Data);
+                    
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("SaveAvailabilityOfStorageDetails")]
+        public IActionResult SaveAvailabilityOfStorageDetails(CBOStorageAvailability cBOStorageAvailability)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(cBOStorageAvailability);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveAvailabilityOfStorageDetails(cBOStorageAvailability);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Data Saved successfully";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Error while saving Data.";
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Error while saving Data.";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetStorageAvailabilityDetails")]
+        public IActionResult GetStorageAvailabilityDetails(CBOStorageAvailability obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<storageavailabilityinfo> data = new List<storageavailabilityinfo>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetStorageAvailabilityDetails(obj);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<storageavailabilityinfo>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetStorageAvailabilityCropDetails")]
+        public IActionResult GetStorageAvailabilityCropDetails(CBOStorageAvailability obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<productQuantityAvailibilities> data = new List<productQuantityAvailibilities>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetStorageAvailabilityCropDetails(obj);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<productQuantityAvailibilities>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        
+        [HttpPost, Route("DeleteStorageAvailabilityCrop")]
+        public IActionResult DeleteStorageAvailabilityCrop(CBOStorageAvailability obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteStorageAvailabilityCrop(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Data deleted successfully";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Error while delete Data.";
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Error while delete Data.";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+
+            }
+        }
+
+
         #endregion
     }
 }

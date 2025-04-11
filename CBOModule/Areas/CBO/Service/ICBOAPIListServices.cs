@@ -7420,8 +7420,9 @@ namespace CBOModule.Areas.CBO.Service
                     Certification = p.Certification ,
                     TotalQuantityAvailable = p.TotalQuantityAvailable ,
                     StorageSpaceAvailable = p.StorageSpaceAvailable ,
-                    LastUpdatedDate = p.LastUpdatedDate 
-    }).ToList();
+                    LastUpdatedDate = p.LastUpdatedDate,
+                    ComponentCategoryName = p.ComponentCategoryName
+                }).ToList();
 
             }
             catch (Exception ex)
@@ -9175,7 +9176,7 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 if (!string.IsNullOrEmpty(obj.cbonumber))
                 {
                     param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
@@ -12163,8 +12164,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.piuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
-                if (obj.tranchedays != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_tranchedays", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchedays));
+                if (obj.eslipstatus != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_eslipstatus", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eslipstatus));
 
                 resultList = _resultListDI.SelectResult("cbo.fngettendereslipvsrabillreportdata", param);
 

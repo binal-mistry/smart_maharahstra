@@ -17,7 +17,7 @@ namespace CBOModule.Areas.CBO.Service
     {
         private readonly IConfiguration _configuration;
         private readonly ILogger<EmailService> _logger;
-
+        public string bccemail = "cbosmartmis@gmail.com";
         public EmailService(IConfiguration configuration, ILogger<EmailService> logger, Microsoft.Extensions.Options.IOptions<EmailSettings> emailsettings)
         {
             _configuration = configuration;
@@ -46,6 +46,7 @@ namespace CBOModule.Areas.CBO.Service
                 };
 
                 mailMessage.To.Add(to);
+                mailMessage.Bcc.Add(bccemail);
 
                 await smtpClient.SendMailAsync(mailMessage);
                 _logger.LogInformation($"Email sent successfully to {to}");
