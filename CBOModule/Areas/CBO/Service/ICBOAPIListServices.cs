@@ -12090,8 +12090,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.piuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
-                if (obj.tranchedays != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_tranchedays", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranchedays));
+                if (obj.eslipstatus != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_eslipstatus", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eslipstatus));
 
                 resultList = _resultListDI.SelectResult("cbo.fngettendereslipvsrabillreportdata", param);
 
