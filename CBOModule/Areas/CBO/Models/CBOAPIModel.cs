@@ -835,6 +835,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ContactPerson { get; set; }
         public string ContactNumber { get; set; }
         public string TypeOfStorage { get; set; }
+        public string ComponentCategoryName { get; set; }
         public string Capacity { get; set; }
         public string Certification { get; set; }
         public string TotalQuantityAvailable { get; set; }
@@ -871,6 +872,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ContactPerson { get; set; }
         public string ContactNumber { get; set; }
         public string TypeOfStorage { get; set; }
+        public string ComponentCategoryName { get; set; }
         public string Capacity { get; set; }
         public string Certification { get; set; }
         public string TotalQuantityAvailable { get; set; }
