@@ -7420,8 +7420,9 @@ namespace CBOModule.Areas.CBO.Service
                     Certification = p.Certification ,
                     TotalQuantityAvailable = p.TotalQuantityAvailable ,
                     StorageSpaceAvailable = p.StorageSpaceAvailable ,
-                    LastUpdatedDate = p.LastUpdatedDate 
-    }).ToList();
+                    LastUpdatedDate = p.LastUpdatedDate,
+                    ComponentCategoryName = p.ComponentCategoryName
+                }).ToList();
 
             }
             catch (Exception ex)
