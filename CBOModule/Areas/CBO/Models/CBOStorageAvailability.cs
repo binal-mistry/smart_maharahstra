@@ -27,6 +27,8 @@ namespace CBOModule.Areas.CBO.Models
         public string certification { get; set; }
         public int totalquantityavailable { get; set; }
         public int storagespaceavailable { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
 
     }
 

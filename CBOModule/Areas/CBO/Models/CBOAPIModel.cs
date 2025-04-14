@@ -1185,6 +1185,16 @@ namespace CBOModule.Areas.CBO.Models
         public string DIUList { get; set; }
         public string TalukaList { get; set; }
     }
+
+    public class GeometryDataModel
+    {
+        public int id { get; set; }
+        public string district_name { get; set; }
+        public int orgid { get; set; }
+        public int district_code { get; set; }
+        public int district_id { get; set; }
+        public string geometry { get; set; }
+    }
     public class ProjectMonitoringReportDetailsList
     {
         public int? UniqueCBO { get; set; }
