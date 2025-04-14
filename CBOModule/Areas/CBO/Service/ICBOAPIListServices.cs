@@ -12231,6 +12231,7 @@ namespace CBOModule.Areas.CBO.Service
                         CboCode = t.CboCode,
                         ProposalCost = t.ProposalCost,
                         ApprovedCost = t.ApprovedCost,
+                        noofdays = t.noofdays
                     }).ToList()
                 }).ToList();
 
