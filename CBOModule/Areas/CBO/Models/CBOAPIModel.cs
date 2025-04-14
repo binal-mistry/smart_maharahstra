@@ -1747,6 +1747,7 @@ namespace CBOModule.Areas.CBO.Models
         public string eslipnumber { get; set; }
         public string worktypename { get; set; }
         public DateTime? modifiedon { get; set; }
+        public int? noofdays { get; set; }
     }
 
     public class EslipTenderVSRABillCBODetails
@@ -1799,6 +1800,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovedCost { get; set; }
         public string CboCode { get; set; }
+        public int? noofdays { get; set; }
     }
 
     public class EslipEmailActionModel
