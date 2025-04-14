@@ -3212,6 +3212,81 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
 
+        [HttpPost, Route("GeStorageCapacityDashboardData")]
+        public IActionResult GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List < StorageCapacityDetailsModel > data = new List<StorageCapacityDetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GeStorageCapacityDashboardData(obj);
+                if (resultList.Result.Data != null)
+                {
+                    data = resultList.Result.Data;
+                }
+                if (resultList.Result.IsSuccess && resultList.Result.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetGeometry")]
+        public IActionResult GetGeometry(GeometryModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<GeometryDataModel> data = new List<GeometryDataModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetGeometry(obj);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<GeometryDataModel>>(resultList.Data);
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+
+
+
+
         #endregion
     }
 }
