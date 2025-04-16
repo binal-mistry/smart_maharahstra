@@ -12162,6 +12162,18 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetCertificateList()
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+
+            resultList = _resultListDI.SelectResult("cbo.storageavailabilitydetailscrud", param);
+            return resultList;
+        }
+
         public Result<string> GetTenderEslipVSRABillReportData(CboAndDistrictDetails obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
