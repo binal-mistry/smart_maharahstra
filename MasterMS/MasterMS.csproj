@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\CMSAttachments\" />
+    <Folder Include="wwwroot\PhotoGalleryImages\" />
   </ItemGroup>
 
 
