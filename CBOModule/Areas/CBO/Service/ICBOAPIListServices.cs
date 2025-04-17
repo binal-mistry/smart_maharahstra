@@ -7403,6 +7403,7 @@ namespace CBOModule.Areas.CBO.Service
                     Village = p.Village,
                     VillageId = p.VillageId,
                     CboName = p.CboName,
+                    ComPincode = p.ComPincode,
                     VillageLatitude = p.VillageLatitude,
                     VillageLongitude = p.VillageLongitude,
                     CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
