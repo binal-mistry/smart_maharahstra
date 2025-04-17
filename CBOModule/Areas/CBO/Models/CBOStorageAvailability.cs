@@ -25,6 +25,8 @@ namespace CBOModule.Areas.CBO.Models
         public string typeofstorage { get; set; }
         public string capacity { get; set; }
         public string certification { get; set; }
+
+        public int certificationtype { get; set; }
         public int totalquantityavailable { get; set; }
         public int storagespaceavailable { get; set; }
         public string fromdate { get; set; }
@@ -42,6 +44,13 @@ namespace CBOModule.Areas.CBO.Models
 
         public string cropcategory { get; set; }
         public string quantity { get; set; }
+    }
+
+    public class CertificationModel
+    {
+        public int id { get; set; }
+
+        public string certificatename { get; set; }
     }
 
 }

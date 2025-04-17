@@ -7403,6 +7403,7 @@ namespace CBOModule.Areas.CBO.Service
                     Village = p.Village,
                     VillageId = p.VillageId,
                     CboName = p.CboName,
+                    ComPincode = p.ComPincode,
                     VillageLatitude = p.VillageLatitude,
                     VillageLongitude = p.VillageLongitude,
                     CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
@@ -9718,7 +9719,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
                 if (obj.districtname != null)
                     param.Add(_baseRepository.PrepareCommand("@p_districtname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.districtname));
-                param.Add(_baseRepository.PrepareCommand("@p_workstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.workstartdate));
+                param.Add(_baseRepository.PrepareCommand("@p_workstartdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, Convert.ToDateTime(obj.workstartdate)));
                 if (obj.isloancase != null)
                     param.Add(_baseRepository.PrepareCommand("@p_isloancase", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isloancase));
                 if (obj.bankname != null)
@@ -9931,7 +9932,8 @@ namespace CBOModule.Areas.CBO.Service
                                      auditdate = dr.auditdate,
                                      auditreports = dr.auditreports,
                                      isauditbythecaappointedbytheproject = dr.isauditbythecaappointedbytheproject,
-                                     eslipexpirationdate = dr.eslipexpirationdate
+                                     eslipexpirationdate = dr.eslipexpirationdate,
+                                     modifiedon = dr.modifiedon
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
@@ -10095,7 +10097,7 @@ namespace CBOModule.Areas.CBO.Service
 
                     htmlString.Append("<tr style='width:50%;'>");
                     htmlString.Append("<th colspan='1' style='width:12%;'>E-slip Generation</th>");
-                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].workstartdate?.ToString("dd/MM/yyyy") + "</td>");
+                    htmlString.Append("<td colspan='4' style='width:13%;'>" + query[0].workstartdate != null ? Convert.ToDateTime(query[0].workstartdate).ToString("dd/MM/yyyy") : "" + "</td>");
                     htmlString.Append("<th colspan='2' style='width:13%;'>Loan/ No Loan case</th>");
                     var isloancase = query[0].isloancase == true ? "Yes" : "No";
                     htmlString.Append("<td colspan='3' style='width:12%;'>" + isloancase + "</td>");
@@ -12159,6 +12161,18 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.storageavailabilitydetailscrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetCertificateList()
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+
+            resultList = _resultListDI.SelectResult("cbo.storageavailabilitydetailscrud", param);
             return resultList;
         }
 

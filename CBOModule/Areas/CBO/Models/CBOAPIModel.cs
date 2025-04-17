@@ -820,6 +820,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TalukaId { get; set; }
         public string Village { get; set; }
         public int? VillageId { get; set; }
+        public string ComPincode { get; set; }
         public string VillageLatitude { get; set; }
         public string VillageLongitude { get; set; }
         public string CboName { get; set; }
@@ -864,6 +865,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TalukaId { get; set; }
         public string Village { get; set; }
         public int? VillageId { get; set; }
+        public string ComPincode { get; set; }
         public string VillageLatitude { get; set; }
         public string VillageLongitude { get; set; }
         public string CboName { get; set; }
