@@ -3282,8 +3282,79 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("DeleteStorageAvailabilityDetails")]
+        public IActionResult DeleteStorageAvailabilityDetails(CBOStorageAvailability obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.DeleteStorageAvailabilityDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Data deleted successfully";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Error while delete Data.";
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Error while delete Data.";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+
+            }
+        }
 
 
+        [HttpGet, Route("GetCertificateList")]
+        public IActionResult GetCertificateList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<CertificationModel> result = new List<CertificationModel>();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetCertificateList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result = JsonConvert.DeserializeObject<List<CertificationModel>>(resultList.Data);
+
+                    result1.data = result;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
 
 
 
