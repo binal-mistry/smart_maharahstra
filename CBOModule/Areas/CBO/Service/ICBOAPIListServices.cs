@@ -12192,7 +12192,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
                 if (obj.eslipstatus != null)
                     param.Add(_baseRepository.PrepareCommand("@p_eslipstatus", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eslipstatus));
-
+                if (obj.worktypeid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_worktypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktypeid));
                 resultList = _resultListDI.SelectResult("cbo.fngettendereslipvsrabillreportdata", param);
 
                 var result = JsonConvert.DeserializeObject<List<EslipTenderVSRABillDetailsList>>(resultList.Data);
@@ -12211,6 +12212,10 @@ namespace CBOModule.Areas.CBO.Service
                     CBOWiseTenderProgressReportANDEslipDetails = result.Where(r => r.UniqueCBO == p.UniqueCBO).AsEnumerable().
                     Select(t => new CBOWiseTenderProgressReportANDEslipDetails()
                     {
+                        PIU = p.PIU,
+                        RIU = p.RIU,
+                        DIU = p.DIU,
+                        CboName = t.CboName,
                         TenderName = t.TenderName,
                         AwardCost = t.AwardCost,
                         AwardDate = t.AwardDate,
@@ -12220,7 +12225,25 @@ namespace CBOModule.Areas.CBO.Service
                         RABillAmount = t.RABillAmount,
                         PercentageWorkComplete = t.PercentageWorkComplete,
                         RABillDate = t.RABillDate,
-                        WorkStartDate = t.WorkStartDate                       
+                        WorkStartDate = t.WorkStartDate,
+                        
+                        FirstRABillAmount = t.FirstRABillAmount,
+                        FirstRABillDate = t.FirstRABillDate,
+                        SecondRABillAmount = t.SecondRABillAmount,
+                        SecondRABillDate = t.SecondRABillDate,
+                        ThirdRABillAmount = t.ThirdRABillAmount,
+                        ThirdRABillDate = t.ThirdRABillDate,
+                        FourthRABillAmount = t.FourthRABillAmount,
+                        FourthRABillDate = t.FourthRABillDate,
+                        FinalRABillAmount = t.FinalRABillAmount,
+                        FinalRABillDate = t.FinalRABillDate,
+                        eslipnumber = t.eslipnumber,
+                        worktypename = t.worktypename,
+                        modifiedon = t.modifiedon,
+                        CboCode = t.CboCode,
+                        ProposalCost = t.ProposalCost,
+                        ApprovedCost = t.ApprovedCost,
+                        noofdays = t.noofdays
                     }).ToList()
                 }).ToList();
 
