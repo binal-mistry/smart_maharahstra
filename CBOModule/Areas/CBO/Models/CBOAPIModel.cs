@@ -803,6 +803,36 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProcurementKeyComponentMappingMaster> cboprocurementaddedcomponentdetails { get; set; }
     }
 
+    public class StorageCapacityDashboardData
+    {
+        public List<StorageCapacityDetailsModel> StorageCapacityDetails { get; set; }
+        public List<StorageCapacityLegendData> StorageCapacityLegendData { get; set; }
+        public List<StorageTypes> AvailableStorageTypes { get; set; }
+    }
+
+    public class StorageTypes
+    {
+        public string StorageTypeId { get; set; }
+        public string StorageTypeName { get; set; }
+        public string Icon { get; set; }
+    }
+
+    public class StorageCapacityLegendData
+    {
+        public int? OrgId { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public List<StorageTypesDetail> StorageTypesDetails { get; set; } = new List<StorageTypesDetail>();
+    }
+    public class StorageTypesDetail
+    {
+        public string StorageTypeName { get; set; }
+        public string District { get; set; }
+        public string Capacity { get; set; }
+        public string Used { get; set; }
+        public string Available { get; set; }
+    }
+
     public class StorageCapacityDataModel
     {
         public int? UniqueCBO { get; set; }
@@ -837,6 +867,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ContactNumber { get; set; }
         public string TypeOfStorage { get; set; }
         public string ComponentCategoryName { get; set; }
+        public string Icon { get; set; }
         public string Capacity { get; set; }
         public string Certification { get; set; }
         public string TotalQuantityAvailable { get; set; }
@@ -875,6 +906,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ContactNumber { get; set; }
         public string TypeOfStorage { get; set; }
         public string ComponentCategoryName { get; set; }
+        public string Icon { get; set; }
         public string Capacity { get; set; }
         public string Certification { get; set; }
         public string TotalQuantityAvailable { get; set; }
