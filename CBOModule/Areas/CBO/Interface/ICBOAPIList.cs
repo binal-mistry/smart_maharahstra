@@ -428,5 +428,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteStorageAvailabilityDetails(CBOStorageAvailability obj);
         Result<string> GetTenderEslipVSRABillReportData(CboAndDistrictDetails obj);
         Result<string> GetCertificateList();
+
+        Result<DataTable> SaveTechnicalServiceAgencyDetails(TechnicalServiceAgency obj);
+        Result<string> GetTechnicalServiceAgencyDetailsList(TechnicalServiceAgency obj);
+        Result<string> GetContractDetails(TechnicalServiceAgency obj);
+        Result<DataTable> DeleteContractDetails(TechnicalServiceAgency obj);
+        Result<DataTable> DeleteTechnicalServiceDetails(TechnicalServiceAgency obj);
     }
 }
