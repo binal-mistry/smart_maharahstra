@@ -7361,13 +7361,18 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public async Task<Result<List<StorageCapacityDetailsModel>>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
+        public async Task<Result<StorageCapacityDashboardData>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
         {
             var param = new List<NpgsqlParameter>();
             var param1 = new List<NpgsqlParameter>();
 
             var result = new Result<string>();
-            var resultList = new Result<List<StorageCapacityDetailsModel>>();
+            //var resultList = new Result<List<StorageCapacityDetailsModel>>();
+            var resultList = new Result<StorageCapacityDashboardData>()
+            {
+                Data = new StorageCapacityDashboardData()
+            };
+
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -7387,43 +7392,75 @@ namespace CBOModule.Areas.CBO.Service
 
                 var resultData = JsonConvert.DeserializeObject<List<StorageCapacityDataModel>>(result.Data);
 
-                resultList.Data = resultData.Where(r => r.UniqueCrop == 1).Select(p => new StorageCapacityDetailsModel()
-                {
-                    UniqueCBO = p.UniqueCBO,
-                    UniqueCrop = p.UniqueCrop,
-                    CboCode = p.CboCode,
-                    PIUId = p.PIUId,
-                    PIU = p.PIU,
-                    RIUId = p.RIUId,
-                    RIU = p.RIU,
-                    DIUId = p.DIUId,
-                    DIU = p.DIU,
-                    TalukaName = p.TalukaName,
-                    TalukaId = p.TalukaId,
-                    Village = p.Village,
-                    VillageId = p.VillageId,
-                    CboName = p.CboName,
-                    ComPincode = p.ComPincode,
-                    VillageLatitude = p.VillageLatitude,
-                    VillageLongitude = p.VillageLongitude,
-                    CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
+                
+                var StorageCapacityDetails  = resultData.Where(r => r.UniqueCrop == 1).Select(p => new StorageCapacityDetailsModel()
+                    {
+                        UniqueCBO = p.UniqueCBO,
+                        UniqueCrop = p.UniqueCrop,
+                        CboCode = p.CboCode,
+                        PIUId = p.PIUId,
+                        PIU = p.PIU,
+                        RIUId = p.RIUId,
+                        RIU = p.RIU,
+                        DIUId = p.DIUId,
+                        DIU = p.DIU,
+                        TalukaName = p.TalukaName,
+                        TalukaId = p.TalukaId,
+                        Village = p.Village,
+                        VillageId = p.VillageId,
+                        CboName = p.CboName,
+                        ComPincode = p.ComPincode,
+                        VillageLatitude = p.VillageLatitude,
+                        VillageLongitude = p.VillageLongitude,
+                        CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
+                                        {
+                                            CropId = r.CropId,
+                                            CropCategory = r.CropCategory,
+                                            CropName = r.CropName,
+                                            Quantity = r.Quantity
+                        }).ToList(),
+                        Address = p.Address,
+                        ContactPerson = p.ContactPerson ,
+                        ContactNumber = p.ContactNumber ,
+                        TypeOfStorage = p.TypeOfStorage ,
+                        Capacity = p.Capacity ,
+                        Certification = p.Certification ,
+                        TotalQuantityAvailable = p.TotalQuantityAvailable ,
+                        StorageSpaceAvailable = p.StorageSpaceAvailable ,
+                        LastUpdatedDate = p.LastUpdatedDate,
+                        ComponentCategoryName = p.ComponentCategoryName,
+                        Icon = p.Icon
+                    }).ToList();
+
+                resultList.Data.StorageCapacityDetails = StorageCapacityDetails;
+
+                resultList.Data.StorageCapacityLegendData = StorageCapacityDetails
+                            .GroupBy(g =>
+                                !string.IsNullOrEmpty(obj.DIU) ? g.DIUId : g.RIUId )
+                            .Select(orgGroup => new StorageCapacityLegendData
+                            {
+                                OrgId = orgGroup.Key.Value,
+                                OrgName = !string.IsNullOrEmpty(obj.DIU) ? orgGroup.FirstNonDefault()?.DIU : orgGroup.FirstNonDefault()?.RIU,
+                                OrgType = !string.IsNullOrEmpty(obj.DIU) ? "District" : "RIU",
+                                StorageTypesDetails = orgGroup
+                                    .GroupBy(x => x.TypeOfStorage)
+                                    .Select(typeGroup => new StorageTypesDetail
                                     {
-                                        CropId = r.CropId,
-                                        CropCategory = r.CropCategory,
-                                        CropName = r.CropName,
-                                        Quantity = r.Quantity
-                    }).ToList(),
-                    Address = p.Address,
-                    ContactPerson = p.ContactPerson ,
-                    ContactNumber = p.ContactNumber ,
-                    TypeOfStorage = p.TypeOfStorage ,
-                    Capacity = p.Capacity ,
-                    Certification = p.Certification ,
-                    TotalQuantityAvailable = p.TotalQuantityAvailable ,
-                    StorageSpaceAvailable = p.StorageSpaceAvailable ,
-                    LastUpdatedDate = p.LastUpdatedDate,
-                    ComponentCategoryName = p.ComponentCategoryName
-                }).ToList();
+                                        StorageTypeName = typeGroup.FirstOrDefault().ComponentCategoryName,
+                                        Capacity = typeGroup.Sum(x => Convert.ToDecimal(x.Capacity ?? "0")).ToString(),
+                                        Used = typeGroup.Sum(x => Convert.ToDecimal(x.TotalQuantityAvailable ?? "0")).ToString(),
+                                        Available = typeGroup.Sum(x => Convert.ToDecimal(x.StorageSpaceAvailable ?? "0")).ToString()
+                                    }).ToList()
+                            }).ToList();
+
+                resultList.Data.AvailableStorageTypes = StorageCapacityDetails
+                                                        .DistinctBy(x => x.TypeOfStorage)
+                                                        .Select(s => new StorageTypes()
+                                                        {
+                                                            StorageTypeId = s.TypeOfStorage,
+                                                            StorageTypeName = s.ComponentCategoryName,
+                                                            Icon = s.Icon
+                                                        }).ToList();
 
             }
             catch (Exception ex)
