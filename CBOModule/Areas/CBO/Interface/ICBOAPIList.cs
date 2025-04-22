@@ -309,11 +309,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
+        Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj);
         Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
         Result<string> GetDIUWiseInspectionReport(InspectionReportObjectModel obj);
         Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
-        Task<Result<List<StorageCapacityDetailsModel>>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj);
+        Task<Result<StorageCapacityDashboardData>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
         Result<DataTable> UploadExcelData(IFormCollection form);
         Result<string> GetShareholderDetails(UserDetail obj);
@@ -434,5 +435,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetContractDetails(TechnicalServiceAgency obj);
         Result<DataTable> DeleteContractDetails(TechnicalServiceAgency obj);
         Result<DataTable> DeleteTechnicalServiceDetails(TechnicalServiceAgency obj);
+
+        Result<string> GetTechnicalServiceAgencyReportData();
     }
 }

@@ -46,6 +46,54 @@ namespace CBOModule.Areas.CBO.Models
         public string paymentdate { get;set;}
         public string remark { get;set; }
 
+    }
 
+    public class TechnicalServiceAgencyDetailsList
+    {
+        public int UniqueNumber { get; set; }
+        public int uniquecontract { get; set; }
+        public int techid { get; set; }
+        public string assismentname { get; set; }
+        public string technicalserviceprovidername { get; set; }
+        public string contractamount { get; set; }
+        public string contractsigndate { get; set; }
+        public string deliverabledetails { get; set; }
+        public string deliverablecompletionperiod { get; set; }
+        public string actualperiod { get; set; }
+        public string delayreason { get; set; }
+        public string contractpayment { get; set; }
+        public string reportdate { get; set; }
+        public string billamount { get; set; }
+        public string paymentmadeagainstdeliverable { get; set; }
+        public string pendingbill { get; set; }
+        public string paymentdate { get; set; }
+
+    }
+
+    public class TechnicalServiceAgencyReportData
+    {
+        public int UniqueNumber { get; set; }
+        public int uniquecontract { get; set; }
+        public int techid { get; set; }
+        public string assismentname { get; set; }
+        public string technicalserviceprovidername { get; set; }
+        public string contractamount { get; set; }
+        public string contractsigndate { get; set; }
+
+        public List<TechnicalServiceAgencyReportContractDetails> technicalServiceAgencyReportContractDetails { get; set; }
+    }
+
+    public class TechnicalServiceAgencyReportContractDetails
+    {
+        public string deliverabledetails { get; set; }
+        public string deliverablecompletionperiod { get; set; }
+        public string actualperiod { get; set; }
+        public string delayreason { get; set; }
+        public string contractpayment { get; set; }
+        public string reportdate { get; set; }
+        public string billamount { get; set; }
+        public string paymentmadeagainstdeliverable { get; set; }
+        public string pendingbill { get; set; }
+        public string paymentdate { get; set; }
     }
 }

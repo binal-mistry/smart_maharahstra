@@ -3224,7 +3224,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.GeStorageCapacityDashboardData(obj);
                 if (resultList.Result.Data != null)
                 {
-                    data = resultList.Result.Data;
+                    data = resultList.Result.Data.StorageCapacityDetails.ToList();// ..Result.Data;
                 }
                 if (resultList.Result.IsSuccess && resultList.Result.Data != null)
                 {
