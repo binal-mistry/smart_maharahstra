@@ -12325,5 +12325,47 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.InsertUpdateResult("cbo.technicalserviceagencydetailscrud", param);
             return resultList;
         }
+
+        public Result<string> GetTechnicalServiceAgencyReportData()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+
+            var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
+
+            var result = JsonConvert.DeserializeObject<List<TechnicalServiceAgencyDetailsList>>(resultList.Data);
+
+            var TechnicalServiceAgencyReporDetails = result.Where(p => p.UniqueNumber == 1).Select(p => new TechnicalServiceAgencyReportData()
+            {
+                UniqueNumber = p.UniqueNumber,
+                techid = p.techid,
+                assismentname = p.assismentname,
+                technicalserviceprovidername = p.technicalserviceprovidername,
+                contractamount = p.contractamount,
+                contractsigndate = p.contractsigndate,
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.uniquecontract == p.uniquecontract).AsEnumerable().
+                Select(t => new TechnicalServiceAgencyReportContractDetails()
+                {
+                    deliverabledetails = t.deliverabledetails,
+                    deliverablecompletionperiod = t.deliverablecompletionperiod,
+                    actualperiod = t.actualperiod,
+                    delayreason = t.delayreason,
+                    contractpayment = t.contractpayment,
+                    reportdate = t.reportdate,
+                    billamount = t.billamount,
+                    paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
+                    pendingbill = t.pendingbill,
+                    paymentdate = t.paymentdate
+                }).ToList()
+            }).ToList();
+
+            var TempResult = new Result<string>();
+            TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
+            TempResult.IsSuccess = true;
+            return TempResult;
+
+        }
     }
 }
