@@ -7190,6 +7190,42 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+        
+        public Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIUList));
+                if (!string.IsNullOrEmpty(obj.typeofwork))
+                    param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.typeofwork));
+                if (obj.tenderrange > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+                if (obj.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.FromDate));
+                if (obj.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.ToDate));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbodetailsforstoragecapacitydashboard", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
 
         public Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj)
         {
@@ -7387,6 +7423,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_category", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Category));
                 if (obj.Capacity != null)
                     param.Add(_baseRepository.PrepareCommand("@p_capacity", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Capacity));
+                if (obj.CboUserIds != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CboUserIds));
 
                 result = _resultListDI.SelectResult("cbo.fngetstoragecapacitydashboarddata", param);
 
@@ -12363,6 +12401,48 @@ namespace CBOModule.Areas.CBO.Service
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.technicalserviceagencydetailscrud", param);
             return resultList;
+        }
+
+        public Result<string> GetTechnicalServiceAgencyReportData()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+
+            var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
+
+            var result = JsonConvert.DeserializeObject<List<TechnicalServiceAgencyDetailsList>>(resultList.Data);
+
+            var TechnicalServiceAgencyReporDetails = result.Where(p => p.UniqueNumber == 1).Select(p => new TechnicalServiceAgencyReportData()
+            {
+                UniqueNumber = p.UniqueNumber,
+                techid = p.techid,
+                assismentname = p.assismentname,
+                technicalserviceprovidername = p.technicalserviceprovidername,
+                contractamount = p.contractamount,
+                contractsigndate = p.contractsigndate,
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.uniquecontract == p.uniquecontract).AsEnumerable().
+                Select(t => new TechnicalServiceAgencyReportContractDetails()
+                {
+                    deliverabledetails = t.deliverabledetails,
+                    deliverablecompletionperiod = t.deliverablecompletionperiod,
+                    actualperiod = t.actualperiod,
+                    delayreason = t.delayreason,
+                    contractpayment = t.contractpayment,
+                    reportdate = t.reportdate,
+                    billamount = t.billamount,
+                    paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
+                    pendingbill = t.pendingbill,
+                    paymentdate = t.paymentdate
+                }).ToList()
+            }).ToList();
+
+            var TempResult = new Result<string>();
+            TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
+            TempResult.IsSuccess = true;
+            return TempResult;
+
         }
     }
 }

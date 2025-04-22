@@ -5811,6 +5811,28 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetCBODetailsForStorageCapacityDashboard")]
+        public IActionResult GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj)
+        {
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsForStorageCapacityDashboard(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("GetPublicCBODashboardChartData")]
         public async Task<IActionResult> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj)
         {
@@ -7954,6 +7976,26 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("GetTechnicalServiceAgencyReportData")]
+        public IActionResult GetTechnicalServiceAgencyReportData()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetTechnicalServiceAgencyReportData();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
 
     }
 }
