@@ -309,6 +309,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
+        Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj);
         Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
         Result<string> GetDIUWiseInspectionReport(InspectionReportObjectModel obj);
         Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);

@@ -922,6 +922,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DIU { get; set; }
         public string Category { get; set; }
         public string Capacity { get; set; }
+        public string CboUserIds { get; set; }
     }
 
 
