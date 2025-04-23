@@ -435,5 +435,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetContractDetails(TechnicalServiceAgency obj);
         Result<DataTable> DeleteContractDetails(TechnicalServiceAgency obj);
         Result<DataTable> DeleteTechnicalServiceDetails(TechnicalServiceAgency obj);
+
+        Result<string> GetTechnicalServiceAgencyReportData();
     }
 }
