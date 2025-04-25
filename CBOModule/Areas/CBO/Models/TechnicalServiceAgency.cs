@@ -45,6 +45,7 @@ namespace CBOModule.Areas.CBO.Models
         public string pendingbill { get;set;}
         public string paymentdate { get;set;}
         public string remark { get;set; }
+        public string actualworkdescription { get; set; }
 
     }
 
@@ -67,6 +68,8 @@ namespace CBOModule.Areas.CBO.Models
         public string paymentmadeagainstdeliverable { get; set; }
         public string pendingbill { get; set; }
         public string paymentdate { get; set; }
+        public string actualworkdescription { get; set; }
+        public string reportfile { get; set; }
 
     }
 
@@ -95,5 +98,7 @@ namespace CBOModule.Areas.CBO.Models
         public string paymentmadeagainstdeliverable { get; set; }
         public string pendingbill { get; set; }
         public string paymentdate { get; set; }
+        public string actualworkdescription { get; set; }
+        public string reportfile { get; set; }
     }
 }

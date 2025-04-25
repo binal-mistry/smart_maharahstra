@@ -583,6 +583,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? diuid { get; set; }
         public string role { get; set; }
         public string cbonumber { get; set; }
+        public int rowid { get; set; }
+        public string columnname { get; set; }
     }
     public class ProjectImplementationPlanningReportModel
     {

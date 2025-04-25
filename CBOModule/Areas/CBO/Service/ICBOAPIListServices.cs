@@ -9366,6 +9366,40 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetProjectImplementationReportCBODetails(ProjectImplementationReportModel obj, string authToken)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (obj.startyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.startyear));
+                if (obj.endyear != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_endyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.endyear));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.diuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+                if (obj.rowid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_rowid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.rowid));
+                if(obj.columnname != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_columnname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columnname));
+                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetcboprojectimplementationplandetailsreport_cbo", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
         public Result<DataTable> getDIUListDetails(DIUDropdown obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -12471,8 +12505,10 @@ namespace CBOModule.Areas.CBO.Service
                     billamount = t.billamount,
                     paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
                     pendingbill = t.pendingbill,
-                    paymentdate = t.paymentdate
-                }).ToList()
+                    paymentdate = t.paymentdate,
+                    actualworkdescription = t.actualworkdescription,
+                    reportfile = t.reportfile
+    }).ToList()
             }).ToList();
 
             var TempResult = new Result<string>();
