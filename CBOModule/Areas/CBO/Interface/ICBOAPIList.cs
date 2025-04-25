@@ -301,6 +301,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> FormwardCBOProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
+        Result<string> GetProjectImplementationReportCBODetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken);
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
@@ -310,6 +311,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj);
+        Result<string> GetCBODetailsForStorageCapacityDashboardMobile(ProcurementDashboardParamsModel obj);
         Result<string> GetInspectionReportDetails(InspectionReportObjectModel obj);
         Result<string> GetDIUWiseInspectionReport(InspectionReportObjectModel obj);
         Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);
