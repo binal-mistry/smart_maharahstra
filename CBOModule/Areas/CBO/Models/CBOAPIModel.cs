@@ -797,6 +797,16 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? appliedtendercost { get; set; }
         public decimal? extraamount { get; set; }
     }
+
+    public class CBODetailsForStorageCapacityModel
+    {
+        public int? Id { get; set; }
+        public string UserId { get; set; }
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string DistrictName { get; set; }
+    }
+
     public class CBOProcurementAddedComponentDetailsList
     {
         //public List<CBOProcurementAddedComponentDetails> cboprocurementaddedcomponentdetails { get; set; }
