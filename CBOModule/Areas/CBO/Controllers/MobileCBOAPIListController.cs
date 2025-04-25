@@ -3216,7 +3216,8 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GeStorageCapacityDashboardData(StorageCapacityParamsModel obj)
         {
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
-            List < StorageCapacityDetailsModel > data = new List<StorageCapacityDetailsModel>();
+            //List < StorageCapacityDetailsModel > data = new List<StorageCapacityDetailsModel>();
+            StorageCapacityDashboardData data = new StorageCapacityDashboardData();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -3224,7 +3225,8 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.GeStorageCapacityDashboardData(obj);
                 if (resultList.Result.Data != null)
                 {
-                    data = resultList.Result.Data.StorageCapacityDetails.ToList();// ..Result.Data;
+                    //data = resultList.Result.Data.StorageCapacityDetails.ToList();// ..Result.Data;
+                    data = resultList.Result.Data;
                 }
                 if (resultList.Result.IsSuccess && resultList.Result.Data != null)
                 {

@@ -220,4 +220,13 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public int villageCode { get; set; }
         public string villageName { get; set; }
     } 
+
+    public class TallyDashboardData
+    {
+        public int chk { get; set; }
+        public int accountcenterid { get; set; }
+        public int component { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+    }
 }
