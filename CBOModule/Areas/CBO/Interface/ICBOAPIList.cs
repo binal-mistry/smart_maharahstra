@@ -301,6 +301,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> FormwardCBOProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<DataTable> RevertedProgressReportFormDetail(CBOFormActionModel obj, string authToken);
         Result<string> GetProjectImplementationReportDetails(ProjectImplementationReportModel obj, string authToken);
+        Result<string> GetProjectImplementationReportCBODetails(ProjectImplementationReportModel obj, string authToken);
         Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken);
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
