@@ -8001,12 +8001,12 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetTechnicalServiceAgencyReportData")]
-        public IActionResult GetTechnicalServiceAgencyReportData()
+        public IActionResult GetTechnicalServiceAgencyReportData(TechnicalServiceAgency obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetTechnicalServiceAgencyReportData();
+                var resultList = _ICBOAPIList.GetTechnicalServiceAgencyReportData(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
