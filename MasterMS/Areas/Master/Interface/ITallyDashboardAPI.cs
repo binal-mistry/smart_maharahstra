@@ -10,6 +10,6 @@ namespace MasterMS.Areas.Master.Interface
     public interface ITallyDashboardAPI
     {
         Result<string> GetTallyDashboardData(TallyDashboardModel obj);
-
+        Result<string> GetTallyComponent();
     }
 }

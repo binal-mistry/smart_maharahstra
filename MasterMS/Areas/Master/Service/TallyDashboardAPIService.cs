@@ -22,19 +22,35 @@ namespace MasterMS.Areas.Master.Service
             _baseRepository = baseRepository.ElementAt(0);
             _resultListDI = resultList.ElementAt(0);
         }
+
+        public Result<string> GetTallyComponent()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            var resultList = ResultList.SelectResult("masterms.fntallydashboarddetails", param);
+            return resultList;
+        }
+
         public Result<string> GetTallyDashboardData(TallyDashboardModel obj)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
-            if (obj.accountcenterid != null)
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+            if (obj.piu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piu));
+            if (obj.riu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+            if (obj.diu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            //if (obj.accountcenterid != null)
+            //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
             if (obj.component != null)
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.component));
+                param.Add(_baseRepository.PrepareCommand("@p_component", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.component));
             if (obj.fromdate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.fromdate));
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
             if (obj.todate != null)
-                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.todate));
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.todate));
             var resultList = ResultList.SelectResult("masterms.fntallydashboarddetails", param);
             return resultList;
         }
