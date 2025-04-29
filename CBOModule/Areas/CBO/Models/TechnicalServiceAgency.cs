@@ -7,6 +7,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int id { get; set; }
         public string userid { get; set; }
+        public int piuid { get; set; }
         public TechnicalServiceAgencyInfo technicalserviceagencyinfo { get; set; }
         public List<ContractDetails> contractdetails { get; set; }
     }
