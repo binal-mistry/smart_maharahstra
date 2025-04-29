@@ -12455,6 +12455,7 @@ namespace CBOModule.Areas.CBO.Service
             {
                 UniqueNumber = p.UniqueNumber,
                 techid = p.techid,
+                piuname = p.piuname,
                 assismentname = p.assismentname,
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
