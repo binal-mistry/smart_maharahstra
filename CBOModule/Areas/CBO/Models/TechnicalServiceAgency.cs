@@ -71,6 +71,7 @@ namespace CBOModule.Areas.CBO.Models
         public string paymentdate { get; set; }
         public string actualworkdescription { get; set; }
         public string reportfile { get; set; }
+        public string piuname { get; set; }
 
     }
 
@@ -83,6 +84,7 @@ namespace CBOModule.Areas.CBO.Models
         public string technicalserviceprovidername { get; set; }
         public string contractamount { get; set; }
         public string contractsigndate { get; set; }
+        public string piuname { get; set; }
 
         public List<TechnicalServiceAgencyReportContractDetails> technicalServiceAgencyReportContractDetails { get; set; }
     }
