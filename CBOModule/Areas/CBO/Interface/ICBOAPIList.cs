@@ -58,6 +58,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddTranche4Details(Tranche4Model obj);
         Result<DataTable> UpdateTranche4Details(Tranche4Model obj);
         #endregion
+
+        #region Tranche Recovery
+        Result<string> FetchTrancheRecoveryDetails(TrancheRecoveryModel obj);
+        #endregion
+
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
         Result<string> GetCBOFormatOneData(CBOAPIModel obj);

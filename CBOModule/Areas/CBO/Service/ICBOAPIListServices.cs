@@ -1027,6 +1027,45 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
+        #region Tranche Recovery
+        public Result<string> FetchTrancheRecoveryDetails(TrancheRecoveryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+
+            if (obj.Id.HasValue)
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+
+            if (!string.IsNullOrEmpty(obj.CBOUserId))
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUserId));
+
+            if (obj.TrancheId.HasValue)
+                param.Add(_baseRepository.PrepareCommand("@p_trancheid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TrancheId));
+
+            if (obj.IsTrancheReturn.HasValue)
+                param.Add(_baseRepository.PrepareCommand("@p_istranchereturn", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.IsTrancheReturn));
+
+            if (obj.RecoveryAmount.HasValue)
+                param.Add(_baseRepository.PrepareCommand("@p_recoveryamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.RecoveryAmount));
+
+            if (obj.RecoveryDate.HasValue)
+                param.Add(_baseRepository.PrepareCommand("@p_recoverydate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, obj.RecoveryDate));
+
+            if (!string.IsNullOrEmpty(obj.CreatedBy))
+                param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CreatedBy));
+
+            if (!string.IsNullOrEmpty(obj.ModifiedBy))
+                param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ModifiedBy));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntrancherecoverycrud", param);
+            return resultList;
+        }
+
+        #endregion
+
+
         #region Proposal Submission Proposal
         public Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj)
         {

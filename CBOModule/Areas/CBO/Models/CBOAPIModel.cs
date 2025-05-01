@@ -1889,4 +1889,18 @@ namespace CBOModule.Areas.CBO.Models
         public string cropcategory { get; set; }
         public string crop { get; set; }
     }
+
+    public class TrancheRecoveryModel
+    {
+        public int? Check { get; set; }
+        public int? Id { get; set; }
+        public string CBOUserId { get; set; }
+        public int? TrancheId { get; set; }
+        public bool? IsTrancheReturn { get; set; }
+        public int? RecoveryAmount { get; set; }
+        public DateTime? RecoveryDate { get; set; }
+        public string CreatedBy { get; set; }
+        public string ModifiedBy { get; set; }
+    }
+
 }

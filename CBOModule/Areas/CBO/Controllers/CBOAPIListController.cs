@@ -855,6 +855,32 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #endregion
 
+        #region tranche recovery
+
+        [HttpPost, Route("FetchTrancheRecoveryDetails")]
+        public IActionResult FetchTrancheRecoveryDetails(TrancheRecoveryModel trancheRecoveryModel)
+        {
+            var jString = JsonConvert.SerializeObject(trancheRecoveryModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.FetchTrancheRecoveryDetails(trancheRecoveryModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+
+        #endregion
 
         #region Proposal Submission Checklist
         [HttpPost, Route("GetProposalSubmissionChecklistMasterData")]
