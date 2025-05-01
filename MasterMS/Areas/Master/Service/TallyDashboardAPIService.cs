@@ -43,10 +43,12 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
             if (obj.diu != null)
                 param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
-            //if (obj.accountcenterid != null)
-            //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+            if (obj.accountcenterid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_accid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
             if (obj.component != null)
                 param.Add(_baseRepository.PrepareCommand("@p_component", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.component));
+            if(obj.subcomponentid != null) 
+                param.Add(_baseRepository.PrepareCommand("@p_subcomponentid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.subcomponentid));
             if (obj.fromdate != null)
                 param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
             if (obj.todate != null)
