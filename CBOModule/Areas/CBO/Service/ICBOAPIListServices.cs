@@ -12513,12 +12513,15 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<string> GetTechnicalServiceAgencyReportData()
+        public Result<string> GetTechnicalServiceAgencyReportData(TechnicalServiceAgency obj)
         {
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if(obj.piuid != 0 && obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
 
             var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
 
@@ -12528,6 +12531,7 @@ namespace CBOModule.Areas.CBO.Service
             {
                 UniqueNumber = p.UniqueNumber,
                 techid = p.techid,
+                piuname = p.piuname,
                 assismentname = p.assismentname,
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
@@ -12554,6 +12558,27 @@ namespace CBOModule.Areas.CBO.Service
             TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
             TempResult.IsSuccess = true;
             return TempResult;
+
+        }
+
+        public Result<string> GetCboFinanceDetailsReportData(cboFinanceDetailsReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.piuid > 0 && obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+            if (obj.diuid > 0 && obj.diuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+            if (obj.riuid > 0 && obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+            if (obj.loancasetypeid > 0 && obj.loancasetypeid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_loancasetypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.loancasetypeid));
+
+            var resultList = _resultListDI.SelectResult("cbo.cbofinancedetailsreport", param);
+
+            return resultList;
 
         }
     }

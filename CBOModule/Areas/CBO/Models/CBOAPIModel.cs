@@ -1890,6 +1890,15 @@ namespace CBOModule.Areas.CBO.Models
         public string crop { get; set; }
     }
 
+    public class cboFinanceDetailsReportModel
+    {
+        public string userid { get; set; }
+        public int diuid { get; set; }
+        public int piuid { get; set; }
+        public int riuid { get; set; }
+        public int loancasetypeid { get; set; }
+    }
+
     public class TrancheRecoveryModel
     {
         public int? Check { get; set; }
