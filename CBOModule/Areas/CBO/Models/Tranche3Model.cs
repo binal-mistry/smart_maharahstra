@@ -33,5 +33,12 @@ namespace CBOModule.Areas.CBO.Models
         public string amountdisbursedpartb { get; set; }
         public string dateb { get; set; }
         public string ordercopyb { get; set; }
+        public bool isauditbythecaappointedbytheproject { get; set; }
+        public string geotaggedphoto { get; set; }
+        public string auditdate { get; set; }
+        public string auditreports { get; set; }
+        public string piurecommendationlatter { get; set; }
+        public string ucbalanceamount { get; set; }
+        public string ucutilizedamount { get; set; }
     }
 }
