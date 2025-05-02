@@ -35,6 +35,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IBuyerSellerEvent, BuyerSellerEventService>();
             services.AddTransient<IPilotLandEntitleWomen, PilotLandEntitleWomenService>();
             services.AddTransient<ITallyDashboardAPI, TallyDashboardAPIService>();
+            services.AddTransient<ISmartCRMaster, SmartCRMasterService>();
 
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();

@@ -13,6 +13,7 @@ namespace MasterMS.Areas.Master.Models
             public int? diu { get; set; }
             public int? accountcenterid { get; set; }
             public int? component { get; set; }
+            public int? subcomponentid { get; set; }
             public string fromdate { get; set; }
             public string todate { get; set; }
        
