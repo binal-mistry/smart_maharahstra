@@ -34,5 +34,7 @@ namespace CBOModule.Areas.CBO.Models
         public string audituc { get; set; }
         public string piurecommendationlatter { get; set; }
         public string attestedcopyofinvoice { get; set; }
+        public string ucbalanceamount { get; set; }
+        public string ucutilizedamount { get; set; }
     }
 }

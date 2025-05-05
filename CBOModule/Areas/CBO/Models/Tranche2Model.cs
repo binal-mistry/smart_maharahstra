@@ -34,5 +34,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ciiamount { get; set; }
         public string ciidate { get; set; }
         public string ciiordercopy { get; set; }
+        public string ucbalanceamount { get; set; }
+        public string ucutilizedamount { get; set; }
     }
 }

@@ -969,6 +969,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_ciidate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ciidate));
             if (obj.ciiordercopy != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ciiordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ciiordercopy));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
             return resultList;
@@ -1021,6 +1025,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_ciidate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ciidate));
             if (obj.ciiordercopy != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ciiordercopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ciiordercopy));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche2detailscrud", param);
             return resultList;
@@ -1196,6 +1204,16 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
             if (obj.ordercopyb != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
+            param.Add(_baseRepository.PrepareCommand("@p_isauditbythecaappointedbytheproject", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isauditbythecaappointedbytheproject));
+            param.Add(_baseRepository.PrepareCommand("@p_geotaggedphoto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.geotaggedphoto));
+            param.Add(_baseRepository.PrepareCommand("@p_auditdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.auditdate)));
+            if (!string.IsNullOrEmpty(obj.auditreports))
+                param.Add(_baseRepository.PrepareCommand("@p_auditreports", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditreports));
+            param.Add(_baseRepository.PrepareCommand("@p_piurecommendationlatter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piurecommendationlatter));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -1241,6 +1259,16 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_dateb", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.dateb)));
             if (obj.ordercopyb != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ordercopyb", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ordercopyb));
+            param.Add(_baseRepository.PrepareCommand("@p_isauditbythecaappointedbytheproject", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isauditbythecaappointedbytheproject));
+            param.Add(_baseRepository.PrepareCommand("@p_geotaggedphoto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.geotaggedphoto));
+            param.Add(_baseRepository.PrepareCommand("@p_auditdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.auditdate)));
+            if (!string.IsNullOrEmpty(obj.auditreports))
+                param.Add(_baseRepository.PrepareCommand("@p_auditreports", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditreports));
+            param.Add(_baseRepository.PrepareCommand("@p_piurecommendationlatter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piurecommendationlatter));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
 
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
@@ -1304,6 +1332,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_audituc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audituc));
             param.Add(_baseRepository.PrepareCommand("@p_piurecommendationlatter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piurecommendationlatter));
             param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofinvoice", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attestedcopyofinvoice));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
         }
@@ -1351,6 +1383,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_audituc", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audituc));
             param.Add(_baseRepository.PrepareCommand("@p_piurecommendationlatter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piurecommendationlatter));
             param.Add(_baseRepository.PrepareCommand("@p_attestedcopyofinvoice", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.attestedcopyofinvoice));
+            if (obj.ucbalanceamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
+            if (obj.ucutilizedamount != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche4detailscrud", param);
             return resultList;
         }
@@ -3896,7 +3932,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
             param.Add(_baseRepository.PrepareCommand("@datajson_employmentgenerationdetail", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.EmploymentGenerationDetails)));
-           
+
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnemploymentgenerationcrud_new", param);
             return resultList;
@@ -5117,7 +5153,7 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-              if (obj.year != null)
+            if (obj.year != null)
                 param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
             if (userIds != null)
                 param.Add(_baseRepository.PrepareCommand("@p_userids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userIds));
@@ -5228,7 +5264,7 @@ namespace CBOModule.Areas.CBO.Service
             //    userIds = string.Join(",", userList);
             //}
 
-           
+
         }
         public Result<string> GetMarketLinkageCMAReport(PostImplementationReport obj, string authToken)
         {
@@ -5343,7 +5379,7 @@ namespace CBOModule.Areas.CBO.Service
 
         public Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken)
         {
-         
+
             var param1 = new List<NpgsqlParameter>();
             param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
@@ -5862,7 +5898,7 @@ namespace CBOModule.Areas.CBO.Service
 
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
-            
+
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -7229,7 +7265,7 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
-        
+
         public Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -7361,7 +7397,7 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         public List<ExpenditureSixMonthIntervalData> GetExpenditureAnalysisData(List<ExpenditureAnalysisChartDataModel> data)
-       {
+        {
             var sixMonthIntervals = new List<ExpenditureSixMonthIntervalData>();
             DateTime baselineDate = new DateTime(2018, 1, 1);
 
@@ -7462,7 +7498,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
                 if (obj.role != null)
                     param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role));
-               
+
                 resultList = _resultListDI.SelectResult("cbo.fngetdiuwiseinspectionreport", param);
             }
             catch (Exception ex)
@@ -7506,45 +7542,45 @@ namespace CBOModule.Areas.CBO.Service
 
                 var resultData = JsonConvert.DeserializeObject<List<StorageCapacityDataModel>>(result.Data);
 
-                
+
                 var StorageCapacityDetails  = resultData.Where(r => r.UniqueCrop == 1).Select(p => new StorageCapacityDetailsModel()
+                {
+                    UniqueCBO = p.UniqueCBO,
+                    UniqueCrop = p.UniqueCrop,
+                    CboCode = p.CboCode,
+                    PIUId = p.PIUId,
+                    PIU = p.PIU,
+                    RIUId = p.RIUId,
+                    RIU = p.RIU,
+                    DIUId = p.DIUId,
+                    DIU = p.DIU,
+                    TalukaName = p.TalukaName,
+                    TalukaId = p.TalukaId,
+                    Village = p.Village,
+                    VillageId = p.VillageId,
+                    CboName = p.CboName,
+                    ComPincode = p.ComPincode,
+                    VillageLatitude = p.VillageLatitude,
+                    VillageLongitude = p.VillageLongitude,
+                    CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
                     {
-                        UniqueCBO = p.UniqueCBO,
-                        UniqueCrop = p.UniqueCrop,
-                        CboCode = p.CboCode,
-                        PIUId = p.PIUId,
-                        PIU = p.PIU,
-                        RIUId = p.RIUId,
-                        RIU = p.RIU,
-                        DIUId = p.DIUId,
-                        DIU = p.DIU,
-                        TalukaName = p.TalukaName,
-                        TalukaId = p.TalukaId,
-                        Village = p.Village,
-                        VillageId = p.VillageId,
-                        CboName = p.CboName,
-                        ComPincode = p.ComPincode,
-                        VillageLatitude = p.VillageLatitude,
-                        VillageLongitude = p.VillageLongitude,
-                        CropDetails = resultData.Where(x => p.CboCode == x.CboCode).Select(r => new CropDetails()
-                                        {
-                                            CropId = r.CropId,
-                                            CropCategory = r.CropCategory,
-                                            CropName = r.CropName,
-                                            Quantity = r.Quantity
-                        }).ToList(),
-                        Address = p.Address,
-                        ContactPerson = p.ContactPerson ,
-                        ContactNumber = p.ContactNumber ,
-                        TypeOfStorage = p.TypeOfStorage ,
-                        Capacity = p.Capacity ,
-                        Certification = p.Certification ,
-                        TotalQuantityAvailable = p.TotalQuantityAvailable ,
-                        StorageSpaceAvailable = p.StorageSpaceAvailable ,
-                        LastUpdatedDate = p.LastUpdatedDate,
-                        ComponentCategoryName = p.ComponentCategoryName,
-                        Icon = p.Icon
-                    }).ToList();
+                        CropId = r.CropId,
+                        CropCategory = r.CropCategory,
+                        CropName = r.CropName,
+                        Quantity = r.Quantity
+                    }).ToList(),
+                    Address = p.Address,
+                    ContactPerson = p.ContactPerson ,
+                    ContactNumber = p.ContactNumber ,
+                    TypeOfStorage = p.TypeOfStorage ,
+                    Capacity = p.Capacity ,
+                    Certification = p.Certification ,
+                    TotalQuantityAvailable = p.TotalQuantityAvailable ,
+                    StorageSpaceAvailable = p.StorageSpaceAvailable ,
+                    LastUpdatedDate = p.LastUpdatedDate,
+                    ComponentCategoryName = p.ComponentCategoryName,
+                    Icon = p.Icon
+                }).ToList();
 
                 resultList.Data.StorageCapacityDetails = StorageCapacityDetails;
 
@@ -7606,7 +7642,7 @@ namespace CBOModule.Areas.CBO.Service
                 if(obj.PIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
                 if(obj.RIU != null)
-                   param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
                 if(obj.DIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
                 if(obj.Taluka != null)
@@ -7744,17 +7780,17 @@ namespace CBOModule.Areas.CBO.Service
                 var aaa = resultData.Where(r => r.UniqueTender == 1).Count();
 
                 resultList.Data.AmountDetails = new AmountDetailsModel()
-                                                {
-                                                    ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
-                                                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& (r.ProposalCost != null && r.ProposalCost > 0)
-                                                    ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
-                                                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
-                                                    GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
-                                                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 10000000), 2),
-                                                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
-                                                    TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
-                                                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count(),
-                                                    ApprovedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                {
+                    ProposedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s=>s.ProposalCost) / 100) , 2),
+                    ProposedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& (r.ProposalCost != null && r.ProposalCost > 0)
+                    ApprovedCost = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) / 100), 2),
+                    ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
+                    GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
+                    TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 10000000), 2),
+                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
+                    TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
+                    TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count(),
+                    ApprovedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
                                                                                          .Select(s => new CBOExcelDataModel()
                                                                                          {
                                                                                              CBOName = s.CboName,
@@ -7773,7 +7809,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche4Amount = s.Tranche4Amount,
                                                                                              TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
-                                                    ProposedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                    ProposedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
                                                                                          .Select(s => new CBOExcelDataModel()
                                                                                          {
                                                                                              CBOName = s.CboName,
@@ -7792,7 +7828,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche4Amount = s.Tranche4Amount,
                                                                                              TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
-                                                    GrantSanctionCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
+                    GrantSanctionCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
                                                                                          .Select(s => new CBOExcelDataModel()
                                                                                          {
                                                                                              CBOName = s.CboName,
@@ -7811,7 +7847,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche4Amount = s.Tranche4Amount,
                                                                                              TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
-                                                    TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0)
+                    TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0)
                                                                                          .Select(s => new CBOExcelDataModel()
                                                                                          {
                                                                                              CBOName = s.CboName,
@@ -7842,7 +7878,7 @@ namespace CBOModule.Areas.CBO.Service
                                       ).Select(x => new ProposedAndApprovedCostChartModel()
                                       {
                                           OrgID = Convert.ToInt32(x.Key),
-                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village : 
+                                          OrgName = !string.IsNullOrEmpty(obj.Village) ? x.FirstNonDefault()?.Village :
                                                     !string.IsNullOrEmpty(obj.Taluka) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.DIU) ? x.FirstNonDefault()?.TalukaName :
                                                     !string.IsNullOrEmpty(obj.RIU) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
@@ -7953,7 +7989,7 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Data.TrancheReleaseAfter60Days = resultData.Where(x => x.daysdiff > 60).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
                                                                                          !string.IsNullOrEmpty(obj.Taluka) ? g.TalukaId :
                                                                                          !string.IsNullOrEmpty(obj.DIU) ? g.TalukaId :
-                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)                                                                               
+                                                                                         !string.IsNullOrEmpty(obj.RIU) ? g.DIUId : g.RIUId)
                                                                                  .Select(td => new TrancheReleaseAfter30DaysModel()
                                                                                  {
                                                                                      OrgID = Convert.ToInt32(td.Key),
@@ -8022,7 +8058,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                                             !string.IsNullOrEmpty(obj.DIU) ? "Taluka" :
                                                                                             !string.IsNullOrEmpty(obj.RIU) ? "DIU" : "RIU",
                                                                                    nooftrache2notreleasecbo = td.GroupBy(x => x.UniqueCBO).Count(),//td.FirstOrDefault()?.tendercount, //td.Count(),
-                                                                                   TrancheReleaseExcelData = 
+                                                                                   TrancheReleaseExcelData =
                                                                                    td.DistinctBy(x=>x.CboName).Select(s => new TrancheReleaseExcelModel()
                                                                                    {
                                                                                        CBOName = s.CboName,
@@ -8215,7 +8251,7 @@ namespace CBOModule.Areas.CBO.Service
                                             ComponentCategoryName = tc.ComponentCategoryName,
                                             Icon = tc.Icon,
                                             CategoryCount = categoryResultData.Where(cr => cr.Cbogroup == r.Cbogroup && cr.Categoryid == tc.Categoryid).Count()
-                                                                              //.GroupBy(g=>g.Categoryid).Count()
+                                            //.GroupBy(g=>g.Categoryid).Count()
                                         }).DistinctBy(z => z.Categoryid).ToList()
                 }).ToList();
             }
@@ -8518,7 +8554,7 @@ namespace CBOModule.Areas.CBO.Service
                                 Village = dtShareholdersRecords.Rows[i].ItemArray[4].ToString(),
                                 Gender = dtShareholdersRecords.Rows[i].ItemArray[5].ToString(),
                                 SmallOrMarginal = dtShareholdersRecords.Rows[i].ItemArray[6].ToString(),
-                                Tenants = dtShareholdersRecords.Rows[i].ItemArray[7].ToString(), 
+                                Tenants = dtShareholdersRecords.Rows[i].ItemArray[7].ToString(),
                                 LandLease = dtShareholdersRecords.Rows[i].ItemArray[8].ToString(),
                                 SocialCategory = dtShareholdersRecords.Rows[i].ItemArray[9].ToString(),
                                 MobileNo = dtShareholdersRecords.Rows[i].ItemArray[10].ToString(),
@@ -11917,7 +11953,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.piuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
-                
+
                 resultList = _resultListDI.SelectResult("cbo.fnsocialinclusioncrud", param);
             }
             catch (Exception ex)
@@ -12073,7 +12109,7 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.InsertUpdateResult("cbo.fncsatechnologyadoptedcrud_new", param);
             return resultList;
         }
-        
+
         public Result<string> GetCSATechnologyListNew(PostImplementationModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -12336,7 +12372,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbocode));
-           
+
             var resultList = _resultListDI.SelectResult("cbo.storageavailabilitydetailscrud", param);
             return resultList;
         }
@@ -12350,7 +12386,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             param.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbocode));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-           
+
             var resultList = _resultListDI.SelectResult("cbo.storageavailabilitydetailscrud", param);
             return resultList;
         }
@@ -12445,7 +12481,7 @@ namespace CBOModule.Areas.CBO.Service
                         PercentageWorkComplete = t.PercentageWorkComplete,
                         RABillDate = t.RABillDate,
                         WorkStartDate = t.WorkStartDate,
-                        
+
                         FirstRABillAmount = t.FirstRABillAmount,
                         FirstRABillDate = t.FirstRABillDate,
                         SecondRABillAmount = t.SecondRABillAmount,
@@ -12554,6 +12590,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
             if(obj.piuid != 0 && obj.piuid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+            if (obj.assessmentid > 0 && obj.assessmentid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_assessmentid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.assessmentid));
 
             var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
 
@@ -12583,13 +12621,29 @@ namespace CBOModule.Areas.CBO.Service
                     paymentdate = t.paymentdate,
                     actualworkdescription = t.actualworkdescription,
                     reportfile = t.reportfile
-    }).ToList()
+                }).ToList()
             }).ToList();
 
             var TempResult = new Result<string>();
             TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
             TempResult.IsSuccess = true;
             return TempResult;
+
+        }
+
+        public Result<string> GetAssessmentList(TechnicalServiceAgency obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.piuid != 0 && obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+
+            var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
+
+            return resultList;
 
         }
 
