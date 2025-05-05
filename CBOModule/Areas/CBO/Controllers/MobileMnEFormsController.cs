@@ -1182,5 +1182,51 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result);
             }
         }
+
+
+        #region New MnE 
+
+        [HttpPost, Route("GetFinanceDetailNew")]
+        public IActionResult GetFinanceDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            FinanceModel financeDetail = new FinanceModel();
+            PostImplementationModel postImplementationModel = new PostImplementationModel(); 
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            postImplementationModel.isfinancedetailavailable = true;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMnEFinanceMasterDetailNew(postImplementationModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<FinanceModel>>(resultList.Data);
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        #endregion
     }
 }
