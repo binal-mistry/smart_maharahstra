@@ -354,6 +354,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> getESlipPaymentofNature();
         Result<string> GetESlipTenderListData(DropdownModel obj);
         Result<DataTable> saveESlipDetails(EslipModel obj);
+        Result<DataTable> saveBankRealisationDate(EslipBankRealisationDateModel obj);
         Result<string> GetESlipDataList(DropdownModel obj);
         Result<string> GetEslipforView(EslipModel obj);
         //string GetDownloadEslipforView(EslipModel obj);

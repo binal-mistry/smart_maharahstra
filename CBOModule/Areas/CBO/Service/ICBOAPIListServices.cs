@@ -9978,7 +9978,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_existingeslipnetamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.existingeslipnetamount));
                 if (obj.sharegrantsdeductions != null)
                     param.Add(_baseRepository.PrepareCommand("@p_sharegrantsdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharegrantsdeductions));
-                if (obj.sharebcloandeductions != null)
+                if (obj.sharebcloandeductions != null)  
                     param.Add(_baseRepository.PrepareCommand("@p_sharebcloandeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.sharebcloandeductions));
                 if (obj.cbocontributionextraamountdeductions != null)
                     param.Add(_baseRepository.PrepareCommand("@p_cbocontributionextraamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.cbocontributionextraamountdeductions));
@@ -9996,6 +9996,38 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> saveBankRealisationDate(EslipBankRealisationDateModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+                if (obj.Id != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+
+                if (obj.BankRealisationDate.HasValue)
+                    param.Add(_baseRepository.PrepareCommand("@p_bankrealisationdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.BankRealisationDate));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+
+            return resultList;
+        }
+
+
         public Result<string> GetESlipDataList(DropdownModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
