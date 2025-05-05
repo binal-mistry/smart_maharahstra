@@ -58,6 +58,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddTranche4Details(Tranche4Model obj);
         Result<DataTable> UpdateTranche4Details(Tranche4Model obj);
         #endregion
+
+        #region Tranche Recovery
+        Result<string> FetchTrancheRecoveryDetails(TrancheRecoveryModel obj);
+        #endregion
+
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
         Result<string> GetCBOFormatOneData(CBOAPIModel obj);
@@ -349,6 +354,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> getESlipPaymentofNature();
         Result<string> GetESlipTenderListData(DropdownModel obj);
         Result<DataTable> saveESlipDetails(EslipModel obj);
+        Result<DataTable> saveBankRealisationDate(EslipBankRealisationDateModel obj);
         Result<string> GetESlipDataList(DropdownModel obj);
         Result<string> GetEslipforView(EslipModel obj);
         //string GetDownloadEslipforView(EslipModel obj);

@@ -855,6 +855,32 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #endregion
 
+        #region tranche recovery
+
+        [HttpPost, Route("FetchTrancheRecoveryDetails")]
+        public IActionResult FetchTrancheRecoveryDetails(TrancheRecoveryModel trancheRecoveryModel)
+        {
+            var jString = JsonConvert.SerializeObject(trancheRecoveryModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.FetchTrancheRecoveryDetails(trancheRecoveryModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+
+        #endregion
 
         #region Proposal Submission Checklist
         [HttpPost, Route("GetProposalSubmissionChecklistMasterData")]
@@ -6393,6 +6419,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        
+        [HttpPost, Route("saveBankRealisationDate")]
+        public IActionResult saveBankRealisationDate(EslipBankRealisationDateModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.saveBankRealisationDate(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         #region Scrutiny view activity checklist
 
         [HttpPost, Route("GetCBOApplicationCheckList")]
