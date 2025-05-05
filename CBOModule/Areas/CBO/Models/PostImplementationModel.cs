@@ -216,4 +216,24 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         
     }
+
+    #region new MnE changes mobile
+
+    public class FinanceModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public  string description { get; set; }
+        public string monthremark { get; set; }
+        
+    }
+
+    public class MneModel
+    {
+        public int yearid { get; set; }
+        public int monthid { get; set; }
+        public string userid { get; set; }
+    }
+
+    #endregion
 }
