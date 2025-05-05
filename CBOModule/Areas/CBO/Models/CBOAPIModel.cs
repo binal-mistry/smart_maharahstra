@@ -1898,4 +1898,18 @@ namespace CBOModule.Areas.CBO.Models
         public int riuid { get; set; }
         public int loancasetypeid { get; set; }
     }
+
+    public class TrancheRecoveryModel
+    {
+        public int? Check { get; set; }
+        public int? Id { get; set; }
+        public string CBOUserId { get; set; }
+        public int? TrancheId { get; set; }
+        public bool? IsTrancheReturn { get; set; }
+        public int? RecoveryAmount { get; set; }
+        public DateTime? RecoveryDate { get; set; }
+        public string CreatedBy { get; set; }
+        public string ModifiedBy { get; set; }
+    }
+
 }
