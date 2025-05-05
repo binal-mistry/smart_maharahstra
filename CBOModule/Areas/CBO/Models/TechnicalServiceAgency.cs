@@ -8,6 +8,8 @@ namespace CBOModule.Areas.CBO.Models
         public int id { get; set; }
         public string userid { get; set; }
         public int piuid { get; set; }
+
+        public int assessmentid { get; set; }
         public TechnicalServiceAgencyInfo technicalserviceagencyinfo { get; set; }
         public List<ContractDetails> contractdetails { get; set; }
     }
@@ -23,6 +25,7 @@ namespace CBOModule.Areas.CBO.Models
         public string todate { get; set; }
         public  int noofmonth { get; set; }
         public string contractamount { get; set; }
+        public string contractsignfile { get; set; }
 
     }
 
