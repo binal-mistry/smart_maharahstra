@@ -1,9 +1,11 @@
 ﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
+using DocumentFormat.OpenXml.Vml.Office;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
+using PdfSharp.Pdf.Content.Objects;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -11,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
 
 namespace CBOModule.Areas.CBO.Controllers
@@ -21,13 +24,14 @@ namespace CBOModule.Areas.CBO.Controllers
     {
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICBOAPIList _ICBOAPIList;
+        private readonly ICBOFPPAPIList _ICBOFPPAPIList;
         private IHostingEnvironment _hostingEnvironment;
         private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
         private readonly IConfiguration _Configuration;
         private string UserManagementUrl = string.Empty;
         string page = "MnEFormsController";
-        public MobileMnEFormsController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
+        public MobileMnEFormsController(ICustomLogger customLogger, ICBOFPPAPIList iCBOFPPAPIList, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
 )
         {
             var AppConfig = new AppSettings();
@@ -36,6 +40,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _hostingEnvironment = environment;
             _ICBOAPIList = icboapiList;
             _ICBOregistration = iCBOregistration;
+            _ICBOFPPAPIList = iCBOFPPAPIList;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
             _Configuration = Configuration;
         }
@@ -1191,7 +1196,6 @@ namespace CBOModule.Areas.CBO.Controllers
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            FinanceModel financeDetail = new FinanceModel();
             PostImplementationModel postImplementationModel = new PostImplementationModel(); 
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
 
@@ -1202,9 +1206,121 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetMnEFinanceMasterDetailNew(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     var output = JsonConvert.DeserializeObject<List<FinanceModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 2)
+                            {
+                                output[i].monthremark = CBOData[0].typename;
+                            }
+                            if (output[i].id == 4)
+                            {
+                                if (output[i].monthremark == "1")
+                                    output[i].monthremark = "Cereals - Pulses - Oil Seeds";
+                                if (output[i].monthremark == "2")
+                                    output[i].monthremark = "Fruits and Vegetables";
+                                if (output[i].monthremark == "3")
+                                    output[i].monthremark = "Cotton";
+                                if (output[i].monthremark == "4")
+                                    output[i].monthremark = "Goat and Poultry";
+
+                            }
+                            if (output[i].id == 5)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                                output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+
+                            }
+                            if (output[i].id == 11 || output[i].id == 12 || output[i].id == 15 || output[i].id == 17 || output[i].id == 20)
+                            {
+                                output[i].monthremark = output[i].monthremark == "1" ? "Yes" : "No";
+                            }
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetFarmerReachDetailNew")]
+        public IActionResult GetFarmerReachDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            try
+            {
+                var resultList = _ICBOAPIList.GetFarmerReachDetailNew(postImplementationModel);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<FarmerReachModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].monthremark = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].monthremark = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3)
+                            {
+                                output[i].monthremark = CBOData[0].cboname;
+                            }
+                            if (output[i].id == 7)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                                output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+
+                            }
+                        }
+                    }
 
                     result1.data = output;
                     result1.ReturnStatus = true;
