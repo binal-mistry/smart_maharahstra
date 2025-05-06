@@ -276,5 +276,30 @@ namespace CBOModule.Areas.CBO.Models
         public string description { get; set; }
         public string monthremark { get; set; }
     }
+
+    public class CIIFormModel
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+
+    }
+    public class SubProject
+    {
+        public int Id { get; set; }
+        public string Value { get; set; }
+    }
+
+    public class DatsModel
+    {
+        public int id { get; set; }
+        public string nameofdats { get; set; }
+        public string contactname { get; set; }
+        public string email { get; set; }
+        public string mobilenumber { get; set; }
+
+    }
+
+
     #endregion
 }
