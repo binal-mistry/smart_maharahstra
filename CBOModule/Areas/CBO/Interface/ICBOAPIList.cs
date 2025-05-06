@@ -448,5 +448,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetAssessmentList(TechnicalServiceAgency obj);
 
         Result<string> GetCboFinanceDetailsReportData(cboFinanceDetailsReportModel obj);
+
+        Result<string> GetCBODetailType(DropdownModel obj);
     }
 }
