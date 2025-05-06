@@ -228,6 +228,17 @@ namespace CBOModule.Areas.CBO.Models
         
     }
 
+    public class FarmerReachModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+        public int? parentid { get; set; }
+        public bool isvalue { get; set; }
+
+    }
+
     public class MneModel
     {
         public int yearid { get; set; }

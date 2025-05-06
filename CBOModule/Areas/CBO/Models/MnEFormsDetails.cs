@@ -174,6 +174,10 @@ namespace CBOModule.Areas.CBO.Models
         public string typename { get; set; }
         public int cbodetailsid { get; set; }
         public string detailstypename { get; set; }
+
+        public string agencyname { get; set; }
+        public string cboname { get; set; }
+
     }
 
     public class FinanceDataModel
