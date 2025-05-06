@@ -15,6 +15,7 @@ using System.Linq;
 using System.Net;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
+using static ClosedXML.Excel.XLPredefinedFormat;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
@@ -31,6 +32,18 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IConfiguration _Configuration;
         private string UserManagementUrl = string.Empty;
         string page = "MnEFormsController";
+
+        private static readonly List<SubProject> approvedSubProjectList = new List<SubProject>
+        {
+            new SubProject { Id = 1, Value = "Urban Food & Logistics" },
+            new SubProject { Id = 2, Value = "Digitization Solutions" },
+            new SubProject { Id = 3, Value = "Precision Agriculture" },
+            new SubProject { Id = 4, Value = "Value chain actor and aggregator platform" },
+            new SubProject { Id = 5, Value = "Market Linkage and Traceability Solutions" },
+            new SubProject { Id = 6, Value = "Access to Finance" },
+            new SubProject { Id = 7, Value = "Other" }
+        };
+
         public MobileMnEFormsController(ICustomLogger customLogger, ICBOFPPAPIList iCBOFPPAPIList, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
 )
         {
@@ -1460,6 +1473,104 @@ namespace CBOModule.Areas.CBO.Controllers
                         if (output[i].id == 15)
                         {
                             output[i].monthremark = output[i].monthremark == "1" ? "Yes" : "No";
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCIIFormDetailNew")]
+        public IActionResult GetCIIFormDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            CIIFormDetail postImplementationModel = new CIIFormDetail();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.userid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCIIFormDetail(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                var DatList = _ICBOAPIList.GetDatsList();
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<CIIFormModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3 && output[i].response != null)
+                            {
+
+                                var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+
+                                output[i].response = CBODetailsType.Find(x => x.typeid == Convert.ToInt16(output[i].response)).typename;
+                            }
+                            if (output[i].id == 6 && output[i].response != null)
+                            {
+
+                                output[i].response = String.Join(", ", output[i].response.Select(id => CropList.Find(c => c.id == id)?.crop));
+                            }
+                            if (output[i].id == 8 || output[i].id == 14)
+                            {
+                                output[i].response = output[i].response == "1" ? "Yes" : "No";
+                            }
+                            if (output[i].id == 7 && output[i].response != null)
+                            {
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => approvedSubProjectList.Find(c => c.Id == id)?.Value));
+                            }
+                            if (output[i].id == 9 && output[i].response != null)
+                            {
+                                var DatsList = JsonConvert.DeserializeObject<List<DatsModel>>(DatList.Data);
+                                output[i+1].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).contactname;
+
+                                output[i+2].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).mobilenumber;
+
+                                output[i+3].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).email;
+
+                                output[i].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).nameofdats;
+                            }
                         }
                     }
 
