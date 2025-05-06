@@ -246,5 +246,27 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
     }
 
+    public class CSATechnologiesDetails
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+
+    }
+
+    public class TechnologyAdoptedDetail
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+        public string response1 { get; set; }
+
+    }
+
+    public class CSATechnologyModel
+    {
+        public List<CSATechnologiesDetails> cSATechnologiesDetails { get; set; }
+        public List<TechnologyAdoptedDetail> technologyAdoptedDetails { get; set; }
+    }
     #endregion
 }
