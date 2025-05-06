@@ -268,5 +268,13 @@ namespace CBOModule.Areas.CBO.Models
         public List<CSATechnologiesDetails> cSATechnologiesDetails { get; set; }
         public List<TechnologyAdoptedDetail> technologyAdoptedDetails { get; set; }
     }
+
+    public class PPWarehouseModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+    }
     #endregion
 }
