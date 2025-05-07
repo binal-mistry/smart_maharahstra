@@ -44,6 +44,21 @@ namespace CBOModule.Areas.CBO.Controllers
             new SubProject { Id = 7, Value = "Other" }
         };
 
+        private static readonly List<RenewableEnergyModel> renewableEnergyList = new List<RenewableEnergyModel>
+        {
+            new RenewableEnergyModel {id = 1, description = "Name of the PIU"},
+            new RenewableEnergyModel {id = 2, description = "Approved Sub-Project"},
+            new RenewableEnergyModel {id = 3, description = "Type of the CBO"},
+            new RenewableEnergyModel {id = 4, description = "Name of the CBO"},
+            new RenewableEnergyModel {id = 5, description = "Total No of Members/Shareholders"},
+            new RenewableEnergyModel {id = 6, description = "Name of the subproject approved under the Project"},
+            new RenewableEnergyModel {id = 7, description = "Type of Construction (Old/New)"},
+            new RenewableEnergyModel {id = 8, description = "Electricity Consumer Bill No. of the CBO"},
+            new RenewableEnergyModel {id = 9, description = "Capacity of solar panels installed (Kw)"},
+            new RenewableEnergyModel {id = 10, description = "Monthly Electricity consumption (KwH)"},
+            new RenewableEnergyModel {id = 11, description = "Monthly Solar Energy Consumption (KwH)"}
+        };
+
         public MobileMnEFormsController(ICustomLogger customLogger, ICBOFPPAPIList iCBOFPPAPIList, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
 )
         {
@@ -1641,6 +1656,109 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnMessage = "Record Not Found!";
                 result1.ResponseCode = (int)HttpStatusCode.NotFound;
                 return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetRenewableEnergyDetailNew")]
+        public IActionResult GetRenewableEnergyDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            RnewableenergysourceinfrastModelNew postImplementationModel = new RnewableenergysourceinfrastModelNew();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.monthid = obj.monthid;
+            postImplementationModel.yearid = obj.yearid;
+            try
+            {
+                var resultList = _ICBOregistration.GetRenewableenergysourceinfrastDetailNew(postImplementationModel);
+               
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (resultList.IsSuccess && resultList.Data != null && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<RnewableenergysourceinfrastModelNew>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < renewableEnergyList.Count; i++)
+                        {
+                            if (renewableEnergyList[i].id == 1)
+                            {
+                                renewableEnergyList[i].monthremark = CBOData[0].agencyname;
+                            }
+                            if (renewableEnergyList[i].id == 2)
+                            {
+                                renewableEnergyList[i].monthremark = CBOData[0].typename;
+                            }
+                            if (renewableEnergyList[i].id == 3 && output[0].typeofcbo != null)
+                            {
+                                var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+
+                                renewableEnergyList[i].monthremark = CBODetailsType.Find(x => x.typeid == Convert.ToInt16(output[0].typeofcbo)).typename;
+                            }
+                            if (renewableEnergyList[i].id == 4)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].nameofcbo;
+                            }
+                            if (renewableEnergyList[i].id == 5)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].membersorshareholders;
+                            }
+                            if (renewableEnergyList[i].id == 6)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].subprojectapprovedundertheproject;
+                            }
+                            if (renewableEnergyList[i].id == 7)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].subprojectapprovedundertheproject == "1" ? "old" : "New";
+                            }
+                            if (renewableEnergyList[i].id == 8 && output[0].electricityconsumerbillnocbo != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].electricityconsumerbillnocbo.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 9 && output[0].capacityofsolarpanel != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].capacityofsolarpanel.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 10 && output[0].monthlyelectricityconsumption != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].monthlyelectricityconsumption.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 11 && output[0].monthlysolarenergyconsumption != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].monthlysolarenergyconsumption.ToString();
+                            }
+                        }
+                    }
+
+                    result1.data = renewableEnergyList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = renewableEnergyList;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
             }
             catch (Exception ex)
             {

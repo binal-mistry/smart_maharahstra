@@ -308,5 +308,12 @@ namespace CBOModule.Areas.CBO.Models
         public string monthremark { get; set; }
     }
 
+    public class RenewableEnergyModel
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+    }
+
     #endregion
 }
