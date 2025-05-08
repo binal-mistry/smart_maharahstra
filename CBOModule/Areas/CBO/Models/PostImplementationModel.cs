@@ -315,5 +315,17 @@ namespace CBOModule.Areas.CBO.Models
         public string monthremark { get; set; }
     }
 
+    public class EmploymentGenerationModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public bool isparent { get; set; }
+        public int? parentid { get; set; }
+
+        public string response { get; set; }
+        public bool isvalue { get; set; }
+    }
+
     #endregion
 }

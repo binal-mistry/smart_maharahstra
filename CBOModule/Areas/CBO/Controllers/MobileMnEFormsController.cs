@@ -1770,6 +1770,78 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetEmploymentGenerationDetailNew")]
+        public IActionResult GetEmploymentGenerationDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            EmploymentGenerationObjectModel postImplementationModel = new EmploymentGenerationObjectModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetEmploymentGenerationDetailNew(postImplementationModel);
+
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<EmploymentGenerationModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3)
+                            {
+                                output[i].response = CBOData[0].detailstypename;
+                                
+                            }
+                            if (output[i].id == 4)
+                            {
+                                output[i].response = CBOData[0].cboname;
+                            }
+                        }
+                    }
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
         #endregion
     }
 }
