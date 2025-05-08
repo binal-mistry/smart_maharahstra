@@ -327,5 +327,22 @@ namespace CBOModule.Areas.CBO.Models
         public bool isvalue { get; set; }
     }
 
+    public class MarketLinkagePPMapModel
+    {
+        public int masterid { get; set; }
+        public int sequence { get; set; }
+        public int sectionid { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public bool isparent { get; set; }
+        public bool isvalue { get; set; }
+        public bool iscropfield { get; set; }
+        public bool isbuyerexportermarketfield { get; set; }
+        public string response { get; set; }
+        public int? cropid { get; set; }
+        public int? mltypeid { get; set; }
+
+    }
+
     #endregion
 }

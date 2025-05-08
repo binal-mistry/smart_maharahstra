@@ -1842,6 +1842,96 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetMarketLinkagePPMapDetailNew")]
+        public IActionResult GetMarketLinkagePPMapDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.yearid = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageMapDetailNew(postImplementationModel);
+
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                var marketLinkageTypeList = _ICBOAPIList.GetMarketLinkageType();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<MarketLinkagePPMapModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].masterid == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].masterid == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].masterid == 4)
+                            {
+                                output[i].response = CBOData[0].detailstypename;
+
+                            }
+                            if (output[i].masterid == 3)
+                            {
+                                output[i].response = CBOData[0].cboname;
+                            }
+                            if (output[i].masterid == 6 && output[i].response != null)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+                            }
+                            if (output[i].masterid == 12 && output[i].response != null)
+                            {
+                                var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => resultLinkageType.Find(c => c.Value == id)?.Text));
+                            }
+                        }
+                    }
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
         #endregion
     }
 }
