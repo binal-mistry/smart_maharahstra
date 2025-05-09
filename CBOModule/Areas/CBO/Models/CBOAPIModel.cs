@@ -1285,15 +1285,15 @@ namespace CBOModule.Areas.CBO.Models
         public string PercentageWorkComplete { get; set; }
         public string MBRecord { get; set; }
         public decimal? FirstRABillAmount { get; set; }
-        public DateTime? FirstRABillDate { get; set; }
+        public string FirstRABillDate { get; set; }
         public decimal? SecondRABillAmount { get; set; }
-        public DateTime? SecondRABillDate { get; set; }
+        public string SecondRABillDate { get; set; }
         public decimal? ThirdRABillAmount { get; set; }
-        public DateTime? ThirdRABillDate { get; set; }
+        public string ThirdRABillDate { get; set; }
         public decimal? FourthRABillAmount { get; set; }
-        public DateTime? FourthRABillDate { get; set; }
+        public string FourthRABillDate { get; set; }
         public decimal? FinalRABillAmount { get; set; }
-        public DateTime? FinalRABillDate { get; set; }
+        public string FinalRABillDate { get; set; }
         public string Remark { get; set; }
         public decimal? ExpenditureAsPerESlip { get; set; }
         public decimal? TrancheDaysDiff { get; set; }
@@ -1362,15 +1362,15 @@ namespace CBOModule.Areas.CBO.Models
         public string PercentageWorkComplete { get; set; }
         public string MBRecord { get; set; }
         public decimal? FirstRABillAmount { get; set; }
-        public DateTime? FirstRABillDate { get; set; }
+        public string FirstRABillDate { get; set; }
         public decimal? SecondRABillAmount { get; set; }
-        public DateTime? SecondRABillDate { get; set; }
+        public string SecondRABillDate { get; set; }
         public decimal? ThirdRABillAmount { get; set; }
-        public DateTime? ThirdRABillDate { get; set; }
+        public string ThirdRABillDate { get; set; }
         public decimal? FourthRABillAmount { get; set; }
-        public DateTime? FourthRABillDate { get; set; }
+        public string FourthRABillDate { get; set; }
         public decimal? FinalRABillAmount { get; set; }
-        public DateTime? FinalRABillDate { get; set; }
+        public string FinalRABillDate { get; set; }
         public string Remark { get; set; }
     }
 
