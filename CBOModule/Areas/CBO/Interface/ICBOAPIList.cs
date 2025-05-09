@@ -393,7 +393,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDocumentPendencyData(DocumentPendencyRequestModel obj, string authToken);
         Result<DataTable> DeletecboCropproductionDetails(CBOCropProductionShareholdersDetailModel obj);
         Result<string> GetCBOWiseMnEIndicators(CbodashboarddataModel obj, string authToken);
-        Result<DataTable> GetDatsList();
+        Result<string> GetDatsList();
 
         Result<string> GetCIIAmonutDetails(Tranche1Model obj);
 
@@ -448,5 +448,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetAssessmentList(TechnicalServiceAgency obj);
 
         Result<string> GetCboFinanceDetailsReportData(cboFinanceDetailsReportModel obj);
+
+        Result<string> GetCBODetailType(DropdownModel obj);
     }
 }

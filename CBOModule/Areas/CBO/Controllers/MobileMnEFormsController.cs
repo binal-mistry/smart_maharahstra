@@ -1,9 +1,11 @@
 ﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
+using DocumentFormat.OpenXml.Vml.Office;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
+using PdfSharp.Pdf.Content.Objects;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
@@ -11,7 +13,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Security.Cryptography;
 using System.Threading.Tasks;
+using static ClosedXML.Excel.XLPredefinedFormat;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
@@ -21,13 +25,41 @@ namespace CBOModule.Areas.CBO.Controllers
     {
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICBOAPIList _ICBOAPIList;
+        private readonly ICBOFPPAPIList _ICBOFPPAPIList;
         private IHostingEnvironment _hostingEnvironment;
         private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
         private readonly IConfiguration _Configuration;
         private string UserManagementUrl = string.Empty;
         string page = "MnEFormsController";
-        public MobileMnEFormsController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
+
+        private static readonly List<SubProject> approvedSubProjectList = new List<SubProject>
+        {
+            new SubProject { Id = 1, Value = "Urban Food & Logistics" },
+            new SubProject { Id = 2, Value = "Digitization Solutions" },
+            new SubProject { Id = 3, Value = "Precision Agriculture" },
+            new SubProject { Id = 4, Value = "Value chain actor and aggregator platform" },
+            new SubProject { Id = 5, Value = "Market Linkage and Traceability Solutions" },
+            new SubProject { Id = 6, Value = "Access to Finance" },
+            new SubProject { Id = 7, Value = "Other" }
+        };
+
+        private static readonly List<RenewableEnergyModel> renewableEnergyList = new List<RenewableEnergyModel>
+        {
+            new RenewableEnergyModel {id = 1, description = "Name of the PIU"},
+            new RenewableEnergyModel {id = 2, description = "Approved Sub-Project"},
+            new RenewableEnergyModel {id = 3, description = "Type of the CBO"},
+            new RenewableEnergyModel {id = 4, description = "Name of the CBO"},
+            new RenewableEnergyModel {id = 5, description = "Total No of Members/Shareholders"},
+            new RenewableEnergyModel {id = 6, description = "Name of the subproject approved under the Project"},
+            new RenewableEnergyModel {id = 7, description = "Type of Construction (Old/New)"},
+            new RenewableEnergyModel {id = 8, description = "Electricity Consumer Bill No. of the CBO"},
+            new RenewableEnergyModel {id = 9, description = "Capacity of solar panels installed (Kw)"},
+            new RenewableEnergyModel {id = 10, description = "Monthly Electricity consumption (KwH)"},
+            new RenewableEnergyModel {id = 11, description = "Monthly Solar Energy Consumption (KwH)"}
+        };
+
+        public MobileMnEFormsController(ICustomLogger customLogger, ICBOFPPAPIList iCBOFPPAPIList, ICBOAPIList icboapiList, IHostingEnvironment environment, ICBOregistration iCBOregistration, IConfiguration Configuration
 )
         {
             var AppConfig = new AppSettings();
@@ -36,6 +68,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _hostingEnvironment = environment;
             _ICBOAPIList = icboapiList;
             _ICBOregistration = iCBOregistration;
+            _ICBOFPPAPIList = iCBOFPPAPIList;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
             _Configuration = Configuration;
         }
@@ -1182,5 +1215,723 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(result);
             }
         }
+
+
+        #region New MnE 
+
+        [HttpPost, Route("GetFinanceDetailNew")]
+        public IActionResult GetFinanceDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel(); 
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            postImplementationModel.isfinancedetailavailable = true;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMnEFinanceMasterDetailNew(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<FinanceModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 2)
+                            {
+                                output[i].monthremark = CBOData[0].typename;
+                            }
+                            if (output[i].id == 4)
+                            {
+                                if (output[i].monthremark == "1")
+                                    output[i].monthremark = "Cereals - Pulses - Oil Seeds";
+                                if (output[i].monthremark == "2")
+                                    output[i].monthremark = "Fruits and Vegetables";
+                                if (output[i].monthremark == "3")
+                                    output[i].monthremark = "Cotton";
+                                if (output[i].monthremark == "4")
+                                    output[i].monthremark = "Goat and Poultry";
+
+                            }
+                            if (output[i].id == 5 && output[i].monthremark != null)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                                output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+
+                            }
+                            if (output[i].id == 11 || output[i].id == 12 || output[i].id == 15 || output[i].id == 17 || output[i].id == 20 && output[i].monthremark != null)
+                            {
+                                output[i].monthremark = output[i].monthremark == "1" ? "Yes" : "No";
+                            }
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetFarmerReachDetailNew")]
+        public IActionResult GetFarmerReachDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            try
+            {
+                var resultList = _ICBOAPIList.GetFarmerReachDetailNew(postImplementationModel);
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<FarmerReachModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].monthremark = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].monthremark = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3)
+                            {
+                                output[i].monthremark = CBOData[0].cboname;
+                            }
+                            if (output[i].id == 7 && output[i].monthremark != null)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                                output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+
+                            }
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCSATechnologyDetailNew")]
+        public IActionResult GetCSATechnologyDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            CSATechnologyDetail postImplementationModel = new CSATechnologyDetail();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            CSATechnologyModel cSATechnologyModel = new CSATechnologyModel();
+
+            postImplementationModel.userid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCSATechnologyDetailNew(postImplementationModel);
+
+                var resultList1 = _ICBOAPIList.GetCSATechnologyadoptedDetailNew(postImplementationModel);
+
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<CSATechnologiesDetails>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].id == 4 && output[i].response != null)
+                            {
+                                
+                                var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+
+                                output[i].response = CBODetailsType.Find(x => x.typeid == Convert.ToInt16(output[i].response)).typename;
+                            }
+
+                        }
+                    }
+
+                    cSATechnologyModel.cSATechnologiesDetails = output;
+
+                    if (resultList1.IsSuccess && resultList1.Data != null)
+                    {
+                        var output1 = JsonConvert.DeserializeObject<List<TechnologyAdoptedDetail>>(resultList1.Data);
+
+                        cSATechnologyModel.technologyAdoptedDetails = output1;
+                    }
+
+                    result1.data = cSATechnologyModel;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetPPWarehouseDetailNew")]
+        public IActionResult GetPPWarehouseDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            try
+            {
+                var resultList = _ICBOAPIList.GetPPWarehouseDetail(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<PPWarehouseModel>>(resultList.Data);
+
+                    for (int i = 0; i < output.Count; i++)
+                    {
+                        if (output[i].id == 6 && output[i].monthremark != null)
+                        {
+
+                            int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                            output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+                        }
+                        if (output[i].id == 15)
+                        {
+                            output[i].monthremark = output[i].monthremark == "1" ? "Yes" : "No";
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetCIIFormDetailNew")]
+        public IActionResult GetCIIFormDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            CIIFormDetail postImplementationModel = new CIIFormDetail();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.userid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCIIFormDetail(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                var DatList = _ICBOAPIList.GetDatsList();
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<CIIFormModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3 && output[i].response != null)
+                            {
+
+                                var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+
+                                output[i].response = CBODetailsType.Find(x => x.typeid == Convert.ToInt16(output[i].response)).typename;
+                            }
+                            if (output[i].id == 6 && output[i].response != null)
+                            {
+
+                                output[i].response = String.Join(", ", output[i].response.Select(id => CropList.Find(c => c.id == id)?.crop));
+                            }
+                            if (output[i].id == 8 || output[i].id == 14)
+                            {
+                                output[i].response = output[i].response == "1" ? "Yes" : "No";
+                            }
+                            if (output[i].id == 7 && output[i].response != null)
+                            {
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => approvedSubProjectList.Find(c => c.Id == id)?.Value));
+                            }
+                            if (output[i].id == 9 && output[i].response != null)
+                            {
+                                var DatsList = JsonConvert.DeserializeObject<List<DatsModel>>(DatList.Data);
+                                output[i+1].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).contactname;
+
+                                output[i+2].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).mobilenumber;
+
+                                output[i+3].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).email;
+
+                                output[i].response = DatsList.Find(x => x.id == Convert.ToInt16(output[i].response)).nameofdats;
+                            }
+                        }
+                    }
+
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetMarketLinkageCMADetailNew")]
+        public IActionResult GetMarketLinkageCMADetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid.ToString();
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageCMADetailNew(postImplementationModel);
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<MarketLinkageCMAModel>>(resultList.Data);
+
+                    for (int i = 0; i < output.Count; i++)
+                    {
+
+                        if (output[i].id == 6 && output[i].monthremark != null)
+                        {
+
+                            int[] numbers = Array.ConvertAll(output[i].monthremark.Split(','), int.Parse);
+                            output[i].monthremark = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+                        }
+                        if (output[i].id == 7 || output[i].id == 19)
+                        {
+                            output[i].monthremark = output[i].monthremark == "1" ? "Yes" : "No";
+                        }
+                    }
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetRenewableEnergyDetailNew")]
+        public IActionResult GetRenewableEnergyDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            RnewableenergysourceinfrastModelNew postImplementationModel = new RnewableenergysourceinfrastModelNew();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.monthid = obj.monthid;
+            postImplementationModel.yearid = obj.yearid;
+            try
+            {
+                var resultList = _ICBOregistration.GetRenewableenergysourceinfrastDetailNew(postImplementationModel);
+               
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+                
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (resultList.IsSuccess && resultList.Data != null && resultList.Data != "[]")
+                {
+                    var output = JsonConvert.DeserializeObject<List<RnewableenergysourceinfrastModelNew>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < renewableEnergyList.Count; i++)
+                        {
+                            if (renewableEnergyList[i].id == 1)
+                            {
+                                renewableEnergyList[i].monthremark = CBOData[0].agencyname;
+                            }
+                            if (renewableEnergyList[i].id == 2)
+                            {
+                                renewableEnergyList[i].monthremark = CBOData[0].typename;
+                            }
+                            if (renewableEnergyList[i].id == 3 && output[0].typeofcbo != null)
+                            {
+                                var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+
+                                renewableEnergyList[i].monthremark = CBODetailsType.Find(x => x.typeid == Convert.ToInt16(output[0].typeofcbo)).typename;
+                            }
+                            if (renewableEnergyList[i].id == 4)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].nameofcbo;
+                            }
+                            if (renewableEnergyList[i].id == 5)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].membersorshareholders;
+                            }
+                            if (renewableEnergyList[i].id == 6)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].subprojectapprovedundertheproject;
+                            }
+                            if (renewableEnergyList[i].id == 7)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].subprojectapprovedundertheproject == "1" ? "old" : "New";
+                            }
+                            if (renewableEnergyList[i].id == 8 && output[0].electricityconsumerbillnocbo != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].electricityconsumerbillnocbo.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 9 && output[0].capacityofsolarpanel != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].capacityofsolarpanel.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 10 && output[0].monthlyelectricityconsumption != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].monthlyelectricityconsumption.ToString();
+                            }
+                            if (renewableEnergyList[i].id == 11 && output[0].monthlysolarenergyconsumption != null)
+                            {
+                                renewableEnergyList[i].monthremark = output[0].monthlysolarenergyconsumption.ToString();
+                            }
+                        }
+                    }
+
+                    result1.data = renewableEnergyList;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = renewableEnergyList;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetEmploymentGenerationDetailNew")]
+        public IActionResult GetEmploymentGenerationDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            EmploymentGenerationObjectModel postImplementationModel = new EmploymentGenerationObjectModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.year = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetEmploymentGenerationDetailNew(postImplementationModel);
+
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<EmploymentGenerationModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].id == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].id == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].id == 3)
+                            {
+                                output[i].response = CBOData[0].detailstypename;
+                                
+                            }
+                            if (output[i].id == 4)
+                            {
+                                output[i].response = CBOData[0].cboname;
+                            }
+                        }
+                    }
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetMarketLinkagePPMapDetailNew")]
+        public IActionResult GetMarketLinkagePPMapDetailNew(MneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            PostImplementationModel postImplementationModel = new PostImplementationModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            postImplementationModel.cbouserid = obj.userid;
+            postImplementationModel.month = obj.monthid;
+            postImplementationModel.yearid = obj.yearid;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketLinkageMapDetailNew(postImplementationModel);
+
+                var cboDetail = _ICBOAPIList.GetcboRegistrationDetails(obj.userid);
+
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 2;
+                dropdownModel.userid = obj.userid;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                var cropData = _ICBOFPPAPIList.GetCropProductionMasterData();
+
+                var CropList = JsonConvert.DeserializeObject<List<cropProductionModel>>(cropData.Data);
+
+                var marketLinkageTypeList = _ICBOAPIList.GetMarketLinkageType();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    var output = JsonConvert.DeserializeObject<List<MarketLinkagePPMapModel>>(resultList.Data);
+
+                    if (cboDetail != null && cboDetail.Data.Length > 0)
+                    {
+                        var CBOData = JsonConvert.DeserializeObject<List<CBODetail>>(cboDetail.Data);
+
+                        for (int i = 0; i < output.Count; i++)
+                        {
+                            if (output[i].masterid == 1)
+                            {
+                                output[i].response = CBOData[0].agencyname;
+                            }
+                            if (output[i].masterid == 2)
+                            {
+                                output[i].response = CBOData[0].typename;
+                            }
+                            if (output[i].masterid == 4)
+                            {
+                                output[i].response = CBOData[0].detailstypename;
+
+                            }
+                            if (output[i].masterid == 3)
+                            {
+                                output[i].response = CBOData[0].cboname;
+                            }
+                            if (output[i].masterid == 6 && output[i].response != null)
+                            {
+
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => CropList.Find(c => c.id == id)?.crop));
+                            }
+                            if (output[i].masterid == 12 && output[i].response != null)
+                            {
+                                var resultLinkageType = JsonConvert.DeserializeObject<List<MarketinkageType>>(marketLinkageTypeList);
+                                int[] numbers = Array.ConvertAll(output[i].response.Split(','), int.Parse);
+                                output[i].response = String.Join(", ", numbers.Select(id => resultLinkageType.Find(c => c.Value == id)?.Text));
+                            }
+                        }
+                    }
+                    result1.data = output;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        #endregion
     }
 }
