@@ -37,6 +37,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string lastaddedremarks { get; set; }
         public bool? showrevertbtn { get; set; }
         public int? reopenlevelid { get; set; }
+        public string attachment { get; set; }
+
     }
 
     public class GrievanceHistoryModel
