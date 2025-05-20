@@ -228,12 +228,19 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             file.CopyTo(ms);
                             var fileBytes = ms.ToArray();
-
+                            var invalidChars = new[] { "%", "$", "#", "@", "/", "_", "*" };
                             string fileExtension = Path.GetExtension(file.FileName);
                             string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-                            var FullFileName = fileName + fileExtension;
+
+                            var sanitizedFileName = invalidChars.Aggregate(fileName,
+                                        (current, c) => current.Replace(c, ""));
+
+                            
+                            var FullFileName = sanitizedFileName + fileExtension;
+
+                           // var FullFileName = fileName + fileExtension;
 
                             path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;

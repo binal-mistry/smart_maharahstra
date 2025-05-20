@@ -6965,11 +6965,15 @@ namespace MasterMS.Areas.Master.Controller
                         using (var ms = new MemoryStream())
                         {
                             file.CopyTo(ms);
+                            var invalidChars = new[] { "%", "$", "#", "@", "/", "_", "*" };
                             var fileBytes = ms.ToArray();
                             string fileExtension = Path.GetExtension(file.FileName);
                             string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-                            var FullFileName = fileName + fileExtension;
+                            var sanitizedFileName = invalidChars.Aggregate(fileName,
+                                        (current, c) => current.Replace(c, ""));
+
+                            var FullFileName = sanitizedFileName + fileExtension;
                             path = SaveFileInFolderMobile(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;
                         }
