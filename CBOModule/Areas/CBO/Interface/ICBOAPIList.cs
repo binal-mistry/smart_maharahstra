@@ -450,5 +450,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCboFinanceDetailsReportData(cboFinanceDetailsReportModel obj);
 
         Result<string> GetCBODetailType(DropdownModel obj);
+        Result<string> GetMarketSurplusMajoCropDetail(MrketSurPlusMajoCropData obj);
     }
 }

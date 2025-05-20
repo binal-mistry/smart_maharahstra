@@ -12676,5 +12676,23 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
             
         }
+
+        public Result<string> GetMarketSurplusMajoCropDetail(MrketSurPlusMajoCropData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            if(obj.piu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piu));
+            if(obj.riu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+            if(obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (!string.IsNullOrEmpty(obj.crop))
+                param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.crop));
+            var resultList = ResultList.SelectResult("cbo.fngetmarketsurplusmajorcropdetail", param);
+
+            return resultList;
+        }
     }
 }
