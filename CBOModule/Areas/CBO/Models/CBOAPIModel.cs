@@ -1912,4 +1912,11 @@ namespace CBOModule.Areas.CBO.Models
         public string ModifiedBy { get; set; }
     }
 
+    public class MrketSurPlusMajoCropData
+    {
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
+        public string crop { get; set; }
+    }
 }
