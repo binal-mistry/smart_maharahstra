@@ -7921,5 +7921,27 @@ namespace MasterMS.Areas.Master.Controller
             }
             return filePath;
         }
+
+        [HttpGet, Route("GetMarketIntelligenceMobileAppData")]
+        public IActionResult GetMarketIntelligenceMobileAppData()
+        {
+            //var jString = JsonConvert.SerializeObject(valueChainModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.GetMarketIntelligenceMobileAppData();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }
