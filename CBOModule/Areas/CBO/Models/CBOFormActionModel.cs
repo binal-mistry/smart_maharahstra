@@ -14,6 +14,7 @@ namespace CBOModule.Areas.CBO.Models
         public string assigned_userid { get; set; }
         public int? flag { get; set; }
         public int? form_id { get; set; }
+        public int? cbo_auditform_status_masterid { get; set; }
         public int? cboformid { get; set; }
         public int district_id { get; set; }
         public int? p_status { get; set; }

@@ -88,8 +88,11 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOAllFormDetail(CBOFormActionModel obj);
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
+        Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+        Result<DataTable> FormwardCBOAuditFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+        Result<DataTable> RevertedCBOAuditFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
 
         Result<DataTable> CancelCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
 
