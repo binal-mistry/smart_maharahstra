@@ -8134,13 +8134,35 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("SaveLoanProcessTrackingDetail")]
-        public IActionResult SaveLoanProcessTrackingDetail(CBOFormat4Model obj)
+        public IActionResult SaveLoanProcessTrackingDetail(LoanProcessTrackingData obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
                 var resultList = _ICBOAPIList.SaveLoanProcessTrackingDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        
+        [HttpPost, Route("GetCBOWiseLoanProcessTrackingDetail")]
+        public IActionResult GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOWiseLoanProcessTrackingDetail(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
