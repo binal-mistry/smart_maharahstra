@@ -1919,12 +1919,14 @@ namespace CBOModule.Areas.CBO.Models
         public int? diu { get; set; }
         public string crop { get; set; }
     }
-
+    
     public class LoanProcessTrackingData
     {
-        public int? piu { get; set; }
-        public int? riu { get; set; }
-        public int? diu { get; set; }
+        //public int? piu { get; set; }
+        //public int? riu { get; set; }
+        //public int? diu { get; set; }
+        public int? id { get; set; } 
+        public string cbonumber {get; set;}
         public string cboname { get; set; }
         public string proposedcost { get; set; }
         public string approvedcost { get; set; }
@@ -1935,17 +1937,23 @@ namespace CBOModule.Areas.CBO.Models
         public string emailid { get; set; }
         public string mobileno { get; set; }
         public string loanamount { get; set; }
-        public string smartsanctionletter { get; set; }
-        public string submitteddpr { get; set; }
-        public string businesscalculater { get; set; }
-        public string estimatequatation { get; set; }
-        public string companynetworth { get; set; }
-        public string companycmr { get; set; }
-        public string directorbill { get; set; }
-        public string loandocument { get; set; }
-        public string populationcintrol { get; set; }
-        public string grampanchayatnoc { get; set; }
-        public string defaulternoc { get; set; }
+        public string sanctionletter { get; set; }
+        public string nonsanctionletter { get; set; }
+        //public string submitteddpr { get; set; }
+        //public string businesscalculater { get; set; }
+        //public string estimatequatation { get; set; }
+        //public string companynetworth { get; set; }
+        //public string companycmr { get; set; }
+        //public string directorbill { get; set; }
+        //public string loandocument { get; set; }
+        //public string populationcintrol { get; set; }
+        //public string grampanchayatnoc { get; set; }
+        //public string defaulternoc { get; set; }
         public string userid { get; set; }
+        public string landlineno { get; set; }
+        public string loansanctiondate { get; set; }
+        public string sanctionamount { get; set; }
+        public string nonsanctiondate { get; set; }
+
     }
 }
