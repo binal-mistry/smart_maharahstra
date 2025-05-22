@@ -17,5 +17,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetAuditOneMasterData(CBOAuditModel obj);
 
         Result<DataTable> SaveAuditOneDetails(AuditOneModel obj);
+
+        Result<string> GetAuditOneCBOList(CBOAuditModel obj);
     }
 }

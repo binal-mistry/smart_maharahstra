@@ -55,6 +55,12 @@ namespace CBOModule.Areas.CBO.Models
         public string srno { get; set; }
         public string particulars { get; set; }
 
+        public string cbouserid { get; set; }
+        public string userid { get; set; }
+        public bool? isauditorhasvalue { get; set; }
+        public string details { get; set; }
+        public string fileuploads{get;set;}
+
     }
     public class PartTwoDetails
     {
@@ -66,6 +72,15 @@ namespace CBOModule.Areas.CBO.Models
 
         public int? parentid { get; set; }
         public int? sactionid { get; set; }
+
+        public string cbouserid { get; set; }
+        public string userid { get; set; }
+        public string auditorobservation { get; set; }
+        public string auditorsupportingdocuments { get; set; }
+        public string cbocompliance1 { get; set; }
+        public string cbosupportingdocuments { get; set; }
+        public bool? auditorstatuspara { get; set; }
+        public string reason { get; set; }
 
     }
 }
