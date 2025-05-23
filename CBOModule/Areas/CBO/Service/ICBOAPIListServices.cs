@@ -12547,6 +12547,37 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
 
             var resultList = _resultListDI.SelectResult("cbo.technicalserviceagencydetailscrud", param);
+            var result = JsonConvert.DeserializeObject<List<DeliverableActualWorkCompletionDetail>>(resultList.Data);
+
+            var contractDetails = result.Where(p => p.uniquedeliverables == 1).Select(p => new ContractDetails()
+            {
+                uniquedeliverables = p.uniquedeliverables,
+                deliverabledetails = p.deliverabledetails,
+                deliverablecompletionfromdate = p.deliverablecompletionfromdate,
+                deliverablecompletiontodate = p.deliverablecompletiontodate,
+                deliverablecompletionperiod = p.deliverablecompletionperiod,
+                paymenttype = p.paymenttype,
+                DeliverableActualWorkCompletionDetails = result.Where(r => r.uniquepaymenttype == p.uniquepaymenttype).AsEnumerable().
+                    Select(t => new DeliverableActualWorkCompletionDetail()
+                    {
+                        workcompletedfromdate = p.workcompletedfromdate,
+                        workcompletedtodate = p.workcompletedtodate,
+                        deliverablecompletionmonth = p.deliverablecompletionmonth,
+                        delayreason = p.delayreason,
+                        contractpayment = p.contractpayment,
+                        paymentamount = p.paymentamount,
+                        reportdate = p.reportdate,
+                        reportfile = p.reportfile,
+                        contractdonepayment = p.contractdonepayment,
+                        Paymentmadeagainstdeliverable = p.Paymentmadeagainstdeliverable,
+                        paymentdate = p.paymentdate,
+                        remark = p.remark
+                    }).ToList()
+            }).ToList();
+            var TempResult = new Result<string>();
+            TempResult.Data = JsonConvert.SerializeObject(contractDetails);
+            TempResult.IsSuccess = true;
+            //return TempResult;
             return resultList;
         }
 
@@ -12622,8 +12653,8 @@ namespace CBOModule.Areas.CBO.Service
             var TempResult = new Result<string>();
             TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
             TempResult.IsSuccess = true;
-            return TempResult;
-
+            //return TempResult;
+            return resultList;
         }
 
         public Result<string> GetAssessmentList(TechnicalServiceAgency obj)
