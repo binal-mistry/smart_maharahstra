@@ -32,7 +32,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public string diudetails { get; set; }
         public string diufileupload { get; set; }
-        public bool riuapprovereject { get; set; }
+        public bool riuapprovedreject { get; set; }
 
         public string riuremarks { get; set; }
         public string riuinspectionreport { get; set; }
