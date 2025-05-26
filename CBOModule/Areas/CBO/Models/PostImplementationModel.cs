@@ -216,4 +216,133 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         
     }
+
+    #region new MnE changes mobile
+
+    public class FinanceModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public  string description { get; set; }
+        public string monthremark { get; set; }
+        
+    }
+
+    public class FarmerReachModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+        public int? parentid { get; set; }
+        public bool isvalue { get; set; }
+
+    }
+
+    public class MneModel
+    {
+        public int yearid { get; set; }
+        public int monthid { get; set; }
+        public string userid { get; set; }
+    }
+
+    public class CSATechnologiesDetails
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+
+    }
+
+    public class TechnologyAdoptedDetail
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+        public string response1 { get; set; }
+
+    }
+
+    public class CSATechnologyModel
+    {
+        public List<CSATechnologiesDetails> cSATechnologiesDetails { get; set; }
+        public List<TechnologyAdoptedDetail> technologyAdoptedDetails { get; set; }
+    }
+
+    public class PPWarehouseModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+    }
+
+    public class CIIFormModel
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string response { get; set; }
+
+    }
+    public class SubProject
+    {
+        public int Id { get; set; }
+        public string Value { get; set; }
+    }
+
+    public class DatsModel
+    {
+        public int id { get; set; }
+        public string nameofdats { get; set; }
+        public string contactname { get; set; }
+        public string email { get; set; }
+        public string mobilenumber { get; set; }
+
+    }
+
+    public class MarketLinkageCMAModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+    }
+
+    public class RenewableEnergyModel
+    {
+        public int id { get; set; }
+        public string description { get; set; }
+        public string monthremark { get; set; }
+    }
+
+    public class EmploymentGenerationModel
+    {
+        public int id { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public bool isparent { get; set; }
+        public int? parentid { get; set; }
+
+        public string response { get; set; }
+        public bool isvalue { get; set; }
+    }
+
+    public class MarketLinkagePPMapModel
+    {
+        public int masterid { get; set; }
+        public int sequence { get; set; }
+        public int sectionid { get; set; }
+        public string srno { get; set; }
+        public string description { get; set; }
+        public bool isparent { get; set; }
+        public bool isvalue { get; set; }
+        public bool iscropfield { get; set; }
+        public bool isbuyerexportermarketfield { get; set; }
+        public string response { get; set; }
+        public int? cropid { get; set; }
+        public int? mltypeid { get; set; }
+
+    }
+
+    #endregion
 }

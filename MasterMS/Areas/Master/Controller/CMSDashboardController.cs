@@ -6965,11 +6965,15 @@ namespace MasterMS.Areas.Master.Controller
                         using (var ms = new MemoryStream())
                         {
                             file.CopyTo(ms);
+                            var invalidChars = new[] { "%", "$", "#", "@", "/", "_", "*" };
                             var fileBytes = ms.ToArray();
                             string fileExtension = Path.GetExtension(file.FileName);
                             string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-                            var FullFileName = fileName + fileExtension;
+                            var sanitizedFileName = invalidChars.Aggregate(fileName,
+                                        (current, c) => current.Replace(c, ""));
+
+                            var FullFileName = sanitizedFileName + fileExtension;
                             path = SaveFileInFolderMobile(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;
                         }
@@ -7916,6 +7920,28 @@ namespace MasterMS.Areas.Master.Controller
                 System.IO.File.WriteAllBytes(destinationPath, file);
             }
             return filePath;
+        }
+
+        [HttpGet, Route("GetMarketIntelligenceMobileAppData")]
+        public IActionResult GetMarketIntelligenceMobileAppData()
+        {
+            //var jString = JsonConvert.SerializeObject(valueChainModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICMSDashboard.GetMarketIntelligenceMobileAppData();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
         }
     }
 }

@@ -1198,14 +1198,17 @@ namespace MasterMS.Areas.Master.Service
 
 
             var resultList = _resultListDI.InsertUpdateResult("masterms.fntendermastercrud", param);
-            if (obj.check == 6)
-            {
-                string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_OTPCode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
-                // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
-                var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
-                //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
-                //var isSent = SendEmailNotification(resultList.Data);
-            }
+
+            // OTP send through SMS is stop due to requirement on 14th May 2025 now only save details and show document
+
+            //if (obj.check == 6)
+            //{
+            //    string strMessage = "Dear Candidate, the one time password " + resultList.Data.Rows[0]["v_OTPCode"].ToString() + " to reset your password, This OTP will be expired in 5 minutes. SMART_AMNEX";
+            //    // string strMessage = resultList.Data.Rows[0]["p_mobileno"].ToString() + " to complete your registration process. Please DO NOT Share this OTP with anyone. " + name;
+            //    var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
+            //    //var d = Constant.smsSettings.SendSMS(strMessage, resultList.Data.Rows[0]["p_mobileno"].ToString());
+            //    //var isSent = SendEmailNotification(resultList.Data);
+            //}
             return resultList;
         }
         #endregion
@@ -3621,6 +3624,17 @@ namespace MasterMS.Areas.Master.Service
 
             var resultList = ResultList.InsertUpdateResult("masterms.fnvendordatacrud", param);
 
+            return resultList;
+        }
+
+        public Result<string> GetMarketIntelligenceMobileAppData()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+           
+            var resultList = _resultListDI.SelectResult("masterms.marketintelligenceregistrationcrud", param);
             return resultList;
         }
     }

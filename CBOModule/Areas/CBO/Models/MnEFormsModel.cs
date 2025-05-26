@@ -967,4 +967,10 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public int year { get; set; }
     }
+
+    public class cboTypeDetailsModel
+    {
+        public int typeid { get; set; }
+        public string typename { get; set; }
+    }
 }
