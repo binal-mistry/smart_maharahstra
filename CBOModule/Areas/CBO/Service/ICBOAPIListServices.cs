@@ -2333,13 +2333,17 @@ namespace CBOModule.Areas.CBO.Service
                     {
                         userDetail = GetUserList(obj.role_name, authToken, (int)cboRegistrationDataModel.agencyid);
                     }
+                    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
+                }
+                if (obj.role_name.Contains("cbo"))
+                {
+                    v_AssignUsers = obj.cbo_user_id;
                 }
                 else
                 {
                     userDetail = GetUserList(obj.role_name, authToken, obj.district_id);
+                    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
-
-                v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
             }
             else
             {
