@@ -342,5 +342,7 @@ namespace MasterMS.Areas.Master.Interface
 
         Result<DataTable> SaveVendorRegisterDetails(BidderRegistrationDetails bidderRegistrationDetails);
         #endregion
+
+        Result<string> GetMarketIntelligenceMobileAppData();
     }
 }

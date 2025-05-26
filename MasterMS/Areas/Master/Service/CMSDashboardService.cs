@@ -3626,5 +3626,16 @@ namespace MasterMS.Areas.Master.Service
 
             return resultList;
         }
+
+        public Result<string> GetMarketIntelligenceMobileAppData()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_check", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+           
+            var resultList = _resultListDI.SelectResult("masterms.marketintelligenceregistrationcrud", param);
+            return resultList;
+        }
     }
 }
