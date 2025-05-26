@@ -1696,7 +1696,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("FormwardCBOAuditFormDetail")]
-        [CustomeAuthorization]
+        //[CustomeAuthorization]
         public IActionResult FormwardCBOAuditFormDetail(CBOFormActionModel model)
         {
             string authToken = Request.Headers["authToken"].ToString();
