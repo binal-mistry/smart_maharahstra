@@ -228,12 +228,19 @@ namespace CBOModule.Areas.CBO.Controllers
                         {
                             file.CopyTo(ms);
                             var fileBytes = ms.ToArray();
-
+                            var invalidChars = new[] { "%", "$", "#", "@", "/", "_", "*" };
                             string fileExtension = Path.GetExtension(file.FileName);
                             string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
 
                             var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
-                            var FullFileName = fileName + fileExtension;
+
+                            var sanitizedFileName = invalidChars.Aggregate(fileName,
+                                        (current, c) => current.Replace(c, ""));
+
+                            
+                            var FullFileName = sanitizedFileName + fileExtension;
+
+                           // var FullFileName = fileName + fileExtension;
 
                             path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;
@@ -8183,6 +8190,69 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+
+        [HttpPost, Route("GetMarketSurplusMajoCropDetail")]
+        public IActionResult GetMarketSurplusMajoCropDetail(MrketSurPlusMajoCropData obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetMarketSurplusMajoCropDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("SaveLoanProcessTrackingDetail")]
+        public IActionResult SaveLoanProcessTrackingDetail(LoanProcessTrackingData obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveLoanProcessTrackingDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        
+        [HttpPost, Route("GetCBOWiseLoanProcessTrackingDetail")]
+        public IActionResult GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOWiseLoanProcessTrackingDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
 
     }
 }
