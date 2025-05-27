@@ -1922,9 +1922,9 @@ namespace CBOModule.Areas.CBO.Models
     
     public class LoanProcessTrackingData
     {
-        //public int? piu { get; set; }
-        //public int? riu { get; set; }
-        //public int? diu { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
         public int? id { get; set; } 
         public string cbonumber {get; set;}
         public string cboname { get; set; }
@@ -1954,6 +1954,7 @@ namespace CBOModule.Areas.CBO.Models
         public string loansanctiondate { get; set; }
         public string sanctionamount { get; set; }
         public string nonsanctiondate { get; set; }
+        public string reasonfordelay { get; set; }
 
     }
 }
