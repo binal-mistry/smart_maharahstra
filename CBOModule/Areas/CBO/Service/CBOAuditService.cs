@@ -118,7 +118,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-                param.Add(_baseRepository.PrepareCommand("@p_saveasdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.saveasdraft));
+              //  param.Add(_baseRepository.PrepareCommand("@p_saveasdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.saveasdraft));
                 param.Add(_baseRepository.PrepareCommand("@datajson_partonedetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.PartOneDetails));
                 param.Add(_baseRepository.PrepareCommand("@datajson_parttwodetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.PartTwoDetails));
 
@@ -140,6 +140,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if(obj.isAuditOneLevelZero != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isauditonelevelzero", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isAuditOneLevelZero));
 
             var resultList = _resultListDI.SelectResult("cbo.fnauditonedetails", param);
             return resultList;
