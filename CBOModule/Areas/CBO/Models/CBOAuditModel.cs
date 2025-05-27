@@ -8,6 +8,7 @@ namespace CBOModule.Areas.CBO.Models
         public int diuid { get; set; }
         public int pcheck { get; set; }
         public string cbouserid { get; set; }
+        public bool isAuditOneLevelZero { get; set; }
     }
 
     public class PreAuditOneModel
