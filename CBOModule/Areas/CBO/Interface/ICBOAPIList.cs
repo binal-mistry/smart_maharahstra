@@ -89,6 +89,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOAllFormDetail(CBOFormActionModel obj);
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
+        Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> FormwardCBOAuditFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> RevertedCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
@@ -456,5 +457,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketSurplusMajoCropDetail(MrketSurPlusMajoCropData obj);
         Result<DataTable> SaveLoanProcessTrackingDetail(LoanProcessTrackingData obj);
         Result<string> GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj);
+        Result<string> GetLoanProcessTrackingReportData(LoanProcessTrackingData obj);
     }
 }
