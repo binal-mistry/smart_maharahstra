@@ -456,5 +456,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketSurplusMajoCropDetail(MrketSurPlusMajoCropData obj);
         Result<DataTable> SaveLoanProcessTrackingDetail(LoanProcessTrackingData obj);
         Result<string> GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj);
+        Result<string> GetLoanProcessTrackingReportData(LoanProcessTrackingData obj);
     }
 }
