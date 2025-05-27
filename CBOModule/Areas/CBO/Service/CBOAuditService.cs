@@ -1,0 +1,162 @@
+﻿using CBOModule.Areas.CBO.Interface;
+using CBOModule.Areas.CBO.Models;
+using MasterMS.Areas.Shared.Services;
+using Newtonsoft.Json;
+using Npgsql;
+using SmartMaharashtra.Business.Logger.ELK;
+using SmartMaharashtra.Business.Services.Repository;
+using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net.Http;
+
+namespace CBOModule.Areas.CBO.Service
+{
+    public class CBOAuditService : ICBOAudit
+    {
+        public HttpClient _httpClient;
+        public readonly IHttpClientFactory _httpClientFactory;
+        ICustomLogger _customLogger;
+        string page = "CBOAudit";
+        private readonly INpgRepository _baseRepository;
+        private readonly IResultListDI _resultListDI;
+        private string token = string.Empty;
+        private string refresh_token = string.Empty;
+        public CBOAuditService( ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory)
+        {
+            _customLogger = customLogger;
+            _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
+            _resultListDI = resultList.ElementAt(0); // 0 for Report Database
+            _httpClientFactory = factory;
+        }
+
+        public Result<string> GetAuditTypeList()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            
+            var resultList = _resultListDI.SelectResult("cbo.fncboauditdetails", param);
+            return resultList;
+        }
+
+        public Result<string> GetPendingCBOList(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnpreauditonedetails", param);
+            return resultList;
+        }
+
+        public Result<string> GetPreAuditOneMasterData(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnpreauditonedetails", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SavePreAuditOneDetails(PreAuditOneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_saveasdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.saveasdraft));
+                param.Add(_baseRepository.PrepareCommand("@datajson_precheckonedetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.PreAuditOneDetails));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnpreauditonedetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetAuditOneMasterData(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnauditonedetails", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveAuditOneDetails(AuditOneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+              //  param.Add(_baseRepository.PrepareCommand("@p_saveasdraft", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.saveasdraft));
+                param.Add(_baseRepository.PrepareCommand("@datajson_partonedetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.PartOneDetails));
+                param.Add(_baseRepository.PrepareCommand("@datajson_parttwodetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, obj.PartTwoDetails));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fnauditonedetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetAuditOneCBOList(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if(obj.isAuditOneLevelZero != null)
+                param.Add(_baseRepository.PrepareCommand("@p_isauditonelevelzero", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isAuditOneLevelZero));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnauditonedetails", param);
+            return resultList;
+        }
+
+        public Result<string> GetAuditOneStatus(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnauditonedetails", param);
+            return resultList;
+        }
+    }
+}

@@ -42,6 +42,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
+            services.AddTransient<ICBOAudit, CBOAuditService>();
 
             if (env.IsProduction())
             {
