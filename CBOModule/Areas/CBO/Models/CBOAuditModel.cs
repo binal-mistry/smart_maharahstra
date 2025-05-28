@@ -61,6 +61,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? isauditorhasvalue { get; set; }
         public string details { get; set; }
         public string fileuploads{get;set;}
+        public bool? isfileupload { get; set; }
 
     }
     public class PartTwoDetails

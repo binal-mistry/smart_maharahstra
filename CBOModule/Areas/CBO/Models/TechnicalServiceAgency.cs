@@ -57,6 +57,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? paymenttype { get; set; }
         public int? uniquedeliverables { get; set; }
         public int? uniquepaymenttype { get; set; }
+        public int? partpaymenttype { get; set; }
         public List<DeliverableActualWorkCompletionDetail> DeliverableActualWorkCompletionDetails { get; set; }
     }
     public class DeliverableActualWorkCompletionDetail
@@ -82,6 +83,7 @@ namespace CBOModule.Areas.CBO.Models
         public string remark { get; set; }
         public string actualworkdescription { get; set; }
         public int? paymenttype { get; set; }
+        public int? partpaymenttype { get; set; }
     }
     public class TechnicalServiceAgencyDetailsList
     {
