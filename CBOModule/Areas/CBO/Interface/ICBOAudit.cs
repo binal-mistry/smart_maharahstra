@@ -11,6 +11,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPendingCBOList(CBOAuditModel obj);
 
         Result<string> GetPreAuditOneMasterData(CBOAuditModel obj);
+        Result<string> GetCBOLevelRevertMessage(CBOAuditModel obj);
 
         Result<DataTable> SavePreAuditOneDetails(PreAuditOneModel obj);
 
