@@ -69,9 +69,11 @@ namespace CBOModule.Areas.CBO.Service
         private string user_detail = string.Empty;
         private IHostingEnvironment _hostingEnvironment;
         private readonly IMemoryCache _memoryCache;
+        private readonly IEmailService _emailService;
 
-        public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IHttpClientFactory factory,
-            Microsoft.Extensions.Options.IOptions<SMSSettings> smsSettings, Microsoft.Extensions.Options.IOptions<EmailSettings> emailsettings, IHostingEnvironment environment, IMemoryCache memoryCache)
+        public ICBOAPIListServices(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList,          IHttpClientFactory factory,
+            Microsoft.Extensions.Options.IOptions<SMSSettings> smsSettings, Microsoft.Extensions.Options.IOptions<EmailSettings> emailsettings,
+            IEmailService emailService, IHostingEnvironment environment, IMemoryCache memoryCache)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0); // 0 for Report Database
@@ -81,6 +83,7 @@ namespace CBOModule.Areas.CBO.Service
             Constant.smsSettings = smsSettings.Value;
             _hostingEnvironment = environment;
             _memoryCache = memoryCache;
+            _emailService = emailService;
         }
 
         public Result<string> GenerateUniqueCBOCOde(CBOAPIModel obj)
@@ -2323,6 +2326,73 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetNotifications(CBOFormActionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            if (obj.role_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_loginroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.role_id));
+            if (obj.user_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, (obj.user_id)));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcboauditformleveldetail", param);
+            return resultList;
+        }
+
+        public EmailDetailsForForwordRevert GetEmailDetailsForForwordRevert(CBOFormActionModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+           
+            if (!string.IsNullOrEmpty(obj.assigned_userid))
+                param.Add(_baseRepository.PrepareCommand("@p_assignedtouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.assigned_userid));
+            if (obj.user_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_assignedbyuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.user_id));
+            if (obj.cboformid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cboformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboformid));
+            if (obj.p_status != null)
+                param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.p_status));
+            if (obj.level_id >= 0)
+                param.Add(_baseRepository.PrepareCommand("@p_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level_id));
+            if (obj.forwarded_level_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_forwarded_levelid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.forwarded_level_id != null ? obj.forwarded_level_id : obj.reverted_level_id != null ? obj.reverted_level_id: obj.level_id));
+            if (obj.cbo_user_id != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbo_user_id));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetemaildetailsforcboaudit", param);
+
+            var result = JsonConvert.DeserializeObject<List<EmailDetailsForForwordRevert>>(resultList.Data);
+
+            var emailDetails = new EmailDetailsForForwordRevert();
+            if (result.Count > 0)
+            {
+                emailDetails = result[0];
+                //emailDetails.assignedbyemail = result[0].assignedbyemail;
+            }
+            return emailDetails;
+        }
+
+        private string GenerateForwardRevertEmailBody(EmailDetailsForForwordRevert emailDetails)
+        {
+            if (emailDetails == null)
+                return string.Empty;
+
+            var sb = new StringBuilder();
+
+            sb.AppendLine($"<p>Dear {emailDetails.assignedtousername},</p>");
+            sb.AppendLine($"<p><strong>CBO Name:</strong> {emailDetails.cboname}</p>");
+            sb.AppendLine($"<p>This is to inform you that <strong>{emailDetails.assignedbyusername}</strong> has <strong>{emailDetails.status}</strong> the form <strong>{emailDetails.form}</strong>.</p>");
+            sb.AppendLine("<p>Kindly review the details on SMART MIS and take the necessary action as soon as possible.</p>");
+            sb.AppendLine("<br/>");
+            sb.AppendLine("<p><em>This is an auto-generated email from the PCMU Department – SMART Website.<br/>");
+            sb.AppendLine("Please do not reply to this email as it is system-generated.</em></p>");
+            sb.AppendLine("<p>Thank you,<br/>");
+            sb.AppendLine("PCMU – SMART Office, Pune</p>");
+
+            return sb.ToString();
+        }
 
         public Result<DataTable> FormwardCBOAuditFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false)
         {
@@ -2397,6 +2467,28 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboauditformleveldetail", param);
+
+                if (resultList != null && resultList.Data != null && resultList.Data.Rows.Count > 0)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0]["flag"]) == 1)
+                    {
+                        obj.assigned_userid = v_AssignUsers;
+                        var emailDetails = GetEmailDetailsForForwordRevert(obj);
+                        if (emailDetails != null) 
+                        { 
+                            var emailBody = GenerateForwardRevertEmailBody(emailDetails);
+                            if (emailBody != null)
+                            {
+                                var subject = "Urgent Action Required on SMART Project- CBO Audit Module";
+                                if (_hostingEnvironment.IsProduction())
+                                {
+                                    _emailService.SendEmailAsync(emailDetails.assignedtoemail, subject, emailBody);
+                                }
+                            }
+                        }
+                    }
+                }
+
 
                 return resultList;
             }
@@ -2493,6 +2585,28 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_isactive", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.is_active));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fngetcboauditformleveldetail", param);
+
+            if (resultList != null && resultList.Data != null && resultList.Data.Rows.Count > 0)
+            {
+                if (Convert.ToInt32(resultList.Data.Rows[0]["flag"]) == 1)
+                {
+                    obj.assigned_userid = v_AssignUsers;
+                    obj.forwarded_level_id = obj.reverted_level_id != null ? obj.reverted_level_id : obj.level_id;
+                    var emailDetails = GetEmailDetailsForForwordRevert(obj);
+                    if (emailDetails != null)
+                    {
+                        var emailBody = GenerateForwardRevertEmailBody(emailDetails);
+                        if (emailBody != null)
+                        {
+                            var subject = "Urgent Action Required on SMART Project- CBO Audit Module";
+                            if(_hostingEnvironment.IsProduction())
+                            {
+                                _emailService.SendEmailAsync(emailDetails.assignedtoemail, subject, emailBody);
+                            }
+                        }
+                    }
+                }
+            }
 
             return resultList;
         }
