@@ -167,4 +167,20 @@ namespace CBOModule.Areas.CBO.Models
         public bool IsFormLocked { get; set; }
 
     }
+
+    public class EmailDetailsForForwordRevert
+    {
+        public string assignedtoemail { get; set; }
+        public string assignedtousername { get; set; }
+        public string assignedbyemail { get; set; }
+        public string assignedbyusername { get; set; }
+        public string status { get; set; }
+        public string form { get; set; }
+        public string cboname { get; set; }
+    }
+
+    public class ForwordRevrtDetailsModel
+    {
+
+    }
 }

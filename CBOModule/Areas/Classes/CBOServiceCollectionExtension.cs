@@ -44,13 +44,13 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<ICBOAudit, CBOAuditService>();
 
+            services.AddSingleton<IEmailService, EmailService>();
             if (env.IsProduction())
             {
-                services.AddSingleton<IEmailService, EmailService>();
                 services.AddHostedService<EmailSchedulerService>();
                 services.AddHostedService<EslipEmailSchedulerService>();
             }
-            
+
             return services;
         }
     }
