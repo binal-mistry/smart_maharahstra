@@ -21,5 +21,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetAuditOneCBOList(CBOAuditModel obj);
         Result<string> GetAuditOneStatus(CBOAuditModel obj);
+
+        Result<string> GetCBOAuditReportData(CBOAuditModel obj);
     }
 }
