@@ -10,6 +10,9 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public int? cboformid { get; set; }
         public bool isAuditOneLevelZero { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public string columntype {get;set;}
     }
 
     public class PreAuditOneModel
