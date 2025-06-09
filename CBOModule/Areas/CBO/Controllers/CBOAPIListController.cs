@@ -237,10 +237,10 @@ namespace CBOModule.Areas.CBO.Controllers
                             var sanitizedFileName = invalidChars.Aggregate(fileName,
                                         (current, c) => current.Replace(c, ""));
 
-                            
+
                             var FullFileName = sanitizedFileName + fileExtension;
 
-                           // var FullFileName = fileName + fileExtension;
+                            // var FullFileName = fileName + fileExtension;
 
                             path = SaveFileInFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
                             filename = FullFileName;
@@ -6573,7 +6573,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("saveBankRealisationDate")]
         public IActionResult saveBankRealisationDate(EslipBankRealisationDateModel obj)
         {
@@ -6976,13 +6976,13 @@ namespace CBOModule.Areas.CBO.Controllers
                         tranche3date = output[0].tranche3date,
                         tranche4amount = output[0].tranche4amount,
                         tranche4date = output[0].tranche4date,
-                        approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()):null,
-                        productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()):null,
+                        approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()) : null,
+                        productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()) : null,
                         tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
                         progressreportdetails = output[0].progressreportdetails != null ? JsonConvert.DeserializeObject<List<ProgressReportDetails>>(output[0].progressreportdetails.ToString()) : null,
                         cropnamedetails = output[0].cropnamedetails != null ? JsonConvert.DeserializeObject<List<CropNameDetails>>(output[0].cropnamedetails.ToString()) : null,
                     });
-                    if(result.CBOProfileDetails.progressreportdetails != null)
+                    if (result.CBOProfileDetails.progressreportdetails != null)
                     {
                         for (int i = 0; i < result.CBOProfileDetails.progressreportdetails.Count; i++)
                         {
@@ -7355,7 +7355,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("CancelCBOFormDetail")]
         [CustomeAuthorization]
         public IActionResult CancelCBOFormDetail(CBOFormActionModel model)
@@ -7599,7 +7599,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("GetCSATechnologyadoptedDetailNew")] 
+        [HttpPost, Route("GetCSATechnologyadoptedDetailNew")]
         public IActionResult GetCSATechnologyadoptedDetailNew(CSATechnologyDetail obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -7622,7 +7622,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("SaveCSATechnologyDetailNew")] 
+        [HttpPost, Route("SaveCSATechnologyDetailNew")]
         public IActionResult SaveCSATechnologyDetailNew(PostImplementationModel obj)
         {
             string authToken = Request.Headers["authToken"].ToString();
@@ -7794,7 +7794,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        
+
         [HttpPost, Route("GetCIIFormDetail")]
         public IActionResult GetCIIFormDetail(CIIFormDetail obj)
         {
@@ -7840,7 +7840,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        
+
         [HttpPost, Route("GetCIIFormList")]
         public IActionResult GetCIIFormList(PostImplementationModel obj)
         {
@@ -7946,7 +7946,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        
+
         [HttpPost, Route("DeleteCBOCurrentProgressData")]
         public IActionResult DeleteCBOCurrentProgressData(CBOWiseProgressDetail obj)
         {
@@ -8301,7 +8301,7 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        
+
         [HttpPost, Route("GetCBOWiseLoanProcessTrackingDetail")]
         public IActionResult GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj)
         {
@@ -8343,5 +8343,26 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpGet, Route("GetInspectionReportUserRole")]
+        public IActionResult GetInspectionReportUserRole()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetInspectionReportUserRole();
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }       
     }
 }

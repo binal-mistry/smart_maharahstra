@@ -13221,8 +13221,8 @@ namespace CBOModule.Areas.CBO.Service
             var TempResult = new Result<string>();
             TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
             TempResult.IsSuccess = true;
-            //return TempResult;
-            return resultList;
+            return TempResult;
+            //return resultList;
         }
 
         public Result<string> GetAssessmentList(TechnicalServiceAgency obj)
