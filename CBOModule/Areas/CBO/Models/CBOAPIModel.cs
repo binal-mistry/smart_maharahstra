@@ -1451,6 +1451,103 @@ namespace CBOModule.Areas.CBO.Models
         public List<TimeComplianceTenderWiseChart> TimeComplianceTenderWiseChartData { get; set; }
     }
 
+    public class CBOAuditDashboardParamsModel
+    {
+        public int chk { get; set; }
+        public string RIUList { get; set; }
+        public string DIUList { get; set; }
+        public string PIUList { get; set; }
+        public string CBOUserIds { get; set; }
+        public string CBOCodes { get; set; }
+
+    }
+
+    public class CBOAuditDataModel
+    {
+        public int? UniqueCbo { get; set; }
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public int? PIUId { get; set; }
+        public string RIU { get; set; }
+        public int? RIUId { get; set; }
+        public string DIU { get; set; }
+        public int? DIUId { get; set; }
+        public int? IsProposalSanctionApproved { get; set; }
+        public int? IsTanche2Approved { get; set; }
+        public int? StatusId { get; set; }
+        public int? CboFormId { get; set; }
+        public int? LevelId { get; set; }
+    }
+
+    public class CBOAuditDashboardChartsModel
+    {
+        public CBOCountDetailsModel CBOCountDetails { get; set; }
+        public AuditPreparationChartData AuditPreparationChartData { get; set; }
+        public AuditOneChartData AuditOneChartData { get; set; }
+        public List<CBOAuditChartData> CBOAuditChartData { get; set; }
+
+    }
+
+    public class CBOAuditChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? ApprovedCBO { get; set; }
+        public int? Tranche2ReleaseCBO { get; set; }
+        public int? AuditPreparationCompletedCBO { get; set; }
+        public int? AuditOneCompletedCBO { get; set; }
+        public int? AuditPreparationPendingCBO { get; set; }
+        public int? AuditOnePendingCBO { get; set; }
+        public List<CBOAuditExcelDataModel> ApprovedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> Tranche2ReleaseCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationCompletedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditCompletedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationPendingCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPendingCBOExcelData { get; set; }
+    }
+
+    public class AuditPreparationChartData
+    {
+        public int? AuditPreparationCompletedCBO { get; set; }
+        public int? AuditPreparationPendingCBO { get; set; }
+        public int? AuditPreparationInitiatedCBO { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationCompletedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationPendingCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationInitiatedCBOExcelData { get; set; }
+    }
+    public class AuditOneChartData
+    {
+        public int? AuditOneCompletedCBO { get; set; }
+        public int? AuditOnePendingCBO { get; set; }
+        public int? AuditOneInitiatedCBO { get; set; }
+        public List<CBOAuditExcelDataModel> AuditOneCompletedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditOnePendingCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditOneInitiatedCBOExcelData { get; set; }
+    }
+
+    public class CBOCountDetailsModel
+    {
+        public int? ApprovedCBO { get; set; }
+        public int? Tranche2ReleaseCBO { get; set; }
+        public int? AuditPreparationCompletedCBO { get; set; }
+        public int? AuditCompletedCBO { get; set; }
+        public List<CBOAuditExcelDataModel> ApprovedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> Tranche2ReleaseCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditPreparationCompletedCBOExcelData { get; set; }
+        public List<CBOAuditExcelDataModel> AuditCompletedCBOExcelData { get; set; }
+    }
+
+    public class CBOAuditExcelDataModel
+    {
+        public string CBOName { get; set; }
+        public string CBONumber { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+    }
+
     public class TimeComplianceExcelModel
     {
         public string CBOName { get; set; }
