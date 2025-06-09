@@ -13200,21 +13200,29 @@ namespace CBOModule.Areas.CBO.Service
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
                 contractsigndate = p.contractsigndate,
-                technicalServiceAgencyReportContractDetails = result.Where(r => r.uniquecontract == p.uniquecontract).AsEnumerable().
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails).AsEnumerable().
                 Select(t => new TechnicalServiceAgencyReportContractDetails()
                 {
                     deliverabledetails = t.deliverabledetails,
                     deliverablecompletionperiod = t.deliverablecompletionperiod,
-                    actualperiod = t.actualperiod,
-                    delayreason = t.delayreason,
-                    contractpayment = t.contractpayment,
-                    reportdate = t.reportdate,
-                    billamount = t.billamount,
-                    paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
-                    pendingbill = t.pendingbill,
-                    paymentdate = t.paymentdate,
-                    actualworkdescription = t.actualworkdescription,
-                    reportfile = t.reportfile
+                    paymenttype = t.paymenttype,
+                    partpaymenttype = t.partpaymenttype,
+                    paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
+                    Select(p => new TechnicalServiceAgencyReportContractDetails()
+                    {
+                        actualperiod = t.actualperiod,
+                        delayreason = t.delayreason,
+                        contractpayment = t.contractpayment,
+                        reportdate = t.reportdate,
+                        billamount = t.billamount,
+                        paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
+                        pendingbill = t.pendingbill,
+                        paymentdate = t.paymentdate,
+                        actualworkdescription = t.actualworkdescription,
+                        reportfile = t.reportfile,
+                        paymenttype = t.paymenttype,
+                        partpaymenttype = t.partpaymenttype
+                    }).ToList()
                 }).ToList()
             }).ToList();
 
