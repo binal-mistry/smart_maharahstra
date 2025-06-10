@@ -52,6 +52,8 @@ namespace CBOModule.Areas.CBO.Models
         public int check { get; set; }
         public List<PartOneDetails> PartOneDetails { get; set; }
         public List<PartTwoDetails> PartTwoDetails { get; set; }
+
+        public string cbouserid { get; set; }
     }
 
     public class PartOneDetails
@@ -85,8 +87,18 @@ namespace CBOModule.Areas.CBO.Models
         public string auditorsupportingdocuments { get; set; }
         public string cbocompliance1 { get; set; }
         public string cbosupportingdocuments { get; set; }
+        public string cbocompliance2 { get; set; }
+        public string cbosupportingdocuments2 { get; set; }
+        public string cbocompliance3 { get; set; }
+        public string cbosupportingdocuments3 { get; set; }
         public bool? auditorstatuspara { get; set; }
         public string reason { get; set; }
+
+        public bool? auditorstatuspara2 { get; set; }
+        public string reason2 { get; set; }
+
+        public bool? auditorstatuspara3 { get; set; }
+        public string reason3 { get; set; }
 
     }
 }
