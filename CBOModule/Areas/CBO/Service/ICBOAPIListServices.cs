@@ -13200,7 +13200,7 @@ namespace CBOModule.Areas.CBO.Service
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
                 contractsigndate = p.contractsigndate,
-                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails).AsEnumerable().
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails && r.piuname == p.piuname && r.uniquecontract == p.uniquecontract).AsEnumerable().
                 Select(t => new TechnicalServiceAgencyReportContractDetails()
                 {
                     deliverabledetails = t.deliverabledetails,
