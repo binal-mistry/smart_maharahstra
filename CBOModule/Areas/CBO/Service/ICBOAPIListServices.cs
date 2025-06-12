@@ -1842,6 +1842,63 @@ namespace CBOModule.Areas.CBO.Service
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
+            param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
+
+            var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
+            return response;
+        }
+
+        string GetAuditUserList(string RoleName, string authToken, int districtdId)
+        {
+            string v_AssignUsers = "";
+
+            var requestUrl = "";
+            var RealmID = "Smart_Maharashtra";
+
+            requestUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl + "api/RoleMenu/FetchUsersinRole?Rolename=" + RoleName + "&RealmID=" + RealmID;
+            var userData = "";
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+            List<UserIDAMModel> menus = null;
+            httpWebRequest.Headers.Add("Authorization", "Bearer " + authToken);
+            httpWebRequest.ContentType = "application/json";
+            httpWebRequest.Method = "GET";
+
+            using (HttpWebResponse httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+            {
+                if (httpResponse.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var reader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var apiResponse = reader.ReadToEnd();
+                        menus = Conversion.ConvertJSonToObject<List<UserIDAMModel>>(apiResponse).ToList();
+
+                        var properties = new List<string>();
+                        for (int i = 0; i < menus.Count; i++)
+                        {
+                            properties.Add(menus[i].id);
+                        }
+                        v_AssignUsers = string.Join(",", properties);
+                        if (districtdId == 0)
+                        {
+                            userData = v_AssignUsers;
+                        }
+                        else
+                        {
+                            userData = GetDistrictWiseAuditUserDetail(v_AssignUsers, districtdId).Data;
+                        }
+
+                    }
+                }
+            }
+            return userData;
+        }
+        public Result<string> GetDistrictWiseAuditUserDetail(string user, int districtId)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
             param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
 
@@ -2425,6 +2482,11 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.role_name.Contains("cbo"))
                 {
                     v_AssignUsers = obj.cbo_user_id;
+                }
+                else if (obj.role_name.ToLower() == "cbo auditor")
+                {
+                    userDetail = GetAuditUserList(obj.role_name, authToken, obj.district_id);
+                    v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
                 else
                 {
