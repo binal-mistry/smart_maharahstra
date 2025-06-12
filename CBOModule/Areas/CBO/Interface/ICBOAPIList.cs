@@ -318,6 +318,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
         Result<string> GetDiuWiseCBOCurrentProgressReport(SocialInclusionReportObjectModel obj);
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
+        Result<CBOAuditDashboardChartsModel> GetCBOAuditDashboardDetails(CBOAuditDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj);

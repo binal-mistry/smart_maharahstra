@@ -107,6 +107,10 @@ namespace CBOModule.Areas.CBO.Models
         public string actualworkdescription { get; set; }
         public string reportfile { get; set; }
         public string piuname { get; set; }
+        public string paymenttype { get; set; }
+        public int? partpaymenttype { get; set; }
+        public int UniquedeliverabledetailsNumber { get; set; }
+        public int UniqueDeliverabledetails { get; set; }
 
     }
 
@@ -120,7 +124,8 @@ namespace CBOModule.Areas.CBO.Models
         public string contractamount { get; set; }
         public string contractsigndate { get; set; }
         public string piuname { get; set; }
-
+        public int UniquedeliverabledetailsNumber { get; set; }
+        public int UniqueDeliverabledetails { get; set; }
         public List<TechnicalServiceAgencyReportContractDetails> technicalServiceAgencyReportContractDetails { get; set; }
     }
 
@@ -138,5 +143,10 @@ namespace CBOModule.Areas.CBO.Models
         public string paymentdate { get; set; }
         public string actualworkdescription { get; set; }
         public string reportfile { get; set; }
+        public string paymenttype { get; set; }
+        public int? partpaymenttype { get; set; }
+        public int? UniqueDeliverabledetails { get; set; }
+        public List<TechnicalServiceAgencyReportContractDetails> paymentWiseTSAReportData { get; set; }
+
     }
 }

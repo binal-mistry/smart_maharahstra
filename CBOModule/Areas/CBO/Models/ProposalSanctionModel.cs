@@ -8,7 +8,7 @@ namespace CBOModule
     public class ProposalSanctionModel
     {
         public int id { get; set; }
-        public string spacnumber { get; set; }
+        public int? spacnumber { get; set; }
         public string spacdate { get; set; }
         public long ordernumber { get; set; }
         public string orderdate { get; set; }

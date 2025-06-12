@@ -7577,6 +7577,252 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<CBOAuditDashboardChartsModel> GetCBOAuditDashboardDetails(CBOAuditDashboardParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultData = new List<CBOAuditDataModel>();
+
+            var resultList = new Result<CBOAuditDashboardChartsModel>
+            {
+                Data = new CBOAuditDashboardChartsModel() // Initialize the Data property
+            };
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIUList));
+
+                var result = _resultListDI.SelectResult("cbo.fngetcboauditdashboarddetails", param);
+
+                resultData = JsonConvert.DeserializeObject<List<CBOAuditDataModel>>(result.Data);
+
+                var approvedCBO = resultData.Count(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1);
+                var tranche2ReleaseCBO = resultData.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1);
+                var Tranche2ReleaseCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+                var approvedCBOExcelData = resultData.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList(); 
+                var auditPreparationCompletedCBOExcelData = resultData.Where(x => x.CboFormId == 11 && x.StatusId == 6 && x.IsTanche2Approved == 1)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+                var auditCompletedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId == 6)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+
+                resultList.Data.CBOCountDetails = resultData.Select(r => new CBOCountDetailsModel()
+                {
+                    ApprovedCBO = approvedCBO,
+                    Tranche2ReleaseCBO = tranche2ReleaseCBO,
+                    AuditPreparationCompletedCBO = resultData.Count(x => x.CboFormId == 11 && x.StatusId == 6 && x.IsTanche2Approved == 1),
+                    AuditCompletedCBO = resultData.Count(x => x.CboFormId == 12 && x.StatusId == 6),
+                    ApprovedCBOExcelData = approvedCBOExcelData,
+                    Tranche2ReleaseCBOExcelData = Tranche2ReleaseCBOExcelData,
+                    AuditPreparationCompletedCBOExcelData = auditPreparationCompletedCBOExcelData,
+                    AuditCompletedCBOExcelData = auditCompletedCBOExcelData
+                }).FirstOrDefault();
+
+                var auditPreparationCompleted = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6);
+                var auditPreparationInitiated = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6);
+                var auditPreparationPending  = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1);
+                //var auditPreparationPending  = resultData.Count(x => x.IsTanche2Approved == 1) - (auditPreparationCompleted + auditPreparationInitiated);
+                var auditPreparationInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+                var auditPreparationPendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+
+                resultList.Data.AuditPreparationChartData = resultData.Select(x => new AuditPreparationChartData()
+                {
+                    AuditPreparationCompletedCBO = auditPreparationCompleted,
+                    AuditPreparationPendingCBO = auditPreparationPending,
+                    AuditPreparationInitiatedCBO = auditPreparationInitiated,
+                    AuditPreparationCompletedCBOExcelData = auditPreparationCompletedCBOExcelData,
+                    AuditPreparationInitiatedCBOExcelData = auditPreparationInitiatedCBOExcelData,
+                    AuditPreparationPendingCBOExcelData = auditPreparationPendingCBOExcelData
+                }).FirstNonDefault();
+
+                var auditOneCompleted = resultData.Count(x => x.CboFormId == 12 && x.StatusId == 6);
+                var auditOneInitiated = resultData.Count(x => x.CboFormId == 12 && x.StatusId != 6);
+                var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                                         && x.StatusId == 6
+                                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2);
+                //var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6) - (auditOneCompleted + auditOneInitiated);
+                var auditOneCompletedCBOExcelData = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+                var auditOneInitiatedCBOExcelData = resultData.Where(x => x.CboFormId == 12 && x.StatusId != 6)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+                var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                                         && x.StatusId == 6
+                                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
+                                    .Select(s => new CBOAuditExcelDataModel()
+                                    {
+                                        CBOName = s.CboName,
+                                        CBONumber = s.CboCode,
+                                        PIU = s.PIU,
+                                        RIU = s.RIU,
+                                        DIU = s.DIU
+                                    }).ToList();
+
+                resultList.Data.AuditOneChartData = resultData.Select(x => new AuditOneChartData()
+                {
+                    AuditOneCompletedCBO = auditOneCompleted,
+                    AuditOnePendingCBO = auditOnePending,
+                    AuditOneInitiatedCBO = auditOneInitiated,
+                    AuditOneCompletedCBOExcelData = auditOneCompletedCBOExcelData,
+                    AuditOneInitiatedCBOExcelData = auditOneInitiatedCBOExcelData,
+                    AuditOnePendingCBOExcelData = auditOnePendingCBOExcelData,
+
+                }).FirstNonDefault();
+
+                resultList.Data.CBOAuditChartData = resultData.GroupBy(g =>
+                                                !string.IsNullOrEmpty(obj.DIUList) ? g.DIUId :
+                                                !string.IsNullOrEmpty(obj.RIUList) ? g.DIUId : g.RIUId
+                                            ).Select(x => new CBOAuditChartData()
+                                            {
+                                                OrgID = Convert.ToInt32(x.Key),
+                                                OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstNonDefault()?.DIU :
+                                                          !string.IsNullOrEmpty(obj.RIUList) ? x.FirstNonDefault()?.DIU : x.FirstNonDefault()?.RIU,
+                                                OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU" :
+                                                          !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
+                                                ApprovedCBO = x.Count(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1),
+                                                Tranche2ReleaseCBO = x.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1),
+                                                AuditPreparationCompletedCBO = x.Count(x => x.CboFormId == 11 && x.StatusId == 6),
+                                                AuditOneCompletedCBO = x.Count(x => x.CboFormId == 12 && x.StatusId == 6),
+                                                AuditPreparationPendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1),
+                                                AuditOnePendingCBO = x.Count(c => c.IsTanche2Approved == 1 && c.CboFormId == 11
+                                                                         && c.StatusId == 6
+                                                                         && x.Count(r => r.CboCode == c.CboCode) < 2),
+                                                ApprovedCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
+                                                                       .Select(s => new CBOAuditExcelDataModel()
+                                                                       {
+                                                                           CBOName = s.CboName,
+                                                                           CBONumber = s.CboCode,
+                                                                           PIU = s.PIU,
+                                                                           RIU = s.RIU,
+                                                                           DIU = s.DIU
+                                                                       }).ToList(),
+                                                Tranche2ReleaseCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
+                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU
+                                                                        }).ToList(),
+                                                AuditPreparationCompletedCBOExcelData = x.Where(x => x.CboFormId == 11 && x.StatusId == 6)
+                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU
+                                                                        }).ToList(),
+                                                AuditCompletedCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.CboFormId == 12)
+                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU
+                                                                        }).ToList(),
+                                                AuditPreparationPendingCBOExcelData = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1)
+                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU
+                                                                        }).ToList(),
+                                                AuditPendingCBOExcelData = x.Where(c => c.IsTanche2Approved == 1 && c.CboFormId == 11
+                                                                         && c.StatusId == 6 && x.Count(r => r.CboCode == c.CboCode) < 2)
+                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU
+                                                                        }).ToList()
+                                            }).ToList();
+
+                resultList.IsSuccess = true;
+                return resultList;
+
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
         public Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -13016,29 +13262,37 @@ namespace CBOModule.Areas.CBO.Service
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
                 contractsigndate = p.contractsigndate,
-                technicalServiceAgencyReportContractDetails = result.Where(r => r.uniquecontract == p.uniquecontract).AsEnumerable().
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails).AsEnumerable().
                 Select(t => new TechnicalServiceAgencyReportContractDetails()
                 {
                     deliverabledetails = t.deliverabledetails,
                     deliverablecompletionperiod = t.deliverablecompletionperiod,
-                    actualperiod = t.actualperiod,
-                    delayreason = t.delayreason,
-                    contractpayment = t.contractpayment,
-                    reportdate = t.reportdate,
-                    billamount = t.billamount,
-                    paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
-                    pendingbill = t.pendingbill,
-                    paymentdate = t.paymentdate,
-                    actualworkdescription = t.actualworkdescription,
-                    reportfile = t.reportfile
+                    paymenttype = t.paymenttype,
+                    partpaymenttype = t.partpaymenttype,
+                    paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
+                    Select(p => new TechnicalServiceAgencyReportContractDetails()
+                    {
+                        actualperiod = t.actualperiod,
+                        delayreason = t.delayreason,
+                        contractpayment = t.contractpayment,
+                        reportdate = t.reportdate,
+                        billamount = t.billamount,
+                        paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
+                        pendingbill = t.pendingbill,
+                        paymentdate = t.paymentdate,
+                        actualworkdescription = t.actualworkdescription,
+                        reportfile = t.reportfile,
+                        paymenttype = t.paymenttype,
+                        partpaymenttype = t.partpaymenttype
+                    }).ToList()
                 }).ToList()
             }).ToList();
 
             var TempResult = new Result<string>();
             TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
             TempResult.IsSuccess = true;
-            //return TempResult;
-            return resultList;
+            return TempResult;
+            //return resultList;
         }
 
         public Result<string> GetAssessmentList(TechnicalServiceAgency obj)
