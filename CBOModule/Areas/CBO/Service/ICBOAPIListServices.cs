@@ -12598,7 +12598,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
                 if (obj.village != null)
                     param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
-                if (obj.implementingagencyid != null)
+                if (!string.IsNullOrEmpty(obj.implementingagencyid))
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
                 if (obj.fromyear != null)
                     param.Add(_baseRepository.PrepareCommand("@p_fromyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.fromyear)));

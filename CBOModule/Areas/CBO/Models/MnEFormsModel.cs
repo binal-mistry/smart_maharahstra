@@ -966,6 +966,8 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public int check { get; set; }
         public int year { get; set; }
+        public string district { get; set; }
+        public string implementingagencyid { get; set; }
     }
 
     public class cboTypeDetailsModel
