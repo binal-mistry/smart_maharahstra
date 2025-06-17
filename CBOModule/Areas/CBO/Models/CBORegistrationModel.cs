@@ -29,6 +29,7 @@ namespace CBOModule.Areas.CBO.Models
         public string districtid { get; set; }
         public string userid { get; set; }
         public int? riu { get;set; }
+        public string implementingagency { get; set; }
     }
 
     public class UserMenuModelUI
