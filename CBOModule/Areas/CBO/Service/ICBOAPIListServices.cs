@@ -7717,9 +7717,9 @@ namespace CBOModule.Areas.CBO.Service
 
                 var auditOneCompleted = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count();
                 var auditOneInitiated = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6).DistinctBy(x => x.CboCode).Count();
-                var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
-                                                                         && x.StatusId == 6
-                                                                         && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0);
+                var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6 && x.UniqueCbo == 1
+                                                            && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12)
+                                                            .DistinctBy(x => x.CboCode).Count() == 0);
                 //var auditOnePending = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                 //                                                         && x.StatusId == 6
                 //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
@@ -7758,7 +7758,7 @@ namespace CBOModule.Areas.CBO.Service
                 //var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                 //                                                         && x.StatusId == 6
                 //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
-                var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.UniqueCbo == 1
                                                                          && x.StatusId == 6
                                                                          && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0)
                                     .Select(s => new AuditOnePendingCBOExcelDataModel()
@@ -7800,7 +7800,7 @@ namespace CBOModule.Areas.CBO.Service
                                                 AuditPreparationCompletedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId == 6).DistinctBy(b => b.CboCode).Count(),
                                                 AuditOneCompletedCBO = x.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count(),
                                                 AuditPreparationPendingCBO = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1).DistinctBy(x => x.CboCode).Count(),
-                                                AuditOnePendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                AuditOnePendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.UniqueCbo == 1
                                                                          && x.StatusId == 6
                                                                          && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0),
                                                 AuditPreparationInitiatedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId != 6).DistinctBy(a => a.CboCode).Count(),
@@ -7874,9 +7874,9 @@ namespace CBOModule.Areas.CBO.Service
                                                                             PendingAt = s.AssignedToUser
                                                                         }).ToList(),
 
-                                                AuditPendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
-                                                                         && x.StatusId == 6 && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12)
-                                                                        .DistinctBy(x => x.CboCode).Count() == 0)
+                                                AuditPendingCBOExcelData = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.UniqueCbo == 1
+                                                                         && a.StatusId == 6 && x.Where(r => r.CboCode == a.CboCode && r.CboFormId == 12)
+                                                                        .DistinctBy(a => a.CboCode).Count() == 0)
                                                                         .Select(s => new AuditOnePendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
@@ -7904,7 +7904,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                             PendingAt = s.AssignedToUser
                                                                         }).ToList(),
 
-                                                AuditOneInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6)
+                                                AuditOneInitiatedCBOExcelData = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 12 && a.StatusId != 6)
                                                                         .Select(s => new AuditOnePendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
