@@ -2479,7 +2479,7 @@ namespace CBOModule.Areas.CBO.Service
                     }
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
-                if (obj.role_name.Contains("cbo"))
+                else if (obj.role_name.Contains("cbo"))
                 {
                     v_AssignUsers = obj.cbo_user_id;
                 }
