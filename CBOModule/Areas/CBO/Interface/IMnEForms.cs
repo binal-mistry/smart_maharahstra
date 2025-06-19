@@ -306,7 +306,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetAccessToFinanceDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateAccessToFinanceDetails(AccessToFinanceModel obj);
         Result<DataTable> DeleteAccessToFinanceDetails(AccessToFinanceModel obj);
-        #endregion
+        #endregion 
 
         #region E-Parwana Fertilizer Grade Dropdown Data
         Result<string> GetFertilizerGradeListData(DropdownModel obj);
@@ -361,5 +361,12 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj);
 
         Result<DataTable> DeleteFarmersReachedCottonVCDSDetails(FarmersReachedCottonVCDSModel obj);
+
+
+        #region GHG Emission
+        Result<string> GetGHGEmissionDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateGHGEmissionDetails(GHGEmissionModel obj);
+        Result<DataTable> DeleteGHGEmissionDetails(GHGEmissionModel obj);
+        #endregion 
     }
 }

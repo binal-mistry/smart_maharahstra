@@ -13379,20 +13379,20 @@ namespace CBOModule.Areas.CBO.Service
                     paymenttype = t.paymenttype,
                     partpaymenttype = t.partpaymenttype,
                     paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
-                    Select(p => new TechnicalServiceAgencyReportContractDetails()
+                    Select(pt => new TechnicalServiceAgencyReportContractDetails()
                     {
-                        actualperiod = t.actualperiod,
-                        delayreason = t.delayreason,
-                        contractpayment = t.contractpayment,
-                        reportdate = t.reportdate,
-                        billamount = t.billamount,
-                        paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
-                        pendingbill = t.pendingbill,
-                        paymentdate = t.paymentdate,
-                        actualworkdescription = t.actualworkdescription,
-                        reportfile = t.reportfile,
-                        paymenttype = t.paymenttype,
-                        partpaymenttype = t.partpaymenttype
+                        actualperiod = pt.actualperiod,
+                        delayreason = pt.delayreason,
+                        contractpayment = pt.contractpayment,
+                        reportdate = pt.reportdate,
+                        billamount = pt.billamount,
+                        paymentmadeagainstdeliverable = pt.paymentmadeagainstdeliverable,
+                        pendingbill = pt.pendingbill,
+                        paymentdate = pt.paymentdate,
+                        actualworkdescription = pt.actualworkdescription,
+                        reportfile = pt.reportfile,
+                        paymenttype = pt.paymenttype,
+                        partpaymenttype = pt.partpaymenttype
                     }).ToList()
                 }).ToList()
             }).ToList();
