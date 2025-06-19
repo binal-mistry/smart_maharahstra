@@ -975,4 +975,20 @@ namespace CBOModule.Areas.CBO.Models
         public int typeid { get; set; }
         public string typename { get; set; }
     }
+
+    public class GHGEmissionModel
+    {
+        public int check { get; set; }
+        public string userid { get; set; }
+        public int? id { get; set; }
+        public string year { get; set; }
+        public int quater { get; set; }
+        public string ghgemissionreduceper { get; set; }
+        public int? cotton { get; set; }
+        public int? turmeric { get; set; }
+        public int? soybean { get; set; }
+        public int? okra { get; set; }
+        public int? banana { get; set; }
+        public int? goat { get; set; }
+    }
 }
