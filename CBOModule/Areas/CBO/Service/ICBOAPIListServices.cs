@@ -7607,75 +7607,101 @@ namespace CBOModule.Areas.CBO.Service
                 var approvedCBO = resultData.Count(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1);
                 var tranche2ReleaseCBO = resultData.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1);
                 var Tranche2ReleaseCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .Select(s => new ApprovedCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche1Date = s.Tranche1Date,
+                                        Tranche2Date = s.Tranche2Date
                                     }).ToList();
                 var approvedCBOExcelData = resultData.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .Select(s => new ApprovedCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
-                                    }).ToList(); 
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche1Date = s.Tranche1Date,
+                                        Tranche2Date = s.Tranche2Date
+                                    }).ToList();
                 var auditPreparationCompletedCBOExcelData = resultData.Where(x => x.CboFormId == 11 && x.StatusId == 6 && x.IsTanche2Approved == 1)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .DistinctBy(x => x.CboCode)
+                                    .Select(s => new AuditPreparationCompletedCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        AuditPreparationApprovedDate = s.AuditFormApprovedDate
                                     }).ToList();
                 var auditCompletedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId == 6)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .DistinctBy(x => x.CboCode)
+                                    .Select(s => new AuditOneCompletedCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        AuditPreparationApprovedDate = resultData.Where(a => a.CboCode == s.CboCode && a.CboFormId == 11)
+                                                                                                            .DistinctBy(r => r.CboCode)
+                                                                                                            .FirstOrDefault().AuditFormApprovedDate,
+                                        AuditOneApprovedDate = s.AuditFormApprovedDate,
+
                                     }).ToList();
 
                 resultList.Data.CBOCountDetails = resultData.Select(r => new CBOCountDetailsModel()
                 {
                     ApprovedCBO = approvedCBO,
                     Tranche2ReleaseCBO = tranche2ReleaseCBO,
-                    AuditPreparationCompletedCBO = resultData.Count(x => x.CboFormId == 11 && x.StatusId == 6 && x.IsTanche2Approved == 1),
-                    AuditCompletedCBO = resultData.Count(x => x.CboFormId == 12 && x.StatusId == 6),
+                    AuditPreparationCompletedCBO = resultData.Where(x => x.CboFormId == 11 && x.StatusId == 6 && x.IsTanche2Approved == 1).DistinctBy(c => c.CboCode).Count(),
+                    AuditCompletedCBO = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count(),
                     ApprovedCBOExcelData = approvedCBOExcelData,
                     Tranche2ReleaseCBOExcelData = Tranche2ReleaseCBOExcelData,
                     AuditPreparationCompletedCBOExcelData = auditPreparationCompletedCBOExcelData,
                     AuditCompletedCBOExcelData = auditCompletedCBOExcelData
                 }).FirstOrDefault();
 
-                var auditPreparationCompleted = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6);
-                var auditPreparationInitiated = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6);
-                var auditPreparationPending  = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1);
+                var auditPreparationCompleted = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count();
+                var auditPreparationInitiated = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6).DistinctBy(x => x.CboCode).Count();
+                var auditPreparationPending  = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1).DistinctBy(x => x.CboCode).Count();
                 //var auditPreparationPending  = resultData.Count(x => x.IsTanche2Approved == 1) - (auditPreparationCompleted + auditPreparationInitiated);
                 var auditPreparationInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .DistinctBy(x => x.CboCode)
+                                    .Select(s => new AuditPreparationPendingCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        PendingAt = s.AssignedToUser
                                     }).ToList();
                 var auditPreparationPendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .DistinctBy(x => x.CboCode)
+                                    .Select(s => new AuditPreparationPendingCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        PendingAt = s.AssignedToUser
                                     }).ToList();
 
                 resultList.Data.AuditPreparationChartData = resultData.Select(x => new AuditPreparationChartData()
@@ -7688,40 +7714,63 @@ namespace CBOModule.Areas.CBO.Service
                     AuditPreparationPendingCBOExcelData = auditPreparationPendingCBOExcelData
                 }).FirstNonDefault();
 
-                var auditOneCompleted = resultData.Count(x => x.CboFormId == 12 && x.StatusId == 6);
-                var auditOneInitiated = resultData.Count(x => x.CboFormId == 12 && x.StatusId != 6);
+                var auditOneCompleted = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count();
+                var auditOneInitiated = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6).DistinctBy(x => x.CboCode).Count();
                 var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                                                                          && x.StatusId == 6
-                                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2);
+                                                                         && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0);
+                //var auditOnePending = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                //                                                         && x.StatusId == 6
+                //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
                 //var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6) - (auditOneCompleted + auditOneInitiated);
                 var auditOneCompletedCBOExcelData = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                    .DistinctBy(x => x.CboCode)
+                                    .Select(s => new AuditOneCompletedCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        AuditPreparationApprovedDate = resultData.Where(a => a.CboCode == s.CboCode && a.CboFormId == 11)
+                                                                                                            .DistinctBy(r => r.CboCode)
+                                                                                                            .FirstOrDefault().AuditFormApprovedDate,
+                                        AuditOneApprovedDate = s.AuditFormApprovedDate,
+
                                     }).ToList();
-                var auditOneInitiatedCBOExcelData = resultData.Where(x => x.CboFormId == 12 && x.StatusId != 6)
-                                    .Select(s => new CBOAuditExcelDataModel()
-                                    {
-                                        CBOName = s.CboName,
-                                        CBONumber = s.CboCode,
-                                        PIU = s.PIU,
-                                        RIU = s.RIU,
-                                        DIU = s.DIU
-                                    }).ToList();
+                var auditOneInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6)
+                                    .DistinctBy(x => x.CboCode)
+                                   .Select(s => new AuditOnePendingCBOExcelDataModel()
+                                   {
+                                       CBOName = s.CboName,
+                                       CBONumber = s.CboCode,
+                                       PIU = s.PIU,
+                                       RIU = s.RIU,
+                                       DIU = s.DIU,
+                                       ApprovedCost = s.ApprovedCost,
+                                       Tranche2Date = s.Tranche2Date,
+                                       PendingAt = s.AssignedToUser,
+                                       AuditPreparationApprovedDate = s.AuditFormApprovedDate
+                                   }).ToList();
+                //var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                //                                                         && x.StatusId == 6
+                //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
                 var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                                                                          && x.StatusId == 6
-                                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
-                                    .Select(s => new CBOAuditExcelDataModel()
+                                                                         && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0)
+                                    .Select(s => new AuditOnePendingCBOExcelDataModel()
                                     {
                                         CBOName = s.CboName,
                                         CBONumber = s.CboCode,
                                         PIU = s.PIU,
                                         RIU = s.RIU,
-                                        DIU = s.DIU
+                                        DIU = s.DIU,
+                                        ApprovedCost = s.ApprovedCost,
+                                        Tranche2Date = s.Tranche2Date,
+                                        PendingAt = s.AssignedToUser,
+                                        AuditPreparationApprovedDate = s.AuditFormApprovedDate
                                     }).ToList();
 
                 resultList.Data.AuditOneChartData = resultData.Select(x => new AuditOneChartData()
@@ -7747,67 +7796,126 @@ namespace CBOModule.Areas.CBO.Service
                                                           !string.IsNullOrEmpty(obj.RIUList) ? "DIU" : "RIU",
                                                 ApprovedCBO = x.Count(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1),
                                                 Tranche2ReleaseCBO = x.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1),
-                                                AuditPreparationCompletedCBO = x.Count(x => x.CboFormId == 11 && x.StatusId == 6),
-                                                AuditOneCompletedCBO = x.Count(x => x.CboFormId == 12 && x.StatusId == 6),
-                                                AuditPreparationPendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1),
-                                                AuditOnePendingCBO = x.Count(c => c.IsTanche2Approved == 1 && c.CboFormId == 11
-                                                                         && c.StatusId == 6
-                                                                         && x.Count(r => r.CboCode == c.CboCode) < 2),
+                                                AuditPreparationCompletedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId == 6).DistinctBy(b => b.CboCode).Count(),
+                                                AuditOneCompletedCBO = x.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count(),
+                                                AuditPreparationPendingCBO = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1).DistinctBy(x => x.CboCode).Count(),
+                                                AuditOnePendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                                         && x.StatusId == 6
+                                                                         && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0),
+                                                AuditPreparationInitiatedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId != 6).DistinctBy(a => a.CboCode).Count(),
+                                                AuditOneInitiatedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 12 && a.StatusId != 6).DistinctBy(a => a.CboCode).Count(),
                                                 ApprovedCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
-                                                                       .Select(s => new CBOAuditExcelDataModel()
+                                                                       .Select(s => new ApprovedCBOExcelDataModel()
                                                                        {
                                                                            CBOName = s.CboName,
                                                                            CBONumber = s.CboCode,
                                                                            PIU = s.PIU,
                                                                            RIU = s.RIU,
-                                                                           DIU = s.DIU
+                                                                           DIU = s.DIU,
+                                                                           ApprovedCost = s.ApprovedCost,
+                                                                           Tranche1Date = s.Tranche1Date,
+                                                                           Tranche2Date = s.Tranche2Date
                                                                        }).ToList(),
-                                                Tranche2ReleaseCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1)
-                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                Tranche2ReleaseCBOExcelData = x.Where(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1)
+                                                                        .Select(s => new ApprovedCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
                                                                             CBONumber = s.CboCode,
                                                                             PIU = s.PIU,
                                                                             RIU = s.RIU,
-                                                                            DIU = s.DIU
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche1Date = s.Tranche1Date,
+                                                                            Tranche2Date = s.Tranche2Date
                                                                         }).ToList(),
                                                 AuditPreparationCompletedCBOExcelData = x.Where(x => x.CboFormId == 11 && x.StatusId == 6)
-                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        .DistinctBy(b => b.CboCode)
+                                                                        .Select(s => new AuditPreparationCompletedCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
                                                                             CBONumber = s.CboCode,
                                                                             PIU = s.PIU,
                                                                             RIU = s.RIU,
-                                                                            DIU = s.DIU
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            AuditPreparationApprovedDate = s.AuditFormApprovedDate
                                                                         }).ToList(),
-                                                AuditCompletedCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.CboFormId == 12)
-                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                
+                                                AuditCompletedCBOExcelData = x.Where(x => x.IsProposalSanctionApproved == 1 && x.CboFormId == 12 && x.StatusId == 6)
+                                                                        .DistinctBy(b => b.CboCode)
+                                                                        .Select(s => new AuditOneCompletedCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
                                                                             CBONumber = s.CboCode,
                                                                             PIU = s.PIU,
                                                                             RIU = s.RIU,
-                                                                            DIU = s.DIU
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            AuditPreparationApprovedDate = x.Where(a => a.CboCode == s.CboCode && a.CboFormId == 11)
+                                                                                                            .DistinctBy(r => r.CboCode)
+                                                                                                            .FirstOrDefault().AuditFormApprovedDate,
+                                                                            AuditOneApprovedDate = s.AuditFormApprovedDate,
                                                                         }).ToList(),
+
                                                 AuditPreparationPendingCBOExcelData = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1)
-                                                                        .Select(s => new CBOAuditExcelDataModel()
+                                                                        .DistinctBy(x => x.CboCode)
+                                                                        .Select(s => new AuditPreparationPendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
                                                                             CBONumber = s.CboCode,
                                                                             PIU = s.PIU,
                                                                             RIU = s.RIU,
-                                                                            DIU = s.DIU
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            PendingAt = s.AssignedToUser
                                                                         }).ToList(),
-                                                AuditPendingCBOExcelData = x.Where(c => c.IsTanche2Approved == 1 && c.CboFormId == 11
-                                                                         && c.StatusId == 6 && x.Count(r => r.CboCode == c.CboCode) < 2)
-                                                                        .Select(s => new CBOAuditExcelDataModel()
+
+                                                AuditPendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                                         && x.StatusId == 6 && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12)
+                                                                        .DistinctBy(x => x.CboCode).Count() == 0)
+                                                                        .Select(s => new AuditOnePendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
                                                                             CBONumber = s.CboCode,
                                                                             PIU = s.PIU,
                                                                             RIU = s.RIU,
-                                                                            DIU = s.DIU
-                                                                        }).ToList()
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            PendingAt = s.AssignedToUser,
+                                                                            AuditPreparationApprovedDate = s.AuditFormApprovedDate
+                                                                        }).ToList(),
+
+                                                AuditPreparationInitiatedCBOExcelData = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId != 6)
+                                                                        .DistinctBy(x => x.CboCode)
+                                                                        .Select(s => new AuditPreparationPendingCBOExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            PendingAt = s.AssignedToUser
+                                                                        }).ToList(),
+
+                                                AuditOneInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6)
+                                                                        .Select(s => new AuditOnePendingCBOExcelDataModel()
+                                                                        {
+                                                                            CBOName = s.CboName,
+                                                                            CBONumber = s.CboCode,
+                                                                            PIU = s.PIU,
+                                                                            RIU = s.RIU,
+                                                                            DIU = s.DIU,
+                                                                            ApprovedCost = s.ApprovedCost,
+                                                                            Tranche2Date = s.Tranche2Date,
+                                                                            PendingAt = s.AssignedToUser,
+                                                                            AuditPreparationApprovedDate = s.AuditFormApprovedDate
+                                                                        }).ToList(),
                                             }).ToList();
 
                 resultList.IsSuccess = true;
@@ -13262,7 +13370,7 @@ namespace CBOModule.Areas.CBO.Service
                 technicalserviceprovidername = p.technicalserviceprovidername,
                 contractamount = p.contractamount,
                 contractsigndate = p.contractsigndate,
-                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails).AsEnumerable().
+                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails && r.piuname == p.piuname && r.uniquecontract == p.uniquecontract).AsEnumerable().
                 Select(t => new TechnicalServiceAgencyReportContractDetails()
                 {
                     deliverabledetails = t.deliverabledetails,
