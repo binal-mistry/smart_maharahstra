@@ -612,7 +612,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacnumber.ToString()));
             param.Add(_baseRepository.PrepareCommand("@p_spacdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.spacdate)));
             param.Add(_baseRepository.PrepareCommand("@p_ordernumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ordernumber));
             param.Add(_baseRepository.PrepareCommand("@p_orderdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.orderdate)));
@@ -667,7 +667,7 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
-            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacnumber));
+            param.Add(_baseRepository.PrepareCommand("@p_spacnumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacnumber.ToString()));
             param.Add(_baseRepository.PrepareCommand("@p_spacdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.spacdate)));
             param.Add(_baseRepository.PrepareCommand("@p_ordernumber", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ordernumber));
             param.Add(_baseRepository.PrepareCommand("@p_orderdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.orderdate)));
@@ -2479,7 +2479,7 @@ namespace CBOModule.Areas.CBO.Service
                     }
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
-                if (obj.role_name.Contains("cbo"))
+                else if (obj.role_name.Contains("cbo"))
                 {
                     v_AssignUsers = obj.cbo_user_id;
                 }
@@ -5924,7 +5924,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
-
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
             }
             return resultList;
@@ -7716,9 +7717,9 @@ namespace CBOModule.Areas.CBO.Service
 
                 var auditOneCompleted = resultData.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count();
                 var auditOneInitiated = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6).DistinctBy(x => x.CboCode).Count();
-                var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
-                                                                         && x.StatusId == 6
-                                                                         && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0);
+                var auditOnePending = resultData.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.StatusId == 6 && x.UniqueCbo == 1
+                                                            && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12)
+                                                            .DistinctBy(x => x.CboCode).Count() == 0);
                 //var auditOnePending = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                 //                                                         && x.StatusId == 6
                 //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
@@ -7757,7 +7758,7 @@ namespace CBOModule.Areas.CBO.Service
                 //var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
                 //                                                         && x.StatusId == 6
                 //                                                         && resultData.Count(r => r.CboCode == x.CboCode) < 2)
-                var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                var auditOnePendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.UniqueCbo == 1
                                                                          && x.StatusId == 6
                                                                          && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0)
                                     .Select(s => new AuditOnePendingCBOExcelDataModel()
@@ -7799,7 +7800,7 @@ namespace CBOModule.Areas.CBO.Service
                                                 AuditPreparationCompletedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId == 6).DistinctBy(b => b.CboCode).Count(),
                                                 AuditOneCompletedCBO = x.Where(x => x.CboFormId == 12 && x.StatusId == 6).DistinctBy(x => x.CboCode).Count(),
                                                 AuditPreparationPendingCBO = x.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == null && x.UniqueCbo == 1).DistinctBy(x => x.CboCode).Count(),
-                                                AuditOnePendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
+                                                AuditOnePendingCBO = x.Count(x => x.IsTanche2Approved == 1 && x.CboFormId == 11 && x.UniqueCbo == 1
                                                                          && x.StatusId == 6
                                                                          && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12).DistinctBy(x => x.CboCode).Count() == 0),
                                                 AuditPreparationInitiatedCBO = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.StatusId != 6).DistinctBy(a => a.CboCode).Count(),
@@ -7873,9 +7874,9 @@ namespace CBOModule.Areas.CBO.Service
                                                                             PendingAt = s.AssignedToUser
                                                                         }).ToList(),
 
-                                                AuditPendingCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 11
-                                                                         && x.StatusId == 6 && resultData.Where(r => r.CboCode == x.CboCode && r.CboFormId == 12)
-                                                                        .DistinctBy(x => x.CboCode).Count() == 0)
+                                                AuditPendingCBOExcelData = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 11 && a.UniqueCbo == 1
+                                                                         && a.StatusId == 6 && x.Where(r => r.CboCode == a.CboCode && r.CboFormId == 12)
+                                                                        .DistinctBy(a => a.CboCode).Count() == 0)
                                                                         .Select(s => new AuditOnePendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
@@ -7903,7 +7904,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                             PendingAt = s.AssignedToUser
                                                                         }).ToList(),
 
-                                                AuditOneInitiatedCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.CboFormId == 12 && x.StatusId != 6)
+                                                AuditOneInitiatedCBOExcelData = x.Where(a => a.IsTanche2Approved == 1 && a.CboFormId == 12 && a.StatusId != 6)
                                                                         .Select(s => new AuditOnePendingCBOExcelDataModel()
                                                                         {
                                                                             CBOName = s.CboName,
@@ -12598,7 +12599,7 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.taluka));
                 if (obj.village != null)
                     param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.village));
-                if (obj.implementingagencyid != null)
+                if (!string.IsNullOrEmpty(obj.implementingagencyid))
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
                 if (obj.fromyear != null)
                     param.Add(_baseRepository.PrepareCommand("@p_fromyear", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.fromyear)));
@@ -13378,20 +13379,20 @@ namespace CBOModule.Areas.CBO.Service
                     paymenttype = t.paymenttype,
                     partpaymenttype = t.partpaymenttype,
                     paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
-                    Select(p => new TechnicalServiceAgencyReportContractDetails()
+                    Select(pt => new TechnicalServiceAgencyReportContractDetails()
                     {
-                        actualperiod = t.actualperiod,
-                        delayreason = t.delayreason,
-                        contractpayment = t.contractpayment,
-                        reportdate = t.reportdate,
-                        billamount = t.billamount,
-                        paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
-                        pendingbill = t.pendingbill,
-                        paymentdate = t.paymentdate,
-                        actualworkdescription = t.actualworkdescription,
-                        reportfile = t.reportfile,
-                        paymenttype = t.paymenttype,
-                        partpaymenttype = t.partpaymenttype
+                        actualperiod = pt.actualperiod,
+                        delayreason = pt.delayreason,
+                        contractpayment = pt.contractpayment,
+                        reportdate = pt.reportdate,
+                        billamount = pt.billamount,
+                        paymentmadeagainstdeliverable = pt.paymentmadeagainstdeliverable,
+                        pendingbill = pt.pendingbill,
+                        paymentdate = pt.paymentdate,
+                        actualworkdescription = pt.actualworkdescription,
+                        reportfile = pt.reportfile,
+                        paymenttype = pt.paymenttype,
+                        partpaymenttype = pt.partpaymenttype
                     }).ToList()
                 }).ToList()
             }).ToList();

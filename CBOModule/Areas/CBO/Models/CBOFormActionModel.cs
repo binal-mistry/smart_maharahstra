@@ -117,6 +117,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbomobile { get; set; }
 
         public bool isforwardrevert { get; set; }
+        public string riu { get; set; }
     }
     public class CBOUserModel
     {
