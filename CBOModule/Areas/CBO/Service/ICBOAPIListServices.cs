@@ -8327,7 +8327,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList.Data.StorageCapacityLegendData = StorageCapacityDetails
                             .GroupBy(g =>
-                                !string.IsNullOrEmpty(obj.DIU) ? g.DIUId : g.RIUId )
+                                !string.IsNullOrEmpty(obj.DIU) ? g.DIUId : g.RIUId)
                             .Select(orgGroup => new StorageCapacityLegendData
                             {
                                 OrgId = orgGroup.Key.Value,
@@ -8345,12 +8345,14 @@ namespace CBOModule.Areas.CBO.Service
                             }).ToList();
 
                 resultList.Data.AvailableStorageTypes = StorageCapacityDetails
-                                                        .DistinctBy(x => x.TypeOfStorage)
+                                                        .GroupBy(c => new { c.TypeOfStorage, c.ComponentCategoryName, c.Icon })
+                                                        //.DistinctBy(x => x.TypeOfStorage)                                                        
                                                         .Select(s => new StorageTypes()
                                                         {
-                                                            StorageTypeId = s.TypeOfStorage,
-                                                            StorageTypeName = s.ComponentCategoryName,
-                                                            Icon = s.Icon
+                                                            StorageTypeId = s.Key.TypeOfStorage,
+                                                            StorageTypeName = s.Key.ComponentCategoryName,
+                                                            Icon = s.Key.Icon,
+                                                            CboCount = s.Select(x => x.CboCode).Distinct().Count(),
                                                         }).ToList();
 
             }
