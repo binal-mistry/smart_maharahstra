@@ -72,6 +72,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetFarmerTrainedReportData(MnEReportSearchDataModel obj);
 
-        Result<string> GetGHGEmissionReportData(MnEReportSearchDataModel obj);
+        Result<string> GetGHGEmissionReportData(MnEReportSearchDataModel obj);        
+        Result<string> GetMarketLedCropDemosTrainingsNewReportData(MnEReportSearchDataModel obj);
     }
 }

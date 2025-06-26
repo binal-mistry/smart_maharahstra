@@ -368,5 +368,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddUpdateGHGEmissionDetails(GHGEmissionModel obj);
         Result<DataTable> DeleteGHGEmissionDetails(GHGEmissionModel obj);
         #endregion 
+
+
+        Result<string> GetMarketLedCropDemosTrainingsNewDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateMarketLedCropDemosTrainingsNewDetails(MarketLedCropDemosTrainingsNewModel obj);
+        Result<DataTable> DeleteMarketLedCropDemosTrainingsNewDetails(MarketLedCropDemosTrainingsNewModel obj);
     }
 }
