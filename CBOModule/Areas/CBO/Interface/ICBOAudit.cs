@@ -25,5 +25,20 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOAuditReportData(CBOAuditModel obj);
 
         Result<string> GetAuditOneComplianceLog(AuditOneModel obj);
+
+        Result<string> GetPreAuditTwoPendingCBOList(CBOAuditModel obj);
+
+        Result<string> GetPreAuditTwoMasterData(CBOAuditModel obj);
+
+        Result<DataTable> SavePreAuditTwoDetails(PreAuditOneModel obj);
+
+        Result<string> GetAuditTwoMasterData(CBOAuditModel obj);
+
+        Result<DataTable> SaveAuditTwoDetails(AuditOneModel obj);
+
+        Result<string> GetAuditTwoCBOList(CBOAuditModel obj);
+        Result<string> GetAuditTwoStatus(CBOAuditModel obj);
+
+        Result<string> GetAuditTwoComplianceLog(AuditOneModel obj);
     }
 }
