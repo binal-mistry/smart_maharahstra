@@ -158,6 +158,7 @@ namespace CBOModule.Areas.CBO.Models
         public int StaffAttWorkshopNo { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public string ActivityType { get; set; }
     }
 
     public class DisseminationMarketInformationModel
@@ -990,5 +991,22 @@ namespace CBOModule.Areas.CBO.Models
         public int? okra { get; set; }
         public int? banana { get; set; }
         public int? goat { get; set; }
+    }
+
+    public class MarketLedCropDemosTrainingsNewModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quarter { get; set; }
+        public int District { get; set; }
+        public int? crop { get; set; }
+        public string samplecollectiondate { get; set; }
+        public string samplecollectionplace { get; set; }
+        public int? noofsmaplecollected { get; set; }
+        public int? noofsampletested { get; set; }
+        public string expenditure { get; set; }
+        public string remark { get; set; }        
     }
 }
