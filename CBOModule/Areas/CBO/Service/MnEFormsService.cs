@@ -1887,7 +1887,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
-
+                if(obj.NoOfCboAttendTraining > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_noofcboattendtraining", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfCboAttendTraining));
                 resultList = _resultListDI.InsertUpdateResult("MnE.fnservicetrainingahdstaffdetailscrud", param);
             }
             catch (Exception ex)

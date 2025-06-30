@@ -326,6 +326,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal StaffAttendedTraining { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public int? NoOfCboAttendTraining { get; set; }
     }
 
     public class CLFCMRCBridgeTechnicalSupportModel
