@@ -1887,7 +1887,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
-
+                if(obj.NoOfCboAttendTraining > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_noofcboattendtraining", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfCboAttendTraining));
                 resultList = _resultListDI.InsertUpdateResult("MnE.fnservicetrainingahdstaffdetailscrud", param);
             }
             catch (Exception ex)
@@ -1970,6 +1971,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.District));
                 param.Add(_baseRepository.PrepareCommand("@p_memberattendtraining", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.MemberAttendedTraining));
                 param.Add(_baseRepository.PrepareCommand("@p_clfcmrcattendtraining", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.CLFCMRCAttendedTraining));
+                param.Add(_baseRepository.PrepareCommand("@p_trainedentitytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TrainedEntityType));
+                param.Add(_baseRepository.PrepareCommand("@p_noofbodstrained", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfBODsTrained));
+                param.Add(_baseRepository.PrepareCommand("@p_noofshareholderstrained", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfShareHoldersTrained));
+                
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -5589,6 +5594,98 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
             }
             return resultList;
+        }
+
+        #region Mavim Bridge Technical Support
+        public Result<DataTable> AddMavimBridgeTechnicalSupportUpdateDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.Id != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingtheme", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ThemeofTraining));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TrainingDate));
+                param.Add(_baseRepository.PrepareCommand("@p_trainingplace", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlaceofTraining));
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.District));
+                param.Add(_baseRepository.PrepareCommand("@p_clfcmrcattendtraining", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.CLFCMRCAttendedTraining));
+                param.Add(_baseRepository.PrepareCommand("@p_trainedentitytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.TrainedEntityType));
+                param.Add(_baseRepository.PrepareCommand("@p_noofbodstrained", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfBODsTrained));
+                param.Add(_baseRepository.PrepareCommand("@p_noofshareholderstrained", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoOfShareHoldersTrained));
+
+                if (!string.IsNullOrEmpty(obj.Expenditure))
+                    param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
+                if (!string.IsNullOrEmpty(obj.Remarks))
+                    param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fnmavimbridgetechnicalsupporttrainingexposurecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetMavimBridgeTechnicalSupportDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("MnE.fnmavimbridgetechnicalsupporttrainingexposurecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        public Result<DataTable> DeleteMavimBridgeTechnicalSupportDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Id));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fnmavimbridgetechnicalsupporttrainingexposurecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+            #endregion
+
         }
     }
 }

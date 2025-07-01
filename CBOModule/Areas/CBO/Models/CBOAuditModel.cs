@@ -100,5 +100,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? auditorstatuspara3 { get; set; }
         public string reason3 { get; set; }
 
+        public bool? islist { get; set; }
+
     }
 }
