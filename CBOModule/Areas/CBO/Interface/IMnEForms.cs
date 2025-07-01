@@ -373,5 +373,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLedCropDemosTrainingsNewDetails(MnEFormsModel obj);
         Result<DataTable> AddUpdateMarketLedCropDemosTrainingsNewDetails(MarketLedCropDemosTrainingsNewModel obj);
         Result<DataTable> DeleteMarketLedCropDemosTrainingsNewDetails(MarketLedCropDemosTrainingsNewModel obj);
+
+        #region Mavim Bridge Technical Support
+        Result<string> GetMavimBridgeTechnicalSupportDetails(MnEFormsModel obj);
+        Result<DataTable> AddMavimBridgeTechnicalSupportUpdateDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj);
+        Result<DataTable> DeleteMavimBridgeTechnicalSupportDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj);
+        #endregion
     }
 }

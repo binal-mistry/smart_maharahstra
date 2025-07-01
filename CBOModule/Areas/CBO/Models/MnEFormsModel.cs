@@ -344,6 +344,9 @@ namespace CBOModule.Areas.CBO.Models
         public decimal MemberAttendedTraining { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public string TrainedEntityType { get; set; }
+        public int? NoOfBODsTrained { get; set; }
+        public int? NoOfShareHoldersTrained { get; set; }
     }
 
     public class EntrepreneursTrainingIssuesModel
@@ -1010,4 +1013,25 @@ namespace CBOModule.Areas.CBO.Models
         public string expenditure { get; set; }
         public string remark { get; set; }        
     }
+
+    public class MavimCLFCMRCBridgeTechnicalSupportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ThemeofTraining { get; set; }
+        public string TrainingDate { get; set; }
+        public int District { get; set; }
+        public string PlaceofTraining { get; set; }
+        public decimal CLFCMRCAttendedTraining { get; set; }
+        public decimal MemberAttendedTraining { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+        public string TrainedEntityType { get; set; }
+        public int? NoOfBODsTrained { get; set; }
+        public int? NoOfShareHoldersTrained { get; set; }
+    }
+
 }
