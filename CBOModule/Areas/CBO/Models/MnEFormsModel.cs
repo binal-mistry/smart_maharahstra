@@ -158,6 +158,7 @@ namespace CBOModule.Areas.CBO.Models
         public int StaffAttWorkshopNo { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public string ActivityType { get; set; }
     }
 
     public class DisseminationMarketInformationModel
@@ -325,6 +326,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal StaffAttendedTraining { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public int? NoOfCboAttendTraining { get; set; }
     }
 
     public class CLFCMRCBridgeTechnicalSupportModel
@@ -342,6 +344,9 @@ namespace CBOModule.Areas.CBO.Models
         public decimal MemberAttendedTraining { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
+        public string TrainedEntityType { get; set; }
+        public int? NoOfBODsTrained { get; set; }
+        public int? NoOfShareHoldersTrained { get; set; }
     }
 
     public class EntrepreneursTrainingIssuesModel
@@ -975,4 +980,58 @@ namespace CBOModule.Areas.CBO.Models
         public int typeid { get; set; }
         public string typename { get; set; }
     }
+
+    public class GHGEmissionModel
+    {
+        public int check { get; set; }
+        public string userid { get; set; }
+        public int? id { get; set; }
+        public string year { get; set; }
+        public int quater { get; set; }
+        public string ghgemissionreduceper { get; set; }
+        public int? cotton { get; set; }
+        public int? turmeric { get; set; }
+        public int? soybean { get; set; }
+        public int? okra { get; set; }
+        public int? banana { get; set; }
+        public int? goat { get; set; }
+    }
+
+    public class MarketLedCropDemosTrainingsNewModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quarter { get; set; }
+        public int District { get; set; }
+        public int? crop { get; set; }
+        public string samplecollectiondate { get; set; }
+        public string samplecollectionplace { get; set; }
+        public int? noofsmaplecollected { get; set; }
+        public int? noofsampletested { get; set; }
+        public string expenditure { get; set; }
+        public string remark { get; set; }        
+    }
+
+    public class MavimCLFCMRCBridgeTechnicalSupportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? Id { get; set; }
+        public string year { get; set; }
+        public int Quaterly { get; set; }
+        public string ThemeofTraining { get; set; }
+        public string TrainingDate { get; set; }
+        public int District { get; set; }
+        public string PlaceofTraining { get; set; }
+        public decimal CLFCMRCAttendedTraining { get; set; }
+        public decimal MemberAttendedTraining { get; set; }
+        public string Expenditure { get; set; }
+        public string Remarks { get; set; }
+        public string TrainedEntityType { get; set; }
+        public int? NoOfBODsTrained { get; set; }
+        public int? NoOfShareHoldersTrained { get; set; }
+    }
+
 }

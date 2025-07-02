@@ -277,6 +277,28 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        
+        [HttpPost, Route("GetMarketLedCropDemosTrainingsNewReportData")]
+        public IActionResult GetMarketLedCropDemosTrainingsNewReportSearchData(MnEReportSearchDataModel obj)
+       {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetMarketLedCropDemosTrainingsNewReportData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
 
         #region Beneficiaries Reached Price Report Search Data
@@ -1313,5 +1335,50 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        #region GHG Emission Report Data
+        [HttpPost, Route("GetGHGEmissionReportData")]
+        public IActionResult GetGHGEmissionReportData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetGHGEmissionReportData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
+        #region Mavim Bridge Technical Support
+        [HttpPost, Route("GetMavimBridgeTechnicalSupportReportSearchData")]
+        public IActionResult GetMavimBridgeTechnicalSupportReportSearchData(MnEReportSearchDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _IMnEReports.GetMavimBridgeTechnicalSupportReportSearchData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        #endregion
     }
 }

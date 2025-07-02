@@ -71,5 +71,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetEstablishmentAgricultureStewardshipDetails(MnEReportSearchDataModel obj);
 
         Result<string> GetFarmerTrainedReportData(MnEReportSearchDataModel obj);
+
+        Result<string> GetGHGEmissionReportData(MnEReportSearchDataModel obj);        
+        Result<string> GetMarketLedCropDemosTrainingsNewReportData(MnEReportSearchDataModel obj);
+        Result<string> GetMavimBridgeTechnicalSupportReportSearchData(MnEReportSearchDataModel obj); 
     }
 }

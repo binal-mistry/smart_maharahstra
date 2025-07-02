@@ -827,13 +827,14 @@ namespace CBOModule.Areas.CBO.Models
         public string StorageTypeId { get; set; }
         public string StorageTypeName { get; set; }
         public string Icon { get; set; }
+        public int? CboCount { get; set; }
     }
 
     public class StorageCapacityLegendData
     {
         public int? OrgId { get; set; }
         public string OrgName { get; set; }
-        public string OrgType { get; set; }
+        public string OrgType { get; set; }        
         public List<StorageTypesDetail> StorageTypesDetails { get; set; } = new List<StorageTypesDetail>();
     }
     public class StorageTypesDetail

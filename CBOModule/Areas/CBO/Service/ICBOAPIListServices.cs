@@ -8330,7 +8330,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList.Data.StorageCapacityLegendData = StorageCapacityDetails
                             .GroupBy(g =>
-                                !string.IsNullOrEmpty(obj.DIU) ? g.DIUId : g.RIUId )
+                                !string.IsNullOrEmpty(obj.DIU) ? g.DIUId : g.RIUId)
                             .Select(orgGroup => new StorageCapacityLegendData
                             {
                                 OrgId = orgGroup.Key.Value,
@@ -8348,12 +8348,14 @@ namespace CBOModule.Areas.CBO.Service
                             }).ToList();
 
                 resultList.Data.AvailableStorageTypes = StorageCapacityDetails
-                                                        .DistinctBy(x => x.TypeOfStorage)
+                                                        .GroupBy(c => new { c.TypeOfStorage, c.ComponentCategoryName, c.Icon })
+                                                        //.DistinctBy(x => x.TypeOfStorage)                                                        
                                                         .Select(s => new StorageTypes()
                                                         {
-                                                            StorageTypeId = s.TypeOfStorage,
-                                                            StorageTypeName = s.ComponentCategoryName,
-                                                            Icon = s.Icon
+                                                            StorageTypeId = s.Key.TypeOfStorage,
+                                                            StorageTypeName = s.Key.ComponentCategoryName,
+                                                            Icon = s.Key.Icon,
+                                                            CboCount = s.Select(x => x.CboCode).Distinct().Count(),
                                                         }).ToList();
 
             }
@@ -13382,20 +13384,20 @@ namespace CBOModule.Areas.CBO.Service
                     paymenttype = t.paymenttype,
                     partpaymenttype = t.partpaymenttype,
                     paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
-                    Select(p => new TechnicalServiceAgencyReportContractDetails()
+                    Select(pt => new TechnicalServiceAgencyReportContractDetails()
                     {
-                        actualperiod = t.actualperiod,
-                        delayreason = t.delayreason,
-                        contractpayment = t.contractpayment,
-                        reportdate = t.reportdate,
-                        billamount = t.billamount,
-                        paymentmadeagainstdeliverable = t.paymentmadeagainstdeliverable,
-                        pendingbill = t.pendingbill,
-                        paymentdate = t.paymentdate,
-                        actualworkdescription = t.actualworkdescription,
-                        reportfile = t.reportfile,
-                        paymenttype = t.paymenttype,
-                        partpaymenttype = t.partpaymenttype
+                        actualperiod = pt.actualperiod,
+                        delayreason = pt.delayreason,
+                        contractpayment = pt.contractpayment,
+                        reportdate = pt.reportdate,
+                        billamount = pt.billamount,
+                        paymentmadeagainstdeliverable = pt.paymentmadeagainstdeliverable,
+                        pendingbill = pt.pendingbill,
+                        paymentdate = pt.paymentdate,
+                        actualworkdescription = pt.actualworkdescription,
+                        reportfile = pt.reportfile,
+                        paymenttype = pt.paymenttype,
+                        partpaymenttype = pt.partpaymenttype
                     }).ToList()
                 }).ToList()
             }).ToList();
