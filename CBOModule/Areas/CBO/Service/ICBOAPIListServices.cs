@@ -1850,7 +1850,7 @@ namespace CBOModule.Areas.CBO.Service
             return response;
         }
 
-        string GetAuditUserList(string RoleName, string authToken, int districtdId)
+        string GetAuditUserList(string RoleName, string authToken, int districtdId, string cbouserid)
         {
             string v_AssignUsers = "";
 
@@ -1886,7 +1886,7 @@ namespace CBOModule.Areas.CBO.Service
                         }
                         else
                         {
-                            userData = GetDistrictWiseAuditUserDetail(v_AssignUsers, districtdId).Data;
+                            userData = GetDistrictWiseAuditUserDetail(v_AssignUsers, districtdId, cbouserid).Data;
                         }
 
                     }
@@ -1894,13 +1894,16 @@ namespace CBOModule.Areas.CBO.Service
             }
             return userData;
         }
-        public Result<string> GetDistrictWiseAuditUserDetail(string user, int districtId)
+        public Result<string> GetDistrictWiseAuditUserDetail(string user, int districtId, string cbouserid)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, user));
             param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtId));
+
+            if(!string.IsNullOrEmpty(cbouserid))
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, cbouserid));
 
             var response = _resultListDI.SelectResult("cbo.fngetusersbyorgid", param);
             return response;
@@ -2485,7 +2488,7 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 else if (obj.role_name.ToLower() == "cbo auditor")
                 {
-                    userDetail = GetAuditUserList(obj.role_name, authToken, obj.district_id);
+                    userDetail = GetAuditUserList(obj.role_name, authToken, obj.district_id, obj.cbo_user_id);
                     v_AssignUsers = JsonConvert.DeserializeObject<List<OrgatizationWiseUserModel>>(userDetail).Select(x => x.userid).FirstOrDefault();
                 }
                 else
