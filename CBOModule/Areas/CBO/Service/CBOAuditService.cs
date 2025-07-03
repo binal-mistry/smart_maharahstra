@@ -52,7 +52,8 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
             param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
-            param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+            if(obj.diuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
 
             var resultList = _resultListDI.SelectResult("cbo.fnpreauditonedetails", param);
             return resultList;
@@ -342,5 +343,39 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         #endregion
+
+        public Result<string> GetCBOAuditorMappingData(CBOAuditModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            if(obj.diuid != null && obj.diuid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diuid));
+            if (obj.riu != null && obj.riu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+            if (obj.piu != null && obj.piu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piu));
+
+            var resultList = _resultListDI.SelectResult("cbo.fncboauditormappingdetails", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveCBOAuditorMappingData(cboAuditorMappingModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            if (obj.cbouserid != null )
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+            if (obj.auditoruserid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoruserid));
+            if (obj.loginuserid != null )
+                param.Add(_baseRepository.PrepareCommand("@p_loginuserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.loginuserid));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncboauditormappingdetails", param);
+            return resultList;
+        }
     }
 }

@@ -40,5 +40,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetAuditTwoStatus(CBOAuditModel obj);
 
         Result<string> GetAuditTwoComplianceLog(AuditOneModel obj);
+
+        Result<string> GetCBOAuditorMappingData(CBOAuditModel obj);
+
+        Result<DataTable> SaveCBOAuditorMappingData(cboAuditorMappingModel obj);
     }
 }

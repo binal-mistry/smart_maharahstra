@@ -5,7 +5,7 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOAuditModel
     {
         public string userid { get; set; }
-        public int diuid { get; set; }
+        public int? diuid { get; set; }
         public int pcheck { get; set; }
         public string cbouserid { get; set; }
         public int? cboformid { get; set; }
@@ -102,5 +102,13 @@ namespace CBOModule.Areas.CBO.Models
 
         public bool? islist { get; set; }
 
+    }
+
+    public class cboAuditorMappingModel
+    {
+        public int pcheck { get; set; }
+        public string cbouserid { get; set; }
+        public string auditoruserid { get; set; }
+        public string loginuserid { get; set; }
     }
 }
