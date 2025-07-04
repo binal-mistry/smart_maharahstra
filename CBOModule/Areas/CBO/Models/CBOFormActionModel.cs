@@ -184,4 +184,9 @@ namespace CBOModule.Areas.CBO.Models
     {
 
     }
+    public class MergePdfRequest
+    {
+        public string GeneratedPdfBase64 { get; set; }
+        public string ServerPdfName { get; set; }
+    }
 }
