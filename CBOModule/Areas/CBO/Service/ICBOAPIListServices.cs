@@ -52,6 +52,7 @@ using CBOModule.Areas.Classes;
 using ZXing;
 using Microsoft.AspNetCore.Mvc;
 using SmartMaharashtra.Business.Helpers;
+using ServiceStack.Text;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -2547,6 +2548,9 @@ namespace CBOModule.Areas.CBO.Service
                                 var subject = "Urgent Action Required on SMART Project- CBO Audit Module";
                                 if (_hostingEnvironment.IsProduction())
                                 {
+                                    emailDetails.assignedtoemail =  emailDetails.assignedtoemail == "ronak.agarwal@skpatodia.in" 
+                                                                    ? "ronak.agarwal@skpatodia.in,smart.pune@skpatodia.in" 
+                                                                    : emailDetails.assignedtoemail;
                                     _emailService.SendEmailAsync(emailDetails.assignedtoemail, subject, emailBody);
                                 }
                             }
@@ -2666,6 +2670,9 @@ namespace CBOModule.Areas.CBO.Service
                             var subject = "Urgent Action Required on SMART Project- CBO Audit Module";
                             if(_hostingEnvironment.IsProduction())
                             {
+                                emailDetails.assignedtoemail = emailDetails.assignedtoemail == "ronak.agarwal@skpatodia.in"
+                                ? "ronak.agarwal@skpatodia.in,smart.pune@skpatodia.in"
+                                : emailDetails.assignedtoemail;
                                 _emailService.SendEmailAsync(emailDetails.assignedtoemail, subject, emailBody);
                             }
                         }

@@ -19,6 +19,8 @@ using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Npgsql;
+using ServiceStack.Text;
+
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
@@ -422,6 +424,65 @@ namespace CBOModule.Areas.CBO.Controllers
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
+        }
+
+        #endregion
+
+        #region MergePdf
+
+        [HttpPost("MergePDFWithAttachment")]
+        public async Task<IActionResult> MergePDFWithAttachment([FromBody] MergePdfRequest request)
+        {
+            if (string.IsNullOrEmpty(request.GeneratedPdfBase64))
+                return BadRequest("No PDF received.");
+
+            if (string.IsNullOrEmpty(request.ServerPdfName))
+                return BadRequest("Server PDF name missing.");
+
+            var serverPdfPath = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAuditAttachments", request.ServerPdfName);
+            if (!System.IO.File.Exists(serverPdfPath))
+                return NotFound($"Server PDF not found: {request.ServerPdfName}");
+
+            // remove data url prefix if present
+            var base64Data = request.GeneratedPdfBase64;
+            if (base64Data.StartsWith("data:"))
+                base64Data = base64Data.Substring(base64Data.IndexOf(',') + 1);
+
+            byte[] generatedPdfBytes;
+            try
+            {
+                generatedPdfBytes = Convert.FromBase64String(base64Data);
+            }
+            catch
+            {
+                return BadRequest("Invalid base64 PDF data.");
+            }
+
+            using var resultStream = new MemoryStream();
+            using var generatedStream = new MemoryStream(generatedPdfBytes);
+            using var outputPdf = new PdfSharp.Pdf.PdfDocument();
+
+            // Load PDFs
+            var pdf1 = PdfSharp.Pdf.IO.PdfReader.Open(generatedStream, PdfSharp.Pdf.IO.PdfDocumentOpenMode.Import);
+            var pdf2 = PdfSharp.Pdf.IO.PdfReader.Open(serverPdfPath, PdfSharp.Pdf.IO.PdfDocumentOpenMode.Import);
+
+            // Add pages from generated PDF
+            foreach (var page in pdf1.Pages)
+            {
+                outputPdf.AddPage(page);
+            }
+
+            // Add pages from server PDF
+            foreach (var page in pdf2.Pages)
+            {
+                outputPdf.AddPage(page);
+            }
+
+            // Save merged PDF to result stream
+            outputPdf.Save(resultStream, false);
+            resultStream.Position = 0;
+
+            return File(resultStream.ToArray(), "application/pdf", "MergedAuditReport.pdf");
         }
 
         #endregion
