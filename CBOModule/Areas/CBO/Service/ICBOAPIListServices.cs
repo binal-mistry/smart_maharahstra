@@ -13533,5 +13533,28 @@ namespace CBOModule.Areas.CBO.Service
 
             return resultList;
         }
+
+        public Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (obj.riu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+            if (!string.IsNullOrEmpty(obj.diu))
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+            if(!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.formid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_formid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.formid));
+            if(obj.worktype > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktype));
+            var resultList = ResultList.SelectResult("cbo.fngetcboreviewdashboarddata", param);
+
+            return resultList;
+        }
     }
 }
