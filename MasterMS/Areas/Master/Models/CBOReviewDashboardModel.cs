@@ -14,5 +14,6 @@ namespace MasterMS.Areas.Master.Models
         public string userid { get; set; }
         public int? formid { get; set; }
         public int? worktype { get; set; }
+        public int? workcomplete { get; set; }
     }
 }
