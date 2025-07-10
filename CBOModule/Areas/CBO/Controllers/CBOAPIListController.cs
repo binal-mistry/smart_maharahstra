@@ -8429,12 +8429,13 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetCBOReviewDashboardData")]
         public IActionResult GetCBOReviewDashboardData(CBOReviewDashboardModel obj)
         {
+            string authToken = Request.Headers["authToken"].ToString();
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             var jString = JsonConvert.SerializeObject("");
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj);
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

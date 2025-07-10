@@ -462,6 +462,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj);
         Result<string> GetLoanProcessTrackingReportData(LoanProcessTrackingData obj);
 
-        Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj);
+        Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj, string authToken);
     }
 }
