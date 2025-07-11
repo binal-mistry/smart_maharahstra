@@ -7,7 +7,7 @@ namespace CBOModule.Areas.CBO.Interface
     public interface ICBOAudit
     {
         Result<string> GetAuditTypeList();
-
+        Result<string> GetSpecialAuditDetails(CBOAuditModel obj);
         Result<string> GetPendingCBOList(CBOAuditModel obj);
 
         Result<string> GetPreAuditOneMasterData(CBOAuditModel obj);
@@ -44,5 +44,20 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOAuditorMappingData(CBOAuditModel obj);
 
         Result<DataTable> SaveCBOAuditorMappingData(cboAuditorMappingModel obj);
+
+        Result<string> GetSpecialPreAuditPendingCBOList(CBOAuditModel obj);
+
+        Result<string> GetSpecialPreAuditMasterData(CBOAuditModel obj);
+
+        Result<DataTable> SaveSpecialPreAuditDetails(PreAuditOneModel obj);
+
+        Result<string> GetSpecialAuditMasterData(CBOAuditModel obj);
+
+        Result<DataTable> SaveSpecialAuditDetails(AuditOneModel obj);
+
+        Result<string> GetSpecialAuditCBOList(CBOAuditModel obj);
+        Result<string> GetSpecialAuditStatus(CBOAuditModel obj);
+
+        Result<string> GetSpecialAuditComplianceLog(AuditOneModel obj);
     }
 }

@@ -101,6 +101,7 @@ namespace CBOModule.Areas.CBO.Models
         public string reason3 { get; set; }
 
         public bool? islist { get; set; }
+        public int? sequance { get; set; }
 
     }
 
@@ -110,5 +111,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public string auditoruserid { get; set; }
         public string loginuserid { get; set; }
+
+        public bool isspecialaudit { get; set; }
     }
 }

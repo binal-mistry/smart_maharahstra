@@ -9333,10 +9333,11 @@ namespace CBOModule.Areas.CBO.Service
 
                 for (int i = 0; i < shareholderList.Count; i++)
                 {
-                    if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
-                    {
-                        errors.Append("Please enter valid mobile number at line No. " + (i + 4) + "<br/>");
-                    }
+                    // mobile no validation remove as per 11-07-2025 requirement
+                    //if (string.IsNullOrEmpty(shareholderList[i].MobileNo) || !shareholderList[i].MobileNo.All(char.IsDigit) || shareholderList[i].MobileNo.Length != 10)
+                    //{
+                    //    errors.Append("Please enter valid mobile number at line No. " + (i + 4) + "<br/>");
+                    //}
                     if(string.IsNullOrEmpty(shareholderList[i].SmallOrMarginal) || !decimal.TryParse(shareholderList[i].SmallOrMarginal,out _))
                     {
                         errors.Append("Please enter valid small & marginal at line No. " + (i + 4) + "<br/>");
