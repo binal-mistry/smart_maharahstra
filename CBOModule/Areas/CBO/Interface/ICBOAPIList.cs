@@ -1,4 +1,5 @@
 ﻿using CBOModule.Areas.CBO.Models;
+using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartMaharashtra.Database.Domain.Common;
@@ -460,5 +461,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveLoanProcessTrackingDetail(LoanProcessTrackingData obj);
         Result<string> GetCBOWiseLoanProcessTrackingDetail(LoanProcessTrackingData obj);
         Result<string> GetLoanProcessTrackingReportData(LoanProcessTrackingData obj);
+
+        Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj, string authToken);
     }
 }

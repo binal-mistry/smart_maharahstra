@@ -3,6 +3,7 @@ using CBOModule.Areas.CBO.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using SmartMaharashtra.Business.Logger.ELK;
@@ -10,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using System.Threading.Tasks;
 
 namespace CBOModule.Areas.CBO.Controllers
 {
@@ -43,6 +45,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
             catch (Exception ex)
             {
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetSpecialAuditDetails")]
+        public IActionResult GetSpecialAuditDetails(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialAuditDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
@@ -546,6 +569,228 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAudit.SaveCBOAuditorMappingData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("DownloadCBOAuditTemplates")]
+        public async Task<IActionResult> DownloadCBOAuditTemplates([FromQuery] string file)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "CBOAuditAttachments/CBOAuditTemplates");
+                var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+                var filePath = Path.Combine(pathToSave, file);
+                if (!System.IO.File.Exists(filePath))
+                    return NotFound();
+                var memory = new MemoryStream();
+                using (var stream = new FileStream(filePath, FileMode.Open))
+                {
+                    await stream.CopyToAsync(memory);
+                }
+                memory.Position = 0;
+                return File(memory, GetContentType(filePath), file);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+        private string GetContentType(string path)
+        {
+            var provider = new FileExtensionContentTypeProvider();
+            string contentType;
+            if (!provider.TryGetContentType(path, out contentType))
+            {
+                contentType = "application/octet-stream";
+            }
+            return contentType;
+        }
+
+        [HttpPost, Route("GetSpecialPreAuditPendingCBOList")]
+        public IActionResult GetSpecialPreAuditPendingCBOList(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialPreAuditPendingCBOList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetSpecialPreAuditMasterData")]
+        public IActionResult GetSpecialPreAuditMasterData(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialPreAuditMasterData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+        [HttpPost, Route("SaveSpecialPreAuditDetails")]
+        public IActionResult SaveSpecialPreAuditDetails(PreAuditOneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.SaveSpecialPreAuditDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetSpecialAuditMasterData")]
+        public IActionResult GetSpecialAuditMasterData(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            AuditOneModel auditOneModel = new AuditOneModel();
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var PartOneList = _ICBOAudit.GetSpecialAuditMasterData(obj);
+                if (PartOneList.IsSuccess && PartOneList.Data != null)
+                {
+                    auditOneModel.PartOneDetails = JsonConvert.DeserializeObject<List<PartOneDetails>>(PartOneList.Data);
+                }
+
+                obj.pcheck = 2;
+
+                var PartTwoList = _ICBOAudit.GetSpecialAuditMasterData(obj);
+                if (PartTwoList.IsSuccess && PartTwoList.Data != null)
+                {
+                    auditOneModel.PartTwoDetails = JsonConvert.DeserializeObject<List<PartTwoDetails>>(PartTwoList.Data);
+                }
+
+                result1.data = auditOneModel;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("SaveSpecialAuditDetails")]
+        public IActionResult SaveSpecialAuditDetails(AuditOneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.SaveSpecialAuditDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetSpecialAuditCBOList")]
+        public IActionResult GetSpecialAuditCBOList(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialAuditCBOList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetSpecialAuditStatus")]
+        public IActionResult GetSpecialAuditStatus(CBOAuditModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialAuditStatus(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+
+        [HttpPost, Route("GetSpecialAuditComplianceLog")]
+        public IActionResult GetSpecialAuditComplianceLog(AuditOneModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAudit.GetSpecialAuditComplianceLog(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
