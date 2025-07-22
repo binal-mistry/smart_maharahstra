@@ -205,6 +205,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
             if (obj.columntype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_columntype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype));
+            if(obj.auditformid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditformid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.auditformid));
+            if(obj.auditorid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_auditorid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditorid));
 
             var resultList = _resultListDI.SelectResult("cbo.fncboauditreportdata", param);
             return resultList;
