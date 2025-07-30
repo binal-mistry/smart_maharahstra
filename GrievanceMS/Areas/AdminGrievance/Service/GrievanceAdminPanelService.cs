@@ -448,6 +448,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                                 param.Add(_baseRepository.PrepareCommand("@p_assignusers", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, v_AssignUsers));
 
+                                if(obj.accountcenterid > 0)
+                                    param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+
                                 resultList = _resultListDI.InsertUpdateResult("Grievance.FnUpdateGrievanceStatus", param);
 
                                 if (resultList.Data.Rows.Count > 0)
