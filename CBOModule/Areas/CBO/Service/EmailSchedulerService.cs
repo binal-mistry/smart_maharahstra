@@ -79,14 +79,17 @@ namespace CBOModule.Areas.CBO.Service
                 var emailService = scope.ServiceProvider.GetRequiredService<IEmailService>();
 
                 await Task.Delay(500);
-                var param = new List<NpgsqlParameter>();
-                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                //if (!string.IsNullOrEmpty(userid))
-                //    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userid));
-                var jsonResult = await _resultListDI.SelectResultAsync("CBO.fngetpendingactiondetails", param);
 
-                var result = JsonConvert.DeserializeObject<List<PendingActionModel>>(jsonResult.Data);
+                //var param = new List<NpgsqlParameter>();
+                //param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                //param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                ////if (!string.IsNullOrEmpty(userid))
+                ////    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, userid));
+                //var jsonResult = await _resultListDI.SelectResultAsync("CBO.fngetpendingactiondetails", param);
+
+                //var result = JsonConvert.DeserializeObject<List<PendingActionModel>>(jsonResult.Data);
+
+                var result = await GetPendingActionsAsync();
 
                 // Group by UserId
                 var groupedUsers = result.GroupBy(x => x.AssignedUserId);
@@ -98,10 +101,52 @@ namespace CBOModule.Areas.CBO.Service
                     {
                         string emailBody = GenerateEmailBody(userGroup);
                         var subject = "Reminder: Pending Actions on CBO's Application – SMART Website";
-                        await emailService.SendEmailAsync(finalEmail, subject, emailBody);
+                            await emailService.SendEmailAsync(finalEmail, subject, emailBody);
                     }
                 }
             }
+        }
+
+        private async Task<List<PendingActionModel>> GetPendingActionsAsync()
+        {
+            try
+            {
+                var result = new List<PendingActionModel>();
+
+                await using var conn = new NpgsqlConnection(Constant.siteConfiguration.ConnectionMaster);
+                await conn.OpenAsync();
+
+                const string sql = @"SELECT * FROM CBO.fngetpendingactiondetails(@p_chk, @p_userid)";
+
+                await using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@p_chk", 0);
+                cmd.Parameters.AddWithValue("@p_userid", DBNull.Value);
+
+                await using var reader = await cmd.ExecuteReaderAsync();
+
+                while (await reader.ReadAsync())
+                {
+                    result.Add(new PendingActionModel
+                    {
+                        UniqueForm = reader.IsDBNull(0) ? (int?)null : reader.GetInt32(0),
+                        AssignedUserId = reader.IsDBNull(1) ? null : reader.GetString(1),
+                        CboFormId = reader.IsDBNull(2) ? (int?)null : reader.GetInt32(2),
+                        FormName = reader.IsDBNull(3) ? null : reader.GetString(3),
+                        PendingCounts = reader.IsDBNull(4) ? (int?)null : reader.GetInt32(4),
+                        UserId = reader.IsDBNull(5) ? null : reader.GetString(5),
+                        Username = reader.IsDBNull(6) ? null : reader.GetString(6),
+                        OriginalEmail = reader.IsDBNull(7) ? null : reader.GetString(7),
+                        FinalEmail = reader.IsDBNull(8) ? null : reader.GetString(8)
+                    });
+                }
+                return result;
+
+            }
+            catch (Exception ex) { 
+                Console.WriteLine(ex.Message);
+                return null;
+            }
+            
         }
 
         private string GenerateEmailBody(IGrouping<string, PendingActionModel> userGroup)
