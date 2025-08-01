@@ -13,6 +13,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? piu { get; set; }
         public int? riu { get; set; }
         public string columntype {get;set;}
+        public int? auditformid { get; set; }
+        public string auditorid { get; set; }
     }
 
     public class PreAuditOneModel
