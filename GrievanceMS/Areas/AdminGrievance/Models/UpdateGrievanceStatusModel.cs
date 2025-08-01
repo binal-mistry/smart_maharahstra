@@ -18,5 +18,6 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public int? LevelId { get; set; }
         public string NatureName { get; set; }
         public bool isReopened { get; set; }
+        public int? accountcenterid { get; set; }
     }
 }
