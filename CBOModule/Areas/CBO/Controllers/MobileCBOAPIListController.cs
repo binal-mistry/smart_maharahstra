@@ -90,10 +90,10 @@ namespace CBOModule.Areas.CBO.Controllers
                         //result.Format1Details.cbofinancialdetails = new List<AuditReportBalanceSheetDetails>();
                         //var rpc = output[0].cbofinancialdetails.AuditReportBalanceSheet.ToString()
                         result.Format1Details.cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString());
-                        for(int i=0;i< result.Format1Details.cbofinancialdetails.Count; i++)
+                        for (int i = 0; i < result.Format1Details.cbofinancialdetails.Count; i++)
                         {
                             result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = new List<dynamic>();
-                            if(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
+                            if (result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
                             {
                                 result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = JsonConvert.DeserializeObject<List<dynamic>>(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet.ToString());
                             }
@@ -232,7 +232,7 @@ namespace CBOModule.Areas.CBO.Controllers
 
                         result.fppsection1detailsresponse.generalinformation = result2.generalinformation;
                     }
-                    
+
                     //result2.generalinformation = (new GeneralinformationModel()
                     //{
                     //    id = output[0].id,
@@ -325,7 +325,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     //result4.majorcropsdetailsselectedsubprojectmodel = new List<MajorCropsDetailsSelectedsubProjectModel>();
                     var resultdata = JsonConvert.DeserializeObject<List<FPPSection3DetailsResponse>>(resultList6.Data);
-                    if(resultdata.Count > 0)
+                    if (resultdata.Count > 0)
                     {
                         result.fppsection3detailsresponse.proposedsubprojectname = resultdata[0].proposedsubprojectname;
                         result.fppsection3detailsresponse.decidedpriceofcommodity = resultdata[0].decidedpriceofcommodity;
@@ -342,7 +342,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<InfrastructureDetails>>(resultList7.Data);
                     result4.InfrastructureDetails = new InfrastructureDetails();
-                    if(output.Count > 0)
+                    if (output.Count > 0)
                     {
                         result4.InfrastructureDetails = output[0];
                     }
@@ -356,7 +356,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<BuyersDetails>>(resultList8.Data);
                     result4.BuyersDetails = new BuyersDetails();
-                    if(output.Count > 0)
+                    if (output.Count > 0)
                     {
                         result4.BuyersDetails = output[0];
                     }
@@ -550,7 +550,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.InsertProgressReportDetailApp(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    if(Convert.ToInt32(resultList.Data.Rows[0][0]) == -1)
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == -1)
                     {
                         result1.ReturnStatus = false;
                         result1.ReturnMessage = "Already Exists";
@@ -654,7 +654,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     var output = JsonConvert.DeserializeObject<List<dynamic>>(resultList.Data);
                     for (int i = 0; i < output.Count; i++)
                     {
-                        if(output[i].billdetailid == 1)
+                        if (output[i].billdetailid == 1)
                         {
                             obj1.id = output[i].id;
                             obj1.cboNumber = output[i].cbonumber;
@@ -715,7 +715,7 @@ namespace CBOModule.Areas.CBO.Controllers
                             {
                                 obj1.l1contractBOQfilenames = JsonConvert.DeserializeObject<List<dynamic>>(obj1.l1contractBOQ.ToString());
                             }
-                            if(obj1.workingdrawingfilesize != null)
+                            if (obj1.workingdrawingfilesize != null)
                             {
                                 obj1.workingdrawingfilesizes = JsonConvert.DeserializeObject<List<dynamic>>(obj1.workingdrawingfilesize.ToString());
                             }
@@ -1095,7 +1095,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     foreach (DataRow row in resultList.Data.Rows)
                     {
                         ProcurementStagesData prcc = new ProcurementStagesData();
-                        if(Convert.ToDecimal(row["tendercost"]) > 0 && Convert.ToDecimal(row["tendercost"]) < 20000)
+                        if (Convert.ToDecimal(row["tendercost"]) > 0 && Convert.ToDecimal(row["tendercost"]) < 20000)
                         {
                             //prcc.srno = Convert.ToInt32(row["srno"]);
                             prcc.procurementstagescbomasterid = Convert.ToInt32(row["procurementstagescbomasterid"]);
@@ -1392,7 +1392,7 @@ namespace CBOModule.Areas.CBO.Controllers
             cbodetailsmobileListModel result1 = new cbodetailsmobileListModel();
             try
             {
-                var resultList = _ICBOAPIList.GetCBODetails(obj,authToken);
+                var resultList = _ICBOAPIList.GetCBODetails(obj, authToken);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     string JSONString = string.Empty;
@@ -1603,8 +1603,8 @@ namespace CBOModule.Areas.CBO.Controllers
 
         #region Inspection Report
 
-        [HttpPost, Route("InsertInspectionReportDetail")] 
-        public IActionResult InsertInspectionReportDetail(InspectionReportModel obj) 
+        [HttpPost, Route("InsertInspectionReportDetail")]
+        public IActionResult InsertInspectionReportDetail(InspectionReportModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -1649,7 +1649,7 @@ namespace CBOModule.Areas.CBO.Controllers
         public IActionResult GetInspectionReportDetailList(InspectionReportModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
-           
+
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
@@ -1659,7 +1659,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     List<InspectionReportModel> inspectionReportModels = new List<InspectionReportModel>();
                     inspectionReportModels = JsonConvert.DeserializeObject<List<InspectionReportModel>>(resultList.Data);
 
-                    for(int i = 0; i < inspectionReportModels.Count; i++)
+                    for (int i = 0; i < inspectionReportModels.Count; i++)
                     {
                         if (inspectionReportModels[i].photoname != null)
                         {
@@ -1818,7 +1818,7 @@ namespace CBOModule.Areas.CBO.Controllers
         [HttpPost, Route("GetSectionWiseScrutinyActivity")]
         public IActionResult GetSectionWiseScrutinyActivityApp(CBOFormActionModel model)
         {
-           
+
             string authToken = Request.Headers["authToken"].ToString();
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
@@ -1919,7 +1919,7 @@ namespace CBOModule.Areas.CBO.Controllers
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
-                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken,true);
+                var resultList = _ICBOAPIList.FormwardCBOFormDetail(model, authToken, true);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
@@ -1961,7 +1961,7 @@ namespace CBOModule.Areas.CBO.Controllers
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             try
             {
-                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken,true);
+                var resultList = _ICBOAPIList.RevertedCBOFormDetail(model, authToken, true);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
@@ -2119,7 +2119,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     var output = JsonConvert.DeserializeObject<List<CBOApplicationCheckListModel>>(resultList.Data);
 
-                    for(int i = 0; i < output.Count; i++)
+                    for (int i = 0; i < output.Count; i++)
                     {
 
                         if (output[i].uploaddocument != null)
@@ -2438,7 +2438,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     result.procurementlist = new List<ProcurementList>();
                     foreach (DataRow row in resultList.Data.Rows)
                     {
-                        if(Convert.ToString(row["statusname"]) != "Approved")
+                        if (Convert.ToString(row["statusname"]) != "Approved")
                         {
                             ProcurementList prcc = new ProcurementList();
                             prcc.srno = Convert.ToInt32(row["srno"]);
@@ -2498,7 +2498,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         ProcurementStagesData prcc = new ProcurementStagesData();
                         if (obj.tendercost > 0 && obj.tendercost < 20000)
                         {
-                           
+
                             prcc.name = Convert.ToString(row["name"]);
                             prcc.value = Convert.ToString(row["uptotwentythousands"]);
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
@@ -2510,7 +2510,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         else if (obj.tendercost > 20000 && obj.tendercost <= 300000)
                         {
-                            
+
                             prcc.name = Convert.ToString(row["name"]);
                             prcc.value = Convert.ToString(row["uptothreelakhs"]);
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
@@ -2533,7 +2533,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         }
                         else if (obj.tendercost > 1000000 && obj.tendercost <= 4000000)
                         {
-                           
+
                             prcc.name = Convert.ToString(row["name"]);
                             prcc.value = Convert.ToString(row["uptofourtylakhs"]);
                             prcc.actualdate = Convert.ToString(row["actualdate"]);
@@ -2937,7 +2937,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.Data.Length > 0)
                 {
                     data = JsonConvert.DeserializeObject<List<cboDetailsModel>>(resultList.Data);
-                   
+
                 }
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
@@ -2995,7 +2995,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpGet, Route("GetStorageComponentCategoryList")]
         public IActionResult GetStorageComponentCategoryList()
         {
@@ -3042,7 +3042,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     result = JsonConvert.DeserializeObject<List<cropProductionModel>>(resultList.Data);
-                    
+
                     result1.data = result;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
@@ -3171,7 +3171,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        
+
         [HttpPost, Route("DeleteStorageAvailabilityCrop")]
         public IActionResult DeleteStorageAvailabilityCrop(CBOStorageAvailability obj)
         {
@@ -3396,6 +3396,237 @@ namespace CBOModule.Areas.CBO.Controllers
 
 
 
+        #endregion
+
+        #region CBO Review Dashboard
+
+        [HttpPost, Route("GetFormCountData")]
+        public IActionResult GetFormCountData(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<FormCountModel> data = new List<FormCountModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 0;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<FormCountModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetFormWiseCBODetail")]
+        public IActionResult GetFormWiseCBODetail(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<FormWiseCBODetailModel> data = new List<FormWiseCBODetailModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = obj.formid != 2 ? 1 : 4;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<FormWiseCBODetailModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetProcurementCBODetail")]
+        public IActionResult GetProcurementCBODetail(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<ProcurementCBODetailsModel> data = new List<ProcurementCBODetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 2;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<ProcurementCBODetailsModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetProgressReportCBODetail")]
+        public IActionResult GetProgressReportCBODetail(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<ProgressReportCBODetailsModel> data = new List<ProgressReportCBODetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 3;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<ProgressReportCBODetailsModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetEslipCBODetail")]
+        public IActionResult GetEslipCBODetail(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<EslipCBODetailsModel> data = new List<EslipCBODetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 5;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<EslipCBODetailsModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetCBOAuditCountCBODetail")]
+        public IActionResult GetCBOAuditCountCBODetail(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<CBOAuditDetailsModel> data = new List<CBOAuditDetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 6;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<CBOAuditDetailsModel>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion
     }
 }
