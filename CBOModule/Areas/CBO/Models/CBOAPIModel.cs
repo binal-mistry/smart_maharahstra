@@ -11,6 +11,9 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int check { get; set; }
         public string UserId { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
 
         public string CBOUniqueCode { get; set; }
         public int CBOMasterTypeId { get; set; }
@@ -1856,11 +1859,15 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string cropname { get; set; }
         public string piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
     }
     public class ComponentwiseCBOListModel
     {
         public string componentcategoryname { get; set; }
         public string piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
     }
     public class TrancheDataModel
     {
