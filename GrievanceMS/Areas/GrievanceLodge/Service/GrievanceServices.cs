@@ -130,8 +130,13 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                                 param.Add(_baseRepository.PrepareCommand("@p_attachment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Attachement));
                             
                             param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Gender));
-
-                            if(obj.procurementsubcategory != null)
+                            if (!string.IsNullOrEmpty(obj.grievancefor))
+                                param.Add(_baseRepository.PrepareCommand("@p_grievancefor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancefor));
+                            if (!string.IsNullOrEmpty(obj.grievancename))
+                                param.Add(_baseRepository.PrepareCommand("@p_grievancename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancename));
+                            if (!string.IsNullOrEmpty(obj.approvedcbo))
+                                param.Add(_baseRepository.PrepareCommand("@p_approvedcbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedcbo));
+                            if (obj.procurementsubcategory != null)
                                 param.Add(_baseRepository.PrepareCommand("@p_subprocurementid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.procurementsubcategory));
                             resultList = _resultListDI.InsertUpdateResult("Grievance.FnInsertGrievance", param);
 

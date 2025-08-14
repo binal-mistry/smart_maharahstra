@@ -117,7 +117,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      rolename = gauResult?.rolename ?? "",
                                      showrevertbtn = dr.showrevertbtn,
                                      reopenlevelid = dr.reopenlevelid,
-                                     attachment = dr.attachment
+                                     attachment = dr.attachment,
+                                     grievancefor = dr.grievancefor,
+                                     grievancename = dr.grievancename
                                  }).ToList();
 
                     var fd = JsonConvert.SerializeObject(query);
