@@ -465,6 +465,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj, string authToken);
 
         Result<string> GetInfrastructureList();
+        Result<string> GetFinancialMonthdetails();
 
         Result<DataTable> SavePPMapMonthlyDetails(PPMapMonthlyDetails obj);
 
