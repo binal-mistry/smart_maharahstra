@@ -363,6 +363,23 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetproductgallerycboformleveldetail", param);
             return resultList;
         }
+
+        public Result<string> GetDistrictWiseProductGalleryDetail(DistrictWiseProductGalleryDataModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 8));
+            if(!string.IsNullOrEmpty(obj.district))
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.agencyid))
+                param.Add(_baseRepository.PrepareCommand("@p_agencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, (obj.agencyid)));
+            if (!string.IsNullOrEmpty(obj.taluka))
+                param.Add(_baseRepository.PrepareCommand("@p_taluka", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, (obj.taluka)));
+            if (!string.IsNullOrEmpty(obj.village))
+                param.Add(_baseRepository.PrepareCommand("@p_village", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, (obj.village)));
+            var resultList = _resultListDI.SelectResult("cbo.fnproductgalleryinfocrud", param);
+            return resultList;
+        }
     }
 
 }
