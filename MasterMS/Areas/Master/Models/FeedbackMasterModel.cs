@@ -16,6 +16,7 @@ namespace MasterMS.Areas.Master.Models
         public string lang { get; set; }
         public string radioBtnValues { get; set; }
         public string radioBtnValuesLocal { get; set; }
+        public bool isenable { get; set; }
     }
 
     public class FeedbackModel
