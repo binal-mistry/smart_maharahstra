@@ -1387,6 +1387,34 @@ namespace TrainingModule.Service
             return resultList;
         }
 
+        public Result<string> GetTrainingDashbaordData(trainingDashboardData obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (obj.instituteid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_instituteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.instituteid));
+                if (obj.year != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                if (obj.participanttype > 0 )
+                    param.Add(_baseRepository.PrepareCommand("@p_typeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participanttype));
+                if (!string.IsNullOrEmpty(obj.userid))
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                resultList = _resultListDI.SelectResult("training.fngettrainingdashboarddata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 
 }
