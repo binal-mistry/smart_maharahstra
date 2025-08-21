@@ -19,5 +19,6 @@ namespace MasterMS.Areas.Master.Models
         public string datetime { get; set; }
         public string document { get; set; }
         public string url { get; set; }
+        public bool isenable { get; set; }
     }
 }

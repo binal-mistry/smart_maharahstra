@@ -30,5 +30,6 @@ namespace MasterMS.Areas.Master.Models
         public string lang { get; set; }
         public int monthName { get; set; }
         public string yearName { get; set; }
+        public bool isenable { get; set; }
     }
 }

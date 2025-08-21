@@ -18,6 +18,7 @@ namespace MasterMS.Areas.Master.Models
         public string locationlocal { get; set; }
         public string datetime { get; set; }
         public string url { get; set; }
+        public bool isenable { get; set; }
     }
 
     public class EventDetailsMobileModel
