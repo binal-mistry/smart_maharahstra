@@ -67,5 +67,6 @@ namespace TrainingModule.Interface
         Result<DataTable> DeleteEventAttadanceAttachment(EventAttadanceAttachmentModel obj);
         public Result<string> GetYearWiseTrainingReportData(yearWiseTrainingReportModel obj);
         public Result<string> GetRametiWiseTrainingReportData(yearWiseTrainingReportModel obj);
+        public Result<string> GetTrainingDashbaordData(trainingDashboardData obj);
     }
 }

@@ -20,5 +20,6 @@ namespace MasterMS.Areas.Master.Models
         public bool isActive { get; set; }
         public string userId { get; set; }
         public string lang { get; set; }
+        public bool isenable { get; set; }
     }
 }

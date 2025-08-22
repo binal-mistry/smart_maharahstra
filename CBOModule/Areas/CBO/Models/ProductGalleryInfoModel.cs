@@ -74,4 +74,12 @@ namespace CBOModule.Areas.CBO.Models
         public string district { get; set; }
         public string agencyid { get; set; }
     }
+    public class DistrictWiseProductGalleryDataModel
+    {
+        public string district { get; set; }
+        public string agencyid { get; set; }
+        public string statusid { get; set; }
+        public string taluka { get; set; }
+        public string village { get; set; }
+    }
 }

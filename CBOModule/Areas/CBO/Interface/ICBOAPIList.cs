@@ -466,5 +466,16 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLoanProcessTrackingReportData(LoanProcessTrackingData obj);
 
         Result<string> GetCBOReviewDashboardData(CBOReviewDashboardModel obj, string authToken);
+
+        Result<string> GetInfrastructureList();
+        Result<string> GetFinancialMonthdetails();
+
+        Result<DataTable> SavePPMapMonthlyDetails(PPMapMonthlyDetails obj);
+
+        Result<string> GetPPMapMonthlyDetailsList(PPMapMonthlyDetails obj);
+
+        Result<DataTable> DeletePPMapMonthlyDetails(PPMapMonthlyDetails obj);
+
+        Result<string> GetPPMapMonthlyReportCropDetails(PPMapMonthlyReportModel obj);
     }
 }

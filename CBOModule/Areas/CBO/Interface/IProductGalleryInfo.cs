@@ -22,5 +22,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> ForwardProductGalleryFormDetail(CBOFormActionModel obj, string authtoken);
         Result<DataTable> RevertedCBOProductGalleryFormDetail(CBOFormActionModel obj, string authToken);
         Result<string> GetProductGalleryCBOFormForwardDetaildata(CBOFormActionModel obj);
+        Result<string> GetDistrictWiseProductGalleryDetail(DistrictWiseProductGalleryDataModel obj);
+
     }
 }

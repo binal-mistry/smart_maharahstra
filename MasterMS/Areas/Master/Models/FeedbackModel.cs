@@ -16,5 +16,6 @@ namespace MasterMS.Areas.Master.Models
         public string feedback { get; set; }
         public string feedbacktype { get; set; }
         public string filename { get; set; }
+        public bool isenable { get; set; }
     }
 }

@@ -38,6 +38,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public bool? showrevertbtn { get; set; }
         public int? reopenlevelid { get; set; }
         public string attachment { get; set; }
+        public string grievancename { get; set; }
+        public string grievancefor { get; set; }
 
     }
 

@@ -27,6 +27,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Models
             public string Attachement { get; set; }
             public string Gender { get; set; }
             public int? procurementsubcategory { get; set; }
+            public string grievancefor { get; set; }
+            public string grievancename { get; set; }
+            public string approvedcbo { get; set; }
         }
 
         public class UserMenuModelIDAM
