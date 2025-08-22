@@ -17,5 +17,6 @@ namespace MasterMS.Areas.Master.Models
         public string photo { get; set; }
         public string name { get; set; }
         public int? workshoptrainingid { get; set; }
+        public bool isenable { get; set; }
     }
 }

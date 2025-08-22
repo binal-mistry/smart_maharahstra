@@ -23,5 +23,6 @@ namespace MasterMS.Areas.Master.Models
         public string createdon { get; set; }
         public string lang { get; set; }
         public int? sequence { get; set; }
+        public bool isenable { get; set; }
     }
 }

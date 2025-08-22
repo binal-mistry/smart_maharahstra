@@ -15,5 +15,6 @@ namespace MasterMS.Areas.Master.Models
         public string photo { get; set; }
         public string photolocal { get; set; }
         public string datetime { get; set; }
+        public bool isenable { get; set; }
     }
 }
