@@ -229,4 +229,12 @@ namespace TrainingModule.Models
         public bool isdefaultdata { get; set; }
         public string selectedyear { get; set; }
     }
+
+    public class trainingDashboardData
+    {
+        public int? instituteid { get; set; }
+        public int? participanttype { get; set; }
+        public string year { get; set; }
+        public string userid { get; set; }
+    }
 }

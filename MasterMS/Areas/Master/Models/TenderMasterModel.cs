@@ -51,6 +51,7 @@ namespace MasterMS.Areas.Master.Models
 
         public int? machine { get; set; }
         public string othermachine { get; set; }
+        public bool isenable { get; set; }
 
     }
     public class TenderDocumentValidateModel

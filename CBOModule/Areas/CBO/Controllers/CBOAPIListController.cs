@@ -949,6 +949,33 @@ namespace CBOModule.Areas.CBO.Controllers
 
 
         #endregion
+        
+        #region Loan Status
+
+        [HttpPost, Route("LoanStatusCrud")]
+        public IActionResult LoanStatusCrud(LoanStatusModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.LoanStatusCrud(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+
+        #endregion
 
         #region Proposal Submission Checklist
         [HttpPost, Route("GetProposalSubmissionChecklistMasterData")]
@@ -8458,6 +8485,28 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICBOAPIList.GetInfrastructureList();
+                if (resultList != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetFinancialMonthdetails")]
+        public IActionResult GetFinancialMonthdetails()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetFinancialMonthdetails();
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

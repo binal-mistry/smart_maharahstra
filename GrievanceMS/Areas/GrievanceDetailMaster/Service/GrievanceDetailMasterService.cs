@@ -86,7 +86,7 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Service
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedon", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, DateTime.Now));
             param.Add(_baseRepository.PrepareCommand("@p_sequence", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.sequence));
-
+            param.Add(_baseRepository.PrepareCommand("@p_isenable", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isenable));
 
             var resultList = _resultListDI.InsertUpdateResult("grievance.grievancedetailmastercrud", param);
             return resultList;

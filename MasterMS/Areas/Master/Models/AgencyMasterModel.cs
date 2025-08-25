@@ -11,7 +11,8 @@ namespace MasterMS.Areas.Master.Models
         public string agencyLogo { get; set; }
         public string agencyUrl { get; set; }
         public bool isActive { get; set; }
-        public string userId { get; set; }       
+        public string userId { get; set; }    
+        public bool isenable { get; set; }
 
     }
 }

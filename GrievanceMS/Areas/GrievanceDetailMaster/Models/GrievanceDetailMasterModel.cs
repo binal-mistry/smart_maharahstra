@@ -23,6 +23,7 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Models
         public string userId { get; set; }
         public string lang { get; set; }
         public int sequence { get; set; }
+        public bool isenable { get; set; }
 
     }
 }

@@ -1079,6 +1079,32 @@ namespace CBOModule.Areas.CBO.Service
 
         #endregion
 
+        #region Loan Status
+
+        public Result<string> LoanStatusCrud(LoanStatusModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+            if (obj.districtid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+            if (obj.piuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
+            if (!string.IsNullOrEmpty(obj.CBOUserId))
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUserId));
+
+            if (obj.LoanStatusDetail != null)
+                param.Add(_baseRepository.PrepareCommand("@datajson_loanstatusdetail", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.LoanStatusDetail)));
+
+            var resultList = _resultListDI.SelectResult("cbo.fnloanstatuscrud", param);
+            return resultList;
+        }
+
+        #endregion
+
 
         #region Proposal Submission Proposal
         public Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj)
@@ -13606,6 +13632,18 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+
+            var resultList = ResultList.SelectResult("cbo.fnppmapmonthlydetails", param);
+
+            return resultList;
+        }
+
+        public Result<string> GetFinancialMonthdetails()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
 
             var resultList = ResultList.SelectResult("cbo.fnppmapmonthlydetails", param);
 
