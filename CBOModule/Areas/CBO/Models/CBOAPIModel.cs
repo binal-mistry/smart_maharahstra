@@ -2087,6 +2087,37 @@ namespace CBOModule.Areas.CBO.Models
         public string ModifiedBy { get; set; }
     }
 
+    public class LoanStatusModel
+    {
+        public int? Check { get; set; } 
+        public string CBOUserId { get; set; }
+        public int? districtid { get; set; }
+        public int? riuid { get; set; }
+        public int? piuid { get; set; }
+        public LoanStatusDetails LoanStatusDetail { get; set; }
+    }
+
+    public class LoanStatusDetails
+    {
+        public int? CaseId { get; set; }
+        public int? LoanStatusId { get; set; }
+        public string OldTriPartyGrantAgreementCancel { get; set; }
+        public string NewAgreementSmartFormat { get; set; }
+        public string BankCommunicationMLetter { get; set; }
+        public string BankNoc { get; set; }
+        public bool? IsLoanDisbursed { get; set; }
+        public string MortgageSettlementCertificate { get; set; }
+        public string CboBodsResolution { get; set; }
+        public string Fd40Certificate { get; set; }
+        public string RecommendationLetterDiuSmart { get; set; }
+        public string InPrincipleSanctionLetter { get; set; }
+        public string CboUserId { get; set; }
+        public bool? IsActive { get; set; }
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
     public class MrketSurPlusMajoCropData
     {
         public int? piu { get; set; }
