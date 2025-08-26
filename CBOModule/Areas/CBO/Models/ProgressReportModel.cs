@@ -49,6 +49,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<dynamic> vilagenames { get; set; }
         public string dateandtime { get; set; }
         public List<dynamic> dateandtimes { get; set; }
+        public bool israbill { get; set; }
     }
     public class ProgressReportBillDetailModel
     {

@@ -578,7 +578,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(result1);
             }
-        }
+        }        
         [HttpPost, Route("GetProgressReportDetailList")]
         public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
         {
@@ -1811,6 +1811,116 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("OtherInsertInspectionReportDetail")]
+        public IActionResult OtherInsertInspectionReportDetail(OtherInspectionReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.OtherInsertInspectionReportDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetOtherInspectionReportDetailList")]
+        public IActionResult GetOtherInspectionReportDetailList(OtherInspectionReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetOtherInspectionReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<OtherInspectionReportModel> inspectionReportModels = new List<OtherInspectionReportModel>();
+                    inspectionReportModels = JsonConvert.DeserializeObject<List<OtherInspectionReportModel>>(resultList.Data);
+
+                    for (int i = 0; i < inspectionReportModels.Count; i++)
+                    {
+                        if (inspectionReportModels[i].photoname != null)
+                        {
+                            inspectionReportModels[i].photonames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize != null)
+                        {
+                            inspectionReportModels[i].photosizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong != null)
+                        {
+                            inspectionReportModels[i].photolatlongs = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong.ToString());
+                        }
+                        if (inspectionReportModels[i].photoname2 != null)
+                        {
+                            inspectionReportModels[i].photonames2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname2.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize2 != null)
+                        {
+                            inspectionReportModels[i].photosizes2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize2.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong2 != null)
+                        {
+                            inspectionReportModels[i].photolatlongs2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong2.ToString());
+                        }
+                        if (inspectionReportModels[i].inspectedby != null)
+                        {
+                            inspectionReportModels[i].inspectedbys = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectedby.ToString());
+                        }
+                        if (inspectionReportModels[i].inspectionuserrole != null)
+                        {
+                            inspectionReportModels[i].inspectionuserroles = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectionuserrole.ToString());
+                        }
+                    }
+                    result1.data = inspectionReportModels;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
         #endregion
 
         #region Pending list 
