@@ -387,7 +387,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
         Result<string> GetProcurementTenderDetail(ProcurementReportModel obj);
         Result<DataTable> InsertInspectionReportDetail(InspectionReportModel obj);
+        Result<DataTable> OtherInsertInspectionReportDetail(OtherInspectionReportModel obj);
         Result<string> GetInspectionReportDetailList(InspectionReportModel obj);
+        Result<string> GetOtherInspectionReportDetailList(OtherInspectionReportModel obj);
         Result<string> GetInspectedByList(string ImplementationUnit);
         Result<string> GetInspectionReportTenderList(InspectionReportModel obj);
         List<InspectionUserRole> GetInspectionReportUserRole();
