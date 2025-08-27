@@ -63,6 +63,9 @@ namespace CBOModule.Areas.CBO.Interface
         #region Tranche Recovery
         Result<string> FetchTrancheRecoveryDetails(TrancheRecoveryModel obj);
         #endregion
+        #region Loan Status
+        Result<string> LoanStatusCrud(LoanStatusModel obj);
+        #endregion
 
         Result<string> GetProposalSubmissionProposalData(ProposalSubmissionProposalModel obj);
         Result<DataTable> InsertProposalSubmissionProposal(ProposalSubmissionProposalModel obj);
