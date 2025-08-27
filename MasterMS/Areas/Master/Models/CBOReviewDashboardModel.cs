@@ -174,4 +174,76 @@ namespace MasterMS.Areas.Master.Models
         public DateTime? audit1completedate { get; set; }
         public DateTime? audit2completedate { get; set; }
     }
+
+    public class CboReviewCountModel
+    {
+        public int preplanningcbo { get; set; }
+        public int planningcbo { get; set; }
+        public int implementationcbo { get; set; }
+        public int finalcbo { get; set; }
+    }
+
+    public class PrePlanningCboDetailsModel
+    {
+        public string cboname { get; set; }
+        public string cbocode { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
+        public DateTime? orderdate { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? approvedcost { get; set; }
+        public int? fppaproveduser { get; set; }
+    }
+
+    public class PlanningCboDetailsModel
+    {
+        public string cboname { get; set; }
+        public string cbocode { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
+        public string tranche1total { get; set; }
+        public DateTime? trache1date { get; set; }
+        public int? tranche1cbo { get; set; }
+    }
+
+    public class FinalStageCboDetailsModel
+    {
+        public string cboname { get; set; }
+        public string cbocode { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
+        public string tranche4total { get; set; }
+        public DateTime? trache4date { get; set; }
+        public int? tranche4cbo { get; set; }
+    }
+
+    public class EslipItem
+    {
+        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
+        public string cboname { get; set; }
+        public int tenderid { get; set; }
+        public DateTime? eslipdate { get; set; }
+        public decimal? sharegrants { get;set;}
+        public decimal? sharebcloan { get; set; }
+        public decimal? bothsharegrants { get; set; }
+        public decimal? bothsharebcloan { get; set; }
+        public decimal? totalbreakupamount { get; set; }
+        public decimal? ExtraContribution { get; set; }
+        public DateTime? bankrealisationdate { get; set; }
+
+    }
+
+    public class EslipDetailOutput
+    {
+        public string CboName { get; set; }
+        public string CboCode { get; set; }
+        public string Piu { get; set; }
+        public string Riu { get; set; }
+        public string Diu { get; set; }
+        public List<EslipItem> TenderList { get; set; }
+    }
 }
