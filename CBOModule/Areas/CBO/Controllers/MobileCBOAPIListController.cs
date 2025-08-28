@@ -578,7 +578,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(result1);
             }
-        }
+        }        
         [HttpPost, Route("GetProgressReportDetailList")]
         public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
         {
@@ -1811,6 +1811,116 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("OtherInsertInspectionReportDetail")]
+        public IActionResult OtherInsertInspectionReportDetail(OtherInspectionReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.OtherInsertInspectionReportDetail(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (Convert.ToInt32(resultList.Data.Rows[0][0]) == 1)
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Success";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = false;
+                        result1.ReturnMessage = "Fail";
+                        result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetOtherInspectionReportDetailList")]
+        public IActionResult GetOtherInspectionReportDetailList(OtherInspectionReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetOtherInspectionReportDetailList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<OtherInspectionReportModel> inspectionReportModels = new List<OtherInspectionReportModel>();
+                    inspectionReportModels = JsonConvert.DeserializeObject<List<OtherInspectionReportModel>>(resultList.Data);
+
+                    for (int i = 0; i < inspectionReportModels.Count; i++)
+                    {
+                        if (inspectionReportModels[i].photoname != null)
+                        {
+                            inspectionReportModels[i].photonames = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize != null)
+                        {
+                            inspectionReportModels[i].photosizes = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong != null)
+                        {
+                            inspectionReportModels[i].photolatlongs = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong.ToString());
+                        }
+                        if (inspectionReportModels[i].photoname2 != null)
+                        {
+                            inspectionReportModels[i].photonames2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photoname2.ToString());
+                        }
+                        if (inspectionReportModels[i].photosize2 != null)
+                        {
+                            inspectionReportModels[i].photosizes2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photosize2.ToString());
+                        }
+                        if (inspectionReportModels[i].photolatlong2 != null)
+                        {
+                            inspectionReportModels[i].photolatlongs2 = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].photolatlong2.ToString());
+                        }
+                        if (inspectionReportModels[i].inspectedby != null)
+                        {
+                            inspectionReportModels[i].inspectedbys = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectedby.ToString());
+                        }
+                        if (inspectionReportModels[i].inspectionuserrole != null)
+                        {
+                            inspectionReportModels[i].inspectionuserroles = JsonConvert.DeserializeObject<List<dynamic>>(inspectionReportModels[i].inspectionuserrole.ToString());
+                        }
+                    }
+                    result1.data = inspectionReportModels;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
         #endregion
 
         #region Pending list 
@@ -3552,11 +3662,12 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
-        [HttpPost, Route("GetEslipCBODetail")]
-        public IActionResult GetEslipCBODetail(CBOReviewDashboardModel obj)
+        [HttpPost, Route("GetCBOReviewDashboardCount")]
+        public IActionResult GetCBOReviewDashboardCount(CBOReviewDashboardModel obj)
         {
             TransactionStatusforalldata result1 = new TransactionStatusforalldata();
             List<EslipCBODetailsModel> data = new List<EslipCBODetailsModel>();
+            CboReviewCountModel cboReviewCount = new CboReviewCountModel();
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             string authToken = Request.Headers["authToken"].ToString();
@@ -3568,10 +3679,250 @@ namespace CBOModule.Areas.CBO.Controllers
                 {
                     data = JsonConvert.DeserializeObject<List<EslipCBODetailsModel>>(resultList.Data);
 
+                    // Filter items where fppaproveduser == 1, then group by cbocode to remove duplicates
+                    var fppApprovedDetail = data
+                        .Where(item => item.fppaproveduser == 1)
+                        .GroupBy(item => item.cbocode)
+                        .Select(group => group.First())
+                        .ToList();
+
+                    cboReviewCount.preplanningcbo = fppApprovedDetail.Count;
+
+                    var tranche1Details = data
+                       .Where(item => item.tranche1cbo == 1)
+                       .GroupBy(item => item.cbocode)
+                       .Select(group => group.First())
+                       .ToList();
+
+                    cboReviewCount.planningcbo = tranche1Details.Count;
+
+                    var eslipDetails = data
+                       .Where(item => item.esliplist != null)
+                       .GroupBy(item => item.cbocode)
+                       .Select(group => group.First())
+                       .ToList();
+
+                    cboReviewCount.implementationcbo = eslipDetails.Count;
+
+                    var Tranche4Details = data
+                       .Where(item => item.tranche4cbo == 1)
+                       .GroupBy(item => item.cbocode)
+                       .Select(group => group.First())
+                       .ToList();
+
+                    cboReviewCount.finalcbo = Tranche4Details.Count;
+
                 }
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    result1.data = data;
+                    result1.data = cboReviewCount;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetPrePlanningCboDetails")]
+        public IActionResult GetPrePlanningCboDetails(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<PrePlanningCboDetailsModel> data = new List<PrePlanningCboDetailsModel>();
+            List<PrePlanningCboDetailsModel> prePlanningCboDetails = new List<PrePlanningCboDetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 5;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<PrePlanningCboDetailsModel>>(resultList.Data);
+
+                    // Filter items where fppaproveduser == 1, then group by cbocode to remove duplicates
+                    prePlanningCboDetails = data
+                        .Where(item => item.fppaproveduser == 1)
+                        .GroupBy(item => item.cbocode)
+                        .Select(group => group.First())
+                        .ToList();
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = prePlanningCboDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetPlanningCboDetails")]
+        public IActionResult GetPlanningCboDetails(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<PlanningCboDetailsModel> data = new List<PlanningCboDetailsModel>();
+            List<PlanningCboDetailsModel> planningCboDetails = new List<PlanningCboDetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 5;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<PlanningCboDetailsModel>>(resultList.Data);
+
+                    // Filter items where fppaproveduser == 1, then group by cbocode to remove duplicates
+                    planningCboDetails = data
+                        .Where(item => item.tranche1cbo == 1)
+                        .GroupBy(item => item.cbocode)
+                        .Select(group => group.First())
+                        .ToList();
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = planningCboDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetImplementationCboDetails")]
+        public IActionResult GetImplementationCboDetails(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<EslipCBODetailsModel> data = new List<EslipCBODetailsModel>();
+            List<EslipDetailOutput> finalStageCboDetails = new List<EslipDetailOutput>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 5;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<EslipCBODetailsModel>>(resultList.Data);
+
+                    var eslipDetailRaw = data.Where(x => x.esliplist != null).ToList();
+
+                    // Step 2: Get distinct cbo names
+                    var eslipCboNames = eslipDetailRaw.Select(x => x.cboname).Distinct().ToList();
+
+                    var eslipArr = new List<EslipDetailOutput>();
+
+                    foreach (var cboname in eslipCboNames)
+                    {
+                        // Get all items with the same cboname
+                        var eslipCBOList = eslipDetailRaw.Where(x => x.cboname == cboname).ToList();
+
+                        // Parse esliplist from the first matching record
+                        var eslipListJson = eslipCBOList[0].esliplist;
+
+                        List<EslipItem> cboWiseEslip = JsonConvert.DeserializeObject<List<EslipItem>>(eslipListJson);
+
+                        var obj1 = new EslipDetailOutput
+                        {
+                            CboName = cboname,
+                            CboCode = eslipCBOList[0].cbocode,
+                            Piu = eslipCBOList[0].piu,
+                            Riu = eslipCBOList[0].riu,
+                            Diu = eslipCBOList[0].diu,
+                            TenderList = cboWiseEslip
+                        };
+                        eslipArr.Add(obj1);
+                    }
+                    // Assign final results
+                    finalStageCboDetails = eslipArr;
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = finalStageCboDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetFinalStageCboDetails")]
+        public IActionResult GetFinalStageCboDetails(CBOReviewDashboardModel obj)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<FinalStageCboDetailsModel> data = new List<FinalStageCboDetailsModel>();
+            List<FinalStageCboDetailsModel> finalStageCboDetails = new List<FinalStageCboDetailsModel>();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+                obj.chk = 5;
+                var resultList = _ICBOAPIList.GetCBOReviewDashboardData(obj, authToken);
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<FinalStageCboDetailsModel>>(resultList.Data);
+
+                    // Filter items where fppaproveduser == 1, then group by cbocode to remove duplicates
+                    finalStageCboDetails = data
+                        .Where(item => item.tranche4cbo == 1)
+                        .GroupBy(item => item.cbocode)
+                        .Select(group => group.First())
+                        .ToList();
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = finalStageCboDetails;
                     result1.ReturnStatus = true;
                     result1.ReturnMessage = "Success";
                     result1.ResponseCode = (int)HttpStatusCode.OK;
