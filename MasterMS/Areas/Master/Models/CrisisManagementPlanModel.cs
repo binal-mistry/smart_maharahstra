@@ -15,6 +15,6 @@ namespace MasterMS.Areas.Master.Models
         public string plandocument { get; set; }
         public string plandocumentlocal { get; set; }
         public bool isactive { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }

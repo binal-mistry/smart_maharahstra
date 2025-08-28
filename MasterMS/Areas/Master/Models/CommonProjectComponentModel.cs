@@ -15,6 +15,6 @@ namespace MasterMS.Areas.Master.Models
         public string userId { get; set; }
         public string createdon { get; set; }
         public string lang { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }

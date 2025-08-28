@@ -16,7 +16,7 @@ namespace MasterMS.Areas.Master.Models
         public string reporttype { get; set; }
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 
     public class MarketReportDataModel
@@ -34,7 +34,7 @@ namespace MasterMS.Areas.Master.Models
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
         public string datetime { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
     public class PreviousDateModel
     {
@@ -45,6 +45,6 @@ namespace MasterMS.Areas.Master.Models
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
         public string datetime { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }

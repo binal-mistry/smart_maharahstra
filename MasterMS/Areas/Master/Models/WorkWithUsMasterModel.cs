@@ -26,7 +26,7 @@ namespace MasterMS.Areas.Master.Models
         public int categoryId { get; set; }
         public string categoryname { get; set; }
 
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
 
     }
 }
