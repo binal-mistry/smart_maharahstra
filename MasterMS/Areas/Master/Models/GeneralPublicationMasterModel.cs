@@ -24,7 +24,7 @@ namespace MasterMS.Areas.Master.Models
         public string biddocumentlocal { get; set; }
         public string userId { get; set; }
         public bool isactive { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
 
     }
 }

@@ -18,7 +18,7 @@ namespace MasterMS.Areas.Master.Models
         public Int32 sequenceNumber { get; set; }
         public Int32 parentSequenceNumber { get; set; }
         public bool isParent { get; set; }
-        public bool isEnable { get; set; }
+        public bool? isEnable { get; set; }
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string lang { get; set; }

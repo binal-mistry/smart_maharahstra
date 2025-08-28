@@ -19,6 +19,6 @@ namespace MasterMS.Areas.Master.Models
         public int year { get; set; }
 
         public int month { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }
