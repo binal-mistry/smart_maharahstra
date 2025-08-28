@@ -16,6 +16,6 @@ namespace MasterMS.Areas.Master.Models
         public string reportdocument { get; set; }
         public string reportdocumentlocal { get; set; }
         public string reportdate { get; set; }
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }

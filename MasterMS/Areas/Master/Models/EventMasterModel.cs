@@ -31,6 +31,6 @@ namespace MasterMS.Areas.Master.Models
         public string lang { get; set; }
         public int pcheck { get; set; }
 
-        public bool isenable { get; set; }
+        public bool? isenable { get; set; }
     }
 }

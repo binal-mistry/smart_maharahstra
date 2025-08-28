@@ -15,7 +15,7 @@ namespace MasterMS.Areas.Master.Models
         public string Url { get; set; }
         public string ToolTipName { get; set; }
         public string ToolTipNameLocal { get; set; }
-        public bool isEnable { get; set; }
+        public bool? isEnable { get; set; }
         public bool isactive { get; set; }
         public string userId { get; set; }
         public string createdon { get; set; }
