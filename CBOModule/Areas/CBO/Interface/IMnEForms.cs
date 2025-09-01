@@ -379,5 +379,11 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddMavimBridgeTechnicalSupportUpdateDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj);
         Result<DataTable> DeleteMavimBridgeTechnicalSupportDetails(MavimCLFCMRCBridgeTechnicalSupportModel obj);
         #endregion
+
+        #region outreach activity PP MAP
+        Result<string> GetOutreachActivitiesPPMapDetails(MnEFormsModel obj);
+        Result<DataTable> AddOutReachActivityPPMAPDetails(OUTreachActivityPPMAPDetail obj);
+        Result<DataTable> DeleteOutReachActivityPPMapDetails(OUTreachActivityPPMAPDetail obj);
+        #endregion
     }
 }
