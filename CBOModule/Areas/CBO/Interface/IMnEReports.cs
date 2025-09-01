@@ -74,6 +74,8 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetGHGEmissionReportData(MnEReportSearchDataModel obj);        
         Result<string> GetMarketLedCropDemosTrainingsNewReportData(MnEReportSearchDataModel obj);
-        Result<string> GetMavimBridgeTechnicalSupportReportSearchData(MnEReportSearchDataModel obj); 
+        Result<string> GetMavimBridgeTechnicalSupportReportSearchData(MnEReportSearchDataModel obj);
+
+        Result<string> GetOutReachActivitiesForPPMapReportSearchData(MnEReportSearchDataModel obj);
     }
 }

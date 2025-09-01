@@ -1034,4 +1034,25 @@ namespace CBOModule.Areas.CBO.Models
         public int? NoOfShareHoldersTrained { get; set; }
     }
 
+    public class OUTreachActivityPPMAPDetail
+    {
+        public int? check { get; set; }
+        public string userid { get; set; }
+        public int? id { get; set; }
+        public string year { get; set; }
+        public int activityid { get; set; }
+        public string date { get; set; }
+        public int totaldays { get; set; }
+        public string place { get; set; }
+        public string subject { get; set; }
+        public string participants { get; set; }
+        public int cboparticipant { get; set; }
+        public int noncboparticipant { get; set; }
+        public int totalparticipant { get; set; }
+        public int costallocation { get; set; }
+        public int actualexpenditure { get; set; }
+        public string remarks { get; set; }
+        public string uploadfile { get; set; }
+        public string uploadphoto { get; set; }
+    }
 }
