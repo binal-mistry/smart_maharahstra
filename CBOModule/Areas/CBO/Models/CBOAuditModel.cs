@@ -112,6 +112,7 @@ namespace CBOModule.Areas.CBO.Models
         public int pcheck { get; set; }
         public string cbouserid { get; set; }
         public string auditoruserid { get; set; }
+        public string oldauditoruserid { get; set; }
         public string loginuserid { get; set; }
 
         public bool isspecialaudit { get; set; }
