@@ -14,7 +14,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public string MenuName { get; set; }
         public bool IsParentMenu { get; set; }
         public long? ParentMenuID { get; set; }
-        public int Permissions { get; set; }
+        public int? Permissions { get; set; }
         public string MenuUrl { get; set; }
         public string ImgUrl { get; set; }
         public int DisplaySeqNo { get; set; }
