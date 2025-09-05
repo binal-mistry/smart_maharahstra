@@ -1,35 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Threading.Tasks;
-using CBOModule.Areas.CBO.Interface;
+﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
-using CBOModule.Areas.Shared.Models;
 using MasterMS.Areas.Master.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Npgsql;
-using ServiceStack.Text;
-
 using SmartMaharashtra.Business.Common;
 using SmartMaharashtra.Business.Helpers;
 using SmartMaharashtra.Business.Interfaces.Repository;
 using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
-using SmartMaharashtra.Business.Services.Repository.CU;
-using SmartMaharashtra.Database.Domain;
-using SmartMaharashtra.Database.Domain.Common;
-using static CBOModule.Areas.CBO.Models.EslipModel;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Threading.Tasks;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -429,7 +419,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         #region MergePdf
-
+        [Authorize]
         [HttpPost("MergePDFWithAttachment")]
         public async Task<IActionResult> MergePDFWithAttachment([FromBody] MergePdfRequest request)
         {
@@ -2585,6 +2575,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         //Code is working, commented because telerik license package is not available
+        [Authorize]
         [HttpPost, Route("Upload")]
         public ActionResult Upload(IFormFile file, string cbonumber)
         {
@@ -4516,7 +4507,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
+        [Authorize]
         [HttpPost, Route("UploadPDFFile")]
         public IActionResult UploadPDFFile(IFormCollection data, string cbonumber)
         {

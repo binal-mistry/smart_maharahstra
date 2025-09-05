@@ -232,9 +232,13 @@ namespace TrainingModule.Models
 
     public class trainingDashboardData
     {
+        public int? chk { get; set; }
         public int? instituteid { get; set; }
         public int? participanttype { get; set; }
         public string year { get; set; }
         public string userid { get; set; }
+        public int? scheduleid { get; set; }
+        public string gender { get; set; }
+        public string cast { get; set; }
     }
 }

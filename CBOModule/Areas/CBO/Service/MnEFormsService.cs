@@ -5687,5 +5687,99 @@ namespace CBOModule.Areas.CBO.Service
             #endregion
 
         }
+
+        #region Outreach activity PP MAP
+        public Result<string> GetOutreachActivitiesPPMapDetails(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("MnE.fncomponentboutreachactivitiesppmapcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AddOutReachActivityPPMAPDetails(OUTreachActivityPPMAPDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.id != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+                //param.Add(_baseRepository.PrepareCommand("@p_quaterly", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quaterly));
+                param.Add(_baseRepository.PrepareCommand("@p_activityid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.activityid));
+                param.Add(_baseRepository.PrepareCommand("@p_date", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.date));
+                param.Add(_baseRepository.PrepareCommand("@p_totaldays", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.totaldays));
+                param.Add(_baseRepository.PrepareCommand("@p_place", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.place));
+                param.Add(_baseRepository.PrepareCommand("@p_subject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.subject));
+                param.Add(_baseRepository.PrepareCommand("@p_participants", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participants));
+                param.Add(_baseRepository.PrepareCommand("@p_cboparticipant", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cboparticipant));
+                param.Add(_baseRepository.PrepareCommand("@p_noncboparticipant", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.noncboparticipant));
+                param.Add(_baseRepository.PrepareCommand("@p_totalparticipant", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.totalparticipant));
+                param.Add(_baseRepository.PrepareCommand("@p_costallocation", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.costallocation));
+                param.Add(_baseRepository.PrepareCommand("@p_actualexpenditure", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.actualexpenditure));
+                param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remarks));
+                param.Add(_baseRepository.PrepareCommand("@p_uploadfile", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploadfile));
+                param.Add(_baseRepository.PrepareCommand("@p_uploadphoto", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.uploadphoto));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fncomponentboutreachactivitiesppmapcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteOutReachActivityPPMapDetails(OUTreachActivityPPMAPDetail obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+
+                resultList = _resultListDI.InsertUpdateResult("MnE.fncomponentboutreachactivitiesppmapcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        #endregion
     }
 }
