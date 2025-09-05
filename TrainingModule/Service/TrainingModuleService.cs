@@ -1397,7 +1397,7 @@ namespace TrainingModule.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 if (obj.instituteid > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_instituteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.instituteid));
                 if (obj.year != null)
@@ -1406,6 +1406,12 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_typeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participanttype));
                 if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.scheduleid > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_scheduleid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.scheduleid));
+                if (!string.IsNullOrEmpty(obj.gender))
+                    param.Add(_baseRepository.PrepareCommand("@p_gender", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.gender));
+                if (!string.IsNullOrEmpty(obj.cast))
+                    param.Add(_baseRepository.PrepareCommand("@p_cast", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cast));
                 resultList = _resultListDI.SelectResult("training.fngettrainingdashboarddata", param);
             }
             catch (Exception ex)
