@@ -379,9 +379,9 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
 
-                        //var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
-                        //resultList.Data.Rows[0]["username "] = resultList2.Data.Rows[0]["username"];
-                        //email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
+                        resultList.Data.Rows[0]["username"] = resultList2.Data.Rows[0]["username"];
+                        email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
                     else if (obj.StatusId == 6)
                     {
@@ -396,8 +396,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                         string strMessage = "Grievance Id-" + resultList.Data.Rows[0]["grievancecode"].ToString() + " Assign to " + resultList2.Data.Rows[0]["username"].ToString() + " SMART_AMNEX";
                         var d = Constant.smsSettings.SendSMS(strMessage, resultList2.Data.Rows[0]["value"].ToString());
 
-                        //resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
-                        //var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
+                        resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"].ToString();
+                        var email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }
 
                 }
@@ -496,7 +496,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                         var usernames = string.Join(",", resultList2.Data.Rows.OfType<DataRow>().Select(r => r[1].ToString()));
 
                                         resultList.Data.Rows[0]["username"] = usernames;
-                                        //var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
+                                        var email = SendEmailNotification(resultList.Data, emailids, obj.StatusId);
                                     }
                                 }
                             }
@@ -585,13 +585,17 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
             var ToEmailIds = "";
             var EmailSubject = "";
             var EmailContent = "";
+            //var CcEmailIds = "niraj5@amnex.com,foram4@amnex.com";
+             var CcEmailIds = "social.pcmu.smart@gmail.com,cbosmartmis@gmail.com";
+
 
             if (!string.IsNullOrEmpty(EmailIds))
                 ToEmailIds = EmailIds;
             else
                 ToEmailIds = data.Rows[0]["useremailid"].ToString();
 
-            EmailContent = "<HTML><BODY>Dear <b>" + data.Rows[0]["username"] + ",</b>";
+            // EmailContent = "<HTML><BODY>Dear <b>" + data.Rows[0]["username"] + ",</b>";
+            EmailContent = "<HTML><BODY>Dear <b> Sir/Madem,</b>";
             if (GrievanceStatusId == 2)
             {
                 //When Grievance is Closed
@@ -638,13 +642,15 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                     "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
             }
 
-            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
-            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "<br><span>This is an auto-generated email from the PCMU Department – SMART Website.</span><br>";
+            EmailContent = EmailContent + "<span>Please do not reply to this email as it is system-generated.</span><br><br>";
+            EmailContent = EmailContent + "<span>Thank you,</span>";
+            EmailContent = EmailContent + "<p><b>PCMU – SMART Office, Pune</b></p>";
             EmailContent = EmailContent + "</BODY></HTML>";
 
             try
             {
-                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, CcEmailIds, "", EmailContent, EmailSubject);
             }
             catch (Exception ex)
             {
