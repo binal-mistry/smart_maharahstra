@@ -21,6 +21,7 @@ using System.Net.Http.Headers;
 using System.Net.Http;
 using System.Net;
 using MasterMS.Areas.Classes;
+using Microsoft.AspNetCore.Authorization;
 
 namespace MasterMS.Areas.Master.Controller
 {
@@ -6947,7 +6948,7 @@ namespace MasterMS.Areas.Master.Controller
             }
         }
         #endregion
-
+        [Authorize]
         [HttpPost, Route("UploadAttchmentsMobile")]
         public IActionResult UploadAttchmentsMobile(IFormCollection data)
         {

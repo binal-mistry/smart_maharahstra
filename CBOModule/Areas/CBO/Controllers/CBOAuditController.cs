@@ -1,5 +1,6 @@
 ﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -581,7 +582,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-
+        [Authorize]
         [HttpGet, Route("DownloadCBOAuditTemplates")]
         public async Task<IActionResult> DownloadCBOAuditTemplates([FromQuery] string file)
         {
