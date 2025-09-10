@@ -14,4 +14,12 @@ namespace CBOModule.Areas.CBO.Models
         public const string Setting = "AppSettings";
         public string UserManagementAPIUrl { get; set; }
     }
+
+    public class EmailSchedulerModel
+    {
+        public string grievancecode { get; set; }
+        public string grievanceassigneduser { get; set; }
+        public string createdon { get; set; }
+        public string finalemail { get; set; }
+    }
 }
