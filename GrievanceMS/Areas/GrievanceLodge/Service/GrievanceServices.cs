@@ -1,6 +1,8 @@
 ﻿using GrievanceMS.Areas.GrievanceLodge.Interface;
 using GrievanceMS.Areas.GrievanceLodge.Models;
 using MasterMS.Areas.Shared.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Npgsql;
@@ -171,6 +173,8 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                         }
                     }
                 }
+
+                 AddGrievanceEmailNotification(obj.isResidenceMH,obj.DistrictId,resultList.Data.Rows[0]["grievancecode"].ToString(), obj.GrievanceDescription);
             }
             catch (Exception ex)
             {
@@ -280,6 +284,9 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             var ToEmailIds = "";
             var EmailSubject = "Grievance Id-" + data.Rows[0]["grievancecode"] + " Generated";
             var EmailContent = "";
+            //var CcEmailIds = "niraj5@amnex.com,foram4@amnex.com";
+             var CcEmailIds = "social.pcmu.smart@gmail.com,cbosmartmis@gmail.com";
+
 
             if(!string.IsNullOrEmpty(EmailIds))
                 ToEmailIds = EmailIds;
@@ -291,13 +298,15 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             EmailContent = EmailContent + "<p>Grievance Details :</p>";
             EmailContent = EmailContent + "<table border=" + 1 + " cellpadding=" + 0 + " cellspacing=" + 0 + " width = " + 500 + "><tr><th>Sr.No</th><th>Grievance Id</th><th>Nature of Grievance</th><th>Grievance Description</th></tr>" +
                 "<tr><td>" + 1 + "</td><td>" + data.Rows[0]["grievancecode"] + "</td><td>" + data.Rows[0]["grievancenaturename"] + "</td><td>" + data.Rows[0]["grievancedescription"] + "</td></tr></table>";
-            EmailContent = EmailContent + "<p>Thanks & Regards,</p>";
-            EmailContent = EmailContent + "<p>Administrator.</p>";
+            EmailContent = EmailContent + "<span>This is an auto-generated email from the PCMU Department – SMART Website.</span><br>";
+            EmailContent = EmailContent + "<span>Please do not reply to this email as it is system-generated.</span><br><br>";
+            EmailContent = EmailContent + "<span>Thank you,</span>";
+            EmailContent = EmailContent + "<p><b>PCMU – SMART Office, Pune</b></p>";
             EmailContent = EmailContent + "</BODY></HTML>";
 
             try
             {
-                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, CcEmailIds, "", EmailContent, EmailSubject);
             }
             catch (Exception ex)
             {
@@ -305,6 +314,50 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
                 return 0;
             }
             return isSent;
+        }
+
+        public int AddGrievanceEmailNotification(Boolean isResidenceMH, int? districtid, string grievancecode, string GrievanceDescription)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, districtid));
+
+            var resultList = _resultListDI.SelectResult("grievance.fninsertgrievance", param);
+            int isSent = 0;
+
+            var result = JsonConvert.DeserializeObject<List<DiuEmailModel>>(resultList.Data);
+
+
+            var ToEmailIds = "foram4@amnex.com"; // result[0].emailid; -- email id is tested.
+            var EmailSubject = "Grievance Id-" + grievancecode + " Generated";
+            var EmailContent = "";
+           // var CcEmailIds = "niraj5@amnex.com,foram4@amnex.com";
+            var CcEmailIds = "social.pcmu.smart@gmail.com,cbosmartmis@gmail.com";
+
+            EmailContent = "<HTML><BODY>Dear <b> Sir/Madem,</b>";
+            EmailContent = EmailContent + "<p>Grievance Id:" + grievancecode + " has been generated.";
+            EmailContent = EmailContent + "<p>Grievance Details :" + GrievanceDescription + "</p>"; 
+            EmailContent = EmailContent + "<span>This is an auto-generated email from the PCMU Department – SMART Website.</span><br>";
+            EmailContent = EmailContent + "<span>Please do not reply to this email as it is system-generated.</span><br><br>";
+            EmailContent = EmailContent + "<span>Thank you,</span>";
+            EmailContent = EmailContent + "<p><b>PCMU – SMART Office, Pune</b></p>";
+            EmailContent = EmailContent + "</BODY></HTML>";
+
+            try
+            {
+                isSent = Constant.EmailSettings.SendEmail(ToEmailIds, CcEmailIds, "", EmailContent, EmailSubject);
+
+              //  isSent = Constant.EmailSettings.SendEmail(ToEmailIds, "", "", EmailContent, EmailSubject);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), "SendEmailNotification", "");
+                return 0;
+            }
+            return isSent;
+
         }
     }
 }

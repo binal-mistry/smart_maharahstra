@@ -50,6 +50,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddSingleton<IEmailService, EmailService>();
             if (env.IsProduction())
             {
+                services.AddHostedService<GrievanceSchedulerService>();
                 services.AddHostedService<EmailSchedulerService>();
                 services.AddHostedService<EslipEmailSchedulerService>();
             }
