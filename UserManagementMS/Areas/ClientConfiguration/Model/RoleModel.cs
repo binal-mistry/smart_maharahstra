@@ -54,7 +54,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Model
         public string description { get; set; }
         public bool isactive { get; set; }
         public bool isClientMenu { get; set; } = true;
-        public int Permissions { get; set; }
+        public int? Permissions { get; set; }
         public string userID { get; set; }
         public List<MenuModel> items { get; set; }
     }
