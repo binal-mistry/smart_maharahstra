@@ -14,7 +14,13 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http;
 using System.Threading.Tasks;
+using ServiceStack;
+using ServiceStack.Web;
+using System.Security.Policy;
+using Microsoft.Extensions.Configuration;
 
 namespace AgriCoopDashboard.Areas.Dashboard.Service
 {
@@ -23,15 +29,18 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
         private readonly string _basePMFBYAPIUrl = Constant.siteConfiguration.PMFBYAPIUrl;
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
+        private readonly IConfiguration _configuration;
+
         ICustomLogger _customLogger;
         string page = "IPMFBYDashboardServices";
 
-        public PMFBYDashboardAPIService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList)
+        public PMFBYDashboardAPIService(ICustomLogger customLogger, IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IConfiguration configuration)
         {
             _customLogger = customLogger;
             _baseRepository = baseRepository.ElementAt(0);
             _resultListDI = resultList.ElementAt(0);
-        }        
+            _configuration = configuration;
+        }
 
         public List<StateData> GePMFBYStateData(PMFBYAPIModel obj)
         {
@@ -508,6 +517,53 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             }
 
             return result1.Data;
+        }
+
+        public Result<string> GeVanamatiData(VanamatiModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            string apiUrl = _configuration["VanamatiConfiguration:apiUrl"];
+
+            HTTPRequestModel httpobj = new HTTPRequestModel();
+            httpobj.URL = apiUrl + "?from_date=" + obj.from_date.ToString("yyyy-MM-dd") + "&to_date=" + obj.to_date.ToString("yyyy-MM-dd");
+            httpobj.MethodType = "GET";
+
+            var apidataObj = Task.Run(() => GetVanamatiAPIResponseAsync(httpobj));
+            apidataObj.Wait();
+
+            if (apidataObj.Result != null)
+            {
+                resultList.Data = apidataObj.Result;
+                resultList.IsSuccess = true;
+            }
+            
+
+            return resultList;
+        }
+
+        public async Task<string> GetVanamatiAPIResponseAsync(HTTPRequestModel model, object postData = null, string ContentType = null)
+        {
+            try
+            {
+                string apiKey = _configuration["VanamatiConfiguration:apiKey"];
+
+                using (var client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Add("Authorization", apiKey);
+
+                    var response = await client.GetAsync(model.URL);
+                    string responseBody = await response.Content.ReadAsStringAsync();
+
+                    return responseBody;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception calling API: " + ex.Message);
+                return null;
+            }
         }
     }
 }
