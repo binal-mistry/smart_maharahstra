@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AgriDataConnectModuleAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+babb26f4e69bd270d003ca6f7fc6a22ce6d629d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("AgriDataConnectModuleAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AgriDataConnectModuleAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
