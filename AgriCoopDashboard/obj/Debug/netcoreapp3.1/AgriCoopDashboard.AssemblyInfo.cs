@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AgriCoopDashboard")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+babb26f4e69bd270d003ca6f7fc6a22ce6d629d7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("AgriCoopDashboard")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AgriCoopDashboard")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
