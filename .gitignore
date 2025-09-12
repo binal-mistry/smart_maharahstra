@@ -67,3 +67,6 @@
 /AgriDataConnectModuleAPI/obj/Release/netcoreapp3.1/AgriDataConnectModuleAPI.AssemblyInfo.cs
 /AgriDataConnectModuleAPI
 /MasterMS/wwwroot/CMSAttachments
+/AgriCoopDashboard/bin/Debug/netcoreapp3.1/AgriCoopDashboard.StaticWebAssets.xml
+/AgriCoopDashboard/obj/Debug/netcoreapp3.1/AgriCoopDashboard.AssemblyInfo.cs
+/AgriCoopDashboard/obj/Debug/netcoreapp3.1/AgriCoopDashboard.GeneratedMSBuildEditorConfig.editorconfig
