@@ -1,5 +1,6 @@
 ﻿using AgriCoopDashboard.Areas.Dashboard.Model;
 using AgriCoopDashboard.Areas.Models;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,5 +16,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
         List<StateData> GePMFBYBlockData(PMFBYAPIModel obj);
         List<StateData> GePMFBYGrampanchayatData(PMFBYAPIModel obj);
         List<StateData> GePMFBYVillageData(PMFBYAPIModel obj);
+
+        Result<string> GeVanamatiData(VanamatiModel obj);
     }
 }

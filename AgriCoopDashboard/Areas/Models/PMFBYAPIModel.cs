@@ -83,4 +83,10 @@ namespace AgriCoopDashboard.Areas.Models
     public class DistrictData{
 
     }
+
+    public class VanamatiModel
+    {
+        public DateTime from_date { get; set; }
+        public DateTime to_date { get; set; }
+    }
 }
