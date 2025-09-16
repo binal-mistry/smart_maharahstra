@@ -961,6 +961,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DIU { get; set; }
         public int? PageNumber { get; set; } = 1;
         public int? PageSize { get; set; } = 10;
+        public List<string> Views { get; set; }
     }
 
     public class CBODashboardChartDataModel

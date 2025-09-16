@@ -8,13 +8,13 @@ namespace CBOModule.Areas.CBO.Models
         public class ReportWizardDataModel
         {
             public string CboCode { get; set; }
-
-            // Single record (1:1)
+            public string CboName { get; set; }
+            public string PIU { get; set; }
+            public string RIU { get; set; }
+            public string DIU { get; set; }
             public CboDetailsDto CboDetails { get; set; }
             public CboBasicDetailsDto CboBasicDetails { get; set; }
             public CboRegistrationDetailsDto CboRegistrationDetails { get; set; }
-
-            // Multi-record (1:N)
             public List<FppGeneralInfoDto> FppGeneralInfo { get; set; }
             public List<FppAboutRegOfOrgDto> FppAboutRegOfOrg { get; set; }
             public List<FppDetailsOfShareholdersDto> FppDetailsOfShareholders { get; set; }
@@ -24,6 +24,18 @@ namespace CBOModule.Areas.CBO.Models
             public List<FppDetailsOfProposedObjectivesDto> FppDetailsOfProposedObjectives { get; set; }
             public List<FppDetailsOfProposedSubProjectDto> FppDetailsOfProposedSubProject { get; set; }
             public List<FppDetailsOfBuyersSelectedDto> FppDetailsOfBuyersSelected { get; set; }
+            public List<BudgetDetails> BudgetDetails { get; set; }
+            public List<MeansOfFinance> MeansOfFinance { get; set; }
+            public List<ProposalSanctionSubProjectDetails> ProposalSanctionSubProjectDetails { get; set; }
+            public ProposalSanctionDetails ProposalSanctionDetails { get; set; }
+            public List<ProgressReportDetails> ProgressReportDetails { get; set; }
+            public List<ProcurementDetails> ProcurementDetails { get; set; }
+            public ESlipDetails ESlipDetails { get; set; }
+            public Tranche1Details Tranche1Details { get; set; }
+            public Tranche2Details Tranche2Details { get; set; }
+            public Tranche3Details Tranche3Details { get; set; }
+            public Tranche4Details Tranche4Details { get; set; }
+            public ProductGalleryDetails ProductGalleryDetails { get; set; }
         }
 
         public class CboDetailsDto
@@ -133,10 +145,10 @@ namespace CBOModule.Areas.CBO.Models
 
         public class FppAboutRegOfOrgDto
         {
-            public int Id { get; set; }
+            public int? Id { get; set; }
             public string CboNumber { get; set; }
 
-            public int OrganizationTypeId { get; set; }
+            public int? OrganizationTypeId { get; set; }
             public string OrganizationTypeName { get; set; }
 
             public bool? IsRegistered { get; set; }
@@ -189,7 +201,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public class FppDetailsOfAggregationPlanDto
         {
-            public int Id { get; set; }
+            public int? Id { get; set; }
             public string CboNumber { get; set; }
 
             public string Commodity { get; set; }
@@ -214,7 +226,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public class FppDetailsOfExistingInfrastructureDto
         {
-            public int Id { get; set; }
+            public int? Id { get; set; }
             public string CboNumber { get; set; }
 
             public string Village { get; set; }
@@ -264,7 +276,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public class FppDetailsOfProposedObjectivesDto
         {
-            public int Id { get; set; }
+            public int? Id { get; set; }
             public string CboNumber { get; set; }
             public string ProposedObjectiveName { get; set; }
             public bool? IsActive { get; set; }
@@ -284,7 +296,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public class FppDetailsOfBuyersSelectedDto
         {
-            public int Id { get; set; }
+            public int? Id { get; set; }
             public string CboNumber { get; set; }
             public string BuyerName { get; set; }
             public string RegistrationNo { get; set; }
@@ -297,6 +309,244 @@ namespace CBOModule.Areas.CBO.Models
             public int? BuyerOrganizationId { get; set; }
             public string BuyerOrganizationTypeName { get; set; }
             public decimal? BuyerAnnualProduce { get; set; }
+        }
+
+        public class BudgetDetails
+        {
+            public int? Id { get; set; }
+            public string CboNumber { get; set; }
+            public string BudgetProposedComponent { get; set; }
+            public string BudgetUnit { get; set; }
+            public decimal? BudgetUnitRate { get; set; }
+            public int? BudgetTotalUnit { get; set; }
+            public decimal? BudgetTotalAmount { get; set; }
+        }
+
+        public class MeansOfFinance
+        {
+            public int? Id { get; set; }
+            public string CboNumber { get; set; }
+            public string MofComponent { get; set; }
+            public int? MofComponentId { get; set; }
+            public decimal? MofAmount { get; set; }
+            public decimal? MofContribution { get; set; }
+        }
+
+        public class ProposalSanctionSubProjectDetails
+        {
+            public int? Id { get; set; }
+            public string CboNumber { get; set; }
+            public int? SubBusinessActivityId { get; set; }
+            public string Capacity { get; set; }
+            public decimal? Rate { get; set; }
+            public decimal? TotalUnit { get; set; }
+            public decimal? TotalAmount { get; set; }
+            public decimal? Unit { get; set; }
+            public string AttachmentDetails { get; set; }
+            public int? Approval { get; set; }
+            public decimal? ApprovalCost { get; set; }
+            public string ApprovalName { get; set; }
+            public int? WorkType { get; set; }
+            public string WorkTypeName { get; set; }
+            public int? BusinessActivityId { get; set; }
+            public string Equipment { get; set; }
+            public string Scheme { get; set; }
+            public string CapacityName { get; set; }
+            public int? CapacityId { get; set; }
+            public string ComponentCategoryName { get; set; }
+            public int? ComponentCategoryId { get; set; }
+        }
+
+        public class ProposalSanctionDetails
+        {
+            public int? Id { get; set; }
+            public string SpacNumber { get; set; }
+            public DateTime? SpacDate { get; set; }
+            public string OrderNumber { get; set; }
+            public DateTime? OrderDate { get; set; }
+            public string DetailsComponentWiseDetails { get; set; }
+            public string CboNumber { get; set; }
+            public string SpacApprovalFile { get; set; }
+            public string RevisedSpac { get; set; }
+            public string Remark { get; set; }
+            public string RevisedSpacApprovalFile { get; set; }
+            public string CiiApproved { get; set; }
+            public string CiiApprovedTotal { get; set; }
+            public string PcmuGrant { get; set; }
+            public string CboContribution { get; set; }
+            public int? SanctionDatDetails { get; set; }
+            public string CiiApprovalFile { get; set; }
+            public decimal? SpacApprovalAmount { get; set; }
+            public string RevisedSpacAmount { get; set; }
+        }
+        
+
+        public class ProcurementDetails
+        {
+            public string CboCode { get; set; }
+            public string TypeOfWorkName { get; set; }
+            public int? TypeOfWorkId { get; set; }
+            public string Components { get; set; }
+            public decimal? ProposedCost { get; set; }
+            public decimal? ApprovedCost { get; set; }
+            public int? TenderId { get; set; }
+            public string TenderName { get; set; }
+            public decimal? TenderCost { get; set; }
+            public DateTime? PlannedDate { get; set; }
+            public DateTime? PreBidMeetingPublishedDateR9 { get; set; }
+            public DateTime? TechnicalEvaluationReportR18 { get; set; }
+            public string CostQuotedByBidderR21 { get; set; }
+            public string NameOfBidderR22 { get; set; }
+            public DateTime? ApprovalToFinancialEvaluationDateR25 { get; set; }
+            public string AmountOfContractWithGSTR27 { get; set; }
+            public DateTime? WorkOrderIssuedDateR28 { get; set; }
+            public DateTime? WorkOrderCompletionDateR31 { get; set; }
+            public DateTime? WorkCompletionDateR32 { get; set; }
+        }
+
+        public class ESlipDetails
+        {
+            public string CboNumber { get; set; }
+            public string TenderName { get; set; }
+            public string EslipNumber { get; set; }
+            public DateTime? ModifiedOn { get; set; }  
+            public DateTime? WorkStartDate { get; set; }
+            public int? StatusId { get; set; }
+            public string LoanCase { get; set; }  
+            public decimal? ShareGrants { get; set; }
+            public decimal? ShareBcLoan { get; set; }
+            public decimal BothShareGrants { get; set; }
+            public decimal BothShareBcLoan { get; set; }
+            public decimal TotalBreakupAmount { get; set; }
+            public decimal ExtraContribution { get; set; }
+            public DateTime? BankRealisationDate { get; set; }
+        }
+
+        public class ProgressReportDetails
+        {
+            public int? Id { get; set; }
+            public int? TenderId { get; set; }
+            public string TenderName { get; set; }
+            public string WorkTypeName { get; set; }
+            public DateTime ProgressDate { get; set; }
+            public string StatusName { get; set; }
+            public decimal TotalRabillAmount { get; set; }
+            public string MbRecord { get; set; }
+            public string FileName { get; set; }
+            public string PercentageWorkComplete { get; set; }
+            public string WorkDescription { get; set; }
+        }
+
+        public class ProductGalleryDetails
+        {
+            public string CboCode { get; set; }
+            public string CropName { get; set; }
+            public string ProductType { get; set; }
+            public string ProductName { get; set; }
+            public string SpecialCharacteristics { get; set; }
+            public decimal RetailPrice { get; set; }
+            public string UnitName { get; set; }
+            public int? AvailableQty { get; set; }
+            public string ContactPerson { get; set; }
+            public string MobileNo { get; set; }
+            public DateTime? ExpiryDate { get; set; }
+            public string Size { get; set; }
+            public string CertificateName { get; set; }
+            public decimal? Latitude { get; set; }
+            public decimal? Longitude { get; set; }
+            public string ProductDescription { get; set; }
+            public string HealthRelatedBenefit { get; set; }
+            public string ReasonToPurchaseProduct { get; set; }
+            public string DescriptionAndTestingNote { get; set; }
+        }
+
+        public class Tranche1Details
+        {
+            public string CboCode { get; set; }
+            public string CaseName { get; set; }
+            public string OpeningOfDedicatedBankAccount { get; set; }
+            public string BankName { get; set; }
+            public string BankBranchAddress { get; set; }
+            public string BankAccountNumber { get; set; }
+            public string IFSCCode { get; set; }
+            public string SpecialAccountOpenedForSmart { get; set; }
+            public string MarginMoneyDeposited { get; set; }
+            public string SubProjectIncludesCivilTechnicalApproval { get; set; }
+            public string HiringOfTallyLiteratePerson { get; set; }
+            public string PurchaseOfTallyAccountingByCBO { get; set; }
+            public string AmountDisbursedPartA { get; set; }
+            public DateTime? PartADate { get; set; }
+            public string AmountDisbursedPartB { get; set; }
+            public DateTime? PartBDate { get; set; }
+            public decimal? RecoveryAmount { get; set; }
+            public string TotalAmountDisbursed { get; set; }
+            public string CIIAmount { get; set; }
+            public DateTime? CiiDate { get; set; }
+            public string LandingBankName { get; set; }
+            public string BranchName { get; set; }
+            public DateTime? GrantAgreementDate { get; set; }
+            public DateTime? FirstInstallmentGrantDemandDate { get; set; }
+        }
+
+        public class Tranche2Details
+        {
+            public string CboCode { get; set; }
+            public string CaseName { get; set; }
+            public string TotalAmountRisedForFirstTrancheIsExpended { get; set; }
+            public string SubsidyUCUtilizedAmount { get; set; }
+            public string SubsidyUCBalanceAmount { get; set; }
+            public string DepositionOfEquivalentBeneficiaryContributionByCBO { get; set; }
+            public string InspectionByTheConcernedDIUAccountant { get; set; }
+            public string FieldVisitByTheTechnicalTeamOfTheProject { get; set; }
+            public string AmountDisbursedPartA { get; set; }
+            public DateTime? PartADate { get; set; }
+            public string AmountDisbursedPartB { get; set; }
+            public DateTime? PartBDate { get; set; }
+            public decimal? RecoveryAmount { get; set; }
+            public string TotalAmountDisbursed { get; set; }
+            public string CIIAmount { get; set; }
+            public DateTime? CiiDate { get; set; }
+            public DateTime? SecondInstallmentGrantDemandDate { get; set; }
+        }
+
+        public class Tranche3Details
+        {
+            public string CboCode { get; set; }
+            public string CaseName { get; set; }
+            public string AuditByTheCAAppointedByTheProject { get; set; }
+            public DateTime? AuditDate { get; set; }
+            public string TotalAmountRisedForFirstTrancheIsExpended { get; set; }
+            public string SubsidyUCUtilizedAmount { get; set; }
+            public string SubsidyUCBalanceAmount { get; set; }
+            public string DepositionOfEquivalentBeneficiaryContributionByCBO { get; set; }
+            public string InspectionByTheConcernedDIUAccountant { get; set; }
+            public string FieldVisitByTheTechnicalTeamOfTheProject { get; set; }
+            public string AmountDisbursedPartA { get; set; }
+            public DateTime? PartADate { get; set; }
+            public string AmountDisbursedPartB { get; set; }
+            public DateTime? PartBDate { get; set; }
+            public decimal? RecoveryAmount { get; set; }
+            public string TotalAmountDisbursed { get; set; }
+            public DateTime? ThirdInstallmentGrantDemandDate { get; set; }
+        }
+
+        public class Tranche4Details
+        {
+            public string CboCode { get; set; }
+            public string AuditByTheCAAppointedByTheProject { get; set; }
+            public string FieldVisitByTheTechnicalTeamOfTheProject { get; set; }
+            public DateTime? AuditDate { get; set; }
+            public string SubsidyUCUtilizedAmount { get; set; }
+            public string SubsidyUCBalanceAmount { get; set; }
+            public DateTime? ProjectCompletedDate { get; set; }
+            public string AmountDisbursedPartA { get; set; }
+            public DateTime? PartADate { get; set; }
+            public string AmountDisbursedPartB { get; set; }
+            public DateTime? PartBDate { get; set; }
+            public decimal? RecoveryAmount { get; set; }
+            public string TotalAmountDisbursed { get; set; }
+            public DateTime? FinalInstallmentGrantDemandDate { get; set; }
+            public DateTime? ComputationGrantDate { get; set; }
         }
 
     }

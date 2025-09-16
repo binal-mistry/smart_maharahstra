@@ -9071,12 +9071,20 @@ namespace CBOModule.Areas.CBO.Service
 
                 if(obj.PageSize != null)
                     param.Add(_baseRepository.PrepareCommand("@p_pagesize",NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.PageSize));
+                
+                if (obj.Views != null && obj.Views.Any())
+                    param.Add(_baseRepository.PrepareCommand("@p_views", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Views.ToArray()));
 
                 result = _resultListDI.InsertUpdateResult("cbo.fngetreportwizarddata", param);
-                string jsonData = result.Data.Rows[0]["jsonb_agg"].ToString();
+                //string jsonData = result.Data.Rows[0]["jsonb_agg"].ToString();
+
+                string jsonData = result.Data.Rows[0]["records"].ToString();
+                string totalCount = result.Data.Rows[0]["total_count"].ToString();
+
 
                 var resultData = JsonConvert.DeserializeObject<List<ReportWizardDataModel>>(jsonData);
                 resultList.Data = resultData;
+                resultList.RowCount = Convert.ToInt32(totalCount);
 
             }
             catch (Exception ex)
