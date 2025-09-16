@@ -9,6 +9,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using static CBOModule.Areas.CBO.Models.EslipModel;
+using static CBOModule.Areas.CBO.Models.ReportWizardModels;
 
 namespace CBOModule.Areas.CBO.Interface
 {
@@ -331,6 +332,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetDIUWiseInspectionReport(InspectionReportObjectModel obj);
         Result<ExpenditureAnalysisDashboardData> GetExpenditureAnalysisDashboardDetails(ExpenditureAnalysisDashboardModel obj);
         Task<Result<CBODashboardChartsModel>> GetPublicCBODashboardChartData(CBODashboardChartParamsModel obj);
+        Task<Result<List<ReportWizardDataModel>>> GetReportWizardData(ReportWizardParamsModel obj);
         Task<Result<StorageCapacityDashboardData>> GeStorageCapacityDashboardData(StorageCapacityParamsModel obj);
         Result<string> GetGeometry(GeometryModel obj);
         Result<DataTable> UploadExcelData(IFormCollection form);

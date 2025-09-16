@@ -953,6 +953,16 @@ namespace CBOModule.Areas.CBO.Models
         public string Category { get; set; }
         public string Crop { get; set; }
     }
+    public class ReportWizardParamsModel
+    {
+        public int? Check {  get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public int? PageNumber { get; set; } = 1;
+        public int? PageSize { get; set; } = 10;
+        public List<string> Views { get; set; }
+    }
 
     public class CBODashboardChartDataModel
     {
