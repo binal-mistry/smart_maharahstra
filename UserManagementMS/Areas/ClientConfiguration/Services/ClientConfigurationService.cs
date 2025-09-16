@@ -1111,7 +1111,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
                             requestMenuModel.MenuID = roleModel.menuUIModel[i].menuID;
                             requestMenuModel.MenuName = String.IsNullOrEmpty(roleModel.menuUIModel[i].menuName) ? null : roleModel.menuUIModel[i].menuName.Trim();
                             requestMenuModel.ParentMenuID = roleModel.menuUIModel[i].parentMenuID;
-                            requestMenuModel.Permissions = roleModel.menuUIModel[i].Permissions;
+                            requestMenuModel.Permissions = roleModel.menuUIModel[i].Permissions != null ? roleModel.menuUIModel[i].Permissions : null;
                             requestMenuModel.MenuUrl = String.IsNullOrEmpty(roleModel.menuUIModel[i].menuUrl) ? null : roleModel.menuUIModel[i].menuUrl.Trim();
                             requestMenuModel.ImgUrl = String.IsNullOrEmpty(roleModel.menuUIModel[i].imgUrl) ? null : roleModel.menuUIModel[i].imgUrl.Trim();
                             requestMenuModel.DisplaySeqNo = roleModel.menuUIModel[i].displaySeqNo;

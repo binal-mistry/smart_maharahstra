@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -26,6 +27,7 @@ namespace AgriCoopDashboard.Areas.Shared.Models
         }
 
         #region Upload Attchments
+        [Authorize]
         [HttpPost, Route("UploadAttchments")]
         public IActionResult UploadAttchments(IFormCollection data, int clientid, int userid, int pageType)
         {

@@ -344,5 +344,20 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         Result<string> GetMarketIntelligenceMobileAppData();
+
+
+        #region FAQ Master Data
+        Result<string> FetchFAQDepartmentListData(FaqMasterModel obj);
+
+        Result<string> FetchFAQMasterData(FaqMasterModel obj);
+        
+        Result<DataTable> AddFaqMasterData(FaqMasterModel obj);
+
+        Result<DataTable> UpdateFaqMasterData(FaqMasterModel obj);
+        
+        Result<DataTable> DeleteFaqMasterData(FaqMasterModel obj);
+
+        Result<string> GetFAQList(FaqMasterModel obj);
+        #endregion
     }
 }

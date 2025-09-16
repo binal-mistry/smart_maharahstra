@@ -45,5 +45,11 @@ namespace GrievanceMS.Areas.Classes
             public string expertid { get; set; }
             public string expertname { get; set; }
         }
+
+        public class DiuEmailModel
+        {
+            public string emailid { get; set; }
+            public string username { get; set; }
+        }
     }
 }

@@ -12493,7 +12493,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
-                param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboid));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 resultList = _resultListDI.SelectResult("CBO.fnotherinspectionreportcrud", param);
             }
             catch (Exception ex)
@@ -13396,7 +13396,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 if (obj.districtid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.districtid));
-                if (obj.riuid != null)
+                if (obj.riuid != null && obj.riuid > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.piuid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piuid));
