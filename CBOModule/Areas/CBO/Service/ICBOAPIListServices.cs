@@ -53,6 +53,7 @@ using ZXing;
 using Microsoft.AspNetCore.Mvc;
 using SmartMaharashtra.Business.Helpers;
 using ServiceStack.Text;
+using static CBOModule.Areas.CBO.Models.ReportWizardModels;
 
 namespace CBOModule.Areas.CBO.Service
 {
@@ -9046,6 +9047,56 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public async Task<Result<List<ReportWizardDataModel>>> GetReportWizardData(ReportWizardParamsModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var result = new Result<DataTable>();
+            var resultList = new Result<List<ReportWizardDataModel>>
+            {
+                Data = new List<ReportWizardDataModel>() // Initialize the Data property
+            };
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (obj.PIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                if (obj.RIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if (obj.DIU != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+
+                if(obj.PageNumber != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_pagenumber",NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.PageNumber));
+
+                if(obj.PageSize != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_pagesize",NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.PageSize));
+                
+                if (obj.Views != null && obj.Views.Any())
+                    param.Add(_baseRepository.PrepareCommand("@p_views", NpgsqlTypes.NpgsqlDbType.Array | NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Views.ToArray()));
+
+                result = _resultListDI.InsertUpdateResult("cbo.fngetreportwizarddata", param);
+                //string jsonData = result.Data.Rows[0]["jsonb_agg"].ToString();
+
+                string jsonData = result.Data.Rows[0]["records"].ToString();
+                string totalCount = result.Data.Rows[0]["total_count"].ToString();
+
+
+                var resultData = JsonConvert.DeserializeObject<List<ReportWizardDataModel>>(jsonData);
+                resultList.Data = resultData;
+                resultList.RowCount = Convert.ToInt32(totalCount);
+
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            resultList.IsSuccess = true;
+            return resultList;
+        }
+
         public Result<string> GetGeometry(GeometryModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -12442,7 +12493,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
-                param.Add(_baseRepository.PrepareCommand("@p_cboid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboid));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 resultList = _resultListDI.SelectResult("CBO.fnotherinspectionreportcrud", param);
             }
             catch (Exception ex)
