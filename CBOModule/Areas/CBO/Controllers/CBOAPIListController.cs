@@ -419,7 +419,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         #region MergePdf
-        [Authorize]
+
         [HttpPost("MergePDFWithAttachment")]
         public async Task<IActionResult> MergePDFWithAttachment([FromBody] MergePdfRequest request)
         {

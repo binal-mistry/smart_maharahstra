@@ -582,7 +582,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [Authorize]
+
         [HttpGet, Route("DownloadCBOAuditTemplates")]
         public async Task<IActionResult> DownloadCBOAuditTemplates([FromQuery] string file)
         {
