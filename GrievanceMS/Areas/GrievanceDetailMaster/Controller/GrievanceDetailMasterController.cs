@@ -167,6 +167,17 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Controller
             }
             return BadRequest(JsonConvert.SerializeObject(resultList));
         }
+
+        [HttpPost, Route("GetGrievanceOrgList")]
+        public IActionResult GetGrievanceOrgList(GrievanceDetailMasterModel grievanceDetailMasterModel)
+        {
+            var resultList = _IGrievanceDetail.GetGrievanceOrgList(grievanceDetailMasterModel);
+            if (resultList.IsSuccess && resultList.Data != null)
+            {
+                return Ok(UtilityHelper.SerializeObject(resultList));
+            }
+            return BadRequest(JsonConvert.SerializeObject(resultList));
+        }
         #endregion
     }
 }

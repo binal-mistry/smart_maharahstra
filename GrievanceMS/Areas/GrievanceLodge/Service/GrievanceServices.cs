@@ -330,7 +330,7 @@ namespace GrievanceMS.Areas.GrievanceLodge.Service
             var result = JsonConvert.DeserializeObject<List<DiuEmailModel>>(resultList.Data);
 
 
-            var ToEmailIds = "foram4@amnex.com"; // result[0].emailid; -- email id is tested.
+            var ToEmailIds = result[0].emailid;  // "foram4@amnex.com"; -- email id is tested.
             var EmailSubject = "Grievance Id-" + grievancecode + " Generated";
             var EmailContent = "";
            // var CcEmailIds = "niraj5@amnex.com,foram4@amnex.com";
