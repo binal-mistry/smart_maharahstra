@@ -160,7 +160,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetLevelByDesk(DeskWiseSectionDetail obj, string authToken);
-
+        Result<string> GetWarehouseGodownApprovedList(ProjectImplementationReportModel obj);
 
         #endregion
 
