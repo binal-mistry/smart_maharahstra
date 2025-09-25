@@ -111,7 +111,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      isreplayed = dr.isreplayed,
                                      reopned = dr.reopned,
                                      currentdigoffcer = dr.currentdigoffcer,
-                                     currentdigoffcername = gauResult?.name ?? "",
+                                     currentdigoffcername = dr.currentdigoffcername,
                                      processflow = dr.processflow,
                                      lastaddedremarks = dr.lastaddedremarks,
                                      rolename = gauResult?.rolename ?? "",
@@ -231,7 +231,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
                                      statusname = dr.statusname,
                                      remarks = dr.remarks,
                                      attachment = dr.attachment,
-                                     designatedofficer = gauResult?.name ?? cbResult?.name,
+                                     designatedofficer = dr.currentdigoffcername,
                                      forwardedtolevel = dr.forwardedtolevel,
                                      forwardedtoofficer = dr.statusid == 3 ? dr.forwardedtoofficer + " " + fumResult?.name ?? "" : "N/A",
                                      revertedtolevel = dr.revertedtolevel,
@@ -379,7 +379,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Service
 
                         resultList.Data.Rows[0]["authorityname"] = resultList2.Data.Rows[0]["username"];
 
-                        var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
+                       var email = SendEmailNotification(resultList.Data, resultList.Data.Rows[0]["emailid"].ToString(), obj.StatusId);
                         resultList.Data.Rows[0]["username"] = resultList2.Data.Rows[0]["username"];
                         email = SendEmailNotification(resultList.Data, resultList2.Data.Rows[0]["assigneduseremail"].ToString(), obj.StatusId);
                     }

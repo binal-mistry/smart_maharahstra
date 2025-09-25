@@ -115,6 +115,19 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Service
             var resultList = _resultListDI.SelectResult("grievance.grievancedetailmastercrud", param);
             return resultList;
         }
+
+        public Result<string> GetGrievanceOrgList(GrievanceDetailMasterModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            param.Add(_baseRepository.PrepareCommand("@p_grievancetype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.grievancetype));
+
+            var resultList = _resultListDI.SelectResult("grievance.grievancedetailmastercrud", param);
+            return resultList;
+        }
+
         #endregion
     }
 }

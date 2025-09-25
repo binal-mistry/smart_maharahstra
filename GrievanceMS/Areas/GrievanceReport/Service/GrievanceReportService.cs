@@ -95,7 +95,7 @@ namespace GrievanceMS.Areas.GrievanceReport.Service
                                      isreplayed = dr.isreplayed,
                                      reopned = dr.reopned,
                                      currentdigoffcer = dr.currentdigoffcer,
-                                     currentdigoffcername = gauResult?.name ?? "",
+                                     currentdigoffcername = dr.currentdigoffcername,
                                      processflow = dr.processflow,
                                      lastaddedremarks = dr.lastaddedremarks,
                                      rolename = gauResult?.rolename ?? ""

@@ -90,12 +90,15 @@ namespace CBOModule.Areas.CBO.Controllers
                         //result.Format1Details.cbofinancialdetails = new List<AuditReportBalanceSheetDetails>();
                         //var rpc = output[0].cbofinancialdetails.AuditReportBalanceSheet.ToString()
                         result.Format1Details.cbofinancialdetails = JsonConvert.DeserializeObject<List<Cbofinancialdetails>>(output[0].cbofinancialdetails.ToString());
-                        for (int i = 0; i < result.Format1Details.cbofinancialdetails.Count; i++)
+                        if (result?.Format1Details?.cbofinancialdetails != null)
                         {
-                            result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = new List<dynamic>();
-                            if (result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
+                            for (int i = 0; i < result.Format1Details.cbofinancialdetails.Count; i++)
                             {
-                                result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = JsonConvert.DeserializeObject<List<dynamic>>(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet.ToString());
+                                result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = new List<dynamic>();
+                                if (result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet != null)
+                                {
+                                    result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheetDetails = JsonConvert.DeserializeObject<List<dynamic>>(result.Format1Details.cbofinancialdetails[i].AuditReportBalanceSheet.ToString());
+                                }
                             }
                         }
                         result.Format1Details.cbotypename = output[0].cbotypename;

@@ -15,5 +15,7 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Interface
         Result<DataTable> UpdateGrievanceDetailMaster(GrievanceDetailMasterModel obj);
         Result<DataTable> DeleteGrievanceDetailMaster(GrievanceDetailMasterModel obj);
         Result<string> GetGrievanceTabDetailMaster(GrievanceDetailMasterModel obj);
+
+        Result<string> GetGrievanceOrgList(GrievanceDetailMasterModel obj);
     }
 }

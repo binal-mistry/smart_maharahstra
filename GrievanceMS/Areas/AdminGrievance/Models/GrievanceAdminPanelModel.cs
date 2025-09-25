@@ -40,6 +40,7 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string attachment { get; set; }
         public string grievancename { get; set; }
         public string grievancefor { get; set; }
+        public string currentdigoffcername { get; set; }
 
     }
 
@@ -85,6 +86,8 @@ namespace GrievanceMS.Areas.AdminGrievance.Models
         public string revertuserid { get; set; }
         public string transferuserid { get; set; }
         public string sssigntoofficer { get; set; }
+
+        public string currentdigoffcername { get; set; }
     }
 
     public class UserDetailModel
