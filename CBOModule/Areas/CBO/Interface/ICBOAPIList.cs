@@ -481,5 +481,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeletePPMapMonthlyDetails(PPMapMonthlyDetails obj);
 
         Result<string> GetPPMapMonthlyReportCropDetails(PPMapMonthlyReportModel obj);
+
+        Result<string> GetCropWiseCBODetails(PPMapMonthlyReportModel obj);
     }
 }
