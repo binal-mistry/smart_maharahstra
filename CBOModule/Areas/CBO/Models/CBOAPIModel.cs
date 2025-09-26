@@ -2171,6 +2171,8 @@ namespace CBOModule.Areas.CBO.Models
         public string sanctionamount { get; set; }
         public string nonsanctiondate { get; set; }
         public string reasonfordelay { get; set; }
+        public string contactnumber { get; set; }
+        public string loancase { get; set; }
 
     }
 }
