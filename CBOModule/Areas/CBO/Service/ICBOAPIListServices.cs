@@ -12382,6 +12382,25 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_photoname2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photoname1));
             param.Add(_baseRepository.PrepareCommand("@p_photosize2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photosize1));
             param.Add(_baseRepository.PrepareCommand("@p_photolatlong2", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, photolatlong1));
+            if (obj.inspectionreportcomments != null)
+                param.Add(_baseRepository.PrepareCommand("@p_inspectionreportcomments", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionreportcomments));
+
+            resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> AddCommentsOnInspectionReport(InspectionReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+          
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+            param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+           
+            if (obj.inspectionreportcomments != null)
+                param.Add(_baseRepository.PrepareCommand("@p_inspectionreportcomments", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.inspectionreportcomments));
 
             resultList = _resultListDI.InsertUpdateResult("cbo.fninspectionreportdetailscrud", param);
             return resultList;
