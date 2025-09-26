@@ -1429,7 +1429,7 @@ namespace UserManagementMS.Areas.ClientConfiguration.Services
             string menuTree = null;
             // TO do API call to fetch Menu deta
             var clientFetchMenuUrl = _baseUrl + "api/RoleMenu/FetchRoleMenuMappingsofClientUser";
-            //var clientFetchMenuUrl = "https://localhost:44332/api/RoleMenu/FetchClientMenus?ClientID=New_client2&RealmID=New_client2";
+            //var clientFetchMenuUrl = "https://localhost:44354/api/RoleMenu/FetchClientMenus?ClientID=Smart_Maharashtra&RealmID=Smart_Maharashtra";
             using (HttpClient fetchClientMenus = new HttpClient())
             {
 

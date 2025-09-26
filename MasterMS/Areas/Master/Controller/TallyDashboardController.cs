@@ -73,6 +73,6 @@ namespace MasterMS.Areas.Master.Controller
                 //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
-        }
+        }        
     }
 }
