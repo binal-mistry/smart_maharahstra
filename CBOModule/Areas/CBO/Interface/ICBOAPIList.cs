@@ -161,7 +161,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetSectionWiseDeskList(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetLevelByDesk(DeskWiseSectionDetail obj, string authToken);
-
+        Result<string> GetWarehouseGodownApprovedList(ProjectImplementationReportModel obj);
 
         #endregion
 
@@ -481,5 +481,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeletePPMapMonthlyDetails(PPMapMonthlyDetails obj);
 
         Result<string> GetPPMapMonthlyReportCropDetails(PPMapMonthlyReportModel obj);
+
+        Result<string> GetCropWiseCBODetails(PPMapMonthlyReportModel obj);
+
+        Result<string> PPMapDistrictWiseCBOCount(PPMapMonthlyReportModel obj);
     }
 }

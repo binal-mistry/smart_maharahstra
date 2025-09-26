@@ -27,5 +27,7 @@
         public int piu { get; set; }
         public int yearid { get; set; }
         public string userid { get; set; }
+        public string crop { get; set; }
+        public int chk { get; set; }
     }
 }
