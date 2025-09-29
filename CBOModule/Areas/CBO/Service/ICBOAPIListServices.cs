@@ -7494,7 +7494,11 @@ namespace CBOModule.Areas.CBO.Service
                                               ApprovedCost = s.ApprovedCost,
                                               ProposedCost = s.EstimatedCost,
                                               ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
-                                              CostCompliancePercentage = s.CostCompliancePercentage
+                                              CostCompliancePercentage = s.CostCompliancePercentage,
+                                              ActualAwardDateR28 = s.ActualAwardDateR28,
+                                              TypeOfWorkName = s.TypeOfWorkName,
+                                              NameOfBidderR22 = s.NameOfBidderR22,
+                                              Components = s.Components
                                           }).ToList()
                                       }).ToList();
 
