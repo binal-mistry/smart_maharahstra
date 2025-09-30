@@ -1437,6 +1437,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? TypeOfWorkId { get; set; }
         public string TypeOfWorkName { get; set; }
         public string NameOfAgencyOrContractor { get; set; }
+        public string NameOfBidderR22 { get; set; }
         public DateTime? DateOfWorkOrder { get; set; }
         public int? Timelimit { get; set; }
         public int? UpToTenLakhTenderDays { get; set; }
@@ -1447,6 +1448,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? CostCompliancePercentage { get; set; }
         public DateTime? WorkCompletionPlannedDate { get; set; }
         public DateTime? WorkCompletionActualDate { get; set; }
+        public string Components { get; set; }
 
     }
 
@@ -1664,6 +1666,10 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? TenderCost { get; set; }
         public string ApproveCostWithGSTR27 { get; set; }
         public decimal? CostCompliancePercentage { get; set; }
+        public string TypeOfWorkName { get; set; }
+        public string ActualAwardDateR28 { get; set; }
+        public string NameOfBidderR22 { get; set; }
+        public string Components { get; set; }
     }
 
     public class TenderResponseWiseData
