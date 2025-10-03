@@ -9,6 +9,7 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -388,6 +389,131 @@ namespace CBOModule.Areas.CBO.Controllers
                 // _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 //return BadRequest(new { message = ex.Message, isException = true });
                 return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetProductGalleryImageList")]
+        public IActionResult GetProductGalleryImageList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<ProductGalleryImageListModel> productGalleryList = new List<ProductGalleryImageListModel>();
+            List<Image> imageProductGalleryObject = new List<Image>();
+            string basePath = "https://smart-ms-cboapi.smart-mh.org/ProductGalleryImage/";
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _IProductGalleryInfo.GetProductGalleryImageList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    productGalleryList = JsonConvert.DeserializeObject<List<ProductGalleryImageListModel>>(resultList.Data);
+
+                    foreach (var x in productGalleryList)
+                    {
+                        List<string> imageArr = new List<string>();
+
+                        if (!string.IsNullOrEmpty(x.productphoto1))
+                        {
+                            try
+                            {
+                                var product1Arr = JsonConvert.DeserializeObject<List<string>>(x.productphoto1);
+                                if (product1Arr != null)
+                                {
+                                    imageArr.AddRange(product1Arr);
+                                }
+                            }
+                            catch (JsonException) { }
+                        }
+
+                        if (!string.IsNullOrEmpty(x.productphoto2))
+                        {
+                            try
+                            {
+                                var product2Arr = JsonConvert.DeserializeObject<List<string>>(x.productphoto2);
+                                if (product2Arr != null)
+                                {
+                                    imageArr.AddRange(product2Arr);
+                                }
+                            }
+                            catch (JsonException) { }
+                        }
+
+                        foreach (var img in imageArr)
+                        {
+                            if (!string.IsNullOrEmpty(img))
+                            {
+                                string extension = Path.GetExtension(img).ToLower();
+
+                                if (extension == ".jpg" || extension == ".jpeg" || extension == ".png")
+                                {
+                                    var imageData = new Image
+                                    {
+                                        image = Path.Combine(basePath, img),
+                                        thumbImage = Path.Combine(basePath, img),
+                                        title = x.cboname // You can append description if needed
+                                    };
+
+                                    imageProductGalleryObject.Add(imageData);
+                                }
+                            }
+                        }
+                    }
+                    result.data = imageProductGalleryObject;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
+
+        [HttpPost, Route("GetProductGalleryReportData")]
+        public IActionResult GetProductGalleryReportData(ProductGalleryReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            List<ProductReportListModel> productGalleryList = new List<ProductReportListModel>();
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+            string basePath = "https://smart-ms-cboapi.smart-mh.org/ProductGalleryImage/";
+            try
+            {
+                var resultList = _IProductGalleryInfo.GetProductGalleryReportData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    productGalleryList = JsonConvert.DeserializeObject<List<ProductReportListModel>>(resultList.Data);
+
+                    // Parse inner JSON manually
+                    foreach (var item in productGalleryList)
+                    {
+                        item.ParseInnerJson();
+                    }
+
+                    result.data = productGalleryList;
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result);
+                }
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Record Not Found!";
+                result.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result);
+            }
+            catch (Exception ex)
+            {
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
             }
         }
     }
