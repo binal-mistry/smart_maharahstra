@@ -486,5 +486,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCropWiseCBODetails(PPMapMonthlyReportModel obj);
 
         Result<string> PPMapDistrictWiseCBOCount(PPMapMonthlyReportModel obj);
+
+        Result<string> GetPublicPPMapMonthlyChartData();
     }
 }
