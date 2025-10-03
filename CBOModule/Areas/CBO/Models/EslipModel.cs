@@ -73,6 +73,8 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? sharebcloandeductions { get; set; }
         public decimal? cbocontributionextraamountdeductions { get; set; }
         public decimal? totalbreakupamountdeductions { get; set; }
+        public decimal? basictotalbillamount { get; set; }
+        public decimal? totalrabillamount { get; set; }
         public decimal? totaltranche { get; set; }
         public decimal? totalsharegrants { get; set; }
         public decimal? totaltranchecii { get; set; }
