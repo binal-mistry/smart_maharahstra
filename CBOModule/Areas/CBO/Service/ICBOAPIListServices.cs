@@ -11039,7 +11039,9 @@ namespace CBOModule.Areas.CBO.Service
                                      auditreports = dr.auditreports,
                                      isauditbythecaappointedbytheproject = dr.isauditbythecaappointedbytheproject,
                                      eslipexpirationdate = dr.eslipexpirationdate,
-                                     modifiedon = dr.modifiedon
+                                     modifiedon = dr.modifiedon,
+                                     basictotalbillamount = dr.basictotalbillamount,
+                                     totalrabillamount = dr.totalrabillamount
                                  }).ToList();
                     var fd = JsonConvert.SerializeObject(query);
                     resultList.Data = fd;
