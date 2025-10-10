@@ -2181,4 +2181,79 @@ namespace CBOModule.Areas.CBO.Models
         public string loancase { get; set; }
 
     }
+
+    public class BidderReportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
+        public int? state { get; set; }
+    }
+
+    public class BidderReportDetailsList
+    {
+        public int uniqueregistration { get; set; }
+        public int UniqueNumber { get; set; }
+        public int UniquemachinedetailsNumber { get; set; }
+        public int Uniquemachinedetails { get; set; }
+        public string diu { get; set; }
+        public string riu { get; set; }
+        public string compnaystate { get; set; }
+        public string organizationtype { get; set; }
+        public string companyname { get; set; }
+        public string registrationno { get; set; }
+        public string firmregistrationdate { get; set; }
+        public string contractpersonname { get; set; }
+        public string mobileno { get; set; }
+        public string alternatemobileno { get; set; }
+        public string emailid { get; set; }
+        public string companyaddress { get; set; }
+        public string compnaypincode { get; set; }
+        public string businessnature { get; set; }
+
+        public string ismachinemanufactureservice { get; set; }
+        public string manufacturedistrict { get; set; }
+        public string machineryname { get; set; }
+        public string machinetype { get; set; }
+        public string capacityname { get; set; }
+
+    }
+
+    public class BidderReportData
+    {
+        public int uniqueregistration { get; set; }
+        public int UniqueNumber { get; set; }
+        public int UniquemachinedetailsNumber { get; set; }
+        public int Uniquemachinedetails { get; set; }
+        public string diu { get; set; }
+        public string riu { get; set; }
+        public string compnaystate { get; set; }
+        public string organizationtype { get; set; }
+        public string companyname { get; set; }
+        public string registrationno { get; set; }
+        public string firmregistrationdate { get; set; }
+        public string contractpersonname { get; set; }
+        public string mobileno { get; set; }
+        public string alternatemobileno { get; set; }
+        public string emailid { get; set; }
+        public string companyaddress { get; set; }
+        public string compnaypincode { get; set; }
+        public string businessnature { get; set; }
+
+        public string ismachinemanufactureservice { get; set; }
+        public string manufacturedistrict { get; set; }
+
+        public List<BidderMachineDetails> BidderMachineDetails { get; set; }    
+    }
+
+    public class BidderMachineDetails
+    {
+        public string machineryname { get; set; }
+        public string machinetype { get; set; }
+        public string capacityname { get; set; }
+
+        public List<BidderMachineDetails> bidderMachineDetails{get;set;}
+    }
 }

@@ -13970,5 +13970,67 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetBidderReport(BidderReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                if (obj.riu > 0 && obj.riu != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+                if (obj.diu > 0 && obj.diu != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+                if (obj.state > 0 && obj.state != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_state", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.state));
+                resultList = _resultListDI.SelectResult("cbo.fnbidderreport", param);
+
+                var result = JsonConvert.DeserializeObject<List<BidderReportDetailsList>>(resultList.Data);
+
+                var TechnicalServiceAgencyReporDetails = result.Where(p => p.UniqueNumber == 1).Select(p => new BidderReportData()
+                {
+                    UniqueNumber = p.UniqueNumber,
+                    diu = p.diu,
+                    riu = p.riu,
+                    compnaystate = p.compnaystate,
+                    organizationtype = p.organizationtype,
+                    companyname = p.companyname,
+                    registrationno = p.registrationno,
+                    firmregistrationdate = p.firmregistrationdate,
+                    contractpersonname = p.contractpersonname,
+                    mobileno = p.mobileno,
+                    alternatemobileno = p.alternatemobileno,
+                    emailid = p.emailid,
+                    companyaddress = p.companyaddress,
+                    compnaypincode = p.compnaypincode,
+                    businessnature = p.businessnature,
+                    ismachinemanufactureservice = p.ismachinemanufactureservice,
+                    manufacturedistrict = p.manufacturedistrict,
+                    BidderMachineDetails = result.Where(r => r.Uniquemachinedetails == p.Uniquemachinedetails && r.uniqueregistration == p.uniqueregistration).AsEnumerable().
+                    Select(pt => new BidderMachineDetails()
+                    {
+                        machineryname = pt.machineryname,
+                        machinetype = pt.machinetype,
+                        capacityname = pt.capacityname
+                       
+                    }).ToList()
+                }).ToList();
+
+                var TempResult = new Result<string>();
+                TempResult.Data = JsonConvert.SerializeObject(TechnicalServiceAgencyReporDetails);
+                TempResult.IsSuccess = true;
+                return TempResult;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+        }
+
     }
 }
