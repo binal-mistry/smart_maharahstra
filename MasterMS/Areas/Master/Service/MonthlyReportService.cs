@@ -61,6 +61,30 @@ namespace MasterMS.Areas.Master.Service
                 param.Add(_baseRepository.PrepareCommand("@p_february", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.february));
             if (monthlyReportModel.march != null)
                 param.Add(_baseRepository.PrepareCommand("@p_march", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.march));
+            if (monthlyReportModel.aprilofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_aprilofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.aprilofficername));
+            if (monthlyReportModel.mayofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_mayofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.mayofficername));
+            if (monthlyReportModel.juneofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_juneofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.juneofficername));
+            if (monthlyReportModel.julyofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_julyofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.julyofficername));
+            if (monthlyReportModel.augustofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_augustofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.augustofficername));
+            if (monthlyReportModel.septemberofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_septemberofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.septemberofficername));
+            if (monthlyReportModel.octoberofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_octoberofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.octoberofficername));
+            if (monthlyReportModel.novemberofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_novemberofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.novemberofficername));
+            if (monthlyReportModel.decemberofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_decemberofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.decemberofficername));
+            if (monthlyReportModel.januaryofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_januaryofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.januaryofficername));
+            if (monthlyReportModel.februaryofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_februaryofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.februaryofficername));
+            if (monthlyReportModel.marchofficername != null)
+                param.Add(_baseRepository.PrepareCommand("@p_marchofficername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.marchofficername));
 
             resultList = _resultListDI.InsertUpdateResult("masterms.fnmonthlyreportdetails", param);
 
@@ -83,10 +107,16 @@ namespace MasterMS.Areas.Master.Service
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, monthlyReportModel.check ));
-            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.userid));
-            param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.year.ToString()));
-            param.Add(_baseRepository.PrepareCommand("@p_loginuserdistrictlist", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.loginuserdistrictlist));
-            param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.role));
+            if(!string.IsNullOrEmpty(monthlyReportModel.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.userid));
+            if (monthlyReportModel.year != null)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.year.ToString()));
+            if (!string.IsNullOrEmpty(monthlyReportModel.loginuserdistrictlist))
+                param.Add(_baseRepository.PrepareCommand("@p_loginuserdistrictlist", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.loginuserdistrictlist));
+            if (!string.IsNullOrEmpty(monthlyReportModel.role))
+                param.Add(_baseRepository.PrepareCommand("@p_role", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.role));
+            if (!string.IsNullOrEmpty(monthlyReportModel.monthlytype))
+                param.Add(_baseRepository.PrepareCommand("@p_monthlytype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, monthlyReportModel.monthlytype));
             var resultList = _resultListDI.SelectResult("masterms.fnmonthlyreportdetails", param);
             return resultList;
         }
