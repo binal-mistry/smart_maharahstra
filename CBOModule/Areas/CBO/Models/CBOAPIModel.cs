@@ -1014,6 +1014,18 @@ namespace CBOModule.Areas.CBO.Models
         public int? tendercount { get; set; }
         public int? daysdiff { get; set; }
         public int? tranchediff { get; set; }
+        public decimal? proposalsanctioncount { get; set; }
+        public string proposalsanctiontarget { get; set; }
+        public string tranche1 { get; set; }
+        public string tranche2 { get; set; }
+        public string tranche3 { get; set; }
+        public string tranche4 { get; set; }
+        public string intrastructurecommencement { get; set; }
+        public string machineryinstalled { get; set; }
+        public string comoditytransit { get; set; }
+        public string incomeaccural { get; set; }
+        public decimal? revenue { get; set; }
+        public decimal? buyerAgreementSigned { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -1091,7 +1103,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
         public List<TrancheNotReleaseAfter60DaysModel> TrancheNotReleaseAfter60Days { get; set; }
         public List<ExpenditureSixMonthIntervalData> ExpenditureAnalysisChartData { get; set; }
-
+        public List<CBOPerformanceData> CBOPerformanceData { get; set; }
     }
 
     public class ShareholdersDetailsModel
@@ -2257,4 +2269,31 @@ namespace CBOModule.Areas.CBO.Models
 
         public List<BidderMachineDetails> bidderMachineDetails{get;set;}
     }
+    public class CBOPerformanceData
+    {
+        public int? DIUId { get; set; }
+        public decimal? proposalsanctioncount { get; set; }
+        public string proposalsanctiontarget { get; set; }
+        public string tranche1 { get; set; }
+        public string tranche2 { get; set; }
+        public string tranche3 { get; set; }
+        public string tranche4 { get; set; }
+        public string intrastructurecommencement { get; set; }
+        public string machineryinstalled { get; set; }
+        public string comoditytransit { get; set; }
+        public string incomeaccural {get;set;}
+        public string CboName { get; set; }
+        public string CboCode { get; set; }
+        public string DIU { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? revenue { get; set; }
+        public decimal? buyerAgreementSigned { get; set; }
+    }    
 }

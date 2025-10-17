@@ -490,5 +490,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPublicPPMapMonthlyChartData();
 
         Result<string> GetBidderReport(BidderReportModel obj);
+
+        Result<DataTable> GetCIIApprovedSubProjectList();
     }
 }

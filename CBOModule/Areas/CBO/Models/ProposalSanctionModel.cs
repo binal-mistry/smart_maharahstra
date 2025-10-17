@@ -33,6 +33,7 @@ namespace CBOModule
         public string ciiapprovalfile { get; set; }
         public string spacapprovalamount { get; set; }
         public string revisedspacamount { get; set; }
+        public string approvedsubproject { get; set; }
 
 
     }

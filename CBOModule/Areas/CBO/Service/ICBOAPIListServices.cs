@@ -644,7 +644,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_spacapprovalamount", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.spacapprovalamount));
             if (obj.revisedspacamount != null)
                 param.Add(_baseRepository.PrepareCommand("@p_revisedspacamount", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.revisedspacamount));
-
+            if (obj.approvedsubproject != null)
+                param.Add(_baseRepository.PrepareCommand("@p_ciiapprovedsubproject", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubproject));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fnproposalsanctiondetailscrud", param);
 
@@ -8899,7 +8900,35 @@ namespace CBOModule.Areas.CBO.Service
                                                 CategoryCount = cr.Count()
 
                                             }).ToList();
-
+                resultList.Data.CBOPerformanceData = resultData
+                                                       .GroupBy(x => x.CboName) // group by DIUId
+                                                        .Select(g => new CBOPerformanceData()
+                                                        {
+                                                            DIU = g.First().DIU,
+                                                            PIU = g.First().PIU,
+                                                            RIU = g.First().RIU,
+                                                            DIUId = g.First().DIUId, // the DIUId
+                                                            proposalsanctioncount = g.First().proposalsanctioncount,
+                                                            proposalsanctiontarget = g.First().proposalsanctiontarget,
+                                                            tranche1 = g.First().tranche1,
+                                                            tranche2 = g.First().tranche2,
+                                                            tranche3 = g.First().tranche3,
+                                                            tranche4 = g.First().tranche4,
+                                                            intrastructurecommencement = g.First().intrastructurecommencement,
+                                                            machineryinstalled = g.First().machineryinstalled,
+                                                            comoditytransit = g.First().comoditytransit,
+                                                            incomeaccural = g.First().incomeaccural,
+                                                            CboName = g.Key,
+                                                            CboCode = g.First().CboCode,
+                                                            Tranche1Amount = g.First().Tranche1Amount,
+                                                            Tranche2Amount = g.First().Tranche2Amount,
+                                                            Tranche3Amount = g.First().Tranche3Amount,
+                                                            Tranche4Amount = g.First().Tranche4Amount,
+                                                            revenue = g.First().revenue,
+                                                            ProposalCost = g.First().ProposalCost,
+                                                            ApprovedCost = g.First().ApprovalCost,
+                                                            buyerAgreementSigned = g.First().buyerAgreementSigned
+                                                        }).ToList();
                 //var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
 
                 //int groupSize = sortedCounts.Count / 4;
@@ -14040,5 +14069,25 @@ namespace CBOModule.Areas.CBO.Service
             }
         }
 
+        public Result<DataTable> GetCIIApprovedSubProjectList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.InputOutput, 23));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetalldropdownlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get financial year list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
     }
 }
