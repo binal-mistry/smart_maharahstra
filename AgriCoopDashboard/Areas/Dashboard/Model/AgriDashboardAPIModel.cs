@@ -229,4 +229,22 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string fromdate { get; set; }
         public string todate { get; set; }
     }
+
+    public class ERMSDashboardModel
+    {
+        public string stateCode{ get; set; }
+        public string districtCode { get; set; }
+        public int? pageNumber { get; set; }
+        public int? pageSize { get; set; }
+        public string fy { get; set; }
+        public string month{ get; set; }
+        public string mprType { get; set; }
+    }
+    public class ManPowerPaymentModel
+    {
+        public string stateCode { get; set; }
+        public string districtCode { get; set; }
+        public int? pageNumber { get; set; }
+        public int? pageSize { get; set; }
+    }
 }

@@ -488,5 +488,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> PPMapDistrictWiseCBOCount(PPMapMonthlyReportModel obj);
 
         Result<string> GetPublicPPMapMonthlyChartData();
+
+        Result<string> GetBidderReport(BidderReportModel obj);
+
+        Result<DataTable> GetCIIApprovedSubProjectList();
     }
 }

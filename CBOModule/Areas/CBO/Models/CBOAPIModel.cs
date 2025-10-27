@@ -1014,6 +1014,18 @@ namespace CBOModule.Areas.CBO.Models
         public int? tendercount { get; set; }
         public int? daysdiff { get; set; }
         public int? tranchediff { get; set; }
+        public decimal? proposalsanctioncount { get; set; }
+        public string proposalsanctiontarget { get; set; }
+        public string tranche1 { get; set; }
+        public string tranche2 { get; set; }
+        public string tranche3 { get; set; }
+        public string tranche4 { get; set; }
+        public string intrastructurecommencement { get; set; }
+        public string machineryinstalled { get; set; }
+        public string comoditytransit { get; set; }
+        public string incomeaccural { get; set; }
+        public decimal? revenue { get; set; }
+        public decimal? buyerAgreementSigned { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -1091,7 +1103,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
         public List<TrancheNotReleaseAfter60DaysModel> TrancheNotReleaseAfter60Days { get; set; }
         public List<ExpenditureSixMonthIntervalData> ExpenditureAnalysisChartData { get; set; }
-
+        public List<CBOPerformanceData> CBOPerformanceData { get; set; }
     }
 
     public class ShareholdersDetailsModel
@@ -2182,4 +2194,106 @@ namespace CBOModule.Areas.CBO.Models
         public string loancase { get; set; }
 
     }
+
+    public class BidderReportModel
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
+        public int? state { get; set; }
+    }
+
+    public class BidderReportDetailsList
+    {
+        public int uniqueregistration { get; set; }
+        public int UniqueNumber { get; set; }
+        public int UniquemachinedetailsNumber { get; set; }
+        public int Uniquemachinedetails { get; set; }
+        public string diu { get; set; }
+        public string riu { get; set; }
+        public string compnaystate { get; set; }
+        public string organizationtype { get; set; }
+        public string companyname { get; set; }
+        public string registrationno { get; set; }
+        public string firmregistrationdate { get; set; }
+        public string contractpersonname { get; set; }
+        public string mobileno { get; set; }
+        public string alternatemobileno { get; set; }
+        public string emailid { get; set; }
+        public string companyaddress { get; set; }
+        public string compnaypincode { get; set; }
+        public string businessnature { get; set; }
+
+        public string ismachinemanufactureservice { get; set; }
+        public string manufacturedistrict { get; set; }
+        public string machineryname { get; set; }
+        public string machinetype { get; set; }
+        public string capacityname { get; set; }
+
+    }
+
+    public class BidderReportData
+    {
+        public int uniqueregistration { get; set; }
+        public int UniqueNumber { get; set; }
+        public int UniquemachinedetailsNumber { get; set; }
+        public int Uniquemachinedetails { get; set; }
+        public string diu { get; set; }
+        public string riu { get; set; }
+        public string compnaystate { get; set; }
+        public string organizationtype { get; set; }
+        public string companyname { get; set; }
+        public string registrationno { get; set; }
+        public string firmregistrationdate { get; set; }
+        public string contractpersonname { get; set; }
+        public string mobileno { get; set; }
+        public string alternatemobileno { get; set; }
+        public string emailid { get; set; }
+        public string companyaddress { get; set; }
+        public string compnaypincode { get; set; }
+        public string businessnature { get; set; }
+
+        public string ismachinemanufactureservice { get; set; }
+        public string manufacturedistrict { get; set; }
+
+        public List<BidderMachineDetails> BidderMachineDetails { get; set; }    
+    }
+
+    public class BidderMachineDetails
+    {
+        public string machineryname { get; set; }
+        public string machinetype { get; set; }
+        public string capacityname { get; set; }
+
+        public List<BidderMachineDetails> bidderMachineDetails{get;set;}
+    }
+    public class CBOPerformanceData
+    {
+        public int? DIUId { get; set; }
+        public decimal? proposalsanctioncount { get; set; }
+        public string proposalsanctiontarget { get; set; }
+        public string tranche1 { get; set; }
+        public string tranche2 { get; set; }
+        public string tranche3 { get; set; }
+        public string tranche4 { get; set; }
+        public string intrastructurecommencement { get; set; }
+        public string machineryinstalled { get; set; }
+        public string comoditytransit { get; set; }
+        public string incomeaccural {get;set;}
+        public string CboName { get; set; }
+        public string CboCode { get; set; }
+        public string DIU { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public decimal? ProposalCost { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? revenue { get; set; }
+        public decimal? buyerAgreementSigned { get; set; }
+    }    
 }
