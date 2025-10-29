@@ -8448,7 +8448,7 @@ namespace CBOModule.Areas.CBO.Service
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-                if(obj.PIU != null)
+                if(!string.IsNullOrEmpty(obj.PIU))
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
                 if(obj.RIU != null)
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
@@ -8901,7 +8901,7 @@ namespace CBOModule.Areas.CBO.Service
 
                                             }).ToList();
                 resultList.Data.CBOPerformanceData = resultData
-                                                       .GroupBy(x => x.CboName) // group by DIUId
+                                                       .GroupBy(x => x.UniqueCBO) // group by DIUId
                                                         .Select(g => new CBOPerformanceData()
                                                         {
                                                             DIU = g.First().DIU,
@@ -8918,7 +8918,7 @@ namespace CBOModule.Areas.CBO.Service
                                                             machineryinstalled = g.First().machineryinstalled,
                                                             comoditytransit = g.First().comoditytransit,
                                                             incomeaccural = g.First().incomeaccural,
-                                                            CboName = g.Key,
+                                                            CboName = g.First().CboName,
                                                             CboCode = g.First().CboCode,
                                                             Tranche1Amount = g.First().Tranche1Amount,
                                                             Tranche2Amount = g.First().Tranche2Amount,
@@ -8927,7 +8927,10 @@ namespace CBOModule.Areas.CBO.Service
                                                             revenue = g.First().revenue,
                                                             ProposalCost = g.First().ProposalCost,
                                                             ApprovedCost = g.First().ApprovalCost,
-                                                            buyerAgreementSigned = g.First().buyerAgreementSigned
+                                                            buyerAgreementSigned = g.First().buyerAgreementSigned,
+                                                            TenderName = g.First().TenderName,
+                                                            AwardCost = g.First().AwardCost,
+                                                            TenderCost = g.First().TenderCost
                                                         }).ToList();
                 //var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
 
