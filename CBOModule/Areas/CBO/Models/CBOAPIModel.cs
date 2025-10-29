@@ -1016,16 +1016,19 @@ namespace CBOModule.Areas.CBO.Models
         public int? tranchediff { get; set; }
         public decimal? proposalsanctioncount { get; set; }
         public string proposalsanctiontarget { get; set; }
-        public string tranche1 { get; set; }
-        public string tranche2 { get; set; }
-        public string tranche3 { get; set; }
-        public string tranche4 { get; set; }
+        public long tranche1 { get; set; }
+        public long tranche2 { get; set; }
+        public long tranche3 { get; set; }
+        public long tranche4 { get; set; }
         public string intrastructurecommencement { get; set; }
         public string machineryinstalled { get; set; }
         public string comoditytransit { get; set; }
         public string incomeaccural { get; set; }
         public decimal? revenue { get; set; }
         public decimal? buyerAgreementSigned { get; set; }
+        public string AwardCost { get; set; }
+        public string TenderCost { get; set; }
+        public string cboperformancecode { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -2274,10 +2277,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? DIUId { get; set; }
         public decimal? proposalsanctioncount { get; set; }
         public string proposalsanctiontarget { get; set; }
-        public string tranche1 { get; set; }
-        public string tranche2 { get; set; }
-        public string tranche3 { get; set; }
-        public string tranche4 { get; set; }
+        public long tranche1 { get; set; }
+        public long tranche2 { get; set; }
+        public long tranche3 { get; set; }
+        public long tranche4 { get; set; }
         public string intrastructurecommencement { get; set; }
         public string machineryinstalled { get; set; }
         public string comoditytransit { get; set; }
@@ -2295,5 +2298,8 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? ApprovedCost { get; set; }
         public decimal? revenue { get; set; }
         public decimal? buyerAgreementSigned { get; set; }
+        public string TenderName { get; set; }
+        public string AwardCost { get; set; }
+        public string TenderCost { get; set; }
     }    
 }
