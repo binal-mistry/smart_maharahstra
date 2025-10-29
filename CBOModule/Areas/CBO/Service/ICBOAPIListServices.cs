@@ -8930,7 +8930,8 @@ namespace CBOModule.Areas.CBO.Service
                                                             buyerAgreementSigned = g.First().buyerAgreementSigned,
                                                             TenderName = g.First().TenderName,
                                                             AwardCost = g.First().AwardCost,
-                                                            TenderCost = g.First().TenderCost
+                                                            TenderCost = g.First().TenderCost,
+                                                            FileName = g.First().ProgressReportFileName
                                                         }).ToList();
                 //var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
 
