@@ -8929,9 +8929,12 @@ namespace CBOModule.Areas.CBO.Service
                                                             ApprovedCost = g.First().ApprovalCost,
                                                             buyerAgreementSigned = g.First().buyerAgreementSigned,
                                                             TenderName = g.First().TenderName,
-                                                            AwardCost = g.First().AwardCost,
-                                                            TenderCost = g.First().TenderCost,
-                                                            FileName = g.First().ProgressReportFileName
+                                                            InfraTenderCost = g.First().InfraTenderCost,
+                                                            IntrastructureAwardCost = g.First().IntrastructureAwardCost,
+                                                            MachineryTenderCost = g.First().MachineryTenderCost,
+                                                            MachineryAwardCost = g.First().MachineryAwardCost,
+                                                            FileName = g.First().ProgressReportFileName,
+                                                            OperationStarted = g.First().OperationStarted
                                                         }).ToList();
                 //var sortedCounts = categoryCounts.OrderBy(t => t.CategoryCount).ToList();
 

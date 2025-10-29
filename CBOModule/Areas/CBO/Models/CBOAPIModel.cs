@@ -1026,10 +1026,12 @@ namespace CBOModule.Areas.CBO.Models
         public string incomeaccural { get; set; }
         public decimal? revenue { get; set; }
         public decimal? buyerAgreementSigned { get; set; }
-        public string AwardCost { get; set; }
-        public string TenderCost { get; set; }
-        public string cboperformancecode { get; set; }
+        public string InfraTenderCost { get; set; }
+        public string MachineryTenderCost { get; set; }
+        public string IntrastructureAwardCost { get; set; }
+        public string MachineryAwardCost { get; set; }
         public string FileName { get; set; }
+        public string OperationStarted { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -2300,8 +2302,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? revenue { get; set; }
         public decimal? buyerAgreementSigned { get; set; }
         public string TenderName { get; set; }
-        public string AwardCost { get; set; }
-        public string TenderCost { get; set; }
+        public string InfraTenderCost { get; set; }
+        public string MachineryTenderCost { get; set; }
+        public string IntrastructureAwardCost { get; set; }
+        public string MachineryAwardCost { get; set; }
         public string FileName { get; set; }
+        public string OperationStarted { get; set; }
     }    
 }
