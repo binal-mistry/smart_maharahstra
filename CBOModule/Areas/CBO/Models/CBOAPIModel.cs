@@ -1029,6 +1029,7 @@ namespace CBOModule.Areas.CBO.Models
         public string AwardCost { get; set; }
         public string TenderCost { get; set; }
         public string cboperformancecode { get; set; }
+        public string FileName { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -2301,5 +2302,6 @@ namespace CBOModule.Areas.CBO.Models
         public string TenderName { get; set; }
         public string AwardCost { get; set; }
         public string TenderCost { get; set; }
+        public string FileName { get; set; }
     }    
 }
