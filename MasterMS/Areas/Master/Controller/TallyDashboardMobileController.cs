@@ -100,5 +100,43 @@ namespace MasterMS.Areas.Master.Controller
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpGet, Route("GetAccountCenterList")]
+        public IActionResult GetAccountCenterList()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            List<AccountCenterData> data = new List<AccountCenterData>();
+            // var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string authToken = Request.Headers["authToken"].ToString();
+            try
+            {
+
+                var resultList = _ITallyDashboardAPI.GetAccountCenterList();
+                if (resultList.Data.Length > 0)
+                {
+                    data = JsonConvert.DeserializeObject<List<AccountCenterData>>(resultList.Data);
+
+                }
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    result1.data = data;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)System.Net.HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.data = data;
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)System.Net.HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                //_customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
     }
 }

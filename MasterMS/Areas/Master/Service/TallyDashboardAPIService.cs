@@ -23,6 +23,16 @@ namespace MasterMS.Areas.Master.Service
             _resultListDI = resultList.ElementAt(0);
         }
 
+        public Result<string> GetAccountCenterList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            var resultList = _resultListDI.SelectResult("UserManagement.fngetaccountcenterlist", param);
+            return resultList;
+        }
+
         public Result<string> GetTallyComponent()
         {
             var param = new List<NpgsqlParameter>();
