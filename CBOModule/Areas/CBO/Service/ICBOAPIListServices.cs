@@ -8596,7 +8596,7 @@ namespace CBOModule.Areas.CBO.Service
                     ApprovedCostCBOCount = resultData.Where(r => r.UniqueTender == 1).Count(), //&& r.ApprovalCost != null && r.ApprovalCost > 0
                     GrantSanction = Math.Round(Convert.ToDecimal((resultData.Where(r => r.UniqueTender == 1).Sum(s => s.ApprovalCost) ?? 0) / 100m * 0.6m),2),
                     TotalTeanche = Math.Round(Convert.ToDecimal(resultData.Where(r => r.UniqueTender == 1).Sum(s => s.TotalTranche) / 10000000), 2),
-                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0).Count(),
+                    Tranche1CBOCount = resultData.Where(r => r.UniqueTender == 1 && r.tranche1id > 0).Count(),
                     TotalGoodsTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 1).Count(),
                     TotalWorksTenderWorkIdCount = resultData.Where(r=>r.TypeofWorkId == 2).Count(),
                     ApprovedCostCBOExcelData = resultData.Where(r => r.UniqueTender == 1)
@@ -8656,7 +8656,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                                              Tranche4Amount = s.Tranche4Amount,
                                                                                              TotalTranche = s.TotalTranche,
                                                                                          }).ToList(),
-                    TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.Tranche1Amount != null && r.Tranche1Amount > 0)
+                    TotalTeancheCBOExcelData = resultData.Where(r => r.UniqueTender == 1 && r.tranche1id > 0)
                                                                                          .Select(s => new CBOExcelDataModel()
                                                                                          {
                                                                                              CBOName = s.CboName,

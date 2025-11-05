@@ -184,7 +184,7 @@ namespace TrainingModule.Models
     }
     public class ImplementationwiseDesignationModel
     {
-        public int implementunitid { get; set; }
+        public int? implementunitid { get; set; }
         public int eventid { get; set; }
         public string userid { get; set; }
 
