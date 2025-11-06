@@ -103,7 +103,7 @@ namespace TrainingModule.Models
         public int? bodmasterid { get; set; }
         public int? cboformtype { get; set; }
         public int? socialcategoryid { get; set; }
-
+        public string cbocode { get; set; }
     }
     public class EventAccountCeneterDetail
     {

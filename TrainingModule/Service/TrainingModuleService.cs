@@ -366,6 +366,7 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].id));
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@p_designationid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.participantDetails[0].designationid));
+                param.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.participantDetails[0].cbocode));
 
                 resultList = _resultListDI.InsertUpdateResult("training.fnreplacenominationdetails", param);
             }
