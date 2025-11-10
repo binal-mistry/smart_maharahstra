@@ -9,11 +9,11 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
 {
     public interface IERMSDashboardAPI
     {
-        Result<string> GetStateConsolidatedMPR(ERMSDashboardModel obj, string authToken);
-        Result<string> GetManPowerList(ERMSDashboardModel obj, string authToken);
+        Result<string> GetStateConsolidatedMPR(ERMSDashboardModel obj);
+        Result<string> GetManPowerList(ERMSDashboardModel obj);
         Result<string> GetDistrictWiseManpowerEntriesStatus();
-        Result<string> GetOpeningBalance(ERMSDashboardModel obj, string authToken);
-        Result<string> GetManPowerPayment(ManPowerPaymentModel obj, string authToken);
-        Result<string> GetDeactivatedPersonDetailsList(ManPowerPaymentModel obj, string authToken);
+        Result<string> GetOpeningBalance(ERMSDashboardModel obj);
+        Result<string> GetManPowerPayment(ManPowerPaymentModel obj);
+        Result<string> GetDeactivatedPersonDetailsList(ManPowerPaymentModel obj);
     }
 }

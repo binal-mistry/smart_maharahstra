@@ -43,14 +43,11 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpPost, Route("GetStateConsolidatedMPR")]
         public IActionResult GetStateConsolidatedMPR(ERMSDashboardModel obj)
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-           // string refreshToken = Request.Headers["refreshToken"].ToString();
-
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IERMSDashboardAPI.GetStateConsolidatedMPR(obj, authToken);
+                var resultList = _IERMSDashboardAPI.GetStateConsolidatedMPR(obj);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -67,14 +64,11 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpPost, Route("GetManPowerList")]
         public IActionResult GetManPowerList(ERMSDashboardModel obj)
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-            // string refreshToken = Request.Headers["refreshToken"].ToString();
-
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IERMSDashboardAPI.GetManPowerList(obj, authToken);
+                var resultList = _IERMSDashboardAPI.GetManPowerList(obj);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -91,9 +85,6 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpGet, Route("GetDistrictWiseManpowerEntriesStatus")]
         public IActionResult GetDistrictWiseManpowerEntriesStatus()
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-            // string refreshToken = Request.Headers["refreshToken"].ToString();
-
             //var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
@@ -115,14 +106,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpPost, Route("GetOpeningBalance")]
         public IActionResult GetOpeningBalance(ERMSDashboardModel obj)
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-            // string refreshToken = Request.Headers["refreshToken"].ToString();
-
+            
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IERMSDashboardAPI.GetOpeningBalance(obj, authToken);
+                var resultList = _IERMSDashboardAPI.GetOpeningBalance(obj);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -140,14 +129,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpPost, Route("GetManPowerPayment")]
         public IActionResult GetManPowerPayment(ManPowerPaymentModel obj)
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-            // string refreshToken = Request.Headers["refreshToken"].ToString();
-
+          
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IERMSDashboardAPI.GetManPowerPayment(obj, authToken);
+                var resultList = _IERMSDashboardAPI.GetManPowerPayment(obj);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
@@ -164,14 +151,11 @@ namespace AgriCoopDashboard.Areas.Dashboard.Controllers
         [HttpPost, Route("GetDeactivatedPersonDetailsList")]
         public IActionResult GetDeactivatedPersonDetailsList(ManPowerPaymentModel obj)
         {
-            string authToken = Request.Headers["Authorization"].ToString();
-            // string refreshToken = Request.Headers["refreshToken"].ToString();
-
             var jString = JsonConvert.SerializeObject(obj);
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
             {
-                var resultList = _IERMSDashboardAPI.GetDeactivatedPersonDetailsList(obj, authToken);
+                var resultList = _IERMSDashboardAPI.GetDeactivatedPersonDetailsList(obj);
                 if (resultList != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));
