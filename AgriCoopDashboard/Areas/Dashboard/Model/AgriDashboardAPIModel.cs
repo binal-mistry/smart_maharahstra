@@ -246,5 +246,16 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string districtCode { get; set; }
         public int? pageNumber { get; set; }
         public int? pageSize { get; set; }
+        public string inputType { get; set; }
     }
+    public class AuthorizationData
+    {
+        public string username { get; set; }
+        public string password { get; set; }
+    }
+    public class AuthToken
+    {
+        public string token { get; set; }
+    }
+
 }

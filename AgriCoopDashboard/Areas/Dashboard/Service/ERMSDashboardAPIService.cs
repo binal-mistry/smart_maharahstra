@@ -34,18 +34,19 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             _configuration = configuration;
         }
 
-        public Result<string> GetStateConsolidatedMPR(ERMSDashboardModel obj, string authToken)
+        public Result<string> GetStateConsolidatedMPR(ERMSDashboardModel obj)
         {
             var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>(); 
-
+            var resultList = new Result<string>();
+            var authToken = GetAuthToken();
+            
             string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
 
             HTTPRequestModel httpobj = new HTTPRequestModel();
             httpobj.URL = apiUrl + "/mhapi/api/StateConsolidatedMPR/GetStateConsolidatedMPR";
             httpobj.MethodType = "POST";
 
-            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", authToken));
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", "Bearer " + authToken));
             apidataObj.Wait();
 
             if (apidataObj.Result != null)
@@ -102,10 +103,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return content;
         }
 
-        public Result<string> GetManPowerList(ERMSDashboardModel obj, string authToken)
+        public Result<string> GetManPowerList(ERMSDashboardModel obj)
         {
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+
+            var authToken = GetAuthToken();
 
             string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
 
@@ -113,7 +116,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             httpobj.URL = apiUrl + "/mhapi/api/StateManpower/GetManPowerList";
             httpobj.MethodType = "POST";
 
-            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", authToken));
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", "Bearer " + authToken));
             apidataObj.Wait();
 
             if (apidataObj.Result != null)
@@ -150,10 +153,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return resultList;
         }
 
-        public Result<string> GetOpeningBalance(ERMSDashboardModel obj, string authToken)
+        public Result<string> GetOpeningBalance(ERMSDashboardModel obj)
         {
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+
+            var authToken  = GetAuthToken();
 
             string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
 
@@ -161,7 +166,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             httpobj.URL = apiUrl + "/mhapi/api/OpeningBalance/GetOpeningBalance";
             httpobj.MethodType = "POST";
 
-            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", authToken));
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", "Bearer " + authToken));
             apidataObj.Wait();
 
             if (apidataObj.Result != null)
@@ -174,10 +179,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return resultList;
         }
 
-        public Result<string> GetManPowerPayment(ManPowerPaymentModel obj, string authToken)
+        public Result<string> GetManPowerPayment(ManPowerPaymentModel obj)
         {
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+
+            var authToken  = GetAuthToken();
 
             string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
 
@@ -185,7 +192,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             httpobj.URL = apiUrl + "/mhapi/api/ManPowerPayment/GetManPowerPayment";
             httpobj.MethodType = "POST";
 
-            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", authToken));
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", "Bearer " + authToken));
             apidataObj.Wait();
 
             if (apidataObj.Result != null)
@@ -198,10 +205,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             return resultList;
         }
 
-        public Result<string> GetDeactivatedPersonDetailsList(ManPowerPaymentModel obj, string authToken)
+        public Result<string> GetDeactivatedPersonDetailsList(ManPowerPaymentModel obj)
         {
             var param = new List<NpgsqlParameter>();
             var resultList = new Result<string>();
+
+            var authToken  = GetAuthToken();
 
             string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
 
@@ -209,7 +218,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
             httpobj.URL = apiUrl + "/mhapi/api/DeactivatedPersonDetails/GetDeactivatedPersonDetailsList";
             httpobj.MethodType = "POST";
 
-            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", authToken));
+            var apidataObj = Task.Run(() => GetRESTAPIResponse(httpobj, obj, "application/json", "Bearer " +  authToken));
             apidataObj.Wait();
 
             if (apidataObj.Result != null)
@@ -221,5 +230,60 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
 
             return resultList;
         }
+
+        public string GetAuthToken()
+        {
+            var content = string.Empty;
+            try
+            {
+                string apiUrl = _configuration["ERMSConfiguration:apiUrl"];
+                HTTPRequestModel httpobj = new HTTPRequestModel();
+                httpobj.URL = apiUrl + "/mhapi/api/JwtAuth/login";
+                httpobj.MethodType = "POST";
+
+                var request1 = (HttpWebRequest)WebRequest.Create(httpobj.URL);
+                request1.Timeout = System.Threading.Timeout.Infinite;
+                request1.Method = httpobj.MethodType;
+                request1.Headers.Add("fromService", "true");
+                //request1.Headers.Add("Authorization", authToken);
+                request1.ContentType = "application/json"; //
+
+                AuthorizationData authObj = new AuthorizationData();
+                authObj.username = _configuration["ERMSConfiguration:username"]; 
+                authObj.password = _configuration["ERMSConfiguration:password"]; 
+                if (authObj != null)
+                {
+                    using (var streamWriter = new StreamWriter(request1.GetRequestStream()))
+                    {
+                        string json = JsonConvert.SerializeObject(authObj);
+
+                        streamWriter.Write(json);
+                        streamWriter.Flush();
+                        streamWriter.Close();
+                    }
+                }
+                using (var response = (HttpWebResponse)request1.GetResponse())
+                {
+                    using (var stream = response.GetResponseStream())
+                    {
+                        using (var sr = new StreamReader(stream))
+                        {
+                            content = sr.ReadToEnd();
+                            var tokenResponse = JsonConvert.DeserializeObject<AuthToken>(content);
+                            return tokenResponse?.token ?? string.Empty;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+                //LogHelper.Logger.Error(string.Concat(new object[] { "APICommons - GetRESTAPIResponse " + ex.Message, " , ", ex.Source, " , ", ex.TargetSite, " , ", ex.StackTrace }));
+
+            }
+
+            return content;
+        }
+
     }
 }
