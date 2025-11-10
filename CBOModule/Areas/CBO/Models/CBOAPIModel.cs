@@ -1034,6 +1034,8 @@ namespace CBOModule.Areas.CBO.Models
         public string OperationStarted { get; set; }
         public int? tranche1id { get; set; }
         public int? worktype1 { get; set; }
+        public int? Progressreportid { get; set; }
+        public int uniquetender1 { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {

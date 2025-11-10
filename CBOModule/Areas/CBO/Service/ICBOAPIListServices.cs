@@ -8510,17 +8510,17 @@ namespace CBOModule.Areas.CBO.Service
 
                 var resultData = JsonConvert.DeserializeObject<List<CBODashboardChartDataModel>>(result.Data);
 
-                resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktypeid == 1 &&
-                                                                                       r.ProgressReportWorkCompleteMasterId != null &&
-                                                                                       r.PercentageWorkComplete != null)
-                                                            .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
+                resultList.Data.ProgressWorkStatusOfCivilWork = resultData.Where(r => r.worktype1 == 2 &&
+                                                                                       r.ProgressReportWorkCompleteMasterId != null && (r.ProgressReportWorkCompleteMasterId == 1 || r.ProgressReportWorkCompleteMasterId == 3 || r.ProgressReportWorkCompleteMasterId == 4 || r.ProgressReportWorkCompleteMasterId == 5 || r.ProgressReportWorkCompleteMasterId == 6 || r.ProgressReportWorkCompleteMasterId == 8)
+                                                                                       && r.PercentageWorkComplete != null)
+                                                            .GroupBy(g => (g.ProgressReportWorkCompleteMasterId == 6 || g.ProgressReportWorkCompleteMasterId == 8) ? 6 : g.ProgressReportWorkCompleteMasterId)
                                                             .Select(x => new ProgressWorkStatusModel
                                                             {
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
-                                                                ProgressReportWorkCompleteMasterCount = x.Count(),
+                                                                ProgressReportWorkCompleteMasterCount = x.DistinctBy(x=>x.TenderId2).Count(),
                                                                 PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
                                                                 ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost),
-                                                                ProgressWorkStatusExcelModel = x.Select(s => new ProgressWorkStatusExcelModel()
+                                                                ProgressWorkStatusExcelModel = x.DistinctBy(x=>x.TenderId2).Select(s => new ProgressWorkStatusExcelModel()
                                                                 {
                                                                     CBOName = s.CboName,
                                                                     PIU = s.PIU,
@@ -8532,18 +8532,18 @@ namespace CBOModule.Areas.CBO.Service
                                                                 }).ToList()
                                                             })
                                                             .ToList();
-
-                resultList.Data.ProgressWorkStatusOfMechanicalElectricalWork = resultData.Where(r => r.worktypeid == 2 &&
-                                                                                        r.ProgressReportWorkCompleteMasterId != null &&
+     
+                resultList.Data.ProgressWorkStatusOfMechanicalElectricalWork = resultData.Where(r => (r.worktype1 == 1) && 
+                                                                                        r.ProgressReportWorkCompleteMasterId != null && (r.ProgressReportWorkCompleteMasterId == 2 || r.ProgressReportWorkCompleteMasterId == 7 ||  r.ProgressReportWorkCompleteMasterId == 8 || r.ProgressReportWorkCompleteMasterId == 6) &&
                                                                                         r.PercentageWorkComplete != null)
-                                                            .GroupBy(g => g.ProgressReportWorkCompleteMasterId)
+                                                            .GroupBy(g => (g.ProgressReportWorkCompleteMasterId == 6 || g.ProgressReportWorkCompleteMasterId == 8) ? 8 : g.ProgressReportWorkCompleteMasterId) //
                                                             .Select(x => new ProgressWorkStatusModel
                                                             {
                                                                 ProgressReportWorkCompleteMasterId = Convert.ToInt32(x.Key),
-                                                                ProgressReportWorkCompleteMasterCount = x.Count(),
+                                                                ProgressReportWorkCompleteMasterCount =  x.DistinctBy(x=> new { x.TenderId2, x.ProgressReportWorkCompleteMasterId }).Count(),
                                                                 PercentageWorkComplete = x.FirstOrDefault()?.PercentageWorkComplete ?? string.Empty,
                                                                 ProgressWorkTenderCost = x.Sum(s => s.ProgressWorkTenderCost),
-                                                                ProgressWorkStatusExcelModel = x.Select(s => new ProgressWorkStatusExcelModel()
+                                                                ProgressWorkStatusExcelModel = x.DistinctBy(x => new { x.TenderId2, x.ProgressReportWorkCompleteMasterId }).Select(s => new ProgressWorkStatusExcelModel()
                                                                 {
                                                                     CBOName = s.CboName,
                                                                     PIU = s.PIU,
@@ -8555,7 +8555,7 @@ namespace CBOModule.Areas.CBO.Service
                                                                 }).ToList()
                                                             })
                                                             .ToList();
-
+                
                 resultList.Data.WorkCompletionChart = resultData.Where(r => (r.worktypeid == 1 || r.worktypeid == 2) &&
                                                                                         r.ProgressReportWorkCompleteMasterId != null &&
                                                                                         r.PercentageWorkComplete != null)
