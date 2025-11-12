@@ -13869,6 +13869,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktype));
             if (obj.workcomplete > 0)
                 param.Add(_baseRepository.PrepareCommand("@p_workcomplete", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.workcomplete));
+            if (obj.projecttype > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
             var resultList = ResultList.SelectResult("cbo.fngetcboreviewdashboarddata", param);
 
             return resultList;
