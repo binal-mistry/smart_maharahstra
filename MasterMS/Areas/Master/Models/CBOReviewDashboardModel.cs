@@ -16,6 +16,7 @@ namespace MasterMS.Areas.Master.Models
         public int? formid { get; set; }
         public int? worktype { get; set; }
         public int? workcomplete { get; set; }
+        public int? projecttype { get; set; }
     }
 
     public class FormCountModel
