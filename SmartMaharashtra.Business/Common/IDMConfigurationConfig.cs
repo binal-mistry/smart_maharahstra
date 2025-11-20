@@ -3,6 +3,7 @@
     public class IDAMConfigurationConfig
     {
         public string IDAMWebAPIUrl { get; set; }
+        public string CBODtailsAPISecret { get; set; }
         public string RelamName { get; set; }
         public string MasterRealmName { get; set; }
         public string MasterRealmId { get; set; }
