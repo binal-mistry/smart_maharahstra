@@ -154,6 +154,7 @@ namespace CBOModule
             Constant.IDAMConfigurationConfig.idmproductclientsecret = Configuration["IDAMConfiguration:idmproductclientsecret"];
             Constant.IDAMConfigurationConfig.idmusername = Configuration["IDAMConfiguration:idmusername"];
             Constant.IDAMConfigurationConfig.password = Configuration["IDAMConfiguration:password"];
+            Constant.IDAMConfigurationConfig.CBODtailsAPISecret = Configuration["IDAMConfiguration:CBODtailsAPISecret"];
 
             #endregion
 
