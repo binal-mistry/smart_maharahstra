@@ -4528,7 +4528,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [Authorize]
+       
         [HttpPost, Route("UploadPDFFile")]
         public IActionResult UploadPDFFile(IFormCollection data, string cbonumber)
         {
