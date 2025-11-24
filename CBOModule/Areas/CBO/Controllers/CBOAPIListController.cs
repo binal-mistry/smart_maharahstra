@@ -2575,7 +2575,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         //Code is working, commented because telerik license package is not available
-        [Authorize]
+        
         [HttpPost, Route("Upload")]
         public ActionResult Upload(IFormFile file, string cbonumber)
         {
