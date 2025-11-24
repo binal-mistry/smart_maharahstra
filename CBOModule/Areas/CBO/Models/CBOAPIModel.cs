@@ -953,6 +953,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Village { get; set; }
         public string Category { get; set; }
         public string Crop { get; set; }
+        public int? projecttype { get; set; }
     }
     public class ReportWizardParamsModel
     {
@@ -1036,6 +1037,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? worktype1 { get; set; }
         public int? Progressreportid { get; set; }
         public int uniquetender1 { get; set; }
+        public int? projecttype { get; set; }
     }
     public class CBOTenderCategoryDetailsModel
     {
@@ -1423,7 +1425,7 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? ToDate { get; set;}
         public string CBOUserIds { get; set; }
         public string CBOCodes { get; set; }
-
+        public int? projecttype { get; set; }
     }
 
     public class ProcurementDashboardDataModel
@@ -1883,6 +1885,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string worktype { get; set; }
         public int tenderrange { get; set; }
+        public int? projecttype { get; set; }
     }
 
     public class DashboardURLModel
