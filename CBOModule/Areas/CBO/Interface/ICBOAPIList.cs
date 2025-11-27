@@ -492,5 +492,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetBidderReport(BidderReportModel obj);
 
         Result<DataTable> GetCIIApprovedSubProjectList();
+
+        Result<string> GetDIUWiseCBOStatusReportData(DIUWiseCBOStatusModel obj, string authToken);
     }
 }
