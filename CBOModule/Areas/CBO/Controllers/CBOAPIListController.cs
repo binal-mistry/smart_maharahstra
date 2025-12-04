@@ -2575,7 +2575,7 @@ namespace CBOModule.Areas.CBO.Controllers
         #endregion
 
         //Code is working, commented because telerik license package is not available
-        [Authorize]
+        
         [HttpPost, Route("Upload")]
         public ActionResult Upload(IFormFile file, string cbonumber)
         {
@@ -4528,7 +4528,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
-        [Authorize]
+       
         [HttpPost, Route("UploadPDFFile")]
         public IActionResult UploadPDFFile(IFormCollection data, string cbonumber)
         {
@@ -8763,6 +8763,27 @@ namespace CBOModule.Areas.CBO.Controllers
             catch (Exception ex)
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+        [HttpPost, Route("GetDIUWiseCBOStatusReportData")]
+        public IActionResult GetDIUWiseCBOStatusReportData(DIUWiseCBOStatusModel obj)
+       {
+            string authToken = Request.Headers["authToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetDIUWiseCBOStatusReportData(obj, authToken);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
