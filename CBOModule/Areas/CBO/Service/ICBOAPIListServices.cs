@@ -6726,6 +6726,66 @@ namespace CBOModule.Areas.CBO.Service
             return resultList1;
         }
 
+        public Result<DataTable> UpdateProgressReportDetail(ProgressReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var param1 = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            var resultList1 = new Result<DataTable>();
+            try
+            {
+                param1.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param1.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                if (obj.id != null && obj.id != 0)
+                    param1.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                if (obj.cboNumber != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
+                param1.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param1.Add(_baseRepository.PrepareCommand("@p_tenderid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderid));
+                param1.Add(_baseRepository.PrepareCommand("@p_worktypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.worktypeid));
+                param1.Add(_baseRepository.PrepareCommand("@p_progressdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.progressdate));
+                param1.Add(_baseRepository.PrepareCommand("@p_workcompleteid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.workcompleteid)));
+                param1.Add(_baseRepository.PrepareCommand("@p_workfilename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workfilename));
+                param1.Add(_baseRepository.PrepareCommand("@p_remark", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.remark));
+
+                if (obj.workingdrawing != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_workingdrawing", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.workingdrawing));
+                if (obj.sanctionestimatecopy != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_sanctionestimatecopy", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.sanctionestimatecopy));
+                if (obj.l1contractBOQ != null)
+                    param1.Add(_baseRepository.PrepareCommand("@p_l1contractboq", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.l1contractBOQ));
+                param1.Add(_baseRepository.PrepareCommand("@p_israbill", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.israbill));
+
+
+                resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param1);
+
+                if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj.ProgressReportBillDetail != null)
+                {
+                    int procurementcommonmasterid = Convert.ToInt32(resultList1.Data.Rows[0][0]);
+                    var ProgressReportBillData = JsonConvert.SerializeObject(obj.ProgressReportBillDetail);
+                    param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                    param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));// For update only Final RA bill details
+                    param1.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cboNumber));
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_progressreportbilldata", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, ProgressReportBillData));
+                    //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                    param.Add(_baseRepository.PrepareCommand("@p_progressreportworkcompletemasterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, procurementcommonmasterid));
+
+                    resultList = _resultListDI.InsertUpdateResult("cbo.fnprogressmonitoringreportmastercrud", param);
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList1;
+        }
+
         public Result<DataTable> DeleteProgressReport(ProgressReportModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
