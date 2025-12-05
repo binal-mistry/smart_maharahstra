@@ -55,5 +55,6 @@ namespace FinanceModule.Interface
         Result<string> GetActivityProgressReport(ViewPFAchievementModelTally obj);
         Result<DataTable> SaveActivityProgressReport(ActivityPregressReportData obj);
         Result<DataTable> GetActivityUnitWiseCombineReportTally(ViewActivityUnitWiseReportTally obj);
+        Result<string> GetTallyAccountCenterUpdatedStatusReport(TallyAccountCenterStatusData obj);
     }
 }
