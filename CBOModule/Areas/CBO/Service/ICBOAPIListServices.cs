@@ -10987,6 +10987,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_totalbreakupamountdeductions", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.totalbreakupamountdeductions));
                 if (obj.isTranche4Eslip != null)
                     param.Add(_baseRepository.PrepareCommand("@p_istranche4eslip", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isTranche4Eslip));
+                if(obj.isSuperUser != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_issuperuser", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isSuperUser));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fneslipmastercrud", param);
             }
             catch (Exception ex)
