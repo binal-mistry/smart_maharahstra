@@ -278,6 +278,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetNewMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken);
+        Result<string> GetDecentralizedWarehousingReport(PostImplementationReport obj, string authToken);
         Result<string> GetCIIReport(PostImplementationReport obj, string authToken);
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
@@ -428,9 +429,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyListNew(PostImplementationModel obj);
         Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
         Result<string> GetPPWarehouseDetail(PostImplementationModel obj);
+        Result<string> GetDecentralizedWarehousingDetail(PostImplementationModel obj);
         Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> SaveDecentralizedWarehousingDetail(PostImplementationModel obj);
         Result<string> GetPPWarehouseList(PostImplementationModel obj);
+        Result<string> GetDecentralizedWarehousingList(PostImplementationModel obj);
         Result<DataTable> DeletePPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteDecentralizedWarehousingDetail(PostImplementationModel obj);
         
         
         Result<string> GetCIIFormDetail(CIIFormDetail obj);
