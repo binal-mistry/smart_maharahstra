@@ -2152,6 +2152,10 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_placeofestablishment", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PlaceofEstablishment));
                 param.Add(_baseRepository.PrepareCommand("@p_organizername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.FarmerMarketOrganizerName));
                 param.Add(_baseRepository.PrepareCommand("@p_noofparticipants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.NoOfCBOParticipants));
+                param.Add(_baseRepository.PrepareCommand("@p_nooffarmerparticipants", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.nooffarmerparticipants));
+                param.Add(_baseRepository.PrepareCommand("@p_volumeoffpo", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.volumeoffpo));
+                param.Add(_baseRepository.PrepareCommand("@p_volumeofmrl", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.volumeofmrl));
+                param.Add(_baseRepository.PrepareCommand("@p_valueoftraded", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.valueoftraded));
                 if (!string.IsNullOrEmpty(obj.Expenditure))
                     param.Add(_baseRepository.PrepareCommand("@p_expenditure", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Expenditure));
                 if (!string.IsNullOrEmpty(obj.Remarks))
@@ -5212,6 +5216,29 @@ namespace CBOModule.Areas.CBO.Service
                 if(obj.year != null && obj.year != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 resultList = _resultListDI.SelectResult("MnE.getfrddashboarddata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetPrivateSectorFDashboardData(frddashboardModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                if (obj.year != null && obj.year != 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
+                resultList = _resultListDI.SelectResult("MnE.getprivatesectorfdashboarddata", param);
             }
             catch (Exception ex)
             {

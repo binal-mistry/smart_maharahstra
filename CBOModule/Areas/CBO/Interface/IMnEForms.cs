@@ -344,6 +344,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMneDashboardData(MneDashboardModel obj);
 
         Result<string> GetFrdDashboardData(frddashboardModel obj);
+        Result<string> GetPrivateSectorFDashboardData(frddashboardModel obj);
 
         Result<string> GetWrsDashboardData(frddashboardModel obj);
 

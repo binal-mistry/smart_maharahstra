@@ -381,6 +381,11 @@ namespace CBOModule.Areas.CBO.Models
         public string PlaceofEstablishment { get; set; }
         public string FarmerMarketOrganizerName { get; set; }
         public decimal NoOfCBOParticipants { get; set; }
+
+        public decimal nooffarmerparticipants { get; set; }
+        public decimal volumeoffpo { get; set; }
+        public decimal volumeofmrl { get; set; }
+        public decimal valueoftraded { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
