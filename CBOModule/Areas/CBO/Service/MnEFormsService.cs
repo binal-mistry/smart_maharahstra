@@ -530,6 +530,30 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetSurveyYearList(MnEFormsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+                resultList = _resultListDI.SelectResult("MnE.CRUDBeneficiariesReachedPriceForecastDetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         public Result<DataTable> AddUpdateBeneficiariesReachedPriceDetails(BeneficiariesReachedPriceModel obj)
         {
             var jString = JsonConvert.SerializeObject(obj);
@@ -549,6 +573,9 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_quarter", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Quarter));
                 param.Add(_baseRepository.PrepareCommand("@p_modedis", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ModeDis));
                 param.Add(_baseRepository.PrepareCommand("@p_nobeneficiaries", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.NoBeneficiaries));
+                param.Add(_baseRepository.PrepareCommand("@p_surveyname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.surveyname));
+                param.Add(_baseRepository.PrepareCommand("@p_femalebeneficiariesprice", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.femalebeneficiariesprice));
+                param.Add(_baseRepository.PrepareCommand("@p_scstbeneficiariesprice", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.scstbeneficiariesprice));
                 if (!string.IsNullOrEmpty(obj.Remarks))
                     param.Add(_baseRepository.PrepareCommand("@p_remarks", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Remarks));
 

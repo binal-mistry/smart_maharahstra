@@ -102,6 +102,10 @@ namespace CBOModule.Areas.CBO.Models
         public int Quarter { get; set; }
         public string ModeDis { get; set; }
         public int NoBeneficiaries { get; set; }
+        public int surveyname { get; set; }
+
+        public decimal femalebeneficiariesprice { get;set; }    
+        public decimal scstbeneficiariesprice { get; set; }
         public string Remarks { get; set; }
     }
 
