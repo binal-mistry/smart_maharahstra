@@ -255,5 +255,13 @@ namespace FinanceModule.Models
         public string remark { get; set; }
         public string actualphyachievement { get; set; }
     }
+    public class TallyAccountCenterStatusData
+    {
+        public int chk { get; set; }
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
+        public int? accountcenterid { get; set; }
+    }
     #endregion
 }

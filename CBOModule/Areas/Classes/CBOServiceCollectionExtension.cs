@@ -44,6 +44,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<ICBOAudit, CBOAuditService>();
+            services.AddTransient<ICBODetails, CBODetailsService>();
 
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 

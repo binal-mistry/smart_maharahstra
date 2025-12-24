@@ -27,6 +27,7 @@ namespace AgriCoopDashboard.Areas.Classes
             services.AddTransient<IPMFBYDashboardAPI, PMFBYDashboardAPIService>();
             services.AddTransient<IGrowerCertificateAPI, GrowerCertificateService>();
             services.AddTransient<ITallyDashboardAPI, TallyDashboardAPIService>();
+            services.AddTransient<IERMSDashboardAPI, ERMSDashboardAPIService>();
             //services.AddTransient<ICBOregistration, CBOregistrationService>();
             //services.AddTransient<ICBOFPPAPIList, CBOFPPAPIListService>();
             //services.AddTransient<IMnEForms, MnEFormsService>();

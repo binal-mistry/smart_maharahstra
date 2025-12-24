@@ -278,6 +278,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetNewMarketLinkagePPMapReport(PostImplementationReport obj, string authToken);
         Result<string> GetPPWarehouseReport(PostImplementationReport obj, string authToken);
+        Result<string> GetDecentralizedWarehousingReport(PostImplementationReport obj, string authToken);
         Result<string> GetCIIReport(PostImplementationReport obj, string authToken);
         Result<string> GetGHGvaluechainReport(GHGvaluechainReport obj);
         Result<DataTable> getRIUListDetails();
@@ -310,6 +311,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProgressReportWorkType(DropdownModel obj);
         Result<string> GetProgressReportTenderListData(DropdownModel obj);
         Result<DataTable> InsertProgressReportDetail(ProgressReportModel obj);
+        Result<DataTable> UpdateProgressReportDetail(ProgressReportModel obj);
         Result<DataTable> DeleteProgressReport(ProgressReportModel obj);
         Result<string> GetProgressReportDetailList(ProgressReportModel obj);
         Result<string> GetProgressReportDataByID(ProgressReportModel obj);
@@ -427,9 +429,13 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCSATechnologyListNew(PostImplementationModel obj);
         Result<DataTable> DeleteCSATechnologyDetailNew(PostImplementationModel obj);
         Result<string> GetPPWarehouseDetail(PostImplementationModel obj);
+        Result<string> GetDecentralizedWarehousingDetail(PostImplementationModel obj);
         Result<DataTable> SavePPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> SaveDecentralizedWarehousingDetail(PostImplementationModel obj);
         Result<string> GetPPWarehouseList(PostImplementationModel obj);
+        Result<string> GetDecentralizedWarehousingList(PostImplementationModel obj);
         Result<DataTable> DeletePPWarehouseDetail(PostImplementationModel obj);
+        Result<DataTable> DeleteDecentralizedWarehousingDetail(PostImplementationModel obj);
         
         
         Result<string> GetCIIFormDetail(CIIFormDetail obj);
@@ -490,5 +496,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPublicPPMapMonthlyChartData();
 
         Result<string> GetBidderReport(BidderReportModel obj);
+
+        Result<DataTable> GetCIIApprovedSubProjectList();
+
+        Result<string> GetDIUWiseCBOStatusReportData(DIUWiseCBOStatusModel obj, string authToken);
     }
 }

@@ -53,4 +53,10 @@ namespace MasterMS.Areas.Master.Models
         public int id { get; set; }
         public string componentname { get; set; }
     }
+
+    public class AccountCenterData
+    {
+        public int id { get; set; }
+        public string name { get; set; }
+    }
 }

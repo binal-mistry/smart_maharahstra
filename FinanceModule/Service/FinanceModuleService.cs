@@ -1242,6 +1242,27 @@ namespace FinanceModule.Service
             }
             return resultList;
         }
-            #endregion
+
+        public Result<string> GetTallyAccountCenterUpdatedStatusReport(TallyAccountCenterStatusData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if(obj.piu != null && obj.piu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.piu));
+            if (obj.diu != null && obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (obj.riu != null && obj.riu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+            if (obj.accountcenterid != null && obj.accountcenterid != 0)
+                param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+            //param.Add(_baseRepository.PrepareCommand("@p_accountcenter", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.accountcentername));
+            //if (!string.IsNullOrEmpty(obj.roleid))
+            //    param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.roleid));
+            var resultList = _resultListDI.SelectResult("masterms.fntallyaccountcenterupdatedstatus", param);
+            return resultList;
         }
+        #endregion
+    }
 }
