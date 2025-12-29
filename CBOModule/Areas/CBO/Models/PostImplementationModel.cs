@@ -51,6 +51,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? month { get; set; }
         public string year { get; set; }
         public string monthremark { get; set; }
+        public string monthremark2 { get; set; }
+        public string monthremark3 { get; set; }
+        public string monthremark4 { get; set; }
+        public string monthremark5 { get; set; }
         public int financedetailid { get; set; }
         public string date { get; set; }
     }
