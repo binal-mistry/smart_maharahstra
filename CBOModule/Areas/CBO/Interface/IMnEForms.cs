@@ -34,6 +34,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteMarketLedCropDemosTrainingsDetails(MarketLedCropDemosTrainingsModel obj);
 
         Result<string> GetBeneficiariesReachedPriceDetails(MnEFormsModel obj);
+
+        Result<string> GetSurveyYearList(MnEFormsModel obj);
         Result<DataTable> AddUpdateBeneficiariesReachedPriceDetails(BeneficiariesReachedPriceModel obj);
         Result<DataTable> DeleteBeneficiariesReachedPriceDetails(BeneficiariesReachedPriceModel obj);
 
@@ -344,6 +346,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetMneDashboardData(MneDashboardModel obj);
 
         Result<string> GetFrdDashboardData(frddashboardModel obj);
+        Result<string> GetPrivateSectorFDashboardData(frddashboardModel obj);
 
         Result<string> GetWrsDashboardData(frddashboardModel obj);
 
