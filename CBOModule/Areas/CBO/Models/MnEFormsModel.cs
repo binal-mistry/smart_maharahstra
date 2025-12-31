@@ -102,6 +102,10 @@ namespace CBOModule.Areas.CBO.Models
         public int Quarter { get; set; }
         public string ModeDis { get; set; }
         public int NoBeneficiaries { get; set; }
+        public int surveyname { get; set; }
+
+        public decimal femalebeneficiariesprice { get;set; }    
+        public decimal scstbeneficiariesprice { get; set; }
         public string Remarks { get; set; }
     }
 
@@ -381,6 +385,11 @@ namespace CBOModule.Areas.CBO.Models
         public string PlaceofEstablishment { get; set; }
         public string FarmerMarketOrganizerName { get; set; }
         public decimal NoOfCBOParticipants { get; set; }
+
+        public decimal nooffarmerparticipants { get; set; }
+        public decimal volumeoffpo { get; set; }
+        public decimal volumeofmrl { get; set; }
+        public decimal valueoftraded { get; set; }
         public string Expenditure { get; set; }
         public string Remarks { get; set; }
     }
