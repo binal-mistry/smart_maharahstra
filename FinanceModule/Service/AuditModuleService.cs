@@ -775,6 +775,10 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
                 if(obj.AuditeeSection != null)
                 { param.Add(_baseRepository.PrepareCommand("@p_auditeesection", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditeeSection)); }
+                if(obj.ParaPendingAt != null && obj.ParaPendingAt > 0)
+                {
+                    param.Add(_baseRepository.PrepareCommand("@p_parapendingat", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ParaPendingAt));
+                }
                 resultList = _resultListDI.SelectResult("masterms.fnauditreportcompliancewise", param);
             }
             catch (Exception ex)
