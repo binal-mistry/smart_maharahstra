@@ -20,7 +20,7 @@ namespace MasterMS.Areas.Master.Service
     {
         private readonly INpgRepository _baseRepository;
         private readonly IResultListDI _resultListDI;
-        private string agricoopConnectionString = "Server=10.45.30.101;Port=2433;UserId=postgres;Password=postgres;Database=agricoop_mh";
+        private string agricoopConnectionString = "Server=10.10.250.2;Port=2433;UserId=postgres;Password=postgres;Database=agricoop_mh";
 
         public CMSDashboardService(IEnumerable<INpgRepository> baseRepository, IEnumerable<IResultListDI> resultList, IOptions<SMSSettings> smsSettings)
         {
