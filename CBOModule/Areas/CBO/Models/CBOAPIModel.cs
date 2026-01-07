@@ -1426,6 +1426,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CBOUserIds { get; set; }
         public string CBOCodes { get; set; }
         public int? projecttype { get; set; }
+        public string yearid { get; set; }
     }
 
     public class ProcurementDashboardDataModel

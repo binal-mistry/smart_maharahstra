@@ -8109,6 +8109,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_cbouserids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUserIds));
                 if (!string.IsNullOrEmpty(obj.CBOCodes))
                     param.Add(_baseRepository.PrepareCommand("@p_cbocodes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOCodes));
+                if (!string.IsNullOrEmpty(obj.yearid))
+                    param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.yearid));
                 if (obj.projecttype > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementdashboardreportandcounts", param);
