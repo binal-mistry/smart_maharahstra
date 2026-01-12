@@ -358,5 +358,6 @@ namespace CBOModule.Areas.CBO.Models
         public int? riuid { get; set; }
         public string implementingagencyid { get; set; }
         public int? projecttype { get; set; }
+        public string statusid { get; set; }
     }
 }
