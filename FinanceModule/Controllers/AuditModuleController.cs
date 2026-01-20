@@ -957,7 +957,10 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0].ToString()));
                                             //}
 
-                                            if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && !DateTime.TryParse(dtAuditParaRecords.Rows[i].ItemArray[1]?.ToString(), out _ )) //dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && 
+                                              !(dtAuditParaRecords.Rows[i].ItemArray[1] is DateTime
+                                                || dtAuditParaRecords.Rows[i].ItemArray[1] is double
+                                               )) //dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime
                                             {
                                                 cntr += 1;
                                                 errors.Add("Enter Valid Bill Date");
