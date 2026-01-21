@@ -3634,7 +3634,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             return resultList;
@@ -3691,7 +3691,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
@@ -3775,7 +3775,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
             return resultList;
@@ -6156,6 +6156,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.projecttype != null)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if (obj.statusid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
                 resultList = _resultListDI.SelectResult("cbo.fngetpostimplemantationdashboardcount", param);
             }
             catch (Exception ex)
@@ -13006,7 +13008,9 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.tomonth != null)
                     param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.tomonth)));
                 if (obj.projecttype != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, Convert.ToInt32(obj.projecttype)));
+                if (obj.statusid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
 
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
