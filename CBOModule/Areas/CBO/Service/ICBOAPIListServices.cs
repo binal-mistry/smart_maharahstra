@@ -1,4 +1,4 @@
-ï»¿using CBOModule.Areas.CBO.Interface;
+using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
 using MasterMS.Areas.Master.Models;
@@ -2476,10 +2476,10 @@ namespace CBOModule.Areas.CBO.Service
             sb.AppendLine($"<p>This is to inform you that <strong>{emailDetails.assignedbyusername}</strong> has <strong>{emailDetails.status}</strong> the form <strong>{emailDetails.form}</strong>.</p>");
             sb.AppendLine("<p>Kindly review the details on SMART MIS and take the necessary action as soon as possible.</p>");
             sb.AppendLine("<br/>");
-            sb.AppendLine("<p><em>This is an auto-generated email from the PCMU Department â€“ SMART Website.<br/>");
+            sb.AppendLine("<p><em>This is an auto-generated email from the PCMU Department – SMART Website.<br/>");
             sb.AppendLine("Please do not reply to this email as it is system-generated.</em></p>");
             sb.AppendLine("<p>Thank you,<br/>");
-            sb.AppendLine("PCMU â€“ SMART Office, Pune</p>");
+            sb.AppendLine("PCMU – SMART Office, Pune</p>");
 
             return sb.ToString();
         }
@@ -3634,7 +3634,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             return resultList;
@@ -3691,7 +3691,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
@@ -3775,7 +3775,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
-                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
             return resultList;
@@ -6156,6 +6156,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
                 if (obj.projecttype != null)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if (obj.statusid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
                 resultList = _resultListDI.SelectResult("cbo.fngetpostimplemantationdashboardcount", param);
             }
             catch (Exception ex)
@@ -13006,7 +13008,9 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.tomonth != null)
                     param.Add(_baseRepository.PrepareCommand("@p_tomonth", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.tomonth)));
                 if (obj.projecttype != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input,obj.projecttype));
+                if (obj.statusid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_statusid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.statusid));
 
 
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
@@ -13275,7 +13279,8 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
-            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            if(obj.cbouserid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
             if (obj.month != null)
                 param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
             if (obj.year != null)

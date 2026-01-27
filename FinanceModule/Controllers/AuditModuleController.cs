@@ -957,7 +957,10 @@ namespace FinanceModule.Controllers
                                             param.Add(_baseRepository.PrepareCommand("@p_billno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[0].ToString()));
                                             //}
 
-                                            if (dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime))
+                                            if (dtAuditParaRecords.Rows[i].ItemArray[1] == null || dtAuditParaRecords.Rows[i].ItemArray[1] == DBNull.Value && 
+                                              !(dtAuditParaRecords.Rows[i].ItemArray[1] is DateTime
+                                                || dtAuditParaRecords.Rows[i].ItemArray[1] is double
+                                               )) // dtAuditParaRecords.Rows[i].ItemArray[1].ToString().Length != 0 && dtAuditParaRecords.Rows[i].ItemArray[1].GetType() != typeof(DateTime
                                             {
                                                 cntr += 1;
                                                 errors.Add("Enter Valid Bill Date");
@@ -978,7 +981,7 @@ namespace FinanceModule.Controllers
                                             //}
                                             //else
                                             //{
-                                            param.Add(_baseRepository.PrepareCommand("@p_pfmsno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[2]));
+                                            param.Add(_baseRepository.PrepareCommand("@p_pfmsno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[2].ToString()));
                                             //}
 
                                             if (dtAuditParaRecords.Rows[i].ItemArray[3].ToString().Length == 0)
@@ -1061,7 +1064,7 @@ namespace FinanceModule.Controllers
                                                 //param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
                                             }
                                             else
-                                            {
+                                            {                                              
                                                 param.Add(_baseRepository.PrepareCommand("@p_paraamount", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, dtAuditParaRecords.Rows[i].ItemArray[9]));
                                             }
 
