@@ -10,5 +10,6 @@ namespace CBOModule.Areas.CBO.Interface
     public interface ICommonDashboardAPI
     {
         Result<string> GetCommonDashboardData(CommonDashboardModel obj);
+        Result<string> GetAIAISCBODetails(AIAISCBODetailsModel obj);
     }
 }
