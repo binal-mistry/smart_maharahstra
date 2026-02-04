@@ -12,6 +12,7 @@
         public string idmproductclientsecret { get; set; }
         public string idmusername { get; set; }
         public string password { get; set; }
+        public string AIAISCBODetailsAPISecret { get; set; }
 
     }
 }
