@@ -1,4 +1,5 @@
-﻿using MasterMS.Areas.Shared.Services;
+﻿using ExcelDataReader;
+using MasterMS.Areas.Shared.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
@@ -16,6 +17,8 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
 using System.Threading.Tasks;
 using TrainingModule.Interface;
 using TrainingModule.Models;
@@ -1424,6 +1427,564 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        #region other training module start
+
+        public Result<DataTable> GetOtherTrainingImplementAgencyWithEventTitle()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                resultList = _resultListDI.InsertUpdateResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AttendanceUpload(IFormCollection formCollection)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            #region Variable Declaration
+            var resultList = new Result<DataTable>();
+            DataSet dsexcelRecords = new DataSet();
+            IExcelDataReader reader = null;
+            #endregion
+
+            try
+            {
+                DataTable csvdataTable = new DataTable();
+                AttachmentDetails attachmentDetails = JsonConvert.DeserializeObject<AttachmentDetails>(formCollection["attachment"]);
+                var file = formCollection.Files.First();
+                var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "OtherTrainingModuleAttendance");
+                var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+                if (file.Length > 0)
+                {
+                    var fileName = DateTime.Now.ToString("ddMMyyyy_hhmmss") + "_" + ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"').Replace(" ", "");
+                    var fullPath = Path.Combine(pathToSave, fileName);
+                    var dbPath = Path.Combine(folderName, fileName);
+
+                    using (var stream = new FileStream(fullPath, FileMode.Create))
+                    {
+                        file.CopyTo(stream);
+                    }
+
+                    if (formCollection.Files.Count > 0)
+                    {
+                        var Inputfile = formCollection.Files[0];
+                        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+
+                        FileStream FileStream = System.IO.File.Open(fullPath, FileMode.Open, FileAccess.Read);
+
+                        if (Inputfile != null && FileStream != null)
+                        {
+                            if (Inputfile.FileName.EndsWith(".xls"))
+                                reader = ExcelReaderFactory.CreateBinaryReader(FileStream);
+                            else if (Inputfile.FileName.EndsWith(".xlsx"))
+                                reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
+
+                            else if (Inputfile.FileName.EndsWith(".csv"))
+                                reader = ExcelReaderFactory.CreateOpenXmlReader(FileStream);
+                            else
+                                resultList.Message = "The file format is not supported.";
+
+                            dsexcelRecords = reader.AsDataSet();
+                            reader.Close();
+
+                            if (dsexcelRecords != null && dsexcelRecords.Tables.Count > 0)
+                            {
+                                DataTable dataTable = dsexcelRecords.Tables[0];
+
+                                if(attachmentDetails.typeOfData == "CBOData")
+                                {
+                                    return UploadCBOAttendanceData(attachmentDetails, dataTable, fileName);
+                                }
+                                if(attachmentDetails.typeOfData == "StaffData")
+                                {
+                                    return UploadStaffAttendanceData(attachmentDetails, dataTable, fileName); 
+                                }
+                                
+
+                            }
+                            else
+                            resultList.Message = "Selected file is empty.";
+                            resultList.IsSuccess = false;
+                            return resultList;
+                        }
+                        else
+                            resultList.Message = "Invalid File.";
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                resultList.IsSuccess = false;
+                resultList.Message = ex.Message.ToString();
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> UploadCBOAttendanceData(AttachmentDetails attachmentDetails, DataTable dtCBORecords, string filename)
+        {
+            var resultList = new Result<DataTable>();
+            DataRow row1 = dtCBORecords.Rows[0];
+            DataRow row2 = dtCBORecords.Rows[1];
+            dtCBORecords.Rows.Remove(row1);
+            dtCBORecords.Rows.Remove(row2);
+            List<CBOAttendanceDetails> cboList = new List<CBOAttendanceDetails>();
+            StringBuilder errors = new StringBuilder();
+            if (dtCBORecords.Rows.Count > 1)
+            {
+                for (var i = 0; i < dtCBORecords.Rows.Count; i++)
+                {
+                    try
+                    {
+                        var isEmpty = dtCBORecords.Rows[i].ItemArray.All(c => c is DBNull);
+                        if (!isEmpty)
+                        {
+                            CBOAttendanceDetails cbodetails = new CBOAttendanceDetails
+                            {
+                                piu = dtCBORecords.Rows[i].ItemArray[0].ToString(),
+                                district = dtCBORecords.Rows[i].ItemArray[1].ToString(),
+                                taluka = dtCBORecords.Rows[i].ItemArray[2].ToString(),
+                                gender = dtCBORecords.Rows[i].ItemArray[3].ToString(),
+                                cast = dtCBORecords.Rows[i].ItemArray[4].ToString(),
+                                cbocode = dtCBORecords.Rows[i].ItemArray[5].ToString(),
+                                cboname = dtCBORecords.Rows[i].ItemArray[6].ToString(),
+                                designation = dtCBORecords.Rows[i].ItemArray[7].ToString(),
+                                name = dtCBORecords.Rows[i].ItemArray[8].ToString(),
+                                email = dtCBORecords.Rows[i].ItemArray[9].ToString(),
+                                contactno = dtCBORecords.Rows[i].ItemArray[10].ToString(),
+                            };
+                            cboList.Add(cbodetails);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+
+                for (int i = 0; i < cboList.Count; i++)
+                {
+                    if (string.IsNullOrEmpty(cboList[i].piu))
+                    {
+                        errors.Append("Please enter valid PIU at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].district))
+                    {
+                        errors.Append("Please enter valid District at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].taluka))
+                    {
+                        errors.Append("Please enter valid Taluka at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].gender))
+                    {
+                        errors.Append("Please enter valid Gender at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].cast))
+                    {
+                        errors.Append("Please enter valid Cast at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].cbocode))
+                    {
+                        errors.Append("Please enter valid Cbocode at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].cboname))
+                    {
+                        errors.Append("Please enter valid CBO Name at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].designation))
+                    {
+                        errors.Append("Please enter valid Designation at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].name))
+                    {
+                        errors.Append("Please enter valid Name at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].email))
+                    {
+                        errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].contactno) || !cboList[i].contactno.All(char.IsDigit) || cboList[i].contactno.Length != 10)
+                    {
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
+                    }
+                }
+
+                AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
+
+                attendanceCountDetails.cbofrompiu = cboList.Select(cd => cd.piu).Distinct().Count();
+                attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.othercbo = cboList.Where(x => x.cast.Equals("Other", StringComparison.OrdinalIgnoreCase)).Count();
+
+
+                // Step 1: Create a DataTable to hold the result
+                DataTable dataTable = new DataTable();
+
+                // Step 2: Add columns to the DataTable
+                dataTable.Columns.Add("cbofrompiu", typeof(int));
+                dataTable.Columns.Add("totalcbo", typeof(int));
+                dataTable.Columns.Add("malecbo", typeof(int));
+                dataTable.Columns.Add("femalecbo", typeof(int));
+                dataTable.Columns.Add("scstcbo", typeof(int));
+                dataTable.Columns.Add("othercbo", typeof(int));
+                dataTable.Columns.Add("filename", typeof(string));
+
+                // Step 3: Populate the DataTable with data
+                DataRow row = dataTable.NewRow();
+                row["cbofrompiu"] = attendanceCountDetails.cbofrompiu;
+                row["totalcbo"] = attendanceCountDetails.totalcbo;
+                row["malecbo"] = attendanceCountDetails.malecbo;
+                row["femalecbo"] = attendanceCountDetails.femalecbo;
+                row["scstcbo"] = attendanceCountDetails.scstcbo;
+                row["othercbo"] = attendanceCountDetails.othercbo;
+                row["filename"] = filename;
+
+                // Add the row to the DataTable
+                dataTable.Rows.Add(row);
+
+                if (errors.Length == 0)
+                {
+                    resultList = SaveCBOAttendanceDetails(cboList, filename, attachmentDetails.UserId);
+                    if (resultList.IsSuccess == true)
+                    {
+                        resultList.Data = dataTable;
+                        return resultList;
+                    }
+                    return resultList;
+                }
+                else
+                {
+                    resultList.Message = errors.ToString();
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+            }
+            else
+            {
+                resultList.Message = "No data found to upload";
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> UploadStaffAttendanceData(AttachmentDetails attachmentDetails, DataTable dtCBORecords, string filename)
+        {
+            var resultList = new Result<DataTable>();
+            DataRow row1 = dtCBORecords.Rows[0];
+            DataRow row2 = dtCBORecords.Rows[1];
+            dtCBORecords.Rows.Remove(row1);
+            dtCBORecords.Rows.Remove(row2);
+            List<StaffAttendanceDetails> cboList = new List<StaffAttendanceDetails>();
+            StringBuilder errors = new StringBuilder();
+            if (dtCBORecords.Rows.Count > 1)
+            {
+                for (var i = 0; i < dtCBORecords.Rows.Count; i++)
+                {
+                    try
+                    {
+                        var isEmpty = dtCBORecords.Rows[i].ItemArray.All(c => c is DBNull);
+                        if (!isEmpty)
+                        {
+                            StaffAttendanceDetails cbodetails = new StaffAttendanceDetails
+                            {
+                                district = dtCBORecords.Rows[i].ItemArray[0].ToString(),
+                                taluka = dtCBORecords.Rows[i].ItemArray[1].ToString(),
+                                gender = dtCBORecords.Rows[i].ItemArray[2].ToString(),
+                                cast = dtCBORecords.Rows[i].ItemArray[3].ToString(),
+                                participantDesignation = dtCBORecords.Rows[i].ItemArray[4].ToString(),
+                                participantName = dtCBORecords.Rows[i].ItemArray[5].ToString(),
+                                email = dtCBORecords.Rows[i].ItemArray[6].ToString(),
+                                contactno = dtCBORecords.Rows[i].ItemArray[7].ToString(),
+                            };
+                            cboList.Add(cbodetails);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                        resultList.Message = ex.Message;
+                        resultList.IsSuccess = false;
+                        return resultList;
+                    }
+                }
+
+                for (int i = 0; i < cboList.Count; i++)
+                {
+                    
+                    if (string.IsNullOrEmpty(cboList[i].district))
+                    {
+                        errors.Append("Please enter valid District at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].taluka))
+                    {
+                        errors.Append("Please enter valid Taluka at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].gender))
+                    {
+                        errors.Append("Please enter valid Gender at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].cast))
+                    {
+                        errors.Append("Please enter valid Cast at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].participantDesignation))
+                    {
+                        errors.Append("Please enter valid Participant Designation at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].participantName))
+                    {
+                        errors.Append("Please enter valid Participant Name at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].email))
+                    {
+                        errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
+                    }
+                    if (string.IsNullOrEmpty(cboList[i].contactno) || !cboList[i].contactno.All(char.IsDigit) || cboList[i].contactno.Length != 10)
+                    {
+                        errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
+                    }
+                }
+
+                AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
+
+                attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();
+                attendanceCountDetails.othercbo = cboList.Where(x => x.cast.Equals("Other", StringComparison.OrdinalIgnoreCase)).Count();
+
+
+                // Step 1: Create a DataTable to hold the result
+                DataTable dataTable = new DataTable();
+
+                // Step 2: Add columns to the DataTable
+                dataTable.Columns.Add("totalcbo", typeof(int));
+                dataTable.Columns.Add("malecbo", typeof(int));
+                dataTable.Columns.Add("femalecbo", typeof(int));
+                dataTable.Columns.Add("scstcbo", typeof(int));
+                dataTable.Columns.Add("othercbo", typeof(int));
+                dataTable.Columns.Add("filename", typeof(string));
+
+                // Step 3: Populate the DataTable with data
+                DataRow row = dataTable.NewRow();
+                row["totalcbo"] = attendanceCountDetails.totalcbo;
+                row["malecbo"] = attendanceCountDetails.malecbo;
+                row["femalecbo"] = attendanceCountDetails.femalecbo;
+                row["scstcbo"] = attendanceCountDetails.scstcbo;
+                row["othercbo"] = attendanceCountDetails.othercbo;
+                row["filename"] = filename;
+
+                // Add the row to the DataTable
+                dataTable.Rows.Add(row);
+
+                if (errors.Length == 0)
+                {
+                    resultList = SaveStaffAttendanceDetails(cboList, filename, attachmentDetails.UserId);
+                    if(resultList.IsSuccess == true)
+                    {
+                        resultList.Data = dataTable;
+                        return resultList;
+                    }
+                    return resultList;
+                }
+                else
+                {
+                    resultList.Message = errors.ToString();
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+            }
+            else
+            {
+                resultList.Message = "No data found to upload";
+                resultList.IsSuccess = false;
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> SaveStaffAttendanceDetails(List<StaffAttendanceDetails> StaffList, string fileName, string userid)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@datajson_attendancedetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(StaffList)));
+                if (fileName != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                if (userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userid));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> SaveCBOAttendanceDetails(List<CBOAttendanceDetails> CBOList, string fileName, string userid)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                param.Add(_baseRepository.PrepareCommand("@datajson_attendancedetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(CBOList)));
+                if (fileName != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
+                if (userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, userid));
+
+                resultList = _resultListDI.InsertUpdateResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> AddUpdateOtherTrainingDetails(OtherTrainingModuleModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+                param.Add(_baseRepository.PrepareCommand("@datajson_othertrainingeventdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.trainingdetails)));
+                if (obj.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                resultList = _resultListDI.InsertUpdateResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetOtherPlanEventList(OtherTrainingModuleModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                if (obj.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                resultList = _resultListDI.SelectResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> DeleteOtherPlanEventDetails(OtherTrainingModuleModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+                if (obj.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.filename != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+                if (obj.batchno != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_batchno", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.batchno));
+                resultList = _resultListDI.SelectResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> DeleteAttendanceFile(OtherTrainingModuleModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            var folderName = Path.Combine(_hostingEnvironment.WebRootPath, "OtherTrainingModuleAttendance");
+            var pathToSave = Path.Combine(Directory.GetCurrentDirectory(), folderName);
+
+            var fullPath = Path.Combine(pathToSave, obj.filename);
+
+            if (File.Exists(fullPath))
+            {
+                File.Delete(fullPath);
+            }
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+                if (obj.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                if (obj.filename != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_filename", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.filename));
+                
+                resultList = _resultListDI.SelectResult("Training.fnothertrainingmodulecrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+        #endregion other training module end
     }
 
 }

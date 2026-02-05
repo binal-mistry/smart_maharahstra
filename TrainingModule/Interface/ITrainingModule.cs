@@ -1,4 +1,5 @@
-﻿using SmartMaharashtra.Database.Domain.Common;
+﻿using Microsoft.AspNetCore.Http;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -68,5 +69,20 @@ namespace TrainingModule.Interface
         public Result<string> GetYearWiseTrainingReportData(yearWiseTrainingReportModel obj);
         public Result<string> GetRametiWiseTrainingReportData(yearWiseTrainingReportModel obj);
         public Result<string> GetTrainingDashbaordData(trainingDashboardData obj);
+
+        #region other training module start
+
+        Result<DataTable> GetOtherTrainingImplementAgencyWithEventTitle();
+
+        Result<DataTable> AttendanceUpload(IFormCollection form);
+
+        Result<DataTable> AddUpdateOtherTrainingDetails(OtherTrainingModuleModel obj);
+
+        Result<string> GetOtherPlanEventList(OtherTrainingModuleModel obj);
+
+        Result<string> DeleteOtherPlanEventDetails(OtherTrainingModuleModel obj);
+
+        Result<string> DeleteAttendanceFile(OtherTrainingModuleModel obj);
+        #endregion other training module end
     }
 }
