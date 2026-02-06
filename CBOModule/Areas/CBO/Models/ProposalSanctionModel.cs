@@ -35,6 +35,8 @@ namespace CBOModule
         public string revisedspacamount { get; set; }
         public string approvedsubproject { get; set; }
 
+        public string moufilename { get; set; }
+
 
     }
 }
