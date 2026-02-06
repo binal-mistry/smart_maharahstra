@@ -1253,6 +1253,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
             if (obj.ucutilizedamount != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
+            if (obj.cacertifieddocument != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cacertifieddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cacertifieddocument));
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
             return resultList;
@@ -1308,6 +1310,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_ucbalanceamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucbalanceamount));
             if (obj.ucutilizedamount != null)
                 param.Add(_baseRepository.PrepareCommand("@p_ucutilizedamount", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.ucutilizedamount));
+            if (obj.cacertifieddocument != null)
+                param.Add(_baseRepository.PrepareCommand("@p_cacertifieddocument", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cacertifieddocument));
 
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fntranche3detailscrud", param);
