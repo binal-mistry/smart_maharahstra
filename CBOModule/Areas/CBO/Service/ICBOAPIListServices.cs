@@ -13821,39 +13821,89 @@ namespace CBOModule.Areas.CBO.Service
 
             var result = JsonConvert.DeserializeObject<List<TechnicalServiceAgencyDetailsList>>(resultList.Data);
 
-            var TechnicalServiceAgencyReporDetails = result.Where(p => p.UniqueNumber == 1).Select(p => new TechnicalServiceAgencyReportData()
+            /* var TechnicalServiceAgencyReporDetails = result.Where(p => p.UniqueNumber == 1).Select(p => new TechnicalServiceAgencyReportData()
+             {
+                 UniqueNumber = p.UniqueNumber,
+                 techid = p.techid,
+                 piuname = p.piuname,
+                 assismentname = p.assismentname,
+                 technicalserviceprovidername = p.technicalserviceprovidername,
+                 contractamount = p.contractamount,
+                 contractsigndate = p.contractsigndate,
+                 technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails && r.piuname == p.piuname && r.uniquecontract == p.uniquecontract).AsEnumerable().
+                 Select(t => new TechnicalServiceAgencyReportContractDetails()
+                 {
+                     deliverabledetails = t.deliverabledetails,
+                     deliverablecompletionperiod = t.deliverablecompletionperiod,
+                     paymenttype = t.paymenttype,
+                     partpaymenttype = t.partpaymenttype,
+                     paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
+                     Select(pt => new TechnicalServiceAgencyReportContractDetails()
+                     {
+                         actualperiod = pt.actualperiod,
+                         delayreason = pt.delayreason,
+                         contractpayment = pt.contractpayment,
+                         reportdate = pt.reportdate,
+                         billamount = pt.billamount,
+                         paymentmadeagainstdeliverable = pt.paymentmadeagainstdeliverable,
+                         pendingbill = pt.pendingbill,
+                         paymentdate = pt.paymentdate,
+                         actualworkdescription = pt.actualworkdescription,
+                         reportfile = pt.reportfile,
+                         paymenttype = pt.paymenttype,
+                         partpaymenttype = pt.partpaymenttype
+                     }).ToList()
+                 }).ToList()
+             }).ToList();*/
+
+
+
+            var TechnicalServiceAgencyReporDetails =
+            result
+            //.Where(x => x.techid == 11)
+            .GroupBy(x => x.techid)
+            .Select(techGroup => new TechnicalServiceAgencyReportData
             {
-                UniqueNumber = p.UniqueNumber,
-                techid = p.techid,
-                piuname = p.piuname,
-                assismentname = p.assismentname,
-                technicalserviceprovidername = p.technicalserviceprovidername,
-                contractamount = p.contractamount,
-                contractsigndate = p.contractsigndate,
-                technicalServiceAgencyReportContractDetails = result.Where(r => r.UniqueDeliverabledetails == p.UniqueDeliverabledetails && r.piuname == p.piuname && r.uniquecontract == p.uniquecontract).AsEnumerable().
-                Select(t => new TechnicalServiceAgencyReportContractDetails()
-                {
-                    deliverabledetails = t.deliverabledetails,
-                    deliverablecompletionperiod = t.deliverablecompletionperiod,
-                    paymenttype = t.paymenttype,
-                    partpaymenttype = t.partpaymenttype,
-                    paymentWiseTSAReportData = result.Where(x=>x.UniquedeliverabledetailsNumber == t.UniquedeliverabledetailsNumber).AsEnumerable().
-                    Select(pt => new TechnicalServiceAgencyReportContractDetails()
+                techid = techGroup.Key,
+                UniqueNumber = techGroup.First().UniqueNumber,
+                //techid = techGroup.First().techid,
+                piuname = techGroup.First().piuname,
+                assismentname = techGroup.First().assismentname,
+                technicalserviceprovidername = techGroup.First().technicalserviceprovidername,
+                contractamount = techGroup.First().contractamount,
+                contractsigndate = techGroup.First().contractsigndate,
+                technicalServiceAgencyReportContractDetails =
+                    techGroup
+                    .GroupBy(d => d.UniquedeliverabledetailsNumber) 
+                    .Select(deliverableGroup => new TechnicalServiceAgencyReportContractDetails
                     {
-                        actualperiod = pt.actualperiod,
-                        delayreason = pt.delayreason,
-                        contractpayment = pt.contractpayment,
-                        reportdate = pt.reportdate,
-                        billamount = pt.billamount,
-                        paymentmadeagainstdeliverable = pt.paymentmadeagainstdeliverable,
-                        pendingbill = pt.pendingbill,
-                        paymentdate = pt.paymentdate,
-                        actualworkdescription = pt.actualworkdescription,
-                        reportfile = pt.reportfile,
-                        paymenttype = pt.paymenttype,
-                        partpaymenttype = pt.partpaymenttype
+                        //uniquedeliverabledetailsnumber = deliverableGroup.Key,
+                        //deliverabledetails = deliverableGroup.First().deliverabledetails,
+
+                        deliverabledetails = deliverableGroup.First().deliverabledetails,
+                        deliverablecompletionperiod = deliverableGroup.First().deliverablecompletionperiod,
+                        paymenttype = deliverableGroup.First().paymenttype,
+                        partpaymenttype = deliverableGroup.First().partpaymenttype,
+                        //deliverablecompletionperiod = deliverableGroup.First().deliverablecompletionperiod,
+
+                        paymentWiseTSAReportData =
+                            deliverableGroup.Select(c => new TechnicalServiceAgencyReportContractDetails
+                            {
+                                //uniquecontract = c.uniquecontract,
+                                paymenttype = c.paymenttype,
+                                partpaymenttype = c.partpaymenttype,
+                                actualperiod = c.actualperiod,
+                                delayreason = c.delayreason,
+                                contractpayment = c.contractpayment,
+                                reportdate = c.reportdate,
+                                billamount = c.billamount,
+                                paymentmadeagainstdeliverable = c.paymentmadeagainstdeliverable,
+                                pendingbill = c.pendingbill,
+                                paymentdate = c.paymentdate,
+                                actualworkdescription = c.actualworkdescription,
+                                reportfile = c.reportfile
+                            }).ToList()
                     }).ToList()
-                }).ToList()
             }).ToList();
 
             var TempResult = new Result<string>();
