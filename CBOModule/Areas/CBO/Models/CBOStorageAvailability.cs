@@ -53,4 +53,14 @@ namespace CBOModule.Areas.CBO.Models
         public string certificatename { get; set; }
     }
 
+    public class CBOExitPolicyModel
+    {
+        public int id { get; set; }
+        public string userid { get; set; }
+        public string photo1 { get; set; }
+        public string photo2 { get; set; }        
+        public string video1 { get; set; }
+       
+    }
+
 }
