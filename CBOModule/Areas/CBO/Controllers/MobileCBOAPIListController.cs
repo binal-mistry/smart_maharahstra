@@ -4022,5 +4022,143 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
         #endregion
+
+        #region Exit Policy start
+
+        [HttpPost, Route("UploadExitPolicyDocument")]
+        public IActionResult UploadExitPolicyDocument(IFormCollection data)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            string path = "";
+            string filename = "";
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+                            path = SaveFileInExitPolicyFolder(fileBytes, FullFileName, _hostingEnvironment.WebRootPath);
+                            filename = FullFileName;
+                        }
+                    }
+                }
+                result1.data = filename;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        private string SaveFileInExitPolicyFolder(byte[] file, string fileName, string WebRootPath)
+        {
+            string filePath = "";
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                string checkPath = "";
+                checkPath = Path.Combine(WebRootPath, "CBOExitPolicyDocuments");
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+                var destinationPath = Path.Combine(checkPath, fileName);
+                filePath = Path.Combine(checkPath, fileName);
+                System.IO.File.WriteAllBytes(destinationPath, file);
+            }
+            return filePath;
+        }
+
+        [HttpPost, Route("SaveExitPolicyDetails")]
+        public IActionResult SaveExitPolicyDetails(CBOExitPolicyModel cboExitPolicyModel)
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            var jString = JsonConvert.SerializeObject(cboExitPolicyModel);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveExitPolicyDetails(cboExitPolicyModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    if (resultList.Data.Rows[0][0].ToString() == "1")
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Data Saved successfully";
+                        result1.ResponseCode = (int)HttpStatusCode.OK;
+                        return Ok(result1);
+                    }
+                    else
+                    {
+                        result1.ReturnStatus = true;
+                        result1.ReturnMessage = "Error while saving Data.";
+                        result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                        return Ok(result1);
+                    }
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Error while saving Data.";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpPost, Route("GetExitPolicyDetails")]
+        public IActionResult GetExitPolicyDetails(CBOExitPolicyModel cboExitPolicyModel)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetExitPolicyDetails(cboExitPolicyModel);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<CBOExitPolicyModel> cBOExitPolicy = new List<CBOExitPolicyModel>();
+                    cBOExitPolicy = JsonConvert.DeserializeObject<List<CBOExitPolicyModel>>(resultList.Data);
+
+                    result1.data = cBOExitPolicy;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        #endregion Exit Policy End
     }
 }
