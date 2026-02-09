@@ -4437,7 +4437,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 if (obj.riu != null)
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
-
+                if (obj.projecttype != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 resultList = _resultListDI.SelectResult("CBO.fngetcbouserregisteredformdetailfinal", param);
             }
             catch (Exception ex)
