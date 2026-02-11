@@ -10,4 +10,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? district { get; set; }
         public int? riu { get; set; }
     }
+    public class AIAISCBODetailsModel
+    {
+        public int? piu { get; set; }
+        public int? riu { get; set; }
+        public int? diu { get; set; }
+    }
 }

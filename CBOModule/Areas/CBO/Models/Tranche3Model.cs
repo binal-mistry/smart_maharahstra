@@ -40,5 +40,7 @@ namespace CBOModule.Areas.CBO.Models
         public string piurecommendationlatter { get; set; }
         public string ucbalanceamount { get; set; }
         public string ucutilizedamount { get; set; }
+
+        public string cacertifieddocument { get; set; }
     }
 }

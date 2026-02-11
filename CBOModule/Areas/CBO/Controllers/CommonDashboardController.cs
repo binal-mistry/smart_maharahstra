@@ -1,4 +1,5 @@
-﻿using CBOModule.Areas.CBO.Interface;
+﻿using CBOModule.Areas.CBO.Attributes;
+using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -50,6 +51,28 @@ namespace CBOModule.Areas.CBO.Controllers
             try
             {
                 var resultList = _ICommonDashboardAPI.GetCommonDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [AIAISAPIKeyAuth]
+        [HttpPost, Route("GetAIAISCBODetails")]
+        public IActionResult GetAIAISCBODetails(AIAISCBODetailsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICommonDashboardAPI.GetAIAISCBODetails(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
                     return Ok(JsonConvert.SerializeObject(resultList));

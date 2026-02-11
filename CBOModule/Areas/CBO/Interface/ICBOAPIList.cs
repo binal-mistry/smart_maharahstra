@@ -507,5 +507,10 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetCIIApprovedSubProjectList();
 
         Result<string> GetDIUWiseCBOStatusReportData(DIUWiseCBOStatusModel obj, string authToken);
+
+        Result<DataTable> SaveExitPolicyDetails(CBOExitPolicyModel obj);
+
+        Result<string> GetExitPolicyDetails(CBOExitPolicyModel obj);
+
     }
 }
