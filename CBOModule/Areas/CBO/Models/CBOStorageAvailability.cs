@@ -60,7 +60,10 @@ namespace CBOModule.Areas.CBO.Models
         public string photo1 { get; set; }
         public string photo2 { get; set; }        
         public string video1 { get; set; }
-       
+        public string villagelatitude { get; set; }
+        public string villagelongitude { get; set; }
+
+
     }
 
 }
