@@ -93,6 +93,10 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOAllFormDetail(CBOFormActionModel obj);
         Result<string> GetCBOFormForwardDetail(CBOFormActionModel obj);
+        Result<string> GetAutoFetchCBODetails(CboExitPolicyRequest obj);
+        Result<CboExitPolicyDetailDTO> GetCboExitPolicyAllData(CboExitPolicyRequest obj);
+        Result<string> GetTenderAndEslipDetailsOfCBO(CboExitPolicyRequest obj);
+        Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetNotifications(CBOFormActionModel obj);
@@ -377,6 +381,9 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCropWiseReport(CBOAPIModel obj);
         Result<string> GetCropWiseCBOList(CropwiseCBOListModel obj);
         Result<string> GetComponentCategoryList();
+        Result<string> GetComplianceReasonList();
+        Result<string> GetLabourHealthSafetyPracticeList();
+        Result<string> GetCSATechnologiesAdoptedList();
         Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
         Result<string> GetComponentcategoryWiseReportCBOList(ComponentwiseCBOListModel obj);
         Result<string> GetCBOProfileDetails(cbodetails obj);

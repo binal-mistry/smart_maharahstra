@@ -2317,5 +2317,141 @@ namespace CBOModule.Areas.CBO.Models
         public string MachineryAwardCost { get; set; }
         public string FileName { get; set; }
         public string OperationStarted { get; set; }
-    }    
+    }
+
+    public class RefCursorWrapper
+    {
+        public string result { get; set; }
+    }
+
+    public class CboExitPolicyRequest
+    {
+        public int Chk { get; set; }
+        public string CboUserId { get; set; }
+        public string UserId { get; set; }
+        public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
+        public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
+        //public List<AnnexureProcurementRecordModel> AnnexureProcurementRecord { get; set; }
+        //public List<AnnexureDeclarationCboModel> AnnexureDeclarationCBO { get; set; }
+        //public List<AnnexureDeclarationPiuModel> AnnexureDeclarationPIU { get; set; }
+    }
+
+
+    public class CboExitPolicyDetailsModel
+    {
+        public int Id { get; set; }
+
+        public string CboUserId { get; set; }
+        public string JustificationComponents { get; set; }
+
+        public string CivilWorkDetails { get; set; }
+        public DateTime? CivilWorkHandoverDate { get; set; }
+        public DateTime? CivilDefectLiabilityEndDate { get; set; }
+
+        public string MachineryWorkDetails { get; set; }
+        public DateTime? MachineryInstallationDate { get; set; }
+        public DateTime? MachineryPerformanceSecurityEndDate { get; set; }
+
+        public bool? WomenShareholderCompliance { get; set; }
+        public int? WomenShareholderPercentage { get; set; }
+
+        public bool? WomenBodCompliance { get; set; }
+        public int? WomenBodPercentage { get; set; }
+
+        public bool? SmShareholderCompliance { get; set; }
+        public int? SmShareholderPercentage { get; set; }
+
+        public bool? StShareholderCompliance { get; set; }
+        public int? StShareholderPercentage { get; set; }
+        public string StNonComplianceReasonId { get; set; }
+        public string StNonComplianceOtherReason { get; set; }
+
+        public bool? ScShareholderCompliance { get; set; }
+        public int? ScShareholderPercentage { get; set; }
+        public string ScNonComplianceReasonId { get; set; }
+        public string ScNonComplianceOtherReason { get; set; }
+
+        public string LabourHealthSafetyId { get; set; }
+        public string CsaTechnologiesAdoptedId { get; set; }
+
+        public bool IsActive { get; set; } = true;
+        public bool IsDraft { get; set; } = true;
+
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+    public class CboExitPolicyDocumentModel
+    {
+        public long Id { get; set; }
+
+        public string CboUserId { get; set; }
+        public string CivilMeasurementBook { get; set; }
+        public string CivilRecordPlan { get; set; }
+        public string CivilRaBillWithAllAnnexure { get; set; }
+        public string CivilStabilityCertificate { get; set; }
+        public string CivilCompletionCertificate { get; set; }
+        public string CivilWorkingDrawings { get; set; }
+        public string CivilMaintenanceBook { get; set; }
+        public string MachineryTestingReport { get; set; }
+        public string MachineryOperationManual { get; set; }
+        public string MachineryLogBook { get; set; }
+        public string CiiMouDocument { get; set; }
+        public string CiiApprovalDocumentFromPcmu { get; set; }
+        public string CaCertifiedShareholdersBodsList { get; set; }
+        public string EshsImplementationReportOfContractor { get; set; }
+        public string MsebSolarInstallationReport { get; set; }
+        public string VendorCompletionReport { get; set; }
+        public string LegalRocWebsiteDocuments { get; set; }
+        public string LegalRegisterMaintenance { get; set; }
+        public string LegalAnnualGeneralMeetingProceedings { get; set; }
+        public string LegalAnnualComplianceRecords { get; set; }
+        public string ProjectClosureReportWithUc { get; set; }
+        public string FinalTrancheAuditReport { get; set; }
+        public string SignedVendorContracts { get; set; }
+        public string PerformanceGuaranteesWarranties { get; set; }
+        public string ContractAmendments { get; set; }
+        public string DeliveryCertificates { get; set; }
+        public string VendorPaymentRecords { get; set; }
+        public string DisputeResolutionRecords { get; set; }
+        public string AuditReportsAndComplianceResponses { get; set; }
+        public string DocumentsRelatedToContractManagement { get; set; }
+        public string BankStatements { get; set; }
+        public string TripartiteAgreement { get; set; }
+        public string BooksOfAccounts { get; set; }
+        public string Vouchers { get; set; }
+        public string BankReconciliationStatement { get; set; }
+        public string BillRegister { get; set; }
+        public string ChequeIssueRegister { get; set; }
+        public string FixedAssetsRegister { get; set; }
+        public string SecurityDepositRegister { get; set; }
+        public string AdvanceRegister { get; set; }
+        public string ConsumableStockRegister { get; set; }
+        public string AssetRegister { get; set; }
+        public string ProcuredGoods { get; set; }
+        public string InventoryUtilizationRecords { get; set; }
+        public string AssetTransferRecord { get; set; }
+        public string ProcurementPlanningRelatedDocuments { get; set; }
+        public string GeoPhotoOne { get; set; }
+        public string GeoPhotoTwo { get; set; }
+        public string LearningInnovations { get; set; }
+        public bool IsActive { get; set; } = true;
+        public bool IsDraft { get; set; } = true;
+
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+    public class CboExitPolicyDetailDTO
+    {
+        public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
+        public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
+    }
+
 }
