@@ -18,5 +18,6 @@ namespace CBOModule.Areas.CBO.Models
         public int? tenderrange { get; set; }
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
+        public string projecttype { get; set; }
     }
 }

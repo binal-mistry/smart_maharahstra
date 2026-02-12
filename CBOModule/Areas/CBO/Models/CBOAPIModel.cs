@@ -1887,7 +1887,7 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string worktype { get; set; }
         public int tenderrange { get; set; }
-        public int? projecttype { get; set; }
+        public string projecttype { get; set; }
     }
 
     public class DashboardURLModel
