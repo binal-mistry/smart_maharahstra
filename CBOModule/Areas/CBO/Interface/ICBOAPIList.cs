@@ -97,6 +97,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<CboExitPolicyDetailDTO> GetCboExitPolicyAllData(CboExitPolicyRequest obj);
         Result<string> GetTenderAndEslipDetailsOfCBO(CboExitPolicyRequest obj);
         Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj);
+        Result<DataTable> SaveCboExitPolicyDocuments(CboExitPolicyRequest obj);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetNotifications(CBOFormActionModel obj);
