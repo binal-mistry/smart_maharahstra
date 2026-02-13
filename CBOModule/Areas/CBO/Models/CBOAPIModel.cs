@@ -954,7 +954,7 @@ namespace CBOModule.Areas.CBO.Models
         public string Village { get; set; }
         public string Category { get; set; }
         public string Crop { get; set; }
-        public int? projecttype { get; set; }
+        public string projecttype { get; set; }
     }
     public class ReportWizardParamsModel
     {
