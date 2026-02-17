@@ -2467,7 +2467,26 @@ namespace CBOModule.Areas.CBO.Service
 
             var resultList = _resultListDI.InsertUpdateResult("cbo.fncboexitpolicycrud", param);
             return resultList;
+        } 
+        
+        public Result<DataTable> SaveCboExitPolicyDocuments(CboExitPolicyRequest obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+            if(obj.UserId != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.CboUserId));
+
+            param.Add(_baseRepository.PrepareCommand("@datajsoncboexitpolicydocuments", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.CboExitPolicyDocuments)));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncboexitpolicycrud", param);
+            return resultList;
         }
+
+
 
         public Result<string> GetCBOExitPolicyFormForwardDetail(CBOFormActionModel obj)
         {
@@ -6250,8 +6269,8 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.tenderrange > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
                 param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
-                if(obj.projecttype > 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                if(!string.IsNullOrEmpty(obj.projecttype))
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
 
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetprocurementreportdata", param);
             }
@@ -8876,7 +8895,7 @@ namespace CBOModule.Areas.CBO.Service
                 if(obj.Crop != null)
                     param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
                 if (obj.projecttype != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
 
                 result = _resultListDI.SelectResult("cbo.fngetpubliccbodashboardchartdata", param);
 
@@ -8899,7 +8918,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.Crop != null)
                     categoryParams.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.Crop));
                 if (obj.projecttype != null)
-                    categoryParams.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                    categoryParams.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 categoryResult = _resultListDI.SelectResult("cbo.fngetcbotendercategorydata", categoryParams);
 
 
@@ -8912,7 +8931,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (!string.IsNullOrEmpty(obj.PIU))
                     param1.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
                 if (obj.projecttype != null)
-                    param1.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.projecttype));
+                    param1.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 var expenditureResultList = _resultListDI.SelectResult("cbo.fngetexpenditureanalysischartdetails", param1);
 
                 var expenditureResultData = JsonConvert.DeserializeObject<List<ExpenditureAnalysisChartDataModel>>(expenditureResultList.Data);
