@@ -2437,6 +2437,8 @@ namespace CBOModule.Areas.CBO.Models
         public string ProcurementPlanningRelatedDocuments { get; set; }
         public string GeoPhotoOne { get; set; }
         public string GeoPhotoTwo { get; set; }
+
+        public string Video { get; set; }
         public string LearningInnovations { get; set; }
         public bool IsActive { get; set; } = true;
         public bool IsDraft { get; set; } = true;
