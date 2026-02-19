@@ -98,6 +98,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetTenderAndEslipDetailsOfCBO(CboExitPolicyRequest obj);
         Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj);
         Result<DataTable> SaveCboExitPolicyDocuments(CboExitPolicyRequest obj);
+        Result<DataTable> SaveAnnexureOneProcurementRecords(CboExitPolicyRequest obj);
+        Result<DataTable> SaveAnnexureTwoDeclaration(CboExitPolicyRequest obj);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetNotifications(CBOFormActionModel obj);
@@ -512,6 +514,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveExitPolicyDetails(CBOExitPolicyModel obj);
 
         Result<string> GetExitPolicyDetails(CBOExitPolicyModel obj);
+
+        Result<DataTable> GetExitPolicyCBOList(CboAndDistrictDetails obj);
 
     }
 }

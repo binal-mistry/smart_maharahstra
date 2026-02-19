@@ -11,8 +11,8 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int check { get; set; }
         public string UserId { get; set; }
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
 
         public string CBOUniqueCode { get; set; }
@@ -563,10 +563,10 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOReportFilterDetail
     {
         public string userid { get; set; }
-        public int? agencyid { get; set; }
+        public string agencyid { get; set; }
         public string year { get; set; }
         public string districtid { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public string cbouserid { get; set; }
         public string projecttype { get; set; }
     }
@@ -677,8 +677,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
-        public int? riuid { get; set; }
-        public int? piuid { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
         public InspectionReportDetails? inspectionreportobj { get; set; }
         public string role { get; set; }
 
@@ -1903,14 +1903,14 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string cropname { get; set; }
         public string piu { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
     }
     public class ComponentwiseCBOListModel
     {
         public string componentcategoryname { get; set; }
         public string piu { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
     }
     public class TrancheDataModel
@@ -1962,8 +1962,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
-        public int? riuid { get; set; }
-        public int? piuid { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
 
     }
 
@@ -2164,16 +2164,16 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class MrketSurPlusMajoCropData
     {
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
         public string crop { get; set; }
     }
     
     public class LoanProcessTrackingData
     {
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
         public int? id { get; set; } 
         public string cbonumber {get; set;}
@@ -2331,8 +2331,8 @@ namespace CBOModule.Areas.CBO.Models
         public string UserId { get; set; }
         public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
-        //public List<AnnexureProcurementRecordModel> AnnexureProcurementRecord { get; set; }
-        //public List<AnnexureDeclarationCboModel> AnnexureDeclarationCBO { get; set; }
+        public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
+        public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
         //public List<AnnexureDeclarationPiuModel> AnnexureDeclarationPIU { get; set; }
     }
 
@@ -2437,6 +2437,8 @@ namespace CBOModule.Areas.CBO.Models
         public string ProcurementPlanningRelatedDocuments { get; set; }
         public string GeoPhotoOne { get; set; }
         public string GeoPhotoTwo { get; set; }
+
+        public string Video { get; set; }
         public string LearningInnovations { get; set; }
         public bool IsActive { get; set; } = true;
         public bool IsDraft { get; set; } = true;
@@ -2448,10 +2450,180 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? ModifiedOn { get; set; }
     }
 
+    public class ProcurementPlanningDocumentStatus
+    {
+        public string CboUserId { get; set; }
+        public bool? ApprovedProcurementPlanAvailable { get; set; }
+        public bool? ApprovedProcurementPlanUpdated { get; set; }
+        public bool? ProcurementActivityAvailable { get; set; }
+        public bool? ProcurementActivityUpdated { get; set; }
+        public bool? ProcurementMethodAvailable { get; set; }
+        public bool? ProcurementMethodUpdated { get; set; }
+    }
+
+    public class CboBiddingSelectionDocuments
+    {
+        public string CboUserId { get; set; }
+        public string RequestForQuotationStatus { get; set; }
+        public string RequestForQuotationRemarks { get; set; }
+        public string AdvertisementPublicationStatus { get; set; }
+        public string AdvertisementPublicationRemarks { get; set; }
+        public string PreBidMeetingMomStatus { get; set; }
+        public string PreBidMeetingMomRemarks { get; set; }
+        public string BidProposalSubmissionStatus { get; set; }
+        public string BidProposalSubmissionRemarks { get; set; }
+        public string AllBidsReceivedStatus { get; set; }
+        public string AllBidsReceivedRemarks { get; set; }
+        public string BidOpeningMinutesStatus { get; set; }
+        public string BidOpeningMinutesRemarks { get; set; }
+        public string BidEvaluationReportStatus { get; set; }
+        public string BidEvaluationReportRemarks { get; set; }
+        public string ClarificationIssuedStatus { get; set; }
+        public string ClarificationIssuedRemarks { get; set; }
+        public string OtherBiddingDocumentsStatus { get; set; }
+        public string OtherBiddingDocumentsRemarks { get; set; }
+    }
+
+    public class CboContractManagementRecords
+    {
+        public string CboUserId { get; set; }
+        public string SignedContractsStatus { get; set; }
+        public string SignedContractsRemarks { get; set; }
+        public string PerformanceGuaranteeStatus { get; set; }
+        public string PerformanceGuaranteeRemarks { get; set; }
+        public string ContractAmendmentStatus { get; set; }
+        public string ContractAmendmentRemarks { get; set; }
+        public string CompletionCertificateStatus { get; set; }
+        public string CompletionCertificateRemarks { get; set; }
+        public string VendorPaymentStatus { get; set; }
+        public string VendorPaymentRemarks { get; set; }
+        public string DisputeRecordStatus { get; set; }
+        public string DisputeRecordRemarks { get; set; }
+        public string OtherContractDocumentsStatus { get; set; }
+        public string OtherContractDocumentsRemarks { get; set; }
+    }
+
+    public class CboFinancialFundDocuments
+    {
+        public string CboUserId { get; set; }
+        public string StatementOfExpenditureStatus { get; set; }
+        public string StatementOfExpenditureRemarks { get; set; }
+        public string UnutilizedFundStatus { get; set; }
+        public string UnutilizedFundRemarks { get; set; }
+        public string SupportingVoucherStatus { get; set; }
+        public string SupportingVoucherRemarks { get; set; }
+        public string BankReconciliationStatus { get; set; }
+        public string BankReconciliationRemarks { get; set; }
+        public string EPayslipStatus { get; set; }
+        public string EPayslipRemarks { get; set; }
+    }
+
+    public class CboAssetInventoryManagement
+    {
+        public string CboUserId { get; set; }
+        public string AssetRegisterStatus { get; set; }
+        public string AssetRegisterRemarks { get; set; }
+        public string InventoryUtilizationStatus { get; set; }
+        public string InventoryUtilizationRemarks { get; set; }
+        public string AssetTransferStatus { get; set; }
+        public string AssetTransferRemarks { get; set; }
+        public string OtherAssetInventoryStatus { get; set; }
+        public string OtherAssetInventoryRemarks { get; set; }
+    }
+
+    public class CboComplianceOversight
+    {
+        public string CboUserId { get; set; }
+        public string ProcurementReviewStatus { get; set; }
+        public string ProcurementReviewRemarks { get; set; }
+        public string AuditReportStatus { get; set; }
+        public string AuditReportRemarks { get; set; }
+        public string ProcurementFlaggedStatus { get; set; }
+        public string ProcurementFlaggedRemarks { get; set; }
+        public string OtherComplianceDocStatus { get; set; }
+        public string OtherComplianceDocRemarks { get; set; }
+    }
+
+    public class CboPerformanceSecurity
+    {
+        public string CboUserId { get; set; }
+        public string NameOfActivity { get; set; }
+        public string NameOfVendor { get; set; }
+        public decimal? AmountOfPerformanceSecurity { get; set; }
+        public string FormOfPerformanceSecurity { get; set; }
+        public DateTime? ReleaseDateOfPerformanceSecurity { get; set; }
+        public string Remark { get; set; }
+    }
+
+    public class AnnexureOneProcurementRecords
+    {
+        public ProcurementPlanningDocumentStatus ProcurementPlanningDocumentStatus { get; set; }
+        public CboBiddingSelectionDocuments CboBiddingSelectionDocuments { get; set; }
+        public CboContractManagementRecords CboContractManagementRecords { get; set; }
+        public CboFinancialFundDocuments CboFinancialFundDocuments { get; set; }
+        public CboAssetInventoryManagement CboAssetInventoryManagement { get; set; }
+        public CboComplianceOversight CboComplianceOversight { get; set; }
+        public List<CboPerformanceSecurity> CboPerformanceSecurityList { get; set; }
+    }
+
+    public class CboAnnexureTwoDeclaration
+    {
+        public int Id { get; set; }
+
+        public string CboUserId { get; set; } = string.Empty;
+
+        public string DirectorName { get; set; } = string.Empty;
+        public string CboName { get; set; } = string.Empty;
+
+        public DateTime? IncorporationDate { get; set; }
+
+        public string OfficeAddress { get; set; } = string.Empty;
+        public string CinNumber { get; set; } = string.Empty;
+
+        public bool IsDeclarationChecked { get; set; }
+
+        public string CboDirectorName { get; set; } = string.Empty;
+        public string CboDirectorDesignation { get; set; } = string.Empty;
+        public string CboDirectorSignature { get; set; } = string.Empty;
+
+        public string PanOrDinNumber { get; set; } = string.Empty;
+
+        public string SelfConfirmationVideoPath { get; set; } = string.Empty;
+        public string DirectorNameVideo { get; set; } = string.Empty;
+        public string CboNameVideo { get; set; } = string.Empty;
+
+        public string WitnessOneName { get; set; } = string.Empty;
+        public string WitnessOneSignature { get; set; } = string.Empty;
+        public string WitnessOnePhoto { get; set; } = string.Empty;
+
+        public string WitnessTwoName { get; set; } = string.Empty;
+        public string WitnessTwoSignature { get; set; } = string.Empty;
+        public string WitnessTwoPhoto { get; set; } = string.Empty;
+
+        public string WitnessThreeName { get; set; } = string.Empty;
+        public string WitnessThreeSignature { get; set; } = string.Empty;
+        public string WitnessThreePhoto { get; set; } = string.Empty;
+
+        public string WitnessFourName { get; set; } = string.Empty;
+        public string WitnessFourSignature { get; set; } = string.Empty;
+        public string WitnessFourPhoto { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
+        public bool IsDraft { get; set; } = true;
+
+        public string CreatedBy { get; set; } = string.Empty;
+        public DateTime? CreatedOn { get; set; }
+
+        public string ModifiedBy { get; set; } = string.Empty;
+        public DateTime? ModifiedOn { get; set; }
+    }
+
     public class CboExitPolicyDetailDTO
     {
         public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
+        public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
+        public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
     }
 
 }
