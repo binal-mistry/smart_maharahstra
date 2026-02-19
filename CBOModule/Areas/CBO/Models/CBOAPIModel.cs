@@ -11,8 +11,8 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int check { get; set; }
         public string UserId { get; set; }
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
 
         public string CBOUniqueCode { get; set; }
@@ -563,10 +563,10 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOReportFilterDetail
     {
         public string userid { get; set; }
-        public int? agencyid { get; set; }
+        public string agencyid { get; set; }
         public string year { get; set; }
         public string districtid { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public string cbouserid { get; set; }
         public string projecttype { get; set; }
     }
@@ -1910,7 +1910,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string componentcategoryname { get; set; }
         public string piu { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
     }
     public class TrancheDataModel
@@ -1962,8 +1962,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
-        public int? riuid { get; set; }
-        public int? piuid { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
 
     }
 
@@ -2164,16 +2164,16 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class MrketSurPlusMajoCropData
     {
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
         public string crop { get; set; }
     }
     
     public class LoanProcessTrackingData
     {
-        public int? piu { get; set; }
-        public int? riu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
         public int? id { get; set; } 
         public string cbonumber {get; set;}

@@ -285,8 +285,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber{ get; set; }
         public int? districtid { get; set; }
         public int? chk { get; set; }
-        public int? riuid { get; set; }
-        public int? piuid { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
         public string tranchedays { get; set; }
         public int? eslipstatus { get; set; }
         public int? worktypeid { get; set; }
