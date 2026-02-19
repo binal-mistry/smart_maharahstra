@@ -291,6 +291,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? eslipstatus { get; set; }
         public int? worktypeid { get; set; }
 
+        public string usertype { get; set; }
+
     }
     public class ProcurementApprovedSubComponentDropDownModel
     {
