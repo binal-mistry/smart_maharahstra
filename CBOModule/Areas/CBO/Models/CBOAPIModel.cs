@@ -677,8 +677,8 @@ namespace CBOModule.Areas.CBO.Models
         public string cbouserid { get; set; }
         public string userid { get; set; }
         public int? districtid { get; set; }
-        public int? riuid { get; set; }
-        public int? piuid { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
         public InspectionReportDetails? inspectionreportobj { get; set; }
         public string role { get; set; }
 
@@ -1903,7 +1903,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string cropname { get; set; }
         public string piu { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public int? diu { get; set; }
     }
     public class ComponentwiseCBOListModel
