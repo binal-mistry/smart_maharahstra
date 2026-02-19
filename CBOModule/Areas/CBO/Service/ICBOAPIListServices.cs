@@ -2429,7 +2429,7 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     var actualJson = outerList[0].result;
 
-                    var model = JsonConvert.DeserializeObject<CboExitPolicyDetailDTO>(actualJson);
+                     var model = JsonConvert.DeserializeObject<CboExitPolicyDetailDTO>(actualJson);
 
                     resultList.Data = model;
                     resultList.IsSuccess = true;
@@ -2486,7 +2486,22 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<DataTable> SaveAnnexureOneProcurementRecords(CboExitPolicyRequest obj)
+        {
+            var param = new List<NpgsqlParameter>();
 
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+
+            if (obj.UserId != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.CboUserId));
+
+            param.Add(_baseRepository.PrepareCommand("@datajsonannexureiprocurement", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.AnnexureOneProcurementRecords)));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.fncboexitpolicycrud", param);
+            return resultList;
+        }
 
         public Result<string> GetCBOExitPolicyFormForwardDetail(CBOFormActionModel obj)
         {
