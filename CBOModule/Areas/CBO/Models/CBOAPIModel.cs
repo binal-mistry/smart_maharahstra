@@ -2459,6 +2459,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? ProcurementActivityUpdated { get; set; }
         public bool? ProcurementMethodAvailable { get; set; }
         public bool? ProcurementMethodUpdated { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboBiddingSelectionDocuments
@@ -2482,6 +2483,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ClarificationIssuedRemarks { get; set; }
         public string OtherBiddingDocumentsStatus { get; set; }
         public string OtherBiddingDocumentsRemarks { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboContractManagementRecords
@@ -2501,6 +2503,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DisputeRecordRemarks { get; set; }
         public string OtherContractDocumentsStatus { get; set; }
         public string OtherContractDocumentsRemarks { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboFinancialFundDocuments
@@ -2516,6 +2519,7 @@ namespace CBOModule.Areas.CBO.Models
         public string BankReconciliationRemarks { get; set; }
         public string EPayslipStatus { get; set; }
         public string EPayslipRemarks { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboAssetInventoryManagement
@@ -2529,6 +2533,7 @@ namespace CBOModule.Areas.CBO.Models
         public string AssetTransferRemarks { get; set; }
         public string OtherAssetInventoryStatus { get; set; }
         public string OtherAssetInventoryRemarks { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboComplianceOversight
@@ -2542,6 +2547,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ProcurementFlaggedRemarks { get; set; }
         public string OtherComplianceDocStatus { get; set; }
         public string OtherComplianceDocRemarks { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboPerformanceSecurity
@@ -2553,6 +2559,7 @@ namespace CBOModule.Areas.CBO.Models
         public string FormOfPerformanceSecurity { get; set; }
         public DateTime? ReleaseDateOfPerformanceSecurity { get; set; }
         public string Remark { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class AnnexureOneProcurementRecords
@@ -2564,6 +2571,7 @@ namespace CBOModule.Areas.CBO.Models
         public CboAssetInventoryManagement CboAssetInventoryManagement { get; set; }
         public CboComplianceOversight CboComplianceOversight { get; set; }
         public List<CboPerformanceSecurity> CboPerformanceSecurityList { get; set; }
+        public bool IsDraft { get; set; } = true;
     }
 
     public class CboAnnexureTwoDeclaration
