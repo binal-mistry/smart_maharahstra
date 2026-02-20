@@ -10,8 +10,8 @@ namespace CBOModule.Areas.CBO.Models
         public int? chk { get; set; }
         public string diu { get; set; }
         public string piu { get; set; }
-        public int? riu { get; set; }
+        public string riu { get; set; }
         public string userid { get; set; }
-        public int? worktype { get; set; }
+        public string worktype { get; set; }
     }
 }
