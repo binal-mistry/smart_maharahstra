@@ -2332,7 +2332,7 @@ namespace CBOModule.Areas.CBO.Models
         public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
         public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
-        //public List<AnnexureDeclarationCboModel> AnnexureDeclarationCBO { get; set; }
+        public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
         //public List<AnnexureDeclarationPiuModel> AnnexureDeclarationPIU { get; set; }
     }
 
@@ -2574,12 +2574,64 @@ namespace CBOModule.Areas.CBO.Models
         public bool IsDraft { get; set; } = true;
     }
 
+    public class CboAnnexureTwoDeclaration
+    {
+        public int Id { get; set; }
+
+        public string CboUserId { get; set; } = string.Empty;
+
+        public string DirectorName { get; set; } = string.Empty;
+        public string CboName { get; set; } = string.Empty;
+
+        public DateTime? IncorporationDate { get; set; }
+
+        public string OfficeAddress { get; set; } = string.Empty;
+        public string CinNumber { get; set; } = string.Empty;
+
+        public bool IsDeclarationChecked { get; set; }
+
+        public string CboDirectorName { get; set; } = string.Empty;
+        public string CboDirectorDesignation { get; set; } = string.Empty;
+        public string CboDirectorSignature { get; set; } = string.Empty;
+
+        public string PanOrDinNumber { get; set; } = string.Empty;
+
+        public string SelfConfirmationVideoPath { get; set; } = string.Empty;
+        public string DirectorNameVideo { get; set; } = string.Empty;
+        public string CboNameVideo { get; set; } = string.Empty;
+
+        public string WitnessOneName { get; set; } = string.Empty;
+        public string WitnessOneSignature { get; set; } = string.Empty;
+        public string WitnessOnePhoto { get; set; } = string.Empty;
+
+        public string WitnessTwoName { get; set; } = string.Empty;
+        public string WitnessTwoSignature { get; set; } = string.Empty;
+        public string WitnessTwoPhoto { get; set; } = string.Empty;
+
+        public string WitnessThreeName { get; set; } = string.Empty;
+        public string WitnessThreeSignature { get; set; } = string.Empty;
+        public string WitnessThreePhoto { get; set; } = string.Empty;
+
+        public string WitnessFourName { get; set; } = string.Empty;
+        public string WitnessFourSignature { get; set; } = string.Empty;
+        public string WitnessFourPhoto { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
+        public bool IsDraft { get; set; } = true;
+
+        public string CreatedBy { get; set; } = string.Empty;
+        public DateTime? CreatedOn { get; set; }
+
+        public string ModifiedBy { get; set; } = string.Empty;
+        public DateTime? ModifiedOn { get; set; }
+    }
 
     public class CboExitPolicyDetailDTO
     {
         public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
         public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
+        public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
     }
 
 }

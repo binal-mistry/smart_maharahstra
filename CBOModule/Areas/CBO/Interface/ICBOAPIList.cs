@@ -99,6 +99,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj);
         Result<DataTable> SaveCboExitPolicyDocuments(CboExitPolicyRequest obj);
         Result<DataTable> SaveAnnexureOneProcurementRecords(CboExitPolicyRequest obj);
+        Result<DataTable> SaveAnnexureTwoDeclaration(CboExitPolicyRequest obj);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetNotifications(CBOFormActionModel obj);
