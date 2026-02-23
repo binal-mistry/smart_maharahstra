@@ -2333,7 +2333,7 @@ namespace CBOModule.Areas.CBO.Models
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
         public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
         public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
-        //public List<AnnexureDeclarationPiuModel> AnnexureDeclarationPIU { get; set; }
+        public CboAnnexureIIIDeclarationByPiu CboAnnexureIIIDeclarationByPiu { get; set; }
     }
 
 
@@ -2459,7 +2459,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool? ProcurementActivityUpdated { get; set; }
         public bool? ProcurementMethodAvailable { get; set; }
         public bool? ProcurementMethodUpdated { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboBiddingSelectionDocuments
@@ -2483,7 +2483,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ClarificationIssuedRemarks { get; set; }
         public string OtherBiddingDocumentsStatus { get; set; }
         public string OtherBiddingDocumentsRemarks { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboContractManagementRecords
@@ -2503,7 +2503,7 @@ namespace CBOModule.Areas.CBO.Models
         public string DisputeRecordRemarks { get; set; }
         public string OtherContractDocumentsStatus { get; set; }
         public string OtherContractDocumentsRemarks { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboFinancialFundDocuments
@@ -2519,7 +2519,7 @@ namespace CBOModule.Areas.CBO.Models
         public string BankReconciliationRemarks { get; set; }
         public string EPayslipStatus { get; set; }
         public string EPayslipRemarks { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboAssetInventoryManagement
@@ -2533,7 +2533,7 @@ namespace CBOModule.Areas.CBO.Models
         public string AssetTransferRemarks { get; set; }
         public string OtherAssetInventoryStatus { get; set; }
         public string OtherAssetInventoryRemarks { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboComplianceOversight
@@ -2547,7 +2547,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ProcurementFlaggedRemarks { get; set; }
         public string OtherComplianceDocStatus { get; set; }
         public string OtherComplianceDocRemarks { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboPerformanceSecurity
@@ -2559,7 +2559,7 @@ namespace CBOModule.Areas.CBO.Models
         public string FormOfPerformanceSecurity { get; set; }
         public DateTime? ReleaseDateOfPerformanceSecurity { get; set; }
         public string Remark { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class AnnexureOneProcurementRecords
@@ -2571,7 +2571,7 @@ namespace CBOModule.Areas.CBO.Models
         public CboAssetInventoryManagement CboAssetInventoryManagement { get; set; }
         public CboComplianceOversight CboComplianceOversight { get; set; }
         public List<CboPerformanceSecurity> CboPerformanceSecurityList { get; set; }
-        public bool IsDraft { get; set; } = true;
+        public bool? IsDraft { get; set; } = true;
     }
 
     public class CboAnnexureTwoDeclaration
@@ -2626,12 +2626,59 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? ModifiedOn { get; set; }
     }
 
+    public class CboAnnexureIIIDeclarationByPiu
+    {
+        public int Id { get; set; }
+
+        public string CboUserId { get; set; } = string.Empty;
+
+        public string CboName { get; set; } = string.Empty;
+        public string CboCode { get; set; } = string.Empty;
+
+        public int? SpacNumber { get; set; }
+        public DateTime? SpacDate { get; set; }
+
+        public DateTime? DeclarationDate { get; set; }
+
+        public string ComponentsCompleted { get; set; } = string.Empty;
+        public string RecommendedForClosure { get; set; } = string.Empty;
+
+        public string Place { get; set; } = string.Empty;
+
+        public string DiuName { get; set; } = string.Empty;
+        public string DiuSignature { get; set; } = string.Empty;
+        public string DiuIcard { get; set; } = string.Empty;
+
+        public string RiuName { get; set; } = string.Empty;
+        public string RiuSignature { get; set; } = string.Empty;
+        public string RiuIcard { get; set; } = string.Empty;
+
+        public string PiuName { get; set; } = string.Empty;
+        public string PiuSignature { get; set; } = string.Empty;
+        public string PiuIcard { get; set; } = string.Empty;
+
+        public bool? IsDiuConfirmation { get; set; }
+        public bool? IsRiuConfirmation { get; set; }
+        public bool? IsPiuConfirmation { get; set; }
+
+        public bool IsActive { get; set; } = true;
+        public bool IsDraft { get; set; } = true;
+
+        public string CreatedBy { get; set; } = string.Empty;
+        public DateTime? CreatedOn { get; set; }
+
+        public string ModifiedBy { get; set; } = string.Empty;
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+
     public class CboExitPolicyDetailDTO
     {
         public CboExitPolicyDetailsModel CboExitPolicyDetails { get; set; }
         public CboExitPolicyDocumentModel CboExitPolicyDocuments { get; set; }
         public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
         public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
+        public CboAnnexureIIIDeclarationByPiu CboAnnexureIIIDeclarationByPiu { get; set; }
     }
 
 }
