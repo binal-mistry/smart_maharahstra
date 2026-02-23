@@ -119,6 +119,7 @@ namespace CBOModule.Areas.CBO.Models
         public bool isforwardrevert { get; set; }
         public string riu { get; set; }
         public string loancase { get; set; }
+        public string ordercopy { get; set; }
     }
     public class CBOUserModel
     {
