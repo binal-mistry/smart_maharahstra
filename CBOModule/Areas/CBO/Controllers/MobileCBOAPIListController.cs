@@ -3057,6 +3057,10 @@ namespace CBOModule.Areas.CBO.Controllers
                     result.proposalsanctionmodels.isactive = output[0].isactive;
                     result.proposalsanctionmodels.cbonumber = output[0].cbonumber;
                     result.proposalsanctionmodels.detailscomponentwisedetails = output[0].detailscomponentwisedetails;
+                    result.proposalsanctionmodels.totalapprovedamount = output[0].totalapprovedamount;
+                    result.proposalsanctionmodels.expentitureamount = output[0].expentitureamount;
+                    result.proposalsanctionmodels.approvedprojectcostamount = output[0].approvedprojectcostamount;
+                    result.proposalsanctionmodels.ciiapprovedtotal = output[0].ciiapprovedtotal;
                 }
                 result1.data = result;
                 result1.ReturnStatus = true;

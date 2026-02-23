@@ -8,7 +8,7 @@ namespace CBOModule
     public class ProposalSanctionModel
     {
         public int id { get; set; }
-        public string spacnumber { get; set; }
+        public int spacnumber { get; set; }
         public string spacdate { get; set; }
         public long ordernumber { get; set; }
         public string orderdate { get; set; }
@@ -36,7 +36,9 @@ namespace CBOModule
         public string approvedsubproject { get; set; }
 
         public string moufilename { get; set; }
-
+        public string totalapprovedamount { get; set; }
+        public string expentitureamount { get; set; }
+        public string approvedprojectcostamount { get; set; }       
 
     }
 }
