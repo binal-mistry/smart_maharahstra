@@ -2372,7 +2372,10 @@ namespace CBOModule.Areas.CBO.Models
         public string ScNonComplianceOtherReason { get; set; }
 
         public string LabourHealthSafetyId { get; set; }
-        public string CsaTechnologiesAdoptedId { get; set; }
+        public string CsaTechnologiesAdoptedId { get; set; } 
+
+        public int? infrastructureShareholder { get; set; }
+        public int? machineryShareholder { get; set; }
 
         public bool IsActive { get; set; } = true;
         public bool IsDraft { get; set; } = true;
