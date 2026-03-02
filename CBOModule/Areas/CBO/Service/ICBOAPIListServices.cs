@@ -2466,6 +2466,20 @@ namespace CBOModule.Areas.CBO.Service
 
             return resultList;
         }
+        
+        public Result<string> GetUserWiseRevertMessage(CboExitPolicyRequest obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 9));
+            param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CboUserId));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fncboexitpolicycrud", param);
+
+            return resultList;
+        }
 
         public Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj)
         {
