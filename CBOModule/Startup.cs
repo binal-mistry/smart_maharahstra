@@ -196,18 +196,17 @@ namespace CBOModule
 
             app.UseDirectoryBrowser();
 
-            app.UseFileServer(true);
+            //app.UseFileServer(true);
 
             app.UseRouting();
-
-            app.UseAuthentication();
 
             app.UseCors("EnableCORS");
 
             // global error handler
             //app.UseMiddleware<SmartMaharashtra.Business.Common.ErrorHandlerMiddleware>();
-            //app.UseStaticFiles();
+            app.UseStaticFiles();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
