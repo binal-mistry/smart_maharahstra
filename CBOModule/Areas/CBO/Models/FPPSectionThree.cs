@@ -294,6 +294,23 @@ namespace CBOModule.Areas.CBO.Models
         public string usertype { get; set; }
 
     }
+
+    public class ProgressMonitoringReportModel
+    {
+        public string userid { get; set; }
+        public string cbonumber { get; set; }
+        public int? districtid { get; set; }
+        public int? chk { get; set; }
+        public string riuid { get; set; }
+        public string piuid { get; set; }
+        public string tranchedays { get; set; }
+        public int? eslipstatus { get; set; }
+        public int? worktypeid { get; set; }
+
+        public string usertype { get; set; }
+
+    }
+
     public class ProcurementApprovedSubComponentDropDownModel
     {
         public string UserId { get; set; }

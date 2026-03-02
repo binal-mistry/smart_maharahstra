@@ -335,7 +335,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProjectImplementationPlanningReportDetails(ProjectImplementationPlanningReportModel obj, string authToken);
         Result<string> GetCboWiseActualDatesForProjectImplementation(ProjectImplementationPlanningReportModel obj);
         Result<string> InsertUpdateStagesOfActionForProjectConstruction(ProjectSteps obj);
-        Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj);
+        Result<string> GetProgressMonitoringReport(ProgressMonitoringReportModel obj);
         Result<string> GetDiuWiseCBOCurrentProgressReport(SocialInclusionReportObjectModel obj);
         Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj);
         Result<CBOAuditDashboardChartsModel> GetCBOAuditDashboardDetails(CBOAuditDashboardParamsModel obj);

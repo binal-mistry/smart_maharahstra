@@ -6337,7 +6337,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetProgressMonitoringReport")]
-        public IActionResult GetProgressMonitoringReport(CboAndDistrictDetails obj)
+        public IActionResult GetProgressMonitoringReport(ProgressMonitoringReportModel obj)
         {
             string refreshToken = Request.Headers["refreshToken"].ToString();
             var jString = JsonConvert.SerializeObject(obj);
