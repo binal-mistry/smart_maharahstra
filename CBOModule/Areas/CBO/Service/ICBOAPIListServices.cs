@@ -7489,7 +7489,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<string> GetProgressMonitoringReport(CboAndDistrictDetails obj)
+        public Result<string> GetProgressMonitoringReport(ProgressMonitoringReportModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
