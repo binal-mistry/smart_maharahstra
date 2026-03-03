@@ -2802,6 +2802,35 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<DataTable> GetExitPolicyReportData(CBOExitPolicyReport obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.districtid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.districtid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
+                if (obj.piuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piuid));
+                if (obj.projecttype != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                resultList = _resultListDI.InsertUpdateResult("cbo.cboexitpolicyreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         #endregion
 
         #region CBO Forward Audit Form 

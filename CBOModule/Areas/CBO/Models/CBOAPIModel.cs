@@ -2377,6 +2377,17 @@ namespace CBOModule.Areas.CBO.Models
         public int? infrastructureShareholder { get; set; }
         public int? machineryShareholder { get; set; }
 
+        public int? capacityBuildingTrainings { get; set; }
+
+        public int? malebods { get; set; }
+
+        public int? femalebods { get; set; }
+
+        public int? totalbods { get; set; }
+        public int? maleShareholder { get; set; }
+        public int? femaleShareholder { get; set; }
+        public int? totalShareholder { get; set; }
+
         public bool IsActive { get; set; } = true;
         public bool IsDraft { get; set; } = true;
 
@@ -2682,6 +2693,17 @@ namespace CBOModule.Areas.CBO.Models
         public AnnexureOneProcurementRecords AnnexureOneProcurementRecords { get; set; }
         public CboAnnexureTwoDeclaration CboAnnexureTwoDeclaration { get; set; }
         public CboAnnexureIIIDeclarationByPiu CboAnnexureIIIDeclarationByPiu { get; set; }
+    }
+
+    public class CBOExitPolicyReport
+    {
+        public string userid { get; set; }
+        public string districtid { get; set; }
+        public string riuid { get; set; }   
+        public string piuid { get; set; }
+        public string projecttype { get; set; }
+
+        public int? chk { get; set; }
     }
 
 }
