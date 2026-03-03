@@ -2672,6 +2672,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public string ModifiedBy { get; set; } = string.Empty;
         public DateTime? ModifiedOn { get; set; }
+        public string CboExitPolicyPDF { get; set; }
     }
 
 
