@@ -264,4 +264,11 @@ namespace FinanceModule.Models
         public int? accountcenterid { get; set; }
     }
     #endregion
+
+    public class FinanceReportData
+    {
+        public int? accountcenterid { get; set; }
+        public int? usertypeid { get; set; }
+        public string financialyear { get; set; }
+    }
 }
