@@ -1263,6 +1263,23 @@ namespace FinanceModule.Service
             var resultList = _resultListDI.SelectResult("masterms.fntallyaccountcenterupdatedstatus", param);
             return resultList;
         }
+
+        public Result<string> GetFinanceReport(FinanceReportData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if (obj.accountcenterid != null && obj.accountcenterid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+            if (obj.usertypeid != null && obj.usertypeid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.usertypeid));
+            if (!string.IsNullOrEmpty(obj.financialyear))
+                param.Add(_baseRepository.PrepareCommand("@p_financialyear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.financialyear));
+            
+            var resultList = _resultListDI.SelectResult("masterms.tallyobjectcodewiseunitreport", param);
+            return resultList;
+        }
         #endregion
     }
 }

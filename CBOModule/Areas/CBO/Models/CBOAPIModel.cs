@@ -2396,6 +2396,55 @@ namespace CBOModule.Areas.CBO.Models
 
         public string ModifiedBy { get; set; }
         public DateTime? ModifiedOn { get; set; }
+
+        public List<CboInfrastructureDetails> CboInfrastructureDetails { get; set; }
+        public List<CboEquipmentDetails> CboEquipmentDetails { get; set; }
+    }
+
+    public class CboInfrastructureDetails
+    {
+        public long Id { get; set; }
+        public string CboUserId { get; set; }
+
+        public string NameOfInfrastructure { get; set; }
+        public string Capacity { get; set; }
+        public decimal? Unit { get; set; }
+        public DateTime? DateOfHandover { get; set; }
+        public DateTime? DateOfDefectLiabilityPeriod { get; set; }
+        public DateTime? PerformanceSecurityPeriod { get; set; }
+        public bool? IsInfrastructureDocAvailable { get; set; }
+        public string InfrastructureDocument { get; set; }
+
+        public bool? IsActive { get; set; }
+        public bool? IsDraft { get; set; }
+
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
+    }
+
+    public class CboEquipmentDetails
+    {
+        public long Id { get; set; }
+        public string CboUserId { get; set; }
+
+        public string NameOfEquipment { get; set; }
+        public string Capacity { get; set; }
+        public decimal? Unit { get; set; }
+        public DateTime? DateOfCommissioning { get; set; }
+        public DateTime? PerformanceSecurityPeriod { get; set; }
+        public DateTime? WarrantyPeriod { get; set; }
+        public bool? IsEquipmentDocAvailable { get; set; }
+        public string EquipmentDoc { get; set; }
+
+        public bool? IsActive { get; set; }
+        public bool? IsDraft { get; set; }
+
+        public string CreatedBy { get; set; }
+        public DateTime? CreatedOn { get; set; }
+        public string ModifiedBy { get; set; }
+        public DateTime? ModifiedOn { get; set; }
     }
 
     public class CboExitPolicyDocumentModel
@@ -2479,24 +2528,24 @@ namespace CBOModule.Areas.CBO.Models
     public class CboBiddingSelectionDocuments
     {
         public string CboUserId { get; set; }
-        public string RequestForQuotationStatus { get; set; }
-        public string RequestForQuotationRemarks { get; set; }
-        public string AdvertisementPublicationStatus { get; set; }
-        public string AdvertisementPublicationRemarks { get; set; }
-        public string PreBidMeetingMomStatus { get; set; }
-        public string PreBidMeetingMomRemarks { get; set; }
-        public string BidProposalSubmissionStatus { get; set; }
-        public string BidProposalSubmissionRemarks { get; set; }
-        public string AllBidsReceivedStatus { get; set; }
-        public string AllBidsReceivedRemarks { get; set; }
-        public string BidOpeningMinutesStatus { get; set; }
-        public string BidOpeningMinutesRemarks { get; set; }
-        public string BidEvaluationReportStatus { get; set; }
-        public string BidEvaluationReportRemarks { get; set; }
-        public string ClarificationIssuedStatus { get; set; }
-        public string ClarificationIssuedRemarks { get; set; }
-        public string OtherBiddingDocumentsStatus { get; set; }
-        public string OtherBiddingDocumentsRemarks { get; set; }
+        public bool? RequestForQuotationStatus { get; set; }
+        public bool? RequestForQuotationRemarks { get; set; }
+        public bool? AdvertisementPublicationStatus { get; set; }
+        public bool? AdvertisementPublicationRemarks { get; set; }
+        public bool? PreBidMeetingMomStatus { get; set; }
+        public bool? PreBidMeetingMomRemarks { get; set; }
+        public bool? BidProposalSubmissionStatus { get; set; }
+        public bool? BidProposalSubmissionRemarks { get; set; }
+        public bool? AllBidsReceivedStatus { get; set; }
+        public bool? AllBidsReceivedRemarks { get; set; }
+        public bool? BidOpeningMinutesStatus { get; set; }
+        public bool? BidOpeningMinutesRemarks { get; set; }
+        public bool? BidEvaluationReportStatus { get; set; }
+        public bool? BidEvaluationReportRemarks { get; set; }
+        public bool? ClarificationIssuedStatus { get; set; }
+        public bool? ClarificationIssuedRemarks { get; set; }
+        public bool? OtherBiddingDocumentsStatus { get; set; }
+        public bool? OtherBiddingDocumentsRemarks { get; set; }
         public bool? IsDraft { get; set; } = true;
     }
 
@@ -2561,6 +2610,11 @@ namespace CBOModule.Areas.CBO.Models
         public string ProcurementFlaggedRemarks { get; set; }
         public string OtherComplianceDocStatus { get; set; }
         public string OtherComplianceDocRemarks { get; set; }
+        public bool? IsProcurementReviewDocAvailable { get; set; }
+        public bool? IsAuditReportDocAvailable { get; set; }
+        public bool? IsProcurementFlaggedDocAvailable { get; set; }
+        public bool? IsOtherComplianceDocAvailable { get; set; }
+
         public bool? IsDraft { get; set; } = true;
     }
 
@@ -2683,6 +2737,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public string ModifiedBy { get; set; } = string.Empty;
         public DateTime? ModifiedOn { get; set; }
+        public string CboExitPolicyPDF { get; set; }
     }
 
 
