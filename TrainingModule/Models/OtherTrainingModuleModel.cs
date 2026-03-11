@@ -42,6 +42,8 @@ namespace TrainingModule.Models
         public string componentcode { get; set; }
         public int trainingtitleid { get; set; }
         public string typeOfData { get; set; }
+        public string participantattendancepdf { get; set; }
+        public string eventphoto { get; set; }
     }
 
     public class AttachmentDetails

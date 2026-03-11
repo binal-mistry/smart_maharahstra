@@ -1198,6 +1198,65 @@ namespace TrainingModule.Classes
             }
         }
 
+        [HttpPost, Route("UploadOtherTrainingAttchments")]
+        public IActionResult UploadOtherTrainingAttchments(IFormCollection data, int clientid, int userid, int pageType)
+        {
+            var jString = JsonConvert.SerializeObject(data);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            string path = "";
+            string filename = "";
+            try
+            {
+                foreach (var file in data.Files)
+                {
+                    if (file.Length > 0)
+                    {
+                        using (var ms = new MemoryStream())
+                        {
+                            file.CopyTo(ms);
+                            var fileBytes = ms.ToArray();
+
+                            string fileExtension = Path.GetExtension(file.FileName);
+                            string myFileName = Path.GetFileNameWithoutExtension(file.FileName);
+
+                            var fileName = Path.GetFileName(myFileName + "_" + DateTime.Now.ToString("ddmmyyhhmmss"));
+                            var FullFileName = fileName + fileExtension;
+
+                            path = SaveOtherTrainingModuleFile(fileBytes, FullFileName, "", "", _hostingEnvironment.WebRootPath, pageType);
+                            filename = FullFileName;
+
+                        }
+                    }
+                }
+                return Ok(JsonConvert.SerializeObject(filename));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest();
+            }
+        }
+        private string SaveOtherTrainingModuleFile(byte[] file, string fileName, string Filetype, string clientName, string WebRootPath, int pageType)
+        {
+            string filePath = "";
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                string checkPath = "";
+                checkPath = Path.Combine(WebRootPath, "OtherTrainingModuleAttendance");
+
+                if (!Directory.Exists(checkPath))
+                {
+                    DirectoryInfo di = Directory.CreateDirectory(checkPath);
+                }
+
+                var destinationPath = Path.Combine(checkPath, fileName);
+                filePath = Path.Combine(checkPath, fileName);
+                System.IO.File.WriteAllBytes(destinationPath, file);
+            }
+            return filePath;
+        }
+
         #endregion other training module end
     }
 }
