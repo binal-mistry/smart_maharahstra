@@ -1619,10 +1619,10 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid Name at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].email))
-                    {
-                        errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
-                    }
+                    //if (string.IsNullOrEmpty(cboList[i].email))
+                    //{
+                    //    errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
+                    //}
                     if (string.IsNullOrEmpty(cboList[i].contactno) || !cboList[i].contactno.All(char.IsDigit) || cboList[i].contactno.Length != 10)
                     {
                         errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
@@ -1757,10 +1757,10 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid Participant Name at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].email))
-                    {
-                        errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
-                    }
+                    //if (string.IsNullOrEmpty(cboList[i].email))
+                    //{
+                    //    errors.Append("Please enter valid Email at line No. " + (i + 3) + "<br/>");
+                    //}
                     if (string.IsNullOrEmpty(cboList[i].contactno) || !cboList[i].contactno.All(char.IsDigit) || cboList[i].contactno.Length != 10)
                     {
                         errors.Append("Please enter valid mobile number at line No. " + (i + 3) + "<br/>");
