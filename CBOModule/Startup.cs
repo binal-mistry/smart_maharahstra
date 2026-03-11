@@ -7,6 +7,7 @@ using CBOModule.Areas.CBO.Service;
 using KibanaLog;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
@@ -204,7 +205,16 @@ namespace CBOModule
 
             // global error handler
             //app.UseMiddleware<SmartMaharashtra.Business.Common.ErrorHandlerMiddleware>();
-            app.UseStaticFiles();
+            //app.UseStaticFiles();
+            app.UseStaticFiles(new StaticFileOptions
+            {
+                OnPrepareResponse = ctx =>
+                {
+                    ctx.Context.Response.Headers.Append("Access-Control-Allow-Origin", "*");
+                    ctx.Context.Response.Headers.Append("Access-Control-Allow-Headers", "*");
+                    ctx.Context.Response.Headers.Append("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
+                }
+            });
 
             app.UseAuthentication();
             app.UseAuthorization();
