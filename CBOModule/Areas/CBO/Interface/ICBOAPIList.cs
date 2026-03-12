@@ -522,7 +522,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetExitPolicyDetails(CBOExitPolicyModel obj);
 
-        Result<DataTable> GetExitPolicyCBOList(CboAndDistrictDetails obj);
+        Result<DataTable> GetExitPolicyCBOList(CboExitPolicyListModel obj);
 
         Result<DataTable> GetExitPolicyReportData(CBOExitPolicyReport obj);
 

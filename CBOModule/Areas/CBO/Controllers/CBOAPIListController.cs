@@ -2038,7 +2038,7 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         [HttpPost, Route("GetExitPolicyCBOList")]
-        public IActionResult GetExitPolicyCBOList(CboAndDistrictDetails obj)
+        public IActionResult GetExitPolicyCBOList(CboExitPolicyListModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
             try
