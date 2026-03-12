@@ -14894,6 +14894,90 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GeCBOSanctionDetailsReport(DIUWiseCBOStatusModel obj, string authToken)
+        {
+          
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.riu))
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            if (!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (!string.IsNullOrEmpty(obj.worktype))
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.worktype));
+
+            var resultList = ResultList.SelectResult("cbo.cbosanctiondetailsreport", param);
+
+            var result = JsonConvert.DeserializeObject<List<CBODetails>>(resultList.Data);
+
+            var projectMonitoringDetails = result.Where(p => p.UniqueTender == 1).Select(p => new CBODetails()
+            {
+                UniqueCBO = p.UniqueCBO,
+                UniqueTender = p.UniqueTender,
+                cboname = p.cboname,
+                diu = p.diu,
+                riu = p.riu,
+                piu = p.piu,
+                cbocode = p.cbocode,
+                address = p.address,
+                nameofdirector = p.nameofdirector,
+                cbodirectormobileno = p.cbodirectormobileno,
+                Proposedsubproject = p.Proposedsubproject,
+                spacnumber = p.spacnumber,
+                spacdate = p.spacdate,
+                approvedcomponent = p.approvedcomponent,
+                crops = p.crops,
+                proposalcost = p.proposalcost,
+                approvalcost = p.approvalcost,
+                proposalsectiongrant = p.proposalsectiongrant,
+                tranche1loanamount = p.tranche1loanamount,
+                dateofloansaction = p.dateofloansaction,
+                revisedspac = p.revisedspac,
+                revisedspacamount = p.revisedspacamount,
+                tranche1amount = p.tranche1amount,
+                tranche1date = p.tranche1date,
+                tranche2amount = p.tranche2amount,
+                tranche2date = p.tranche2date,
+                tranche3amount = p.tranche3amount,
+                tranche3date = p.tranche3date,
+                tranche4amount = p.tranche4amount,
+                tranche4date = p.tranche4date,
+                totaltranche = p.totaltranche,
+                totaleslipamount = p.totaleslipamount,
+                pcmugrant = p.pcmugrant,
+                bcloan = p.bcloan,
+                cboextraamount = p.cboextraamount,
+                awardcost = p.awardcost,
+                nameofcontractor = p.nameofcontractor,
+                workorderdate = p.workorderdate,
+                percentageworkcomplete = p.percentageworkcomplete,
+                mbrecord_status = p.mbrecord_status,
+                total_ra_bill_amount = p.total_ra_bill_amount,
+                audit1status = p.audit1status,
+                audit2status = p.audit2status,
+                tenderdetails = result.Where(r => r.UniqueCBO == p.UniqueCBO).AsEnumerable().
+                Select(t => new CboTenderAndProgressReportDetails()
+                {
+                    tendername = t.tendername,
+                    approvedsubprojectname = t.approvedsubprojectname,
+                    approvedcost = t.approvedcost,
+                    totalsharegrants = t.totalsharegrants,
+                    totalsharebcloan = t.totalsharebcloan,
+                    totalcbocontributionextraamount = t.totalcbocontributionextraamount,
+                    totalbreakupamount = t.totalbreakupamount,
+                    remarks = t.remarks,
+                }).ToList()
+            }).ToList();
+
+            var TempResult = new Result<string>();
+            TempResult.Data = JsonConvert.SerializeObject(projectMonitoringDetails);
+            TempResult.IsSuccess = true;
+            return TempResult;
+        }
 
     }
 }
