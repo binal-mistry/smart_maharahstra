@@ -12,5 +12,6 @@ namespace CBOModule.Areas.CBO.Models
         public int typeofworkid { get; set; }
         public string riuid { get; set; }
         public int tenderrange { get; set; }
+        public string projecttype { get; set; }
     }
 }
