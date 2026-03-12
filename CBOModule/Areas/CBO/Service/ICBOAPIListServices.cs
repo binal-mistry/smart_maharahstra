@@ -2774,7 +2774,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
-        public Result<DataTable> GetExitPolicyCBOList(CboAndDistrictDetails obj)
+        public Result<DataTable> GetExitPolicyCBOList(CboExitPolicyListModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
