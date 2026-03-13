@@ -2857,4 +2857,17 @@ namespace CBOModule.Areas.CBO.Models
         public string remarks { get; set; }
     }
 
+    public class CBOExitPolicyReportModel
+    {
+        public string userid { get; set; }
+        public int? diuid { get; set; }
+        public int pcheck { get; set; }
+        public string cbouserid { get; set; }
+        public int? cboformid { get; set; }
+        public string piu { get; set; }
+        public int? riu { get; set; }
+        public string columntype { get; set; }
+        public string projecttype { get; set; }
+    }
+
 }
