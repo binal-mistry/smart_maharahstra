@@ -2788,4 +2788,73 @@ namespace CBOModule.Areas.CBO.Models
         public int? chk { get; set; }
     }
 
+    public class CBODetails
+    {
+        public int srno { get; set; }
+        public string UniqueCBO { get; set; }
+        public int UniqueTender { get; set; }
+        public string cboname { get; set; }
+        public string diu { get; set; }
+        public string riu { get; set; }
+        public string piu { get; set; }
+        public string cbocode { get; set; }
+        public string address { get; set; }
+        public string nameofdirector { get; set; }
+        public string cbodirectormobileno { get; set; }
+        public string Proposedsubproject { get; set; }
+        public string spacnumber { get; set; }
+        public string spacdate { get; set; }
+        public string approvedcomponent { get; set; }
+        public string crops { get; set; }
+        public string proposalcost { get; set; }
+        public string approvalcost { get; set; }
+        public string proposalsectiongrant { get; set; }
+        public string tranche1loanamount { get; set; }
+        public string dateofloansaction { get; set; }
+        public string revisedspac { get; set; }
+        public string revisedspacamount { get; set; }
+        public string tranche1amount { get; set; }
+        public string tranche1date { get; set; }
+        public string tranche2amount { get; set; }
+        public string tranche2date { get; set; }
+        public string tranche3amount { get; set; }
+        public string tranche3date { get; set; }
+        public string tranche4amount { get; set; }
+        public string tranche4date { get; set; }
+        public string totaltranche { get; set; }
+        public string totaleslipamount { get; set; }
+        public string pcmugrant { get; set; }
+        public string bcloan { get; set; }
+        public string cboextraamount { get; set; }
+        public string awardcost { get; set; }
+        public string nameofcontractor { get; set; }
+        public string workorderdate { get; set; }
+        public string percentageworkcomplete { get; set; }
+        public string mbrecord_status { get; set; }
+        public string total_ra_bill_amount { get; set; }
+        public string audit1status { get; set; }
+        public string audit2status { get; set; }
+        public string tendername { get; set; }
+        public string approvedsubprojectname { get; set; }
+        public string approvedcost { get; set; }
+        public string totalsharegrants { get; set; }
+        public string totalsharebcloan { get; set; }
+        public string totalcbocontributionextraamount { get; set; }
+        public string totalbreakupamount { get; set; }
+        public string remarks { get; set; }
+        public List<CboTenderAndProgressReportDetails> tenderdetails{ get; set; }
+    }
+
+    public class CboTenderAndProgressReportDetails
+    {
+        public string tendername { get; set; }
+        public string approvedsubprojectname { get; set; }
+        public string approvedcost { get; set; }
+        public string totalsharegrants { get; set; }
+        public string totalsharebcloan { get; set; }
+        public string totalcbocontributionextraamount { get; set; }
+        public string totalbreakupamount { get; set; }
+        public string remarks { get; set; }
+    }
+
 }
