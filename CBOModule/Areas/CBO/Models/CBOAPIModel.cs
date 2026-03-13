@@ -14,6 +14,7 @@ namespace CBOModule.Areas.CBO.Models
         public string piu { get; set; }
         public string riu { get; set; }
         public int? diu { get; set; }
+        public string projecttype { get; set; }
 
         public string CBOUniqueCode { get; set; }
         public int CBOMasterTypeId { get; set; }
@@ -590,6 +591,7 @@ namespace CBOModule.Areas.CBO.Models
         public string cbonumber { get; set; }
         public int rowid { get; set; }
         public string columnname { get; set; }
+        public string projecttype { get; set; }
     }
     public class ProjectImplementationPlanningReportModel
     {
@@ -681,7 +683,7 @@ namespace CBOModule.Areas.CBO.Models
         public string piuid { get; set; }
         public InspectionReportDetails? inspectionreportobj { get; set; }
         public string role { get; set; }
-
+        public string projecttype { get; set; }
     }
     public class InspectionReportDetails
     {
@@ -1905,6 +1907,7 @@ namespace CBOModule.Areas.CBO.Models
         public string piu { get; set; }
         public string riu { get; set; }
         public int? diu { get; set; }
+        public string projecttype { get; set; }
     }
     public class ComponentwiseCBOListModel
     {
@@ -1912,6 +1915,7 @@ namespace CBOModule.Areas.CBO.Models
         public string piu { get; set; }
         public string riu { get; set; }
         public int? diu { get; set; }
+        public string projecttype { get; set; }
     }
     public class TrancheDataModel
     {
@@ -1964,7 +1968,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? districtid { get; set; }
         public string riuid { get; set; }
         public string piuid { get; set; }
-
+        public string projecttype { get;set; }
     }
 
     public class PendingActionModel
@@ -2168,6 +2172,7 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public int? diu { get; set; }
         public string crop { get; set; }
+        public string projecttype { get; set; }
     }
     
     public class LoanProcessTrackingData
@@ -2207,7 +2212,7 @@ namespace CBOModule.Areas.CBO.Models
         public string reasonfordelay { get; set; }
         public string contactnumber { get; set; }
         public string loancase { get; set; }
-
+        public string projecttype { get; set; }
     }
 
     public class BidderReportModel
