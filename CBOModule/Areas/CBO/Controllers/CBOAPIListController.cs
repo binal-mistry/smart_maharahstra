@@ -2077,6 +2077,27 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+
+        [HttpPost, Route("GetCBOExitPolicyReportCBOList")]
+        public IActionResult GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBOExitPolicyReportCBOList(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         #endregion 
 
         #region CBO Forward, Revert and Reject

@@ -528,5 +528,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GeCBOSanctionDetailsReport(DIUWiseCBOStatusModel obj, string authToken);
 
+        Result<string> GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj);
+
     }
 }

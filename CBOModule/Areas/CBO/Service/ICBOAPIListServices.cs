@@ -7608,7 +7608,11 @@ namespace CBOModule.Areas.CBO.Service
                         FourthRABillDate = t.FourthRABillDate,
                         FinalRABillAmount = t.FinalRABillAmount,
                         FinalRABillDate = t.FinalRABillDate,
-                        Remark = t.Remark
+                        Remark = t.Remark,
+                        totalsharegrants = t.totalsharegrants,
+                        totalsharebcloan = t.totalsharebcloan,
+                        totalcbocontributionextraamount = t.totalcbocontributionextraamount,
+                        totalbreakupamount = t.totalbreakupamount
                     }).ToList()
                 }).ToList();
 
@@ -14977,6 +14981,29 @@ namespace CBOModule.Areas.CBO.Service
             TempResult.Data = JsonConvert.SerializeObject(projectMonitoringDetails);
             TempResult.IsSuccess = true;
             return TempResult;
+        }
+
+        public Result<string> GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            if (!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.piu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (obj.diuid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diuid.ToString()));
+            if (obj.riu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu.ToString()));
+            if (obj.columntype != null)
+                param.Add(_baseRepository.PrepareCommand("@p_columntype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.columntype));
+            if (!string.IsNullOrEmpty(obj.projecttype))
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+
+            var resultList = _resultListDI.SelectResult("cbo.cboexitpolicyreport", param);
+            return resultList;
         }
 
     }
