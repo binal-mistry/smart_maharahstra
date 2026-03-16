@@ -7608,7 +7608,11 @@ namespace CBOModule.Areas.CBO.Service
                         FourthRABillDate = t.FourthRABillDate,
                         FinalRABillAmount = t.FinalRABillAmount,
                         FinalRABillDate = t.FinalRABillDate,
-                        Remark = t.Remark
+                        Remark = t.Remark,
+                        totalsharegrants = t.totalsharegrants,
+                        totalsharebcloan = t.totalsharebcloan,
+                        totalcbocontributionextraamount = t.totalcbocontributionextraamount,
+                        totalbreakupamount = t.totalbreakupamount
                     }).ToList()
                 }).ToList();
 
