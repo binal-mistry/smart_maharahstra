@@ -7612,7 +7612,8 @@ namespace CBOModule.Areas.CBO.Service
                         totalsharegrants = t.totalsharegrants,
                         totalsharebcloan = t.totalsharebcloan,
                         totalcbocontributionextraamount = t.totalcbocontributionextraamount,
-                        totalbreakupamount = t.totalbreakupamount
+                        totalbreakupamount = t.totalbreakupamount,
+                        totalrabillamount = t.totalrabillamount
                     }).ToList()
                 }).ToList();
 

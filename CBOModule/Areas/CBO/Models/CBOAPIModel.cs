@@ -1343,7 +1343,7 @@ namespace CBOModule.Areas.CBO.Models
         public string totalsharebcloan { get; set; }
         public string totalcbocontributionextraamount { get; set; }
         public string totalbreakupamount { get; set; }
-
+        public decimal? totalrabillamount { get; set; }
     }
 
     public class ProjectMonitoringDetails
@@ -1422,6 +1422,7 @@ namespace CBOModule.Areas.CBO.Models
         public string totalsharebcloan { get; set; }
         public string totalcbocontributionextraamount { get; set; }
         public string totalbreakupamount { get; set; }
+        public decimal? totalrabillamount { get; set; }
     }
 
     public class ProcurementDashboardParamsModel
