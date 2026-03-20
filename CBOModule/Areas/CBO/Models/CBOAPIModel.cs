@@ -1339,7 +1339,11 @@ namespace CBOModule.Areas.CBO.Models
         public string Remark { get; set; }
         public decimal? ExpenditureAsPerESlip { get; set; }
         public decimal? TrancheDaysDiff { get; set; }
-
+        public string totalsharegrants { get; set; }
+        public string totalsharebcloan { get; set; }
+        public string totalcbocontributionextraamount { get; set; }
+        public string totalbreakupamount { get; set; }
+        public decimal? totalrabillamount { get; set; }
     }
 
     public class ProjectMonitoringDetails
@@ -1414,6 +1418,11 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? FinalRABillAmount { get; set; }
         public string FinalRABillDate { get; set; }
         public string Remark { get; set; }
+        public string totalsharegrants { get; set; }
+        public string totalsharebcloan { get; set; }
+        public string totalcbocontributionextraamount { get; set; }
+        public string totalbreakupamount { get; set; }
+        public decimal? totalrabillamount { get; set; }
     }
 
     public class ProcurementDashboardParamsModel
