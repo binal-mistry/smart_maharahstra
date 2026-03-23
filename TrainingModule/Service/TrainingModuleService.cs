@@ -2006,6 +2006,9 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_training_conducted_by", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.training_conducted_by));
                 if (obj.eventtype != null && obj.eventtype > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_event_type", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
+                if (!string.IsNullOrEmpty(obj.eventid))
+                    param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventid));
+                
                 resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
             }
             catch (Exception ex)
