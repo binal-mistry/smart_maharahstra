@@ -89,4 +89,16 @@ namespace TrainingModule.Models
         public int scstcbo { get; set; }
         public int othercbo { get; set; }
     }
+    public class OtherTrainingEventReportModel
+    {
+        public int chk { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public int? diu { get; set; }
+        public string cbocode { get; set; }
+        public string designation { get; set; }
+        public string training_conducted_by { get; set; }
+        public int? eventtype { get; set; }
+        public string eventid { get; set; }
+    }
 }
