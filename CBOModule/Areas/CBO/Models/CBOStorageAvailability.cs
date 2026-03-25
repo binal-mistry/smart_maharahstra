@@ -63,7 +63,7 @@ namespace CBOModule.Areas.CBO.Models
         public string villagelatitude { get; set; }
         public string villagelongitude { get; set; }
 
-
+        public bool iscbosubmited { get; set; }
     }
 
 }
