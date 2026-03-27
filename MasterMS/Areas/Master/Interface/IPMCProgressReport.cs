@@ -1,0 +1,20 @@
+﻿using MasterMS.Areas.Master.Models;
+using SmartMaharashtra.Database.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MasterMS.Areas.Master.Interface
+{
+    public interface IPMCProgressReport
+    {
+        Result<string> GetPMCActvityList();
+        Result<string> GetPMCWorkTypeList();
+        Result<string> GetPMCActvityWiseWorkCompletionDetail(PMCProgressReportModel obj);
+        Result<DataTable> SavePMCActvityWiseWorkCompletionDetail(PMCProgressReportModel obj);
+        Result<string> GetPMCProgressReportList(PMCProgressReportModel obj);
+        Result<DataTable> DeletePMCProgressReport(PMCProgressReportModel obj);
+    }
+}
