@@ -39,4 +39,45 @@ namespace MasterMS.Areas.Master.Models
         public string rabillremark { get; set; }
         
     }
+    public class PMCWeeklyMarketModel
+    {
+        public int? chk { get; set; }
+        public string userid { get; set; }
+        public int? id { get; set; }
+        public int? workcompleteid { get; set; }
+        public PMCWeeklyMarketDetail PMCWeeklyMarketDetail { get; set; }
+    }
+    public class PMCWeeklyMarketDetail
+    {
+        public int? id  { get; set; }
+        public string workcompletionmasterid  { get; set; }
+        public int? nameoffarmerweeklymarket  { get; set; }
+        public string techsanctionauthorityfile  { get; set; }
+        public string techsanctionauthoritydate  { get; set; }
+        public decimal? administartiveamount  { get; set; }
+        public string administrativedate  { get; set; }
+        public string tenderpublishedfile { get; set; }
+        public decimal? bidderamount { get; set; }
+        public string bidderfile  { get; set; }
+        public string workorderdate  { get; set; }
+        public decimal? expences { get; set; }
+        public string marketplace { get; set; }
+        public string cboname { get; set; }
+        public int? nooffarmer { get; set; }
+        public string cropname  { get; set; }
+        public int? broughtquentity { get; set; }
+        public string commoditysold { get; set; }
+        public decimal? cropwiserate { get; set; }
+        public decimal? noofcitizenvisited { get; set; }
+        public string dateofmarket  { get; set; }
+        public string description { get; set; }
+        public string workcompletionuploadfile { get; set; }
+        public string workcompletionremark { get; set; }
+        public decimal? rabillamount { get; set; }
+        public string rabilldate { get; set; }
+        public string rabillremark { get; set; }
+        public string workcompletionexpensedate { get; set; }
+        public string workcompletionrabillfile { get; set; }
+
+    }
 }
