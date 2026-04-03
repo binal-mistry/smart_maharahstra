@@ -16,5 +16,10 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> SavePMCActvityWiseWorkCompletionDetail(PMCProgressReportModel obj);
         Result<string> GetPMCProgressReportList(PMCProgressReportModel obj);
         Result<DataTable> DeletePMCProgressReport(PMCProgressReportModel obj);
+        Result<string> GetPMCWeeklyMarketList();
+        Result<string> GetWeeklyMarketWorkCompletionDetails();
+        Result<DataTable> SavePMCWeeklyMarketDetails(PMCWeeklyMarketModel obj);
+        Result<string> GetPMCWeeklyMarketReportList(PMCWeeklyMarketModel obj);
+        Result<DataTable> DeletePMCWeeklyMarketDetail(PMCWeeklyMarketModel obj);
     }
 }
