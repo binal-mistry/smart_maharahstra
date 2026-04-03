@@ -1437,7 +1437,7 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? ToDate { get; set;}
         public string CBOUserIds { get; set; }
         public string CBOCodes { get; set; }
-        public int? projecttype { get; set; }
+        public string projecttype { get; set; }
         public string yearid { get; set; }
     }
 
