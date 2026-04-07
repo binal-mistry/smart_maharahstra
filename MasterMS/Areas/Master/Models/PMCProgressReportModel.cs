@@ -45,7 +45,12 @@ namespace MasterMS.Areas.Master.Models
         public string userid { get; set; }
         public int? id { get; set; }
         public int? workcompleteid { get; set; }
+        public int? marketname { get; set; }
+        public string marketdate { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
         public PMCWeeklyMarketDetail PMCWeeklyMarketDetail { get; set; }
+        public List<CBOWiseWeeklyMarketDetail> CBOWiseWeeklyMarketDetail { get; set; }
     }
     public class PMCWeeklyMarketDetail
     {
@@ -79,5 +84,17 @@ namespace MasterMS.Areas.Master.Models
         public string workcompletionexpensedate { get; set; }
         public string workcompletionrabillfile { get; set; }
 
+    }
+    public class CBOWiseWeeklyMarketDetail
+    {
+        public int? id { get; set; }
+        public string cbocode { get; set; }
+        public int? nooffarmers { get; set; }
+        public int? cropid { get; set; }
+        public int? cropquantity { get; set; }
+        public int? cropcommodity { get; set; }
+        public decimal? croprate { get; set; }
+        public int? noofcitizenvisited { get; set; }
+       
     }
 }
