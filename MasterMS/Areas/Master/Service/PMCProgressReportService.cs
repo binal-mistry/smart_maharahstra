@@ -192,5 +192,77 @@ namespace MasterMS.Areas.Master.Service
             }
             return resultList;
         }
+
+        public Result<string> GetCBOList()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+            var resultList = _resultListDI.SelectResult("masterms.fnpmcweeklymarketcrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> SaveCBoWiseWeeklyMarketDetails(PMCWeeklyMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 7));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            param.Add(_baseRepository.PrepareCommand("@p_marketname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.marketname));
+            param.Add(_baseRepository.PrepareCommand("@p_marketdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketdate));            
+            param.Add(_baseRepository.PrepareCommand("@datajson_cbowiseweeklymarketdetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.CBOWiseWeeklyMarketDetail)));
+
+            resultList = _resultListDI.InsertUpdateResult("masterms.fnpmcweeklymarketcrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetCBOWiseWeeklyMarketReportData(PMCWeeklyMarketModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if(obj.marketname > 0)
+            param.Add(_baseRepository.PrepareCommand("@p_marketname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.marketname));
+            if(!string.IsNullOrEmpty(obj.marketdate))
+                param.Add(_baseRepository.PrepareCommand("@p_marketdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketdate));
+            if(!string.IsNullOrEmpty(obj.fromdate))
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.fromdate));
+            if(!string.IsNullOrEmpty(obj.todate))
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.todate));
+            var resultList = _resultListDI.SelectResult("masterms.fnpmcweeklymarketcrud", param);
+            return resultList;
+        }
+
+        public Result<DataTable> DeleteCBOWiseWeeklyMarketDetail(PMCWeeklyMarketModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 10));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                param.Add(_baseRepository.PrepareCommand("@p_marketname", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.marketname));
+                param.Add(_baseRepository.PrepareCommand("@p_marketdate", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.marketdate));
+
+                resultList = _resultListDI.InsertUpdateResult("masterms.fnpmcweeklymarketcrud", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
     }
 }
