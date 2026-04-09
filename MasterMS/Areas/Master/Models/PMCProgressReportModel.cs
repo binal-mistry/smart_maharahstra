@@ -97,4 +97,37 @@ namespace MasterMS.Areas.Master.Models
         public int? noofcitizenvisited { get; set; }
        
     }
+    public class MRLTestingModel
+    {
+        public int? id { get; set; }
+        public string userid { get; set; }
+        public int? chk { get; set; }
+        public string farmername { get; set; }
+        public string cbocode {get;set;}
+        public int? cropid { get; set; }
+        public MRLTestingDetail MRLTestingDetail { get; set; }
+    }
+    public class MRLTestingDetail
+    {
+        public int? id { get; set; }
+        public string cbocode { get; set; }
+        public int riu { get; set; }
+        public int diu { get; set; }
+        public string farmername { get; set; }
+        public string farmercontact { get; set; }
+        public int cropid { get; set; }
+        public string variety { get; set; }
+        public string cultivationmethod { get; set; }
+        public string lastpesticidespraydate { get; set; }
+        public string sampletype { get; set; }
+        public string samplecollectiondate { get; set; }
+        public string quantitycollected { get; set; }
+        public string collectedby { get; set; }
+        public string labname { get; set; }
+        public string dateofsampledispatch { get; set; }
+        public string testresult { get; set; }
+        public string detectedpesticides { get; set; }
+        public string remarks { get; set; }
+        public string mrltestingreportfile { get; set; }
+    }
 }
