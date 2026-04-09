@@ -25,5 +25,11 @@ namespace MasterMS.Areas.Master.Interface
         Result<DataTable> SaveCBoWiseWeeklyMarketDetails(PMCWeeklyMarketModel obj);
         Result<string> GetCBOWiseWeeklyMarketReportData(PMCWeeklyMarketModel obj);
         Result<DataTable> DeleteCBOWiseWeeklyMarketDetail(PMCWeeklyMarketModel obj);
+
+        Result<string> GetMRLTestingCBOList();
+        Result<DataTable> SaveMRLTestingData(MRLTestingModel obj);
+        Result<string> GetMRLTestingData(MRLTestingModel obj);
+        Result<DataTable> DeleteMRLTestingData(MRLTestingModel obj);
+        Result<string> GetMRLTestingReportData(MRLTestingModel obj);
     }
 }
