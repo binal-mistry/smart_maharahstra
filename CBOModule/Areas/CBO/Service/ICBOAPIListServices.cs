@@ -14712,6 +14712,31 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetUniqueCBOCropDetails(PPMapMonthlyReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 11));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if (obj.crop != null)
+                param.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.crop));
+            if (obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (!string.IsNullOrEmpty(obj.riu))
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (obj.yearid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.yearid));
+            if (!string.IsNullOrEmpty(obj.projecttype))
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            var resultList = ResultList.SelectResult("cbo.fnppmapmonthlydetails", param);
+
+            return resultList;
+        }
+
+
         public Result<string> PPMapDistrictWiseCBOCount(PPMapMonthlyReportModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -15007,5 +15032,30 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (obj.riu != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            if (obj.projecttype != null)
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (!string.IsNullOrEmpty(obj.year))
+                param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
+            if (obj.tranche != null)
+                param.Add(_baseRepository.PrepareCommand("@p_tranche", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tranche));
+            if(!string.IsNullOrEmpty(obj.dayrange))
+                param.Add(_baseRepository.PrepareCommand("@p_dayrange", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.dayrange));
+            if (obj.month != null)
+                param.Add(_baseRepository.PrepareCommand("@p_month", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.month));
+            var resultList = _resultListDI.SelectResult("masterms.fngetrealeasedaysandmonthwisetranchereport", param);
+            return resultList;
+        }
     }
 }

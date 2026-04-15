@@ -508,6 +508,8 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCropWiseCBODetails(PPMapMonthlyReportModel obj);
 
+        Result<string> GetUniqueCBOCropDetails(PPMapMonthlyReportModel obj);
+
         Result<string> PPMapDistrictWiseCBOCount(PPMapMonthlyReportModel obj);
 
         Result<string> GetPublicPPMapMonthlyChartData();
@@ -529,6 +531,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GeCBOSanctionDetailsReport(DIUWiseCBOStatusModel obj, string authToken);
 
         Result<string> GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj);
+
+        Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj);
 
     }
 }
