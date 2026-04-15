@@ -530,5 +530,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj);
 
+        Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj);
+
     }
 }
