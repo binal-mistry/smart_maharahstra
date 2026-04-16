@@ -67,6 +67,8 @@ namespace CBOModule.Areas.CBO.Models
         public string diuselfieoncbosite { get; set; }
 
         public bool iscbostartedexitprocess { get; set; }
+        public bool isdiushowmenu { get; set; }
+        public bool isdiusubmited { get;set; }
     }
 
 }
