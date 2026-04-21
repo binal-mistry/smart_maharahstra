@@ -228,6 +228,7 @@ namespace TrainingModule.Models
         public string todate { get; set; }
         public bool isdefaultdata { get; set; }
         public string selectedyear { get; set; }
+        public int? implementingagency { get; set; }
     }
 
     public class trainingDashboardData

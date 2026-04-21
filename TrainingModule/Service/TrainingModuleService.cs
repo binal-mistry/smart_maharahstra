@@ -1371,7 +1371,7 @@ namespace TrainingModule.Service
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
             var param = new List<NpgsqlParameter>();
-            var resultList = new Result<string>();
+            var resultList = new Result<string>(); 
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
@@ -1382,7 +1382,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.fromdate)));
                 if (obj.todate != null)
                     param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Timestamp, ParameterDirection.Input, Convert.ToDateTime(obj.todate)));
-
+                if(obj.implementingagency != null && obj.implementingagency > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.implementingagency));
                 resultList = _resultListDI.SelectResult("training.fngetrametiwisetrainingreport", param);
             }
             catch (Exception ex)
