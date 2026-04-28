@@ -493,6 +493,14 @@ namespace CBOModule.Areas.CBO.Models
         public string scst { get; set; }
         public string nooffarmerpladgeloan { get; set; }
         public string amountofpledgeloan { get; set; }
+        public string nooffarmerwarehousetaken { get; set; }
+        public string nooffarmerwarehousereceipts { get; set; }
+        public string nooffarmerloanagainstreceipts { get; set; }
+        public string farmeramountofpledgeloan { get; set; }
+        public string nooffirmwarehousetaken { get; set; }
+        public string nooffirmwarehousereceipts { get; set; }
+        public string nooffirmloanagainstreceipts { get; set; }
+        public string firmamountofpledgeloan { get; set; }
     }
 
     public class MarketRegulationsPublicationReleasedModel
