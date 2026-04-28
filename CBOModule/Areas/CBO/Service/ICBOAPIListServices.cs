@@ -15057,5 +15057,34 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("masterms.fngetrealeasedaysandmonthwisetranchereport", param);
             return resultList;
         }
+        public Result<string> GetCBOMNEFormTrackingDetails(CBOMNEFormTrackingModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_formname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.formname));
+                if (!string.IsNullOrEmpty(obj.piu))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                if (!string.IsNullOrEmpty(obj.riu))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+                if (!string.IsNullOrEmpty(obj.diu))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+                if (!string.IsNullOrEmpty(obj.projecttype))
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                resultList = _resultListDI.SelectResult("cbo.cbomneformtrackingdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
     }
 }

@@ -2879,4 +2879,14 @@ namespace CBOModule.Areas.CBO.Models
         public string projecttype { get; set; }
     }
 
+    public class CBOMNEFormTrackingModel
+    {
+        public string formname { get; set; }
+        public string diu { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public string columntype { get; set; }
+        public string projecttype { get; set; }
+    }
+
 }
