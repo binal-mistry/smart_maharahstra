@@ -2720,6 +2720,25 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_nooffarmerpladgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffarmerpladgeloan)));
                 if (!string.IsNullOrEmpty(obj.amountofpledgeloan))
                     param.Add(_baseRepository.PrepareCommand("@p_amountofpledgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.amountofpledgeloan)));
+                
+                if (!string.IsNullOrEmpty(obj.nooffarmerwarehousetaken))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffarmerwarehousetaken", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffarmerwarehousetaken)));
+                if (!string.IsNullOrEmpty(obj.nooffarmerwarehousereceipts))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffarmerwarehousereceipts", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffarmerwarehousereceipts)));
+                if (!string.IsNullOrEmpty(obj.nooffarmerloanagainstreceipts))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffarmerloanagainstreceipts", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffarmerloanagainstreceipts)));
+                if (!string.IsNullOrEmpty(obj.farmeramountofpledgeloan))
+                    param.Add(_baseRepository.PrepareCommand("@p_farmeramountofpledgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.farmeramountofpledgeloan)));
+                if (!string.IsNullOrEmpty(obj.nooffirmwarehousetaken))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffirmwarehousetaken", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffirmwarehousetaken)));
+                if (!string.IsNullOrEmpty(obj.nooffirmwarehousereceipts))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffirmwarehousereceipts", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffirmwarehousereceipts)));
+                if (!string.IsNullOrEmpty(obj.nooffirmloanagainstreceipts))
+                    param.Add(_baseRepository.PrepareCommand("@p_nooffirmloanagainstreceipts", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToInt32(obj.nooffirmloanagainstreceipts)));
+                if (!string.IsNullOrEmpty(obj.firmamountofpledgeloan))
+                    param.Add(_baseRepository.PrepareCommand("@p_firmamountofpledgeloan", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, Convert.ToDecimal(obj.firmamountofpledgeloan)));
+
+
                 resultList = _resultListDI.InsertUpdateResult("MnE.fnstatewarehousingintegrationcrud", param);
             }
             catch (Exception ex)
