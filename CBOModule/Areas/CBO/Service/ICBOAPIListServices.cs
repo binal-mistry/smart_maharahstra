@@ -15115,5 +15115,26 @@ namespace CBOModule.Areas.CBO.Service
             
             return resultList;
         }
+
+        public Result<string> GetCBOWiseReportDetail(ApprovedCBOReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            //string district = Convert.ToString(obj.districtid);
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if(!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.riu))
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            if (obj.diu != null && obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (obj.eslipamount != null && obj.eslipamount > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_eslipamount", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eslipamount));
+
+            resultList = _resultListDI.SelectResult("cbo.fngetapprovedcbowisedetails", param);
+
+            return resultList;
+        }
     }
 }

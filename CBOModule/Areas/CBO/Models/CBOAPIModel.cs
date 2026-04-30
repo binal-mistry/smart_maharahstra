@@ -2878,5 +2878,13 @@ namespace CBOModule.Areas.CBO.Models
         public string columntype { get; set; }
         public string projecttype { get; set; }
     }
-
+    public class ApprovedCBOReportModel
+    {
+        public int? chk { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public int? diu { get; set; }
+        public int? eslipamount { get; set; }
+        
+    }
 }
