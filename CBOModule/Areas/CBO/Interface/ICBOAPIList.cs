@@ -536,5 +536,6 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOMNEFormTrackingDetails(CBOMNEFormTrackingModel obj);
 
+        Result<string> GetPendingDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
     }
 }
