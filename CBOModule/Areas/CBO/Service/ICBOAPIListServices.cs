@@ -8231,7 +8231,7 @@ namespace CBOModule.Areas.CBO.Service
                 resultData = JsonConvert.DeserializeObject<List<CBOAuditDataModel>>(result.Data);
 
                 var approvedCBO = resultData.Count(x => x.IsProposalSanctionApproved == 1 && x.UniqueCbo == 1);
-                var tranche2ReleaseCBO = resultData.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1);
+                var tranche2ReleaseCBO = resultData.Count(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1 && x.tranche2amount > 0);
                 var Tranche2ReleaseCBOExcelData = resultData.Where(x => x.IsTanche2Approved == 1 && x.UniqueCbo == 1)
                                     .Select(s => new ApprovedCBOExcelDataModel()
                                     {

@@ -1537,6 +1537,8 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? Tranche2Date { get; set; }
         public string AssignedToUser { get; set; }
         public DateTime? AuditFormApprovedDate { get; set; }
+
+        public decimal? tranche2amount { get; set; }
     }
 
     public class CBOAuditDashboardChartsModel
