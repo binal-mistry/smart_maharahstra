@@ -1513,6 +1513,7 @@ namespace CBOModule.Areas.CBO.Models
         public string PIUList { get; set; }
         public string CBOUserIds { get; set; }
         public string CBOCodes { get; set; }
+        public int? audittype { get; set; }
 
     }
 
