@@ -179,5 +179,29 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Controller
             return BadRequest(JsonConvert.SerializeObject(resultList));
         }
         #endregion
+
+        [HttpPost, Route("GetGrievanceDashboardData")]
+        public IActionResult GetGrievanceDashboardData(GrievanceDashboardDataModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+
+                var resultList = _IGrievanceDetail.GetGrievanceDashboardData(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {                   
+                        return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
     }
 }
