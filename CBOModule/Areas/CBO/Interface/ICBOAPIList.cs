@@ -537,5 +537,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOMNEFormTrackingDetails(CBOMNEFormTrackingModel obj);
 
         Result<string> GetPendingDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
+        Result<string> GetCBOWiseReportDetail(ApprovedCBOReportModel obj);
+        Result<string> GetPIUWiseTrancheReportDetail(PIUWiseTrancheReportModel obj);
     }
 }
