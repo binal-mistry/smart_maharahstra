@@ -12945,7 +12945,8 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_componentcategoryname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentcategoryname));
+                if (!string.IsNullOrEmpty(obj.componentcategoryname))
+                    param.Add(_baseRepository.PrepareCommand("@p_componentcategoryname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentcategoryname));
                 if(!string.IsNullOrEmpty(obj.piu))
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
                 if(!string.IsNullOrEmpty(obj.riu))
