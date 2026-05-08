@@ -128,6 +128,27 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Service
             return resultList;
         }
 
+        public Result<string> GetGrievanceDashboardData(GrievanceDashboardDataModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if(!string.IsNullOrEmpty(obj.processflow))
+                param.Add(_baseRepository.PrepareCommand("@p_processflow", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.processflow));
+            if(obj.level != null && obj.level > 0 )
+                param.Add(_baseRepository.PrepareCommand("@p_level", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level));
+            if (obj.diu != null && obj.diu > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (obj.nature != null && obj.nature > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_nature", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.nature));
+            if (!string.IsNullOrEmpty(obj.residense))
+                param.Add(_baseRepository.PrepareCommand("@p_residense", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.residense));
+
+            var resultList = _resultListDI.SelectResult("grievance.fngetgrievancedashboarddata", param);
+            return resultList;
+        }
+
         #endregion
     }
 }

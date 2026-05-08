@@ -17,5 +17,6 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Interface
         Result<string> GetGrievanceTabDetailMaster(GrievanceDetailMasterModel obj);
 
         Result<string> GetGrievanceOrgList(GrievanceDetailMasterModel obj);
+        Result<string> GetGrievanceDashboardData(GrievanceDashboardDataModel obj);
     }
 }
