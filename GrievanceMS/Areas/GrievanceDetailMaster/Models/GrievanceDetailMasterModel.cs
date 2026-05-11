@@ -26,4 +26,13 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Models
         public bool? isenable { get; set; }
 
     }
+    public class GrievanceDashboardDataModel
+    {
+        public int? chk { get; set; }
+        public string processflow { get; set; }
+        public int? level { get; set; }
+        public int? diu { get; set; }
+        public int? nature { get; set; }
+        public string residense { get; set; }
+    }
 }
