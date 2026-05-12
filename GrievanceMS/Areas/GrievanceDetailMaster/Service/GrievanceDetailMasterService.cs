@@ -138,8 +138,8 @@ namespace GrievanceMS.Areas.GrievanceDetailMaster.Service
                 param.Add(_baseRepository.PrepareCommand("@p_processflow", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.processflow));
             if(obj.level != null && obj.level > 0 )
                 param.Add(_baseRepository.PrepareCommand("@p_level", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.level));
-            if (obj.diu != null && obj.diu > 0)
-                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
+            if (!string.IsNullOrEmpty(obj.diu))
+                param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
             if (obj.nature != null && obj.nature > 0)
                 param.Add(_baseRepository.PrepareCommand("@p_nature", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.nature));
             if (!string.IsNullOrEmpty(obj.residense))
