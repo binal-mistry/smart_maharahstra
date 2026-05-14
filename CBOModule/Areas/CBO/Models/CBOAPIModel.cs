@@ -2911,4 +2911,17 @@ namespace CBOModule.Areas.CBO.Models
         public int? formid { get; set; }
         public string eligibletranche { get; set; }
     }
+
+    public class BuyerWiseCBOReportModel
+    {
+        public int? chk { get; set; }
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public int? diu { get; set; }
+        public string crop { get; set; }
+        public string projecttype { get; set; }
+        public string userid { get; set; }
+        public string buyername { get; set; }
+        public string type { get; set; }
+    }
 }
