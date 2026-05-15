@@ -655,7 +655,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? AwardCost { get; set; }
         public DateTime? AwardDate { get; set; }
         public int EslipRow { get; set; }
-        public decimal? TotalEslipAmount { get;set; }
+        public decimal? TotalEslipAmount { get; set; }
         public DateTime? EslipWorkStartDate { get; set; }
         public int ApprovedProjectCostRow { get; set; }
         public decimal? ApprovalCost { get; set; }
@@ -841,7 +841,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? OrgId { get; set; }
         public string OrgName { get; set; }
-        public string OrgType { get; set; }        
+        public string OrgType { get; set; }
         public List<StorageTypesDetail> StorageTypesDetails { get; set; } = new List<StorageTypesDetail>();
     }
     public class StorageTypesDetail
@@ -948,7 +948,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class CBODashboardChartParamsModel
     {
-        public int? Check {  get; set; }
+        public int? Check { get; set; }
         public string PIU { get; set; }
         public string RIU { get; set; }
         public string DIU { get; set; }
@@ -960,7 +960,7 @@ namespace CBOModule.Areas.CBO.Models
     }
     public class ReportWizardParamsModel
     {
-        public int? Check {  get; set; }
+        public int? Check { get; set; }
         public string PIU { get; set; }
         public string RIU { get; set; }
         public string DIU { get; set; }
@@ -1009,7 +1009,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? ScheduledTribes { get; set; }
         public int? TypeofWorkId { get; set; }
         public string TypeofWorkName { get; set; }
-        public string TenderName{ get; set; }
+        public string TenderName { get; set; }
         public int? ProgressReportWorkCompleteMasterId { get; set; }
         public decimal? ProgressWorkTenderCost { get; set; }
         public string PercentageWorkComplete { get; set; }
@@ -1259,7 +1259,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? VillageId { get; set; }
         public string VillageLatitude { get; set; }
         public string VillageLongitude { get; set; }
-        
+
         public string CboName { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovalCost { get; set; }
@@ -1374,7 +1374,7 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? Tranche4Date { get; set; }
         public decimal? TotalTranche { get; set; }
         public DateTime? SanctionOrderDate { get; set; }
-        public List<ProjectMonitoringCboTenderAndProgressReportDetails> TenderAndProgressReportDetails { get; set;}
+        public List<ProjectMonitoringCboTenderAndProgressReportDetails> TenderAndProgressReportDetails { get; set; }
         //public List<ProjectMonitoringCboProgressReportDetails> ProgressReportDetails { get; set;}
         public decimal? ExpenditureAsPerESlip { get; set; }
         public decimal? TrancheDaysDiff { get; set; }
@@ -1433,8 +1433,8 @@ namespace CBOModule.Areas.CBO.Models
         public string PIUList { get; set; }
         public string typeofwork { get; set; }
         public int? tenderrange { get; set; }
-        public DateTime? FromDate { get; set;}
-        public DateTime? ToDate { get; set;}
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
         public string CBOUserIds { get; set; }
         public string CBOCodes { get; set; }
         public string projecttype { get; set; }
@@ -1980,7 +1980,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? districtid { get; set; }
         public string riuid { get; set; }
         public string piuid { get; set; }
-        public string projecttype { get;set; }
+        public string projecttype { get; set; }
     }
 
     public class PendingActionModel
@@ -1988,12 +1988,12 @@ namespace CBOModule.Areas.CBO.Models
         public int? UniqueForm { get; set; }
         public string AssignedUserId { get; set; }
         public int? CboFormId { get; set; }
-        public string FormName { get; set; } 
+        public string FormName { get; set; }
         public int? PendingCounts { get; set; }
-        public string UserId { get; set; } 
-        public string Username { get; set; }  
-        public string OriginalEmail { get; set; }  
-        public string FinalEmail { get; set; } 
+        public string UserId { get; set; }
+        public string Username { get; set; }
+        public string OriginalEmail { get; set; }
+        public string FinalEmail { get; set; }
     }
 
     public class EslipTenderVSRABillDetailsList
@@ -2149,7 +2149,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class LoanStatusModel
     {
-        public int? Check { get; set; } 
+        public int? Check { get; set; }
         public string CBOUserId { get; set; }
         public int? districtid { get; set; }
         public int? riuid { get; set; }
@@ -2186,14 +2186,14 @@ namespace CBOModule.Areas.CBO.Models
         public string crop { get; set; }
         public string projecttype { get; set; }
     }
-    
+
     public class LoanProcessTrackingData
     {
         public string piu { get; set; }
         public string riu { get; set; }
         public int? diu { get; set; }
-        public int? id { get; set; } 
-        public string cbonumber {get; set;}
+        public int? id { get; set; }
+        public string cbonumber { get; set; }
         public string cboname { get; set; }
         public string proposedcost { get; set; }
         public string approvedcost { get; set; }
@@ -2290,7 +2290,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ismachinemanufactureservice { get; set; }
         public string manufacturedistrict { get; set; }
 
-        public List<BidderMachineDetails> BidderMachineDetails { get; set; }    
+        public List<BidderMachineDetails> BidderMachineDetails { get; set; }
     }
 
     public class BidderMachineDetails
@@ -2299,7 +2299,7 @@ namespace CBOModule.Areas.CBO.Models
         public string machinetype { get; set; }
         public string capacityname { get; set; }
 
-        public List<BidderMachineDetails> bidderMachineDetails{get;set;}
+        public List<BidderMachineDetails> bidderMachineDetails { get; set; }
     }
     public class CBOPerformanceData
     {
@@ -2313,7 +2313,7 @@ namespace CBOModule.Areas.CBO.Models
         public string intrastructurecommencement { get; set; }
         public string machineryinstalled { get; set; }
         public string comoditytransit { get; set; }
-        public string incomeaccural {get;set;}
+        public string incomeaccural { get; set; }
         public string CboName { get; set; }
         public string CboCode { get; set; }
         public string DIU { get; set; }
@@ -2389,7 +2389,7 @@ namespace CBOModule.Areas.CBO.Models
         public string ScNonComplianceOtherReason { get; set; }
 
         public string LabourHealthSafetyId { get; set; }
-        public string CsaTechnologiesAdoptedId { get; set; } 
+        public string CsaTechnologiesAdoptedId { get; set; }
 
         public int? infrastructureShareholder { get; set; }
         public int? machineryShareholder { get; set; }
@@ -2793,7 +2793,7 @@ namespace CBOModule.Areas.CBO.Models
     {
         public string userid { get; set; }
         public string districtid { get; set; }
-        public string riuid { get; set; }   
+        public string riuid { get; set; }
         public string piuid { get; set; }
         public string projecttype { get; set; }
 
@@ -2854,7 +2854,7 @@ namespace CBOModule.Areas.CBO.Models
         public string totalcbocontributionextraamount { get; set; }
         public string totalbreakupamount { get; set; }
         public string remarks { get; set; }
-        public List<CboTenderAndProgressReportDetails> tenderdetails{ get; set; }
+        public List<CboTenderAndProgressReportDetails> tenderdetails { get; set; }
     }
 
     public class CboTenderAndProgressReportDetails
@@ -2899,7 +2899,7 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public int? diu { get; set; }
         public int? eslipamount { get; set; }
-        
+
     }
     public class PIUWiseTrancheReportModel
     {
@@ -2923,5 +2923,47 @@ namespace CBOModule.Areas.CBO.Models
         public string userid { get; set; }
         public string buyername { get; set; }
         public string type { get; set; }
+    }
+
+    public class CBOSuccessStryModel
+    {
+        public string cbonumber { get; set; }
+        public string userid { get; set; }
+
+        public CBOSuccessStoryDetailsModel successStoryDetails { get; set; }
+
+        public List<TurnOverDetailsModel> turnoverDetails { get; set; }
+
+    }
+
+    public class CBOSuccessStoryDetailsModel
+    {
+        public string infrastructureoutsidephoto { get; set; }
+        public string infrastructureinsidephoto { get; set; }
+        public List<int> warehouse { get; set; }
+        public string storagecapacity { get; set; }
+        public string machinename { get; set; }
+        public string machinecapacity { get; set; }
+        public string buyername { get; set; }
+        public List<string> targetcrop { get; set; }
+        public string finishedproductname { get; set; }
+        public string packingsize { get; set; }
+        public int specility { get; set; }
+        public int certification { get; set; }
+        public string minorderquantity { get; set; }
+        public string paymentterms { get; set; }
+        public string farmerbenifite { get; set; }
+        public string farmerincome { get; set; }
+        public string productivity { get; set; }
+        public string employment { get; set; }
+        public string envoirnmentalimpact { get; set; }
+        public string videolink { get; set; }
+    }
+
+    public class TurnOverDetailsModel
+    {
+        public string fy { get; set; }
+        public string commoditysold { get; set; }
+        public string revenuegenerated { get; set; }   
     }
 }
