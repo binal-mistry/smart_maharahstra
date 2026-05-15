@@ -15906,5 +15906,76 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetSuccessStoryWarehouseMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+
+            var resultList = _resultListDI.SelectResult("cbo.successstorycrud", param);
+            return resultList;
+        }
+        public Result<string> GetSuccessStorySpecilityMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 3));
+
+            var resultList = _resultListDI.SelectResult("cbo.successstorycrud", param);
+            return resultList;
+        }
+        public Result<string> GetSuccessStoryCertificationMaster()
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+
+            var resultList = _resultListDI.SelectResult("cbo.successstorycrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetSuccessStoryAutoFatchDetails(CBOSuccessStryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if (!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            
+            resultList = _resultListDI.SelectResult("cbo.successstorycrud", param);
+
+            return resultList;
+        }
+
+        public Result<DataTable> SaveSuccessStoryDetails(CBOSuccessStryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 5));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            param.Add(_baseRepository.PrepareCommand("@datajsonsuccessstorydetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.successStoryDetails)));
+            param.Add(_baseRepository.PrepareCommand("@datajsonturnoverdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.turnoverDetails)));
+
+            var resultList = _resultListDI.InsertUpdateResult("cbo.successstorycrud", param);
+            return resultList;
+        }
+
+        public Result<string> GetSuccessStoryDetails(CBOSuccessStryModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 6));
+            if (!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+            resultList = _resultListDI.SelectResult("cbo.successstorycrud", param);
+
+            return resultList;
+        }
+
     }
 }
