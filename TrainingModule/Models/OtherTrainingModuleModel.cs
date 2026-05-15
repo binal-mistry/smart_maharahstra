@@ -100,5 +100,6 @@ namespace TrainingModule.Models
         public string training_conducted_by { get; set; }
         public int? eventtype { get; set; }
         public string eventid { get; set; }
+        public string userid { get; set; }
     }
 }
