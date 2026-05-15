@@ -539,5 +539,16 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetPendingDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetCBOWiseReportDetail(ApprovedCBOReportModel obj);
         Result<string> GetPIUWiseTrancheReportDetail(PIUWiseTrancheReportModel obj);
+        Result<string> GetBuyerWiseCBOReportDetails(BuyerWiseCBOReportModel obj);
+        Result<string> GetBuyerWiseTotalEntryDetails(BuyerWiseCBOReportModel obj);
+        Result<string> GetBuyerWiseUniqueEntryDetails(BuyerWiseCBOReportModel obj);
+
+        Result<string> GetSuccessStoryWarehouseMaster();
+        Result<string> GetSuccessStorySpecilityMaster();
+        Result<string> GetSuccessStoryCertificationMaster();
+        Result<string> GetSuccessStoryAutoFatchDetails(CBOSuccessStryModel obj);
+
+        Result<DataTable> SaveSuccessStoryDetails(CBOSuccessStryModel obj);
+        Result<string> GetSuccessStoryDetails(CBOSuccessStryModel obj);
     }
 }
