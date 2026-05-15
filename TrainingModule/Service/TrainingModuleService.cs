@@ -1584,7 +1584,8 @@ namespace TrainingModule.Service
 
                 for (int i = 0; i < cboList.Count; i++)
                 {
-                    if (string.IsNullOrEmpty(cboList[i].piu))
+                    if (string.IsNullOrEmpty(cboList[i].piu) ||( cboList[i].piu.ToLower() != "agri" && cboList[i].piu.ToLower() != "msrlm" && cboList[i].piu.ToLower() != "ahd"
+                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf"))
                     {
                         errors.Append("Please enter valid PIU at line No. " + (i + 3) + "<br/>");
                     }
@@ -1596,11 +1597,11 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid Taluka at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].gender))
+                    if (string.IsNullOrEmpty(cboList[i].gender) || (cboList[i].gender.ToLower() != "male" && cboList[i].gender.ToLower() != "female"))
                     {
                         errors.Append("Please enter valid Gender at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].cast))
+                    if (string.IsNullOrEmpty(cboList[i].cast) || (cboList[i].cast.ToLower() != "sc/st" && cboList[i].cast.ToLower() != "other"))
                     {
                         errors.Append("Please enter valid Cast at line No. " + (i + 3) + "<br/>");
                     }
@@ -1612,7 +1613,7 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid CBO Name at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].designation))
+                    if (string.IsNullOrEmpty(cboList[i].designation) || ( cboList[i].designation.ToLower() != "bod" && cboList[i].designation.ToLower() != "shareholder"))
                     {
                         errors.Append("Please enter valid Designation at line No. " + (i + 3) + "<br/>");
                     }
@@ -1742,11 +1743,11 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid Taluka at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].gender))
+                    if (string.IsNullOrEmpty(cboList[i].gender) || ( cboList[i].gender.ToLower() != "male" && cboList[i].gender.ToLower() != "female"))
                     {
                         errors.Append("Please enter valid Gender at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].cast))
+                    if (string.IsNullOrEmpty(cboList[i].cast) || ( cboList[i].cast.ToLower() != "sc/st" && cboList[i].cast.ToLower() != "other"))
                     {
                         errors.Append("Please enter valid Cast at line No. " + (i + 3) + "<br/>");
                     }
