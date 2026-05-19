@@ -550,5 +550,9 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> SaveSuccessStoryDetails(CBOSuccessStryModel obj);
         Result<string> GetSuccessStoryDetails(CBOSuccessStryModel obj);
+
+        Result<string> GetSuccessStoryCBOList(CBOSuccessStryModel obj);
+
+        Result<DataTable> SuccessStoryStausUpdate(CBOSuccessStryModel obj);
     }
 }
