@@ -2024,6 +2024,26 @@ namespace TrainingModule.Service
             }
             return resultList;
         }
+
+        public Result<string> GetComprehensiveCapacityBuildingReportData(OtherTrainingEventReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                
+                resultList = _resultListDI.SelectResult("Training.fngetcomprehensivecapacitybuildingdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
         #endregion other training module end
     }
 

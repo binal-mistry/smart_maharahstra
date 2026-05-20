@@ -2927,8 +2927,10 @@ namespace CBOModule.Areas.CBO.Models
 
     public class CBOSuccessStryModel
     {
-        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
         public string userid { get; set; }
+
+        public bool isenable { get; set; }
 
         public CBOSuccessStoryDetailsModel successStoryDetails { get; set; }
 
@@ -2948,8 +2950,8 @@ namespace CBOModule.Areas.CBO.Models
         public List<string> targetcrop { get; set; }
         public string finishedproductname { get; set; }
         public string packingsize { get; set; }
-        public int specility { get; set; }
-        public int certification { get; set; }
+        public int? specility { get; set; }
+        public int? certification { get; set; }
         public string minorderquantity { get; set; }
         public string paymentterms { get; set; }
         public string farmerbenifite { get; set; }
