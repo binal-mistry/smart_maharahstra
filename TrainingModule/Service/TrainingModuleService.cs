@@ -1585,7 +1585,7 @@ namespace TrainingModule.Service
                 for (int i = 0; i < cboList.Count; i++)
                 {
                     if (string.IsNullOrEmpty(cboList[i].piu) ||( cboList[i].piu.ToLower() != "agri" && cboList[i].piu.ToLower() != "msrlm" && cboList[i].piu.ToLower() != "ahd"
-                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf"))
+                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf" && cboList[i].piu.ToLower() != "msamb"))
                     {
                         errors.Append("Please enter valid PIU at line No. " + (i + 3) + "<br/>");
                     }
@@ -1634,7 +1634,8 @@ namespace TrainingModule.Service
                 AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
 
                 attendanceCountDetails.cbofrompiu = cboList.Select(cd => cd.piu).Distinct().Count();
-                attendanceCountDetails.totalcbo = cboList.Count;
+                //attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.totalcbo = cboList.Select(x => x.cbocode).Distinct().Count();
                 attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();
