@@ -1585,7 +1585,7 @@ namespace TrainingModule.Service
                 for (int i = 0; i < cboList.Count; i++)
                 {
                     if (string.IsNullOrEmpty(cboList[i].piu) ||( cboList[i].piu.ToLower() != "agri" && cboList[i].piu.ToLower() != "msrlm" && cboList[i].piu.ToLower() != "ahd"
-                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf" && cboList[i].piu.ToLower() != "msamb"))
+                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf"))
                     {
                         errors.Append("Please enter valid PIU at line No. " + (i + 3) + "<br/>");
                     }
