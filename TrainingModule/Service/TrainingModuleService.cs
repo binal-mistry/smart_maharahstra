@@ -1636,7 +1636,8 @@ namespace TrainingModule.Service
                 AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
 
                 attendanceCountDetails.cbofrompiu = cboList.Select(cd => cd.piu).Distinct().Count();
-                attendanceCountDetails.totalcbo = cboList.Count;
+                //attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.totalcbo = cboList.Select(x => x.cbocode).Distinct().Count();
                 attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();

@@ -6464,6 +6464,28 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetWorldBankTrackingDashboardData")]
+        public IActionResult GetWorldBankTrackingDashboardData(WorldBankTrackingDashboardParamsModel obj)
+        {
+            string refreshToken = Request.Headers["refreshToken"].ToString();
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetWorldBankTrackingDashboardData(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
         [HttpPost, Route("GetCBOAuditDashboardDetails")]
         public IActionResult GetCBOAuditDashboardDetails(CBOAuditDashboardParamsModel obj)
         {
@@ -9722,6 +9744,28 @@ namespace CBOModule.Areas.CBO.Controllers
             {
                 _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
                 return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
+
+        [HttpGet, Route("GetLandingPageSuccessStoryCBODetails")]
+        public IActionResult GetLandingPageSuccessStoryCBODetails()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetLandingPageSuccessStoryCBODetails();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
             }
         }
 

@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using CBOModule.Areas.CBO.Models;
+using Microsoft.Extensions.Hosting;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using static Org.BouncyCastle.Asn1.Cmp.Challenge;
 
 namespace CBOModule.Areas.CBO.Models
 {
@@ -1949,17 +1951,115 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
     }
 
+    public class TrancheReleaseStatusChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }          // PIU / RIU / DIU
+        public int? TotalCBOs { get; set; }          // 1035 / 606 / 257 ...
+
+        // ---- LEFT chart : Tranche Release Overview (bar chart) ----
+        public int? FirstTrancheCBOCount { get; set; }  // 1002
+        public int? SecondTrancheCBOCount { get; set; }  // 324
+        public int? ThirdTrancheCBOCount { get; set; }  // 88
+        public int? FourthTrancheCBOCount { get; set; }  // 5
+
+        public decimal? FirstTrancheAmount { get; set; }
+        public decimal? SecondTrancheAmount { get; set; }
+        public decimal? ThirdTrancheAmount { get; set; }
+        public decimal? FourthTrancheAmount { get; set; }
+
+        // ---- RIGHT chart : E-Slip Aging (T1 disbursed, no e-slip) ----
+        // Pulled directly from t1eslippending* flags in the SP.
+        public int? ESlipPending90To180Count { get; set; } // 139
+        public int? ESlipPending181To365Count { get; set; } // 109
+        public int? ESlipPending365AndAboveCount { get; set; } // 71
+
+        public decimal? ESlipPending90To180Amount { get; set; } // 49.10 Cr
+        public decimal? ESlipPending181To365Amount { get; set; } // 53.08 Cr
+        public decimal? ESlipPending365AndAboveAmount { get; set; } // 25.70 Cr
+
+        // ---- E-Slip generated / not-generated split (PIU pages) ----
+        public int? T1ReleasedCBOCount { get; set; }
+        public decimal? T1ReleasedAmount { get; set; }
+        public int? ESlipGeneratedCBOCount { get; set; }
+        public decimal? ESlipGeneratedAmount { get; set; }
+        public int? ESlipNotGeneratedCBOCount { get; set; }
+        public decimal? ESlipNotGeneratedAmount { get; set; }
+
+        // ---- Drill-down excel for every clickable count ----
+        public List<TrancheReleaseExcelModel> TrancheReleaseExcelData { get; set; }
+        public List<ESlipAgingExcelModel> ESlipAgingExcelData { get; set; }
+    }
+
+
+    //public class TrancheReleaseExcelModel
+    //{
+    //    public string CboCode { get; set; }
+    //    public string CboName { get; set; }
+    //    public string PIU { get; set; }
+    //    public string RIU { get; set; }
+    //    public string DIU { get; set; }
+    //    public decimal? T1MTotal { get; set; }
+    //    public decimal? T2MTotal { get; set; }
+    //    public decimal? T3MTotal { get; set; }
+    //    public decimal? T4MTotal { get; set; }
+    //    public decimal? TotalTranche { get; set; }
+    //    // Helps the front-end filter the same list for each clicked bar
+    //    public string HighestTrancheReached { get; set; }   // "T1" / "T2" / "T3" / "T4"
+    //}
+
+    public class ESlipAgingExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? T1MTotal { get; set; }
+        public decimal? T2MTotal { get; set; }
+        public string AgingBucket { get; set; }     // "90-180" / "181-365" / ">365"
+        public decimal? PendingAmount { get; set; }
+        public bool IsESlipGenerated { get; set; }
+    }
+
     public class TrancheReleaseExcelModel
     {
         public string DIU { get; set; }
         public string PIU { get; set; }
         public string RIU { get; set; }
-        public int? tendercount { get; set; }
+
+        public string CBOCode { get; set; }
         public string CBOName { get; set; }
+
+        // ---- Tranche 1 ----
         public decimal? Tranche1Amount { get; set; }
         public DateTime? Tranche1Date { get; set; }
-        public int? daysdiff { get; set; }
-        public int? cbocount { get; set; }
+        public int? T1DaysDiff { get; set; }   // days since T1 release (today - T1Date)
+
+        // ---- Tranche 2 ----
+        public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public int? T2DaysDiff { get; set; }
+
+        // ---- Tranche 3 ----
+        public decimal? Tranche3Amount { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public int? T3DaysDiff { get; set; }
+
+        // ---- Tranche 4 ----
+        public decimal? Tranche4Amount { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public int? T4DaysDiff { get; set; }
+
+        public decimal? TotalTranche { get; set; }
+
+        // Helps front-end filter the same list for each clicked bar
+        public string HighestTrancheReached { get; set; }   // "T1" / "T2" / "T3" / "T4"
+
+        // Roll-up helpers (kept nullable - set them in grouped/summary rows only)
+        public int? CBOCount { get; set; }
+        public int? TenderCount { get; set; }
     }
 
     public class TrancheNotReleaseAfter60DaysModel
@@ -2007,7 +2107,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovedCost { get; set; }
-        public DateTime? AwardDate { get; set; }
+        public string AwardDate { get; set; }
         public decimal? AwardCost { get; set; }
         public string TenderName { get; set; }
         public string PercentageWorkComplete { get; set; }
@@ -2059,7 +2159,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public string TenderName { get; set; }
         public decimal? AwardCost { get; set; }
-        public DateTime? AwardDate { get; set; }
+        public string AwardDate { get; set; }
         public string PercentageWorkComplete { get; set; }
         public decimal? RABillAmount { get; set; }
         public decimal? EslipTotalAmount { get; set; }
@@ -2967,5 +3067,410 @@ namespace CBOModule.Areas.CBO.Models
         public string fy { get; set; }
         public string commoditysold { get; set; }
         public string revenuegenerated { get; set; }   
+    }
+
+    #region World Bank Tracking Dashboard Models
+
+    public class WorldBankTrackingDashboardParamsModel
+    {
+        public int chk { get; set; }
+        public string RIUList { get; set; }
+        public string DIUList { get; set; }
+        public string PIUList { get; set; }
+        public string CBOUserIds { get; set; }
+        public string projecttype { get; set; }
+    }
+
+    public class WorldBankTrackingDashboardDataModel
+    {
+        public string? CboCode { get; set; }
+        public string? CboName { get; set; }
+        public string? Piu { get; set; }
+        public int? PiuId { get; set; }
+        public string? Riu { get; set; }
+        public int? RiuId { get; set; }
+        public string? Diu { get; set; }
+        public int? DiuId { get; set; }
+        public decimal ProposalSanction { get; set; }
+        public decimal T1MTotal { get; set; }
+        public decimal T2MTotal { get; set; }
+        public decimal T3MTotal { get; set; }
+        public decimal T4MTotal { get; set; }
+        public DateTime? T1Date { get; set; }
+        public DateTime? T2Date { get; set; }
+        public DateTime? T3Date { get; set; }
+        public DateTime? T4Date { get; set; }
+        public decimal TotalTranche { get; set; }
+        public int IsTranche2Eligible { get; set; }
+        public int IsTranche3Eligible { get; set; }
+        public int IsTranche4Eligible { get; set; }
+        public decimal T1EslipPending90To180 { get; set; }
+        public decimal T1EslipPending181To365 { get; set; }
+        public decimal T1EslipPending365AndAbove { get; set; }
+        public decimal T2EslipPending90To180 { get; set; }
+        public decimal T2EslipPending181To365 { get; set; }
+        public decimal T2EslipPending365AndAbove { get; set; }
+        public decimal ApprovalCost { get; set; }
+        public decimal SmartGrant { get; set; }
+        public decimal BothShareGrants { get; set; }
+        public decimal BothShareBcLoan { get; set; }
+        public decimal ExtraContribution { get; set; }
+        public decimal TotalBreakupAmount { get; set; }
+        public int? Sequence { get; set; }
+        public int? IsExitPolicyApproved { get; set; }
+        public int IsAuditPrepNotCompleted { get; set; }
+        public int IsAuditNotCompleted { get; set; }
+        public int IsAp1ForwardedToAuditor { get; set; }
+        public int IsA1AuditorComplete { get; set; }
+        public int IsA1AuditPending { get; set; }
+        public int IsA1ComplianceComplete { get; set; }
+        public int IsA1CompliancePending { get; set; }
+        public int IsA1AuditFinalComplete { get; set; }
+        public int IsA1AuditFinalPending { get; set; }
+    }
+    public class WorldBankTrackingDashboardChartsModel
+    {
+        public List<TrancheDisbursementChartData> TrancheDisbursementChartData { get; set; }
+        public List<TrancheEligibilityChartData> TrancheEligibilityChartData { get; set; }
+        public List<ESlipPendingChartData> ESlipPendingChartData { get; set; }
+        public List<FinancialProgressChartData> FinancialProgressChartData { get; set; }
+        public List<TrancheReleaseStatusChartData> TrancheReleaseStatusChartData { get; set; }
+        public List<ProceduralFrictionChartData> ProceduralFrictionChartData { get; set; }
+        public List<Tranche2ESlipBlockadeChartData> Tranche2ESlipBlockadeChartData { get; set; }
+        public List<FundUtilisationChartData> FundUtilisationChartData { get; set; }
+        public List<Audit1PipelineChartData> Audit1PipelineChartData { get; set; }
+    }
+
+    public class TrancheDisbursementChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public decimal? Tranche1Total { get; set; }
+        public decimal? Tranche2Total { get; set; }
+        public decimal? Tranche3Total { get; set; }
+        public decimal? Tranche4Total { get; set; }
+        public decimal? TotalTrancheAmount { get; set; }
+        public int? CBOCount { get; set; }
+        public List<TrancheDisbursementExcelModel> TrancheDisbursementExcelData { get; set; }
+    }
+
+    public class TrancheDisbursementExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? T1MTotal { get; set; }
+        public decimal? T2MTotal { get; set; }
+        public decimal? T3MTotal { get; set; }
+        public decimal? T4MTotal { get; set; }
+        public decimal? TotalTranche { get; set; }
+    }
+
+    public class TrancheEligibilityChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public int? SanctionedCBOCount { get; set; }
+        public decimal? TotalProposalSanction { get; set; }
+        public int? Tranche1CBOCount { get; set; }
+        public int? Tranche2CBOCount { get; set; }
+        public int? Tranche3CBOCount { get; set; }
+        public int? Tranche4CBOCount { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public int? Tranche2EligibleCBOCount { get; set; }
+        public int? Tranche3EligibleCBOCount { get; set; }
+        public int? Tranche4EligibleCBOCount { get; set; }
+        public decimal? Tranche2EligibleAmount { get; set; }
+        public decimal? Tranche3EligibleAmount { get; set; }
+        public decimal? Tranche4EligibleAmount { get; set; }
+        public int? Tranche2CountWithAmount { get; set; }
+        public int? Tranche3CountWithAmount { get; set; }
+        public int? Tranche4CountWithAmount { get; set; }
+        public int? IsExitPolicyApproved { get; set; }
+        public int? IsAuditPrepNotCompleted { get; set; }
+        public int? IsAuditNotCompleted { get; set; }
+        public List<TrancheEligibilityExcelModel> TrancheEligibilityExcelData { get; set; }
+    }
+
+    public class TrancheEligibilityExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? Tranche1Amount { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public decimal? Tranche3Amount { get; set; }
+        public decimal? Tranche4Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public DateTime? Tranche4Date { get; set; }
+        public int? IsTranche2Eligible { get; set; }
+        public int? IsTranche3Eligible { get; set; }
+        public int? IsTranche4Eligible { get; set; }
+        public int? IsExitPolicyApproved { get; set; }
+        public int? IsAuditPrepNotCompleted { get; set; }
+        public int? IsAuditNotCompleted { get; set; }
+    }
+
+    public class ESlipPendingChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public decimal? T1Pending90To180 { get; set; }
+        public decimal? T1Pending181To365 { get; set; }
+        public decimal? T1Pending365AndAbove { get; set; }
+        public decimal? T2Pending90To180 { get; set; }
+        public decimal? T2Pending181To365 { get; set; }
+        public decimal? T2Pending365AndAbove { get; set; }
+        public List<ESlipPendingExcelModel> ESlipPendingExcelData { get; set; }
+    }
+
+    public class ESlipPendingExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? T1EslipPending90To180 { get; set; }
+        public decimal? T1EslipPending181To365 { get; set; }
+        public decimal? T1EslipPending365AndAbove { get; set; }
+        public decimal? T2EslipPending90To180 { get; set; }
+        public decimal? T2EslipPending181To365 { get; set; }
+        public decimal? T2EslipPending365AndAbove { get; set; }
+    }
+
+    public class FinancialProgressChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public decimal? ApprovalCostTotal { get; set; }
+        public decimal? SmartGrantTotal { get; set; }
+        public decimal? BothShareGrantsTotal { get; set; }
+        public decimal? BothShareBCLoanTotal { get; set; }
+        public decimal? ExtraContributionTotal { get; set; }
+        public decimal? TotalBreakupAmountTotal { get; set; }
+        public int? CBOCount { get; set; }
+        public List<FinancialProgressExcelModel> FinancialProgressExcelData { get; set; }
+    }
+
+    public class FinancialProgressExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? ApprovalCost { get; set; }
+        public decimal? SmartGrant { get; set; }
+        public decimal? BothShareGrants { get; set; }
+        public decimal? BothShareBCLoan { get; set; }
+        public decimal? ExtraContribution { get; set; }
+        public decimal? TotalBreakupAmount { get; set; }
+    }
+    #endregion
+
+// Two donuts: by DIU (district) and by PIU (agency).
+public class ProceduralFrictionChartData
+    {
+        public int? TotalCBOCount { get; set; }                  // 71
+        public decimal? TotalPendingAmount { get; set; }         // 25.70 Cr
+
+        public List<ProceduralFrictionGroup> RIUWise { get; set; } // Left donut
+        public List<ProceduralFrictionGroup> AgencyWise { get; set; } // Right donut
+
+        public List<ProceduralFrictionExcelModel> ProceduralFrictionExcelData { get; set; }
+    }
+
+    public class ProceduralFrictionGroup
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }        // "Pune" / "MSRLM"
+        public string OrgType { get; set; }        // "DIU" or "PIU"
+        public int? CBOCount { get; set; }       // 13 / 27 / ...
+        public decimal? PendingAmount { get; set; }
+    }
+
+    public class ProceduralFrictionExcelModel
+    {
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? T1MTotal { get; set; }
+        public decimal? PendingDays { get; set; }     // computed from t1date
+        public decimal? PendingAmount { get; set; }
+    }
+
+
+
+    public class Tranche2ESlipBlockadeChartData
+    {
+        public string AgingBucket { get; set; }       // "90-180" / "181-365" / ">365"
+        public int? TotalCBOCount { get; set; }
+        public decimal? TotalPendingAmount { get; set; }
+
+        // Two donuts share these collections - same rows, different grouping.
+        public List<Tranche2ESlipBlockadeGroup> AgencyWise { get; set; }   // PIU donut
+        public List<Tranche2ESlipBlockadeGroup> RIUWise { get; set; }   // RIU donut
+        public List<Tranche2ESlipBlockadeExcelModel> Tranche2ESlipBlockadeExcelData { get; set; }
+        public List<Audit1PipelineChartData> Audit1PipelineChartData { get; set; }
+    }
+
+    public class Tranche2ESlipBlockadeGroup
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }       // "Agri" / "MAVIM" / "Pune" / "Latur" ...
+        public string OrgType { get; set; }       // "PIU" or "RIU"
+        public int? CBOCount { get; set; }
+        public decimal? PendingAmount { get; set; }
+    }
+
+    public class Tranche2ESlipBlockadeExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public decimal? Tranche2Amount { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public int? DaysPending { get; set; }
+        public string AgingBucket { get; set; }
+    }
+
+    public class FundUtilisationChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }              // PIU / RIU / DIU
+
+        public decimal? TotalTrancheDisbursed { get; set; } // right-most number
+        public decimal? ExpensesThroughESlip { get; set; } // teal segment
+        public decimal? RemainingAmount { get; set; } // dark-blue segment
+
+        public decimal? UtilisationPercent { get; set; } // for the "low utilisation" alert
+        public int? CBOCount { get; set; }
+
+        public List<FundUtilisationExcelModel> FundUtilisationExcelData { get; set; }
+    }
+
+    public class FundUtilisationExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+
+        public decimal? T1MTotal { get; set; }
+        public decimal? T2MTotal { get; set; }
+        public decimal? T3MTotal { get; set; }
+        public decimal? T4MTotal { get; set; }
+
+        public decimal? TotalTranche { get; set; }   // e-slip amount
+        public decimal? TotalBreakupAmount { get; set; }   // e-slip amount
+        public decimal? RemainingAmount { get; set; }
+        public decimal? UtilisationPercent { get; set; }
+    }
+
+    public class Audit1PipelineChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }                // PIU / RIU / DIU
+
+        // ---- 5 funnel stages ----
+        public int? EligibleCBOCount { get; set; }  // 324
+        public int? ForwardedToAuditorCount { get; set; }  // 283
+        public int? AuditCompletedCount { get; set; }  // 229
+        public int? ComplianceCompletedCount { get; set; }  // 164
+        public int? AuditorReportSubmittedCount { get; set; }  // 157
+
+        // ---- pending badges between stages ----
+        public int? ForwardedToAuditorPending { get; set; }  // 41
+        public int? AuditPending { get; set; }  // 54
+        public int? CompliancePending { get; set; }  // 65   <-- largest drop-off
+        public int? AuditorReportPending { get; set; }  // 7
+
+        public List<Audit1PipelineExcelModel> Audit1PipelineExcelData { get; set; }
+    }
+
+    public class Audit1PipelineExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+
+        // Stage-level flags - 1 if the CBO is at/past that stage, else 0
+        public int? IsAp1ForwardedToAuditor { get; set; }
+        public int? IsAuditPrepNotCompleted { get; set; }
+        public int? IsA1AuditorComplete { get; set; }
+        public int? IsA1AuditPending { get; set; }
+        public int? IsA1ComplianceComplete { get; set; }
+        public int? IsA1CompliancePending { get; set; }
+        public int? IsA1AuditFinalComplete { get; set; }
+        public int? IsA1AuditFinalPending { get; set; }
+
+        public string CurrentStage { get; set; }   // for quick filtering in the UI
+    }
+
+
+}
+
+/// <summary>
+/// Extension methods for WorldBankTrackingDashboardDataModel to support dynamic grouping
+/// </summary>
+public static class WorldBankTrackingDashboardExtensions
+{
+    public static int? GetOrgIDByFilter(this WorldBankTrackingDashboardDataModel model, WorldBankTrackingDashboardParamsModel filterObj)
+    {
+        if (!string.IsNullOrEmpty(filterObj.DIUList))
+            return model.DiuId;
+        else if (!string.IsNullOrEmpty(filterObj.RIUList))
+            return model.RiuId;
+        else if (!string.IsNullOrEmpty(filterObj.PIUList))
+            return model.PiuId;
+        else
+            return model.PiuId;
+    }
+
+    public static string GetOrgNameByFilter(this WorldBankTrackingDashboardDataModel model, WorldBankTrackingDashboardParamsModel filterObj)
+    {
+        if (!string.IsNullOrEmpty(filterObj.DIUList))
+            return model.Diu;
+        else if (!string.IsNullOrEmpty(filterObj.RIUList))
+            return model.Riu;
+        else if (!string.IsNullOrEmpty(filterObj.PIUList))
+            return model.Piu;
+        else
+            return model.Piu;
+    }
+
+    public static string GetOrgTypeByFilter(this WorldBankTrackingDashboardDataModel model, WorldBankTrackingDashboardParamsModel filterObj)
+    {
+        if (!string.IsNullOrEmpty(filterObj.DIUList))
+            return "DIU";
+        else if (!string.IsNullOrEmpty(filterObj.RIUList))
+            return "RIU";
+        else if (!string.IsNullOrEmpty(filterObj.PIUList))
+            return "PIU";
+        else
+            return "PIU";
     }
 }
