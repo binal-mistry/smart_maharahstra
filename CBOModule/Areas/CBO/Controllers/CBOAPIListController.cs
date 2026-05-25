@@ -9725,6 +9725,28 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpGet, Route("GetLandingPageSuccessStoryCBODetails")]
+        public IActionResult GetLandingPageSuccessStoryCBODetails()
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetLandingPageSuccessStoryCBODetails();
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         #endregion
     }
 }
