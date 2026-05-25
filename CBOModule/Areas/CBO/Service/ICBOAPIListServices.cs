@@ -9275,6 +9275,710 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        /// <summary>
+        /// Retrieves World Bank Tracking Dashboard data with comprehensive chart information
+        /// </summary>
+        /// <param name="obj">WorldBankTrackingDashboardParamsModel containing filter parameters</param>
+        /// <returns>Result containing WorldBankTrackingDashboardChartsModel with all chart data</returns>
+        public Result<WorldBankTrackingDashboardChartsModel> GetWorldBankTrackingDashboardData(WorldBankTrackingDashboardParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var jString = JsonConvert.SerializeObject(obj);
+
+            var param = new List<NpgsqlParameter>();
+            var resultData = new List<WorldBankTrackingDashboardDataModel>();
+
+            var resultList = new Result<WorldBankTrackingDashboardChartsModel>
+            {
+                Data = new WorldBankTrackingDashboardChartsModel()
+            };
+
+            try
+            {
+                // Prepare parameters
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, System.Data.ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, System.Data.ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, System.Data.ParameterDirection.Input, obj.RIUList));
+
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, System.Data.ParameterDirection.Input, obj.DIUList));
+
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, System.Data.ParameterDirection.Input, obj.PIUList));
+
+                if (!string.IsNullOrEmpty(obj.CBOUserIds))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserids", NpgsqlTypes.NpgsqlDbType.Text, System.Data.ParameterDirection.Input, obj.CBOUserIds));
+
+                if (!string.IsNullOrEmpty(obj.projecttype))
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, System.Data.ParameterDirection.Input, obj.projecttype));
+
+                // Call the PostgreSQL function
+                var result = _resultListDI.SelectResult("cbo.fngetworldbanktrackingdashboarddata", param);
+
+                if (!result.IsSuccess || string.IsNullOrEmpty(result.Data))
+                {
+                    resultList.IsSuccess = false;
+                    resultList.Message = "No data available for the selected filters.";
+                    return resultList;
+                }
+
+                // Deserialize result data
+                resultData = JsonConvert.DeserializeObject<List<WorldBankTrackingDashboardDataModel>>(result.Data);
+
+                if (resultData == null || resultData.Count == 0)
+                {
+                    resultList.IsSuccess = false;
+                    resultList.Message = "No data available for the selected filters.";
+                    return resultList;
+                }
+
+
+                // Build Tranche Disbursement Chart Data
+                resultList.Data.TrancheDisbursementChartData = BuildTrancheDisbursementChartData(resultData, obj);
+
+                // Build Tranche Eligibility Chart Data
+                resultList.Data.TrancheEligibilityChartData = BuildTrancheEligibilityChartData(resultData, obj);
+
+                // Build ESlip Pending Chart Data
+                resultList.Data.ESlipPendingChartData = BuildESlipPendingChartData(resultData, obj);
+
+                // Build Financial Progress Chart Data
+                resultList.Data.FinancialProgressChartData = BuildFinancialProgressChartData(resultData, obj);
+
+                resultList.Data.TrancheReleaseStatusChartData = BuildTrancheReleaseStatusChartData(resultData, obj);
+
+                resultList.Data.ProceduralFrictionChartData = BuildProceduralFrictionChartData(resultData, obj);
+
+                resultList.Data.Tranche2ESlipBlockadeChartData = new List<Tranche2ESlipBlockadeChartData>
+                   {
+                       BuildTranche2ESlipBlockadeChartData(resultData, obj, "90-180"),
+                       BuildTranche2ESlipBlockadeChartData(resultData, obj, "181-365"),
+                       BuildTranche2ESlipBlockadeChartData(resultData, obj, ">365")
+                   };
+
+                resultList.Data.FundUtilisationChartData = BuildFundUtilisationChartData(resultData, obj);
+                resultList.Data.Audit1PipelineChartData = BuildAudit1PipelineChartData(resultData, obj);
+
+                resultList.IsSuccess = true;
+                resultList.Message = "World Bank Tracking Dashboard data retrieved successfully.";
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString);
+                resultList.IsSuccess = false;
+                resultList.Message = ex.Message;
+            }
+
+            return resultList;
+        }
+
+        /// <summary>
+        /// Builds Tranche Disbursement chart data
+        /// </summary>
+        private List<TrancheDisbursementChartData> BuildTrancheDisbursementChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            return resultData
+            .GroupBy(groupKeySelector)
+            .Select(group =>
+            {
+                var firstItem = group.First();
+                return new TrancheDisbursementChartData()
+                {
+                    OrgID = firstItem.GetOrgIDByFilter(filterObj),
+                    OrgName = firstItem.GetOrgNameByFilter(filterObj),
+                    OrgType = firstItem.GetOrgTypeByFilter(filterObj),
+                    Tranche1Total = Math.Round(group.Sum(s => s.T1MTotal), 2),
+                    Tranche2Total = Math.Round(group.Sum(s => s.T2MTotal), 2),
+                    Tranche3Total = Math.Round(group.Sum(s => s.T3MTotal), 2),
+                    Tranche4Total = Math.Round(group.Sum(s => s.T4MTotal), 2),
+                    TotalTrancheAmount = Math.Round(group.Sum(s => s.TotalTranche), 2),
+                    CBOCount = group.Select(s => s.CboCode).Distinct().Count(),
+                    TrancheDisbursementExcelData = group.Select(s => new TrancheDisbursementExcelModel()
+                    {
+                        CboCode = s.CboCode,
+                        CboName = s.CboName,
+                        PIU = s.Piu,
+                        RIU = s.Riu,
+                        DIU = s.Diu,
+                        T1MTotal = Math.Round(s.T1MTotal, 2),
+                        T2MTotal = Math.Round(s.T2MTotal, 2),
+                        T3MTotal = Math.Round(s.T3MTotal, 2),
+                        T4MTotal = Math.Round(s.T4MTotal, 2),
+                        TotalTranche = Math.Round(s.TotalTranche, 2)
+                    }).ToList()
+                };
+            })
+            .ToList();
+        }
+
+        /// <summary>
+        /// Builds Tranche Eligibility chart data
+        /// </summary>
+        private List<TrancheEligibilityChartData> BuildTrancheEligibilityChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            return resultData
+                .GroupBy(groupKeySelector)
+                .Select(x => new TrancheEligibilityChartData()
+                {
+                    OrgID = x.First().GetOrgIDByFilter(filterObj),
+                    OrgName = x.First().GetOrgNameByFilter(filterObj),
+                    OrgType = x.First().GetOrgTypeByFilter(filterObj),
+                    SanctionedCBOCount = x.Select(s => s.CboCode).Distinct().Count(),
+                    TotalProposalSanction = Math.Round(x.Sum(s => s.ProposalSanction), 2),
+
+                    Tranche1CBOCount = x.Count(s => s.T1MTotal > 0),
+                    Tranche2CBOCount = x.Count(s => s.T2MTotal > 0),
+                    Tranche3CBOCount = x.Count(s => s.T3MTotal > 0),
+                    Tranche4CBOCount = x.Count(s => s.T4MTotal > 0),
+
+                    Tranche1Amount = Math.Round(x.Where(s => s.T1MTotal > 0).Sum(s => s.T1MTotal), 2),
+                    Tranche2Amount = Math.Round(x.Where(s => s.T2MTotal > 0).Sum(s => s.T2MTotal), 2),
+                    Tranche3Amount = Math.Round(x.Where(s => s.T3MTotal > 0).Sum(s => s.T3MTotal), 2),
+                    Tranche4Amount = Math.Round(x.Where(s => s.T4MTotal > 0).Sum(s => s.T4MTotal), 2),
+
+                    Tranche2EligibleCBOCount = x.Count(s => s.IsTranche2Eligible == 1),
+                    Tranche3EligibleCBOCount = x.Count(s => s.IsTranche3Eligible == 1),
+                    Tranche4EligibleCBOCount = x.Count(s => s.IsTranche4Eligible == 1),
+                    Tranche2EligibleAmount = Math.Round(x.Where(s => s.IsTranche2Eligible == 1).Sum(s => s.T2MTotal), 2),
+                    Tranche3EligibleAmount = Math.Round(x.Where(s => s.IsTranche3Eligible == 1).Sum(s => s.T3MTotal), 2),
+                    Tranche4EligibleAmount = Math.Round(x.Where(s => s.IsTranche4Eligible == 1).Sum(s => s.T4MTotal), 2),
+                    Tranche2CountWithAmount = x.Count(s => s.T2MTotal > 0),
+                    Tranche3CountWithAmount = x.Count(s => s.T3MTotal > 0),
+                    Tranche4CountWithAmount = x.Count(s => s.T4MTotal > 0),
+                    IsExitPolicyApproved = x.Count(s => s.IsExitPolicyApproved == 1),
+                    IsAuditPrepNotCompleted = x.Count(s => s.IsAuditPrepNotCompleted == 1),  // funnel "45"
+                    IsAuditNotCompleted = x.Count(s => s.IsAuditNotCompleted == 1),  // funnel "69"
+                    TrancheEligibilityExcelData = x.Select(s => new TrancheEligibilityExcelModel()
+                    {
+                        CboCode = s.CboCode,
+                        CboName = s.CboName,
+                        PIU = s.Piu,
+                        RIU = s.Riu,
+                        DIU = s.Diu,
+                        Tranche1Amount = Math.Round(s.T1MTotal, 2),
+                        Tranche2Amount = Math.Round(s.T2MTotal, 2),
+                        Tranche3Amount = Math.Round(s.T3MTotal, 2),
+                        Tranche4Amount = Math.Round(s.T4MTotal, 2),
+                        Tranche1Date = s.T1Date,
+                        Tranche2Date = s.T2Date,
+                        Tranche3Date = s.T3Date,
+                        Tranche4Date = s.T4Date,
+                        IsTranche2Eligible = s.IsTranche2Eligible,
+                        IsTranche3Eligible = s.IsTranche3Eligible,
+                        IsTranche4Eligible = s.IsTranche4Eligible,
+                        IsExitPolicyApproved = s.IsExitPolicyApproved,
+                        IsAuditPrepNotCompleted = s.IsAuditPrepNotCompleted,
+                        IsAuditNotCompleted = s.IsAuditNotCompleted
+
+                    }).ToList()
+                })
+                .ToList();
+        }
+
+        /// <summary>
+        /// Builds ESlip Pending chart data
+        /// </summary>
+        private List<ESlipPendingChartData> BuildESlipPendingChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            return resultData
+                .GroupBy(groupKeySelector)
+                .Select(x => new ESlipPendingChartData()
+                {
+                    OrgID = x.First().GetOrgIDByFilter(filterObj),
+                    OrgName = x.First().GetOrgNameByFilter(filterObj),
+                    OrgType = x.First().GetOrgTypeByFilter(filterObj),
+                    T1Pending90To180 = Math.Round(x.Sum(s => s.T1EslipPending90To180), 2),
+                    T1Pending181To365 = Math.Round(x.Sum(s => s.T1EslipPending181To365), 2),
+                    T1Pending365AndAbove = Math.Round(x.Sum(s => s.T1EslipPending365AndAbove), 2),
+
+                    T2Pending90To180 = Math.Round(x.Sum(s => s.T2EslipPending90To180), 2),
+                    T2Pending181To365 = Math.Round(x.Sum(s => s.T2EslipPending181To365), 2),
+                    T2Pending365AndAbove = Math.Round(x.Sum(s => s.T2EslipPending365AndAbove), 2),
+                    ESlipPendingExcelData = x.Select(s => new ESlipPendingExcelModel()
+                    {
+                        CboCode = s.CboCode,
+                        CboName = s.CboName,
+                        PIU = s.Piu,
+                        RIU = s.Riu,
+                        DIU = s.Diu,
+                        T1EslipPending90To180 = Math.Round(s.T1EslipPending90To180, 2),
+                        T1EslipPending181To365 = Math.Round(s.T1EslipPending181To365, 2),
+                        T1EslipPending365AndAbove = Math.Round(s.T1EslipPending365AndAbove, 2),
+                        T2EslipPending90To180 = Math.Round(s.T2EslipPending90To180, 2),
+                        T2EslipPending181To365 = Math.Round(s.T2EslipPending181To365, 2),
+                        T2EslipPending365AndAbove = Math.Round(s.T2EslipPending365AndAbove, 2),
+                    }).ToList()
+                })
+                .ToList();
+        }
+
+        /// <summary>
+        /// Builds Financial Progress chart data
+        /// </summary>
+        private List<FinancialProgressChartData> BuildFinancialProgressChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            return resultData
+                .GroupBy(groupKeySelector)
+                .Select(x => new FinancialProgressChartData()
+                {
+                    OrgID = x.First().GetOrgIDByFilter(filterObj),
+                    OrgName = x.First().GetOrgNameByFilter(filterObj),
+                    OrgType = x.First().GetOrgTypeByFilter(filterObj),
+                    ApprovalCostTotal = Math.Round(x.Sum(s => s.ApprovalCost), 2),
+                    SmartGrantTotal = Math.Round(x.Sum(s => s.SmartGrant), 2),
+                    BothShareGrantsTotal = Math.Round(x.Sum(s => s.BothShareGrants), 2),
+                    BothShareBCLoanTotal = Math.Round(x.Sum(s => s.BothShareBcLoan), 2),
+                    ExtraContributionTotal = Math.Round(x.Sum(s => s.ExtraContribution), 2),
+                    TotalBreakupAmountTotal = Math.Round(x.Sum(s => s.TotalBreakupAmount), 2),
+                    CBOCount = x.Select(s => s.CboCode).Distinct().Count(),
+                    FinancialProgressExcelData = x.Select(s => new FinancialProgressExcelModel()
+                    {
+                        CboCode = s.CboCode,
+                        CboName = s.CboName,
+                        PIU = s.Piu,
+                        RIU = s.Riu,
+                        DIU = s.Diu,
+                        ApprovalCost = Math.Round(s.ApprovalCost, 2),
+                        SmartGrant = Math.Round(s.SmartGrant, 2),
+                        BothShareGrants = Math.Round(s.BothShareGrants, 2),
+                        BothShareBCLoan = Math.Round(s.BothShareBcLoan, 2),
+                        ExtraContribution = Math.Round(s.ExtraContribution, 2),
+                        TotalBreakupAmount = Math.Round(s.TotalBreakupAmount, 2)
+                    }).ToList()
+                })
+                .ToList();
+        }
+
+        /// <summary>
+        /// Determines the appropriate grouping key selector based on filter parameters
+        /// </summary>
+        private Func<WorldBankTrackingDashboardDataModel, object> GetGroupKeySelector(
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            if (!string.IsNullOrEmpty(filterObj.DIUList))
+                return g => g.DiuId ?? 0;
+            else if (!string.IsNullOrEmpty(filterObj.RIUList))
+                return g => g.RiuId ?? 0;
+            else if (!string.IsNullOrEmpty(filterObj.PIUList))
+                return g => g.PiuId ?? 0;
+            else
+                return g => g.PiuId ?? 0;
+        }
+
+        // --------------------------------------------------------------------
+        // PAGE 2 :  Tranche Release Status + E-Slip Aging
+        // --------------------------------------------------------------------
+        private List<TrancheReleaseStatusChartData> BuildTrancheReleaseStatusChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+            var today = DateTime.Today;
+
+            return resultData
+                .GroupBy(groupKeySelector)
+                .Select(g =>
+                {
+                    var first = g.First();
+
+                    // T1 released => any row with T1MTotal > 0
+                    var t1ReleasedRows = g.Where(s => s.T1MTotal > 0).ToList();
+
+                    // "E-slip generated" / "NOT generated"
+                    var eslipGenerated = t1ReleasedRows.Where(s => s.TotalBreakupAmount > 0).ToList();
+                    var eslipNotGenerated = t1ReleasedRows.Where(s => s.TotalBreakupAmount <= 0).ToList();
+
+                    return new TrancheReleaseStatusChartData
+                    {
+                        OrgID = first.GetOrgIDByFilter(filterObj),
+                        OrgName = first.GetOrgNameByFilter(filterObj),
+                        OrgType = first.GetOrgTypeByFilter(filterObj),
+                        TotalCBOs = g.Select(s => s.CboCode).Distinct().Count(),
+
+                        // Bar chart counts
+                        FirstTrancheCBOCount = g.Count(s => s.T1MTotal > 0),
+                        SecondTrancheCBOCount = g.Count(s => s.T2MTotal > 0),
+                        ThirdTrancheCBOCount = g.Count(s => s.T3MTotal > 0),
+                        FourthTrancheCBOCount = g.Count(s => s.T4MTotal > 0),
+
+                        FirstTrancheAmount = Math.Round(g.Where(s => s.T1MTotal > 0).Sum(s => s.T1MTotal), 2),
+                        SecondTrancheAmount = Math.Round(g.Where(s => s.T2MTotal > 0).Sum(s => s.T2MTotal), 2),
+                        ThirdTrancheAmount = Math.Round(g.Where(s => s.T3MTotal > 0).Sum(s => s.T3MTotal), 2),
+                        FourthTrancheAmount = Math.Round(g.Where(s => s.T4MTotal > 0).Sum(s => s.T4MTotal), 2),
+
+                        // E-Slip aging - T1 pending buckets
+                        ESlipPending90To180Count = g.Count(s => s.T1EslipPending90To180 == 1),
+                        ESlipPending181To365Count = g.Count(s => s.T1EslipPending181To365 == 1),
+                        ESlipPending365AndAboveCount = g.Count(s => s.T1EslipPending365AndAbove == 1),
+
+                        ESlipPending90To180Amount = Math.Round(g.Where(s => s.T1EslipPending90To180 == 1).Sum(s => s.T1MTotal), 2),
+                        ESlipPending181To365Amount = Math.Round(g.Where(s => s.T1EslipPending181To365 == 1).Sum(s => s.T1MTotal), 2),
+                        ESlipPending365AndAboveAmount = Math.Round(g.Where(s => s.T1EslipPending365AndAbove == 1).Sum(s => s.T1MTotal), 2),
+
+                        // Generated vs not-generated split
+                        T1ReleasedCBOCount = t1ReleasedRows.Select(s => s.CboCode).Distinct().Count(),
+                        T1ReleasedAmount = Math.Round(t1ReleasedRows.Sum(s => s.T1MTotal), 2),
+                        ESlipGeneratedCBOCount = eslipGenerated.Select(s => s.CboCode).Distinct().Count(),
+                        ESlipGeneratedAmount = Math.Round(eslipGenerated.Sum(s => s.TotalBreakupAmount), 2),
+                        ESlipNotGeneratedCBOCount = eslipNotGenerated.Select(s => s.CboCode).Distinct().Count(),
+                        ESlipNotGeneratedAmount = Math.Round(eslipNotGenerated.Sum(s => s.T1MTotal), 2),
+
+                        // ---- excel drill-down (every clickable count uses this list) ----
+                        TrancheReleaseExcelData = g.Select(s => new TrancheReleaseExcelModel
+                        {
+                            DIU = s.Diu,
+                            PIU = s.Piu,
+                            RIU = s.Riu,
+                            CBOCode = s.CboCode,
+                            CBOName = s.CboName,
+
+                            Tranche1Amount = Math.Round(s.T1MTotal, 2),
+                            Tranche1Date = s.T1Date,
+                            T1DaysDiff = s.T1Date.HasValue ? (int?)(today - s.T1Date.Value.Date).TotalDays : null,
+
+                            Tranche2Amount = Math.Round(s.T2MTotal, 2),
+                            Tranche2Date = s.T2Date,
+                            T2DaysDiff = s.T2Date.HasValue ? (int?)(today - s.T2Date.Value.Date).TotalDays : null,
+
+                            Tranche3Amount = Math.Round(s.T3MTotal, 2),
+                            Tranche3Date = s.T3Date,
+                            T3DaysDiff = s.T3Date.HasValue ? (int?)(today - s.T3Date.Value.Date).TotalDays : null,
+
+                            Tranche4Amount = Math.Round(s.T4MTotal, 2),
+                            Tranche4Date = s.T4Date,
+                            T4DaysDiff = s.T4Date.HasValue ? (int?)(today - s.T4Date.Value.Date).TotalDays : null,
+
+                            TotalTranche = Math.Round(s.TotalTranche, 2),
+
+                            HighestTrancheReached =
+                                s.T4MTotal > 0 ? "T4" :
+                                s.T3MTotal > 0 ? "T3" :
+                                s.T2MTotal > 0 ? "T2" :
+                                s.T1MTotal > 0 ? "T1" : "None"
+                        }).ToList(),
+
+                        ESlipAgingExcelData = g
+                            .Where(s => s.T1MTotal > 0)
+                            .Select(s =>
+                            {
+                                string bucket =
+                                    s.T1EslipPending90To180 == 1 ? "90-180" :
+                                    s.T1EslipPending181To365 == 1 ? "181-365" :
+                                    s.T1EslipPending365AndAbove == 1 ? ">365" : "Generated";
+
+                                return new ESlipAgingExcelModel
+                                {
+                                    CboCode = s.CboCode,
+                                    CboName = s.CboName,
+                                    PIU = s.Piu,
+                                    RIU = s.Riu,
+                                    DIU = s.Diu,
+                                    T1MTotal = Math.Round(s.T1MTotal, 2),
+                                    T2MTotal = Math.Round(s.T2MTotal, 2),
+                                    AgingBucket = bucket,
+                                    PendingAmount = bucket == "Generated" ? 0 : Math.Round(s.T1MTotal, 2),
+                                    IsESlipGenerated = bucket == "Generated"
+                                };
+                            }).ToList()
+                    };
+                })
+                .ToList();
+        }
+
+        // --------------------------------------------------------------------
+        // PAGE 3 :  Procedural Friction - 71 CBOs (T1 released, no e-slip >365)
+        // --------------------------------------------------------------------
+        private List<ProceduralFrictionChartData> BuildProceduralFrictionChartData(
+            List<WorldBankTrackingDashboardDataModel> resultData,
+            WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            // Filter once -> the "71" universe.
+            var frictionRows = resultData
+                .Where(r => r.T1MTotal > 0 && r.T1EslipPending365AndAbove == 1)
+                .ToList();
+
+            if (!frictionRows.Any())
+                return new List<ProceduralFrictionChartData>();
+
+            // RIU-wise (left donut)
+            var riuWise = frictionRows
+                .GroupBy(r => new { r.RiuId, r.Riu })
+                .Select(g => new ProceduralFrictionGroup
+                {
+                    OrgID = g.Key.RiuId,
+                    OrgName = g.Key.Riu,
+                    OrgType = "RIU",
+                    CBOCount = g.Select(s => s.CboCode).Distinct().Count(),
+                    PendingAmount = Math.Round(g.Sum(s => s.T1MTotal), 2)
+                })
+                .OrderByDescending(x => x.CBOCount)
+                .ToList();
+
+            // PIU-wise (right donut)
+            var piuWise = frictionRows
+                .GroupBy(r => new { r.PiuId, r.Piu })
+                .Select(g => new ProceduralFrictionGroup
+                {
+                    OrgID = g.Key.PiuId,
+                    OrgName = g.Key.Piu,
+                    OrgType = "PIU",
+                    CBOCount = g.Select(s => s.CboCode).Distinct().Count(),
+                    PendingAmount = Math.Round(g.Sum(s => s.T1MTotal), 2)
+                })
+                .OrderByDescending(x => x.CBOCount)
+                .ToList();
+
+            var container = new ProceduralFrictionChartData
+            {
+                TotalCBOCount = frictionRows.Select(s => s.CboCode).Distinct().Count(),
+                TotalPendingAmount = Math.Round(frictionRows.Sum(s => s.T1MTotal), 2),
+                RIUWise = riuWise,
+                AgencyWise = piuWise,
+
+                ProceduralFrictionExcelData = frictionRows.Select(s => new ProceduralFrictionExcelModel
+                {
+                    CboCode = s.CboCode,
+                    CboName = s.CboName,
+                    PIU = s.Piu,
+                    RIU = s.Riu,
+                    DIU = s.Diu,
+                    T1MTotal = Math.Round(s.T1MTotal, 2),
+                    PendingAmount = Math.Round(s.T1MTotal, 2),
+                    PendingDays = 365      // bucket lower bound; exact days needs t1date from SP
+                }).ToList()
+            };
+
+            return new List<ProceduralFrictionChartData> { container };
+        }
+
+        private Tranche2ESlipBlockadeChartData BuildTranche2ESlipBlockadeChartData(
+        List<WorldBankTrackingDashboardDataModel> resultData,
+        WorldBankTrackingDashboardParamsModel filterObj,
+        string agingBucket)
+        {
+            // Aging-bucket filter
+            Func<WorldBankTrackingDashboardDataModel, bool> bucketFilter;
+            switch (agingBucket)
+            {
+                case "90-180": bucketFilter = s => s.T2EslipPending90To180 == 1; break;
+                case "181-365": bucketFilter = s => s.T2EslipPending181To365 == 1; break;
+                case ">365":
+                default: bucketFilter = s => s.T2EslipPending365AndAbove == 1; break;
+            }
+
+            var blockadeRows = resultData
+                .Where(r => r.T2MTotal > 0 && bucketFilter(r))
+                .ToList();
+
+            if (!blockadeRows.Any())
+            {
+                return new Tranche2ESlipBlockadeChartData
+                {
+                    AgingBucket = agingBucket,
+                    TotalCBOCount = 0,
+                    TotalPendingAmount = 0,
+                    AgencyWise = new List<Tranche2ESlipBlockadeGroup>(),
+                    RIUWise = new List<Tranche2ESlipBlockadeGroup>(),
+                    Tranche2ESlipBlockadeExcelData = new List<Tranche2ESlipBlockadeExcelModel>()
+                };
+            }
+
+            var today = DateTime.Today;
+
+            // PIU (Agency) donut
+            var piuWise = blockadeRows
+                .GroupBy(r => new { r.PiuId, r.Piu })
+                .Select(grp => new Tranche2ESlipBlockadeGroup
+                {
+                    OrgID = grp.Key.PiuId,
+                    OrgName = grp.Key.Piu,
+                    OrgType = "PIU",
+                    CBOCount = grp.Select(s => s.CboCode).Distinct().Count(),
+                    PendingAmount = Math.Round(grp.Sum(s => s.T2MTotal), 2)
+                })
+                .OrderByDescending(x => x.CBOCount)
+                .ToList();
+
+            // RIU donut
+            var riuWise = blockadeRows
+                .GroupBy(r => new { r.RiuId, r.Riu })
+                .Select(grp => new Tranche2ESlipBlockadeGroup
+                {
+                    OrgID = grp.Key.RiuId,
+                    OrgName = grp.Key.Riu,
+                    OrgType = "RIU",
+                    CBOCount = grp.Select(s => s.CboCode).Distinct().Count(),
+                    PendingAmount = Math.Round(grp.Sum(s => s.T2MTotal), 2)
+                })
+                .OrderByDescending(x => x.CBOCount)
+                .ToList();
+
+            var excel = blockadeRows.Select(s => new Tranche2ESlipBlockadeExcelModel
+            {
+                CBOCode = s.CboCode,
+                CBOName = s.CboName,
+                PIU = s.Piu,
+                RIU = s.Riu,
+                DIU = s.Diu,
+                Tranche2Amount = Math.Round(s.T2MTotal, 2),
+                Tranche2Date = s.T2Date,
+                DaysPending = s.T2Date.HasValue ? (int?)(today - s.T2Date.Value.Date).TotalDays : null,
+                AgingBucket = agingBucket
+            }).ToList();
+
+            return new Tranche2ESlipBlockadeChartData
+            {
+                AgingBucket = agingBucket,
+                TotalCBOCount = blockadeRows.Select(s => s.CboCode).Distinct().Count(),
+                TotalPendingAmount = Math.Round(blockadeRows.Sum(s => s.T2MTotal), 2),
+                AgencyWise = piuWise,
+                RIUWise = riuWise,
+                Tranche2ESlipBlockadeExcelData = excel
+            };
+        }
+
+        private List<FundUtilisationChartData> BuildFundUtilisationChartData(
+        List<WorldBankTrackingDashboardDataModel> resultData,
+        WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            return resultData
+                .GroupBy(groupKeySelector)
+                .Select(g =>
+                {
+                    var first = g.First();
+                    var disbursed = g.Sum(s => s.TotalTranche);
+                    var eslip = g.Sum(s => s.TotalBreakupAmount);
+                    var remaining = disbursed - eslip;
+                    var utilPct = disbursed > 0 ? (eslip / disbursed) * 100m : 0m;
+
+                    return new FundUtilisationChartData
+                    {
+                        OrgID = first.GetOrgIDByFilter(filterObj),
+                        OrgName = first.GetOrgNameByFilter(filterObj),
+                        OrgType = first.GetOrgTypeByFilter(filterObj),
+
+                        TotalTrancheDisbursed = Math.Round(disbursed, 2),
+                        ExpensesThroughESlip = Math.Round(eslip, 2),
+                        RemainingAmount = Math.Round(remaining, 2),
+                        UtilisationPercent = Math.Round(utilPct, 2),
+                        CBOCount = g.Select(s => s.CboCode).Distinct().Count(),
+
+                        FundUtilisationExcelData = g.Select(s =>
+                        {
+                            var rowRemaining = s.TotalTranche - s.TotalBreakupAmount;
+                            var rowUtilPct = s.TotalTranche > 0
+                                                ? (s.TotalBreakupAmount / s.TotalTranche) * 100m
+                                                : 0m;
+
+                            return new FundUtilisationExcelModel
+                            {
+                                CBOCode = s.CboCode,
+                                CBOName = s.CboName,
+                                PIU = s.Piu,
+                                RIU = s.Riu,
+                                DIU = s.Diu,
+                                T1MTotal = Math.Round(s.T1MTotal, 2),
+                                T2MTotal = Math.Round(s.T2MTotal, 2),
+                                T3MTotal = Math.Round(s.T3MTotal, 2),
+                                T4MTotal = Math.Round(s.T4MTotal, 2),
+                                TotalTranche = Math.Round(s.TotalTranche, 2),
+                                TotalBreakupAmount = Math.Round(s.TotalBreakupAmount, 2),
+                                RemainingAmount = Math.Round(rowRemaining, 2),
+                                UtilisationPercent = Math.Round(rowUtilPct, 2)
+                            };
+                        }).ToList()
+                    };
+                })
+                .OrderByDescending(x => x.TotalTrancheDisbursed)   // matches the PDF order (largest first)
+                .ToList();
+        }
+
+        private List<Audit1PipelineChartData> BuildAudit1PipelineChartData(
+        List<WorldBankTrackingDashboardDataModel> resultData,
+        WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            // "Eligible" for Audit-1 pipeline  =  Tranche 2 approved CBOs.
+            // (T2 approved == row has T2MTotal > 0)
+            var t2Approved = resultData.Where(r => r.T2MTotal > 0).ToList();
+
+            return t2Approved
+                .GroupBy(groupKeySelector)
+                .Select(g =>
+                {
+                    var first = g.First();
+
+                    return new Audit1PipelineChartData
+                    {
+                        OrgID = first.GetOrgIDByFilter(filterObj),
+                        OrgName = first.GetOrgNameByFilter(filterObj),
+                        OrgType = first.GetOrgTypeByFilter(filterObj),
+
+                        EligibleCBOCount = g.Select(s => s.CboCode).Distinct().Count(),
+                        ForwardedToAuditorCount = g.Count(s => s.IsAp1ForwardedToAuditor == 1),
+                        AuditCompletedCount = g.Count(s => s.IsA1AuditorComplete == 1),
+                        ComplianceCompletedCount = g.Count(s => s.IsA1ComplianceComplete == 1),
+                        AuditorReportSubmittedCount = g.Count(s => s.IsA1AuditFinalComplete == 1),
+
+                        ForwardedToAuditorPending = g.Count(s => s.IsAuditPrepNotCompleted == 1),
+                        AuditPending = g.Count(s => s.IsA1AuditPending == 1),
+                        CompliancePending = g.Count(s => s.IsA1CompliancePending == 1),
+                        AuditorReportPending = g.Count(s => s.IsA1AuditFinalPending == 1),
+
+                        Audit1PipelineExcelData = g.Select(s => new Audit1PipelineExcelModel
+                        {
+                            CBOCode = s.CboCode,
+                            CBOName = s.CboName,
+                            PIU = s.Piu,
+                            RIU = s.Riu,
+                            DIU = s.Diu,
+                            IsAp1ForwardedToAuditor = s.IsAp1ForwardedToAuditor,
+                            IsAuditPrepNotCompleted = s.IsAuditPrepNotCompleted,
+                            IsA1AuditorComplete = s.IsA1AuditorComplete,
+                            IsA1AuditPending = s.IsA1AuditPending,
+                            IsA1ComplianceComplete = s.IsA1ComplianceComplete,
+                            IsA1CompliancePending = s.IsA1CompliancePending,
+                            IsA1AuditFinalComplete = s.IsA1AuditFinalComplete,
+                            IsA1AuditFinalPending = s.IsA1AuditFinalPending,
+
+                            // Walk the funnel from end to beginning - the deepest stage wins
+                            CurrentStage =
+                                s.IsA1AuditFinalComplete == 1 ? "Auditor Report Submitted" :
+                                s.IsA1AuditFinalPending == 1 ? "Auditor Report Pending" :
+                                s.IsA1ComplianceComplete == 1 ? "Compliance Completed" :
+                                s.IsA1CompliancePending == 1 ? "Compliance Pending" :
+                                s.IsA1AuditorComplete == 1 ? "Audit Completed" :
+                                s.IsA1AuditPending == 1 ? "Audit Pending" :
+                                s.IsAp1ForwardedToAuditor == 1 ? "Forwarded to Auditor" :
+                                s.IsAuditPrepNotCompleted == 1 ? "Audit Prep Pending" :
+                                                                "Eligible"
+                        }).ToList()
+                    };
+                })
+                .ToList();
+        }
+
         public Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -9996,8 +10700,13 @@ namespace CBOModule.Areas.CBO.Service
                                                                                        DIU = s.DIU,
                                                                                        Tranche1Amount = s.Tranche1Amount,
                                                                                        Tranche1Date = s.Tranche1Date,
-                                                                                       daysdiff = s.daysdiff,
-                                                                                       cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                       Tranche2Amount = s.Tranche2Amount,
+                                                                                       Tranche2Date = s.Tranche2Date,
+                                                                                       Tranche3Amount = s.Tranche3Amount,
+                                                                                       Tranche3Date = s.Tranche3Date,
+                                                                                       Tranche4Amount = s.Tranche4Amount,
+                                                                                       Tranche4Date = s.Tranche4Date,
+                                                                                       CBOCount = td.GroupBy(x => x.UniqueCBO).Count()
                                                                                    }).ToList()
                                                                                }).ToList();
 
@@ -10025,8 +10734,14 @@ namespace CBOModule.Areas.CBO.Service
                                                                                          DIU = s.DIU,
                                                                                          Tranche1Amount = s.Tranche1Amount,
                                                                                          Tranche1Date = s.Tranche1Date,
-                                                                                         daysdiff = s.daysdiff,
-                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                         Tranche2Amount = s.Tranche2Amount,
+                                                                                         Tranche2Date = s.Tranche2Date,
+                                                                                         Tranche3Amount = s.Tranche3Amount,
+                                                                                         Tranche3Date = s.Tranche3Date,
+                                                                                         Tranche4Amount = s.Tranche4Amount,
+                                                                                         Tranche4Date = s.Tranche4Date,
+                                                                                         //daysdiff = s.daysdiff,
+                                                                                         CBOCount = td.GroupBy(x => x.UniqueCBO).Count()
                                                                                      }).ToList()
                                                                                  }).ToList();
                 resultList.Data.TrancheReleaseAfter90Days = resultData.Where(x => x.daysdiff > 90).GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
@@ -10053,8 +10768,14 @@ namespace CBOModule.Areas.CBO.Service
                                                                                          DIU = s.DIU,
                                                                                          Tranche1Amount = s.Tranche1Amount,
                                                                                          Tranche1Date = s.Tranche1Date,
-                                                                                         daysdiff = s.daysdiff,
-                                                                                         cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                         Tranche2Amount = s.Tranche2Amount,
+                                                                                         Tranche2Date = s.Tranche2Date,
+                                                                                         Tranche3Amount = s.Tranche3Amount,
+                                                                                         Tranche3Date = s.Tranche3Date,
+                                                                                         Tranche4Amount = s.Tranche4Amount,
+                                                                                         Tranche4Date = s.Tranche4Date,
+                                                                                         //daysdiff = s.daysdiff,
+                                                                                         CBOCount = td.GroupBy(x => x.UniqueCBO).Count()
                                                                                      }).ToList()
                                                                                  }).ToList();
                 resultList.Data.TrancheNotReleaseAfter60Days = resultData.GroupBy(g => !string.IsNullOrEmpty(obj.Village) ? g.VillageId :
@@ -10082,8 +10803,13 @@ namespace CBOModule.Areas.CBO.Service
                                                                                        DIU = s.DIU,
                                                                                        Tranche1Amount = s.Tranche1Amount,
                                                                                        Tranche1Date = s.Tranche1Date,
-                                                                                       daysdiff = s.tranchediff,
-                                                                                       cbocount = td.GroupBy(x => x.UniqueCBO).Count()
+                                                                                       Tranche2Amount = s.Tranche2Amount,
+                                                                                       Tranche2Date = s.Tranche2Date,
+                                                                                       Tranche3Amount = s.Tranche3Amount,
+                                                                                       Tranche3Date = s.Tranche3Date,
+                                                                                       Tranche4Amount = s.Tranche4Amount,
+                                                                                       Tranche4Date = s.Tranche4Date,
+                                                                                       CBOCount = td.GroupBy(x => x.UniqueCBO).Count()
                                                                                    }).ToList()
                                                                                }).ToList();
 
