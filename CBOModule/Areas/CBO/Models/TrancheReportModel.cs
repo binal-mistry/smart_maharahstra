@@ -15,6 +15,6 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public string tranche { get; set; }
         public string dayrange { get; set; }
-        public int month { get; set; }
+        public int? month { get; set; }
     }
 }

@@ -2107,7 +2107,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public decimal? ProposalCost { get; set; }
         public decimal? ApprovedCost { get; set; }
-        public DateTime? AwardDate { get; set; }
+        public string AwardDate { get; set; }
         public decimal? AwardCost { get; set; }
         public string TenderName { get; set; }
         public string PercentageWorkComplete { get; set; }
@@ -2159,7 +2159,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboName { get; set; }
         public string TenderName { get; set; }
         public decimal? AwardCost { get; set; }
-        public DateTime? AwardDate { get; set; }
+        public string AwardDate { get; set; }
         public string PercentageWorkComplete { get; set; }
         public decimal? RABillAmount { get; set; }
         public decimal? EslipTotalAmount { get; set; }
@@ -3027,8 +3027,10 @@ namespace CBOModule.Areas.CBO.Models
 
     public class CBOSuccessStryModel
     {
-        public string cbonumber { get; set; }
+        public string cbouserid { get; set; }
         public string userid { get; set; }
+
+        public bool isenable { get; set; }
 
         public CBOSuccessStoryDetailsModel successStoryDetails { get; set; }
 
@@ -3048,8 +3050,8 @@ namespace CBOModule.Areas.CBO.Models
         public List<string> targetcrop { get; set; }
         public string finishedproductname { get; set; }
         public string packingsize { get; set; }
-        public int specility { get; set; }
-        public int certification { get; set; }
+        public int? specility { get; set; }
+        public int? certification { get; set; }
         public string minorderquantity { get; set; }
         public string paymentterms { get; set; }
         public string farmerbenifite { get; set; }

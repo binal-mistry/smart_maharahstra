@@ -1634,7 +1634,8 @@ namespace TrainingModule.Service
                 AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
 
                 attendanceCountDetails.cbofrompiu = cboList.Select(cd => cd.piu).Distinct().Count();
-                attendanceCountDetails.totalcbo = cboList.Count;
+                //attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.totalcbo = cboList.Select(x => x.cbocode).Distinct().Count();
                 attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();
@@ -2014,6 +2015,26 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
                 resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+        public Result<string> GetComprehensiveCapacityBuildingReportData(OtherTrainingEventReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                
+                resultList = _resultListDI.SelectResult("Training.fngetcomprehensivecapacitybuildingdata", param);
             }
             catch (Exception ex)
             {

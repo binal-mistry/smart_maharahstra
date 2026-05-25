@@ -1,14 +1,10 @@
 ﻿using CBOModule.Areas.CBO.Models;
 using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using SmartMaharashtra.Database.Domain.Common;
-using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 using System.Threading.Tasks;
-using static CBOModule.Areas.CBO.Models.EslipModel;
 using static CBOModule.Areas.CBO.Models.ReportWizardModels;
 
 namespace CBOModule.Areas.CBO.Interface
@@ -551,5 +547,12 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<DataTable> SaveSuccessStoryDetails(CBOSuccessStryModel obj);
         Result<string> GetSuccessStoryDetails(CBOSuccessStryModel obj);
+
+        Result<string> GetSuccessStoryCBOList(CBOSuccessStryModel obj);
+
+        Result<DataTable> SuccessStoryStausUpdate(CBOSuccessStryModel obj);
+
+        Result<string> GetLandingPageSuccessStoryCBODetails();
+
     }
 }
