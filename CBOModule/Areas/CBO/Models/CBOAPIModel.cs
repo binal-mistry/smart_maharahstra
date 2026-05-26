@@ -3127,6 +3127,14 @@ namespace CBOModule.Areas.CBO.Models
         public int IsA1CompliancePending { get; set; }
         public int IsA1AuditFinalComplete { get; set; }
         public int IsA1AuditFinalPending { get; set; }
+        public int IsAp2ForwardedToAuditor { get; set; }
+        public int IsAudit2PrepNotCompleted { get; set; }
+        public int IsA2AuditorComplete { get; set; }
+        public int IsA2AuditPending { get; set; }
+        public int IsA2ComplianceComplete { get; set; }
+        public int IsA2CompliancePending { get; set; }
+        public int IsA2AuditFinalComplete { get; set; }
+        public int IsA2AuditFinalPending { get; set; }
     }
     public class WorldBankTrackingDashboardChartsModel
     {
@@ -3139,6 +3147,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<Tranche2ESlipBlockadeChartData> Tranche2ESlipBlockadeChartData { get; set; }
         public List<FundUtilisationChartData> FundUtilisationChartData { get; set; }
         public List<Audit1PipelineChartData> Audit1PipelineChartData { get; set; }
+        public List<Audit2PipelineChartData> Audit2PipelineChartData { get; set; }
     }
 
     public class TrancheDisbursementChartData
@@ -3381,8 +3390,9 @@ public class ProceduralFrictionChartData
         public decimal? T3MTotal { get; set; }
         public decimal? T4MTotal { get; set; }
 
-        public decimal? TotalTranche { get; set; }   // e-slip amount
+        public decimal? TotalTranche { get; set; }   // Tranche amount
         public decimal? TotalBreakupAmount { get; set; }   // e-slip amount
+        public decimal? BothShareGrants { get; set; }
         public decimal? RemainingAmount { get; set; }
         public decimal? UtilisationPercent { get; set; }
     }
@@ -3428,6 +3438,47 @@ public class ProceduralFrictionChartData
         public int? IsA1AuditFinalPending { get; set; }
 
         public string CurrentStage { get; set; }   // for quick filtering in the UI
+    }
+    public class Audit2PipelineChartData
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+
+        // ---- 5 funnel stages ----
+        public int? EligibleCBOCount { get; set; }   // 95
+        public int? ForwardedToAuditorCount { get; set; }   // 21
+        public int? AuditCompletedCount { get; set; }   // 9
+        public int? ComplianceCompletedCount { get; set; }   // 5
+        public int? AuditorReportSubmittedCount { get; set; }   // 2
+
+        // ---- 4 pending badges ----
+        public int? ForwardedToAuditorPending { get; set; }   // 71
+        public int? AuditPending { get; set; }   // 12
+        public int? CompliancePending { get; set; }   // 1
+        public int? AuditorReportPending { get; set; }   // 1
+
+        public List<Audit2PipelineExcelModel> Audit2PipelineExcelData { get; set; }
+    }
+
+    public class Audit2PipelineExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+
+        public int? IsAp2ForwardedToAuditor { get; set; }
+        public int? IsAudit2PrepNotCompleted { get; set; }
+        public int? IsA2AuditorComplete { get; set; }
+        public int? IsA2AuditPending { get; set; }
+        public int? IsA2ComplianceComplete { get; set; }
+        public int? IsA2CompliancePending { get; set; }
+        public int? IsA2AuditFinalComplete { get; set; }
+        public int? IsA2AuditFinalPending { get; set; }
+
+        public string CurrentStage { get; set; }
     }
 
 

@@ -9360,7 +9360,7 @@ namespace CBOModule.Areas.CBO.Service
 
                 resultList.Data.FundUtilisationChartData = BuildFundUtilisationChartData(resultData, obj);
                 resultList.Data.Audit1PipelineChartData = BuildAudit1PipelineChartData(resultData, obj);
-
+                resultList.Data.Audit2PipelineChartData = BuildAudit2PipelineChartData(resultData, obj);
                 resultList.IsSuccess = true;
                 resultList.Message = "World Bank Tracking Dashboard data retrieved successfully.";
             }
@@ -9867,7 +9867,7 @@ namespace CBOModule.Areas.CBO.Service
                 {
                     var first = g.First();
                     var disbursed = g.Sum(s => s.TotalTranche);
-                    var eslip = g.Sum(s => s.TotalBreakupAmount);
+                    var eslip = g.Sum(s => s.BothShareGrants);
                     var remaining = disbursed - eslip;
                     var utilPct = disbursed > 0 ? (eslip / disbursed) * 100m : 0m;
 
@@ -9885,9 +9885,9 @@ namespace CBOModule.Areas.CBO.Service
 
                         FundUtilisationExcelData = g.Select(s =>
                         {
-                            var rowRemaining = s.TotalTranche - s.TotalBreakupAmount;
+                            var rowRemaining = s.TotalTranche - s.BothShareGrants;
                             var rowUtilPct = s.TotalTranche > 0
-                                                ? (s.TotalBreakupAmount / s.TotalTranche) * 100m
+                                                ? (s.BothShareGrants / s.TotalTranche) * 100m
                                                 : 0m;
 
                             return new FundUtilisationExcelModel
@@ -9903,6 +9903,7 @@ namespace CBOModule.Areas.CBO.Service
                                 T4MTotal = Math.Round(s.T4MTotal, 2),
                                 TotalTranche = Math.Round(s.TotalTranche, 2),
                                 TotalBreakupAmount = Math.Round(s.TotalBreakupAmount, 2),
+                                BothShareGrants = Math.Round(s.BothShareGrants, 2),
                                 RemainingAmount = Math.Round(rowRemaining, 2),
                                 UtilisationPercent = Math.Round(rowUtilPct, 2)
                             };
@@ -9979,6 +9980,69 @@ namespace CBOModule.Areas.CBO.Service
                 .ToList();
         }
 
+        private List<Audit2PipelineChartData> BuildAudit2PipelineChartData(
+        List<WorldBankTrackingDashboardDataModel> resultData,
+        WorldBankTrackingDashboardParamsModel filterObj)
+        {
+            var groupKeySelector = GetGroupKeySelector(filterObj);
+
+            // Universe : Tranche 3 approved CBOs
+            var t3Approved = resultData.Where(r => r.T3MTotal > 0).ToList();
+
+            return t3Approved
+                .GroupBy(groupKeySelector)
+                .Select(g =>
+                {
+                    var first = g.First();
+
+                    return new Audit2PipelineChartData
+                    {
+                        OrgID = first.GetOrgIDByFilter(filterObj),
+                        OrgName = first.GetOrgNameByFilter(filterObj),
+                        OrgType = first.GetOrgTypeByFilter(filterObj),
+
+                        EligibleCBOCount = g.Select(s => s.CboCode).Distinct().Count(),
+                        ForwardedToAuditorCount = g.Count(s => s.IsAp2ForwardedToAuditor == 1),
+                        AuditCompletedCount = g.Count(s => s.IsA2AuditorComplete == 1),
+                        ComplianceCompletedCount = g.Count(s => s.IsA2ComplianceComplete == 1),
+                        AuditorReportSubmittedCount = g.Count(s => s.IsA2AuditFinalComplete == 1),
+
+                        ForwardedToAuditorPending = g.Count(s => s.IsAudit2PrepNotCompleted == 1),
+                        AuditPending = g.Count(s => s.IsA2AuditPending == 1),
+                        CompliancePending = g.Count(s => s.IsA2CompliancePending == 1),
+                        AuditorReportPending = g.Count(s => s.IsA2AuditFinalPending == 1),
+
+                        Audit2PipelineExcelData = g.Select(s => new Audit2PipelineExcelModel
+                        {
+                            CBOCode = s.CboCode,
+                            CBOName = s.CboName,
+                            PIU = s.Piu,
+                            RIU = s.Riu,
+                            DIU = s.Diu,
+                            IsAp2ForwardedToAuditor = s.IsAp2ForwardedToAuditor,
+                            IsAudit2PrepNotCompleted = s.IsAudit2PrepNotCompleted,
+                            IsA2AuditorComplete = s.IsA2AuditorComplete,
+                            IsA2AuditPending = s.IsA2AuditPending,
+                            IsA2ComplianceComplete = s.IsA2ComplianceComplete,
+                            IsA2CompliancePending = s.IsA2CompliancePending,
+                            IsA2AuditFinalComplete = s.IsA2AuditFinalComplete,
+                            IsA2AuditFinalPending = s.IsA2AuditFinalPending,
+
+                            CurrentStage =
+                                s.IsA2AuditFinalComplete == 1 ? "Auditor Report Submitted" :
+                                s.IsA2AuditFinalPending == 1 ? "Auditor Report Pending" :
+                                s.IsA2ComplianceComplete == 1 ? "Compliance Completed" :
+                                s.IsA2CompliancePending == 1 ? "Compliance Pending" :
+                                s.IsA2AuditorComplete == 1 ? "Audit Completed" :
+                                s.IsA2AuditPending == 1 ? "Audit Pending" :
+                                s.IsAp2ForwardedToAuditor == 1 ? "Forwarded to Auditor" :
+                                s.IsAudit2PrepNotCompleted == 1 ? "Audit Prep Pending" :
+                                                                 "Eligible"
+                        }).ToList()
+                    };
+                })
+                .ToList();
+        }
         public Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
