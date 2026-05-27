@@ -2015,6 +2015,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventid));
                 if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.institute != null && obj.institute > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
 
                 resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
             }
