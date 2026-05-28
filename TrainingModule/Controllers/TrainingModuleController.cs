@@ -1293,6 +1293,26 @@ namespace TrainingModule.Classes
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+
+        [HttpPost, Route("GetUniqueCboDetails")]
+        public IActionResult GetUniqueCboDetails(OtherTrainingEventReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ITrainingModule.GetUniqueCboDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         #endregion other training module end
     }
 }

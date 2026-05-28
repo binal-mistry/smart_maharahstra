@@ -85,6 +85,8 @@ namespace TrainingModule.Interface
         Result<string> DeleteAttendanceFile(OtherTrainingModuleModel obj);
         Result<string> GetCBOWiseTrainingOtherEventReportData(OtherTrainingEventReportModel obj);
         Result<string> GetComprehensiveCapacityBuildingReportData(OtherTrainingEventReportModel obj);
+
+        Result<string> GetUniqueCboDetails(OtherTrainingEventReportModel obj);
         #endregion other training module end
     }
 }
