@@ -44,6 +44,7 @@ namespace TrainingModule.Models
         public string typeOfData { get; set; }
         public string participantattendancepdf { get; set; }
         public string eventphoto { get; set; }
+        public int uniquecbo { get; set; }
     }
 
     public class AttachmentDetails
@@ -88,6 +89,7 @@ namespace TrainingModule.Models
         public int femalecbo { get; set; }
         public int scstcbo { get; set; }
         public int othercbo { get; set; }
+        public int uniquecbo { get; set; }
     }
     public class OtherTrainingEventReportModel
     {
@@ -101,5 +103,7 @@ namespace TrainingModule.Models
         public int? eventtype { get; set; }
         public string eventid { get; set; }
         public string userid { get; set; }
+
+        public int? institute { get; set; }
     }
 }
