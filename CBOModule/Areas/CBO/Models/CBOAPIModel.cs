@@ -3135,6 +3135,10 @@ namespace CBOModule.Areas.CBO.Models
         public int IsA2CompliancePending { get; set; }
         public int IsA2AuditFinalComplete { get; set; }
         public int IsA2AuditFinalPending { get; set; }
+        public string? PendingAtLevel { get; set; }   // "DIU" / "RIU" / "PIU" / null
+        public int? AuditPendingDays { get; set; }
+        public string? Audit2PendingAtLevel { get; set; }
+        public int? Audit2PendingDays { get; set; }
     }
     public class WorldBankTrackingDashboardChartsModel
     {
@@ -3193,6 +3197,10 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche2Amount { get; set; }
         public decimal? Tranche3Amount { get; set; }
         public decimal? Tranche4Amount { get; set; }
+        public DateTime? Tranche1Date { get; set; }
+        public DateTime? Tranche2Date { get; set; }
+        public DateTime? Tranche3Date { get; set; }
+        public DateTime? Tranche4Date { get; set; }
         public int? Tranche2EligibleCBOCount { get; set; }
         public int? Tranche3EligibleCBOCount { get; set; }
         public int? Tranche4EligibleCBOCount { get; set; }
@@ -3229,6 +3237,11 @@ namespace CBOModule.Areas.CBO.Models
         public int? IsExitPolicyApproved { get; set; }
         public int? IsAuditPrepNotCompleted { get; set; }
         public int? IsAuditNotCompleted { get; set; }
+        public string? PendingAtLevel { get; set; }
+        public int? AuditPendingDays { get; set; }
+        public string? Audit2PendingAtLevel { get; set; }
+        public int? Audit2PendingDays { get; set; }
+
     }
 
     public class ESlipPendingChartData
@@ -3477,7 +3490,8 @@ public class ProceduralFrictionChartData
         public int? IsA2CompliancePending { get; set; }
         public int? IsA2AuditFinalComplete { get; set; }
         public int? IsA2AuditFinalPending { get; set; }
-
+        public string? Audit2PendingAtLevel { get; set; }
+        public int? Audit2PendingDays { get; set; }
         public string CurrentStage { get; set; }
     }
 
