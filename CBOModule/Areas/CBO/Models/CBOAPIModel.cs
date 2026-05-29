@@ -15,6 +15,7 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public int? diu { get; set; }
         public string projecttype { get; set; }
+        public int? status { get; set; }
 
         public string CBOUniqueCode { get; set; }
         public int CBOMasterTypeId { get; set; }
@@ -1928,6 +1929,8 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public int? diu { get; set; }
         public string projecttype { get; set; }
+
+        public int? status { get; set; }
     }
     public class TrancheDataModel
     {
