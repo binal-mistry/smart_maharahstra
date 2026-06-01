@@ -9446,6 +9446,11 @@ namespace CBOModule.Areas.CBO.Service
                     Tranche3Amount = Math.Round(x.Where(s => s.T3MTotal > 0).Sum(s => s.T3MTotal), 2),
                     Tranche4Amount = Math.Round(x.Where(s => s.T4MTotal > 0).Sum(s => s.T4MTotal), 2),
 
+                    Tranche1Date = x.Where(s => s.T1Date.HasValue).Max(s => (DateTime?)s.T1Date),
+                    Tranche2Date = x.Where(s => s.T2Date.HasValue).Max(s => (DateTime?)s.T2Date),
+                    Tranche3Date = x.Where(s => s.T3Date.HasValue).Max(s => (DateTime?)s.T3Date),
+                    Tranche4Date = x.Where(s => s.T4Date.HasValue).Max(s => (DateTime?)s.T4Date),
+
                     Tranche2EligibleCBOCount = x.Count(s => s.IsTranche2Eligible == 1),
                     Tranche3EligibleCBOCount = x.Count(s => s.IsTranche3Eligible == 1),
                     Tranche4EligibleCBOCount = x.Count(s => s.IsTranche4Eligible == 1),
@@ -9478,8 +9483,11 @@ namespace CBOModule.Areas.CBO.Service
                         IsTranche4Eligible = s.IsTranche4Eligible,
                         IsExitPolicyApproved = s.IsExitPolicyApproved,
                         IsAuditPrepNotCompleted = s.IsAuditPrepNotCompleted,
-                        IsAuditNotCompleted = s.IsAuditNotCompleted
-
+                        IsAuditNotCompleted = s.IsAuditNotCompleted,
+                        PendingAtLevel = s.PendingAtLevel,
+                        AuditPendingDays = s.AuditPendingDays,
+                        Audit2PendingAtLevel = s.Audit2PendingAtLevel,
+                        Audit2PendingDays = s.Audit2PendingDays
                     }).ToList()
                 })
                 .ToList();
