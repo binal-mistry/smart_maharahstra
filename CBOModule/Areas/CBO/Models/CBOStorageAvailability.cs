@@ -71,4 +71,47 @@ namespace CBOModule.Areas.CBO.Models
         public bool isdiusubmited { get;set; }
     }
 
+    public class CBOSuccessStoryModel
+    {
+        public string cboname { get; set; }
+        public string villagelatitude { get; set; }
+        public string villagelongitude { get; set; }
+        public string cbocode { get;set; }
+        public string pcmugrant { get; set; }
+        public decimal approvedprojectcostamount { get; set; }
+
+        public string district { get; set; }
+        public string infrastructureoutsidephoto { get; set; }
+        public string infrastructureinsidephoto { get; set; }
+        public string storagecapacity { get; set; }
+        public string machinename { get; set; }
+        public string machinecapacity { get; set; }
+        public string buyername { get; set; }
+        public string crop_names { get; set; }
+        public string finishedproductname { get; set; }
+        public string packingsize { get; set; }
+        public string minorderquantity { get; set; }
+        public string paymentterms { get; set; }
+        public string farmerbenifite { get; set; }
+        public string farmerincome { get; set; }
+        public string productivity { get; set; }
+        public string employment { get; set; }
+        public string envoirnmentalimpact { get; set; }
+        public string videolink { get; set; }
+        public string warehouse_names { get; set; }
+        public string specility { get; set; }
+        public string certification { get; set; }
+        
+        public string turnoverdetails { get; set; }
+
+        public List<TurnOverDetails> TurnOverDetailsList { get; set; }
+    }
+
+    public class TurnOverDetails
+    {
+        public string fy { get; set; }
+        public string commoditysold { get; set; }
+        public string revenuegenerated { get; set; }
+    }
+
 }
