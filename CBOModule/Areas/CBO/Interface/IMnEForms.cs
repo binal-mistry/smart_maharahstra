@@ -388,5 +388,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> AddOutReachActivityPPMAPDetails(OUTreachActivityPPMAPDetail obj);
         Result<DataTable> DeleteOutReachActivityPPMapDetails(OUTreachActivityPPMAPDetail obj);
         #endregion
+
+        Result<string> GetFinanceCboDashboardData(frddashboardModel obj);
     }
 }
