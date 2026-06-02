@@ -102,7 +102,8 @@ namespace CBOModule.Areas.CBO
         BoardOfDirectorsData,
         [Description("BankStatementData")]
         BankStatementData,
-
+        [Description("SocialInclusionData")]
+        SocialInclusionData,
     }
 
     public class UserDetail
