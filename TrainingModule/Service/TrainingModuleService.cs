@@ -1634,8 +1634,8 @@ namespace TrainingModule.Service
                 AttendanceCountDetails attendanceCountDetails = new AttendanceCountDetails();
 
                 attendanceCountDetails.cbofrompiu = cboList.Select(cd => cd.piu).Distinct().Count();
-                //attendanceCountDetails.totalcbo = cboList.Count;
-                attendanceCountDetails.totalcbo = cboList.Select(x => x.cbocode).Distinct().Count();
+                attendanceCountDetails.totalcbo = cboList.Count;
+                attendanceCountDetails.uniquecbo = cboList.Select(x => x.cbocode).Distinct().Count();
                 attendanceCountDetails.malecbo = cboList.Where(x => x.gender.Equals("Male", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.femalecbo = cboList.Where(x => x.gender.Equals("Female", StringComparison.OrdinalIgnoreCase)).Count();
                 attendanceCountDetails.scstcbo = cboList.Where(x => x.cast.Equals("SC/ST", StringComparison.OrdinalIgnoreCase)).Count();
@@ -1653,6 +1653,7 @@ namespace TrainingModule.Service
                 dataTable.Columns.Add("scstcbo", typeof(int));
                 dataTable.Columns.Add("othercbo", typeof(int));
                 dataTable.Columns.Add("filename", typeof(string));
+                dataTable.Columns.Add("uniquecbo", typeof(int));
 
                 // Step 3: Populate the DataTable with data
                 DataRow row = dataTable.NewRow();
@@ -1663,6 +1664,7 @@ namespace TrainingModule.Service
                 row["scstcbo"] = attendanceCountDetails.scstcbo;
                 row["othercbo"] = attendanceCountDetails.othercbo;
                 row["filename"] = filename;
+                row["uniquecbo"] = attendanceCountDetails.uniquecbo;
 
                 // Add the row to the DataTable
                 dataTable.Rows.Add(row);
@@ -2013,6 +2015,8 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventid));
                 if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+                if (obj.institute != null && obj.institute > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
 
                 resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
             }
@@ -2035,6 +2039,36 @@ namespace TrainingModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
                 
                 resultList = _resultListDI.SelectResult("Training.fngetcomprehensivecapacitybuildingdata", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get office list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
+        public Result<string> GetUniqueCboDetails(OtherTrainingEventReportModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (!string.IsNullOrEmpty(obj.training_conducted_by))
+                    param.Add(_baseRepository.PrepareCommand("@p_training_conducted_by", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.training_conducted_by));
+                if (obj.eventtype != null && obj.eventtype > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_event_type", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.eventtype));
+                if (!string.IsNullOrEmpty(obj.eventid))
+                    param.Add(_baseRepository.PrepareCommand("@p_eventid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.eventid));
+                if (!string.IsNullOrEmpty(obj.userid))
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
             }
             catch (Exception ex)
             {
