@@ -4164,5 +4164,50 @@ namespace CBOModule.Areas.CBO.Controllers
         }
 
         #endregion Exit Policy End
+
+        #region CBO Success Story
+
+        [HttpGet, Route("GetLandingPageSuccessStoryCBODetails")]
+        public IActionResult GetLandingPageSuccessStoryCBODetails()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                var resultList = _ICBOAPIList.GetLandingPageSuccessStoryCBODetails();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<CBOSuccessStoryModel> cboSuccessStoryDetails = new List<CBOSuccessStoryModel>();
+                    cboSuccessStoryDetails = JsonConvert.DeserializeObject<List<CBOSuccessStoryModel>>(resultList.Data);
+
+                    foreach (var item in cboSuccessStoryDetails)
+                    {
+                        item.TurnOverDetailsList =
+                            JsonConvert.DeserializeObject<List<TurnOverDetails>>(item.turnoverdetails ?? "[]");
+                    }
+
+                    result1.data = cboSuccessStoryDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get account center list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        #endregion
     }
 }

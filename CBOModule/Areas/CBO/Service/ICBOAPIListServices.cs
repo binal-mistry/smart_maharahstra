@@ -13723,6 +13723,9 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
                 if (!string.IsNullOrEmpty(obj.projecttype))
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if (obj.status > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.status));
+
                 resultList = _resultListDI.SelectResult("cbo.componentcategorywisereport", param);
             }
             catch (Exception ex)
@@ -13753,6 +13756,9 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
                 if (!string.IsNullOrEmpty(obj.projecttype))
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if (obj.status > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_status", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.status));
+
                 resultList = _resultListDI.SelectResult("cbo.componentcategorywisecbolist", param);
             }
             catch (Exception ex)
