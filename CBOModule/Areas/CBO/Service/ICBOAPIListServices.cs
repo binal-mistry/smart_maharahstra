@@ -11300,7 +11300,10 @@ namespace CBOModule.Areas.CBO.Service
                                     return UploadBankStatementsData(attachmentDetails, dataTable);
                                 }
 
-
+                                if (attachmentDetails.typeOfData.ToString().ToLower() == ExcelUploadType.SocialInclusionData.ToString().ToLower())
+                                {
+                                    return UploadSocialInclusionData(attachmentDetails, dsexcelRecords.Tables.Cast<DataTable>().ToList());
+                                }
                             }
                             else
                                 resultList.Message = "Selected file is empty.";
@@ -16818,5 +16821,278 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<DataTable> UploadSocialInclusionData(AttachmentDetails attachmentDetails, List<DataTable> dtShareholdersRecords)
+        {
+            var resultList = new Result<DataTable>();
+
+            var cboparam = new List<NpgsqlParameter>();
+
+            cboparam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            cboparam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var regResultList = _resultListDI.SelectResult("cbo.fncboregistrationcrud", cboparam);
+            var cbodetails = JsonConvert.DeserializeObject<List<CBOData>>(regResultList.Data);
+
+            List<SocialInclusionDataModel> socialInclusionList = new List<SocialInclusionDataModel>();
+            List<ValidationError> validationErrors = new List<ValidationError>();
+            foreach (var data in dtShareholdersRecords)
+            {
+                string sheetName = data.TableName;
+                DataRow row1 = data.Rows[0];
+                DataRow row2 = data.Rows[1];
+                DataRow row3 = data.Rows[2];
+                DataRow row4 = data.Rows[3];
+                data.Rows.Remove(row1);
+                data.Rows.Remove(row2);
+                data.Rows.Remove(row3);
+                data.Rows.Remove(row4);
+                
+                StringBuilder errors = new StringBuilder();
+                if (data.Rows.Count > 1)
+                {
+                    for (var i = 0; i < data.Rows.Count; i++)
+                    {
+                        try
+                        {
+                            var isEmpty = data.Rows[i].ItemArray.All(c => c is DBNull);
+                            //if (!isEmpty)
+                            //{
+                            //var tyoe = Convert.ToDouble(data.Rows[i].ItemArray[63]);
+                           // var name = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(), 8) != "" ? cbodetails.Find(x => x.cbocode == GetCellValue(data.Rows[i].ItemArray[8]?.ToString(), 8)).cboname : null; //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                            SocialInclusionDataModel socialInclusionObj = new SocialInclusionDataModel
+                            {
+                                    nooffpp = GetIntValue(data.Rows[i].ItemArray[1],1, i + 1, sheetName, validationErrors),
+                                    piu = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
+                                    spacno = GetCellValue(data.Rows[i].ItemArray[3]?.ToString(), 3),
+                                    spacdate = GetCellValue(data.Rows[i].ItemArray[4]?.ToString(),4),
+                                    division = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
+                                    district = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
+                                    village = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
+                                    cbocode = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(),8),
+                                    cboname = GetCellValue(data.Rows[i].ItemArray[8].ToString(),8) != ""  && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA"? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                                    nameoffpc = GetCellValue(data.Rows[i].ItemArray[10]?.ToString(),10),
+                                    fppnoofvillagecobvered = GetIntValue(data.Rows[i].ItemArray[11],11, i + 1, sheetName, validationErrors),
+                                    fpptotalno = GetIntValue(data.Rows[i].ItemArray[12],12, i + 1, sheetName, validationErrors),
+                                    fppmale = GetIntValue(data.Rows[i].ItemArray[13],13, i + 1, sheetName, validationErrors),
+                                    fppfemale = GetIntValue(data.Rows[i].ItemArray[14],14, i + 1, sheetName, validationErrors),
+                                    fppsmallandmarginal = GetIntValue(data.Rows[i].ItemArray[15],15, i + 1, sheetName, validationErrors),
+                                    fppsc = GetIntValue(data.Rows[i].ItemArray[16],16, i + 1, sheetName, validationErrors),
+                                    fppst = GetIntValue(data.Rows[i].ItemArray[17],17, i + 1, sheetName, validationErrors),
+                                    fpptenants = GetIntValue(data.Rows[i].ItemArray[18],18, i + 1, sheetName, validationErrors),
+                                    fpplandless = GetIntValue(data.Rows[i].ItemArray[19],19, i + 1, sheetName, validationErrors),
+                                    shnoofvillagecobvered = GetIntValue(data.Rows[i].ItemArray[20], 20, i + 1, sheetName, validationErrors),
+                                    shtotalno = GetIntValue(data.Rows[i].ItemArray[21],21, i + 1, sheetName, validationErrors),
+                                    shmale = GetIntValue(data.Rows[i].ItemArray[22],22, i + 1, sheetName, validationErrors),
+                                    shfemale = GetIntValue(data.Rows[i].ItemArray[23],23, i + 1, sheetName, validationErrors),
+                                    shsmallandmarginal = GetIntValue(data.Rows[i].ItemArray[24],24, i + 1, sheetName, validationErrors),
+                                    shsc = GetIntValue(data.Rows[i].ItemArray[25],25, i + 1, sheetName, validationErrors),
+                                    shst = GetIntValue(data.Rows[i].ItemArray[26],26, i + 1, sheetName, validationErrors),
+                                    shtenants = GetIntValue(data.Rows[i].ItemArray[27],27, i + 1, sheetName, validationErrors),
+                                    shlandless = GetIntValue(data.Rows[i].ItemArray[28],28, i + 1, sheetName, validationErrors),
+                                    bodfpptotal = GetIntValue(data.Rows[i].ItemArray[29],29, i + 1, sheetName, validationErrors),
+                                    bodfppmale = GetIntValue(data.Rows[i].ItemArray[30],30, i + 1, sheetName, validationErrors),
+                                    bodfppfemale = GetIntValue(data.Rows[i].ItemArray[31],31, i + 1, sheetName, validationErrors),
+                                    bodfppsc = GetIntValue(data.Rows[i].ItemArray[32],32, i + 1, sheetName, validationErrors),
+                                    bodfppst = GetIntValue(data.Rows[i].ItemArray[33],33, i + 1, sheetName, validationErrors),
+                                    bodfppnoofwomen = GetIntValue(data.Rows[i].ItemArray[34],34, i + 1, sheetName, validationErrors),
+                                    bodtotal = GetIntValue(data.Rows[i].ItemArray[35],35, i + 1, sheetName, validationErrors),
+                                    bodmale = GetIntValue(data.Rows[i].ItemArray[36],36, i + 1, sheetName, validationErrors),
+                                    bodfemale = GetIntValue(data.Rows[i].ItemArray[37],37, i + 1, sheetName, validationErrors),
+                                    bodsc = GetIntValue(data.Rows[i].ItemArray[38],38, i + 1, sheetName, validationErrors),
+                                    bodst = GetIntValue(data.Rows[i].ItemArray[39],39, i + 1, sheetName, validationErrors),
+                                    bodnoofwomen = GetIntValue(data.Rows[i].ItemArray[40],40, i + 1, sheetName, validationErrors),
+                                    fpplandentitlement = GetIntValue(data.Rows[i].ItemArray[41],41, i + 1, sheetName, validationErrors),
+                                    landentitlement = GetIntValue(data.Rows[i].ItemArray[42],42, i + 1, sheetName, validationErrors),
+                                    iswomenfpc = GetCellValue(data.Rows[i].ItemArray[43]?.ToString(),43),
+                                    fullytribalfpc = GetCellValue(data.Rows[i].ItemArray[44]?.ToString(),44),
+                                    partlytribalfpc = GetCellValue(data.Rows[i].ItemArray[45]?.ToString(),45),
+                                    commodity = GetCellValue(data.Rows[i].ItemArray[46]?.ToString(),46),
+                                    projectactivity = GetCellValue(data.Rows[i].ItemArray[47]?.ToString(),47),
+                                    infrastructurelandtype = GetCellValue(data.Rows[i].ItemArray[48]?.ToString(),48),
+                                    transferedonthenameofcbo = GetCellValue(data.Rows[i].ItemArray[49]?.ToString(),49),
+                                    leasedtocbo = GetCellValue(data.Rows[i].ItemArray[50]?.ToString(),50),
+                                    isgovleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[51]?.ToString(),51),
+                                    islandowenedbycbo = GetCellValue(data.Rows[i].ItemArray[52]?.ToString(),52),
+                                    isprivateleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[53]?.ToString(),53),
+                                    socialcategoryoflandowner = GetCellValue(data.Rows[i].ItemArray[54]?.ToString(),54),
+                                    issocialscreeningreportedbydiu = GetCellValue(data.Rows[i].ItemArray[55]?.ToString(),55),
+                                    issocialactionplanaccuratelyprepared = GetCellValue(data.Rows[i].ItemArray[56]?.ToString(),56),
+                                    islandnonencroachmentcertificateattched = GetCellValue(data.Rows[i].ItemArray[57]?.ToString(),57),
+                                    istribalpesavillagesproceeding = GetCellValue(data.Rows[i].ItemArray[58]?.ToString(),58),
+                                    istribalpesavillagesconsetlatterattached = GetCellValue(data.Rows[i].ItemArray[59]?.ToString(),59),
+                                    fppmaleper = GetCellValue(data.Rows[i].ItemArray[60]?.ToString(),60),
+                                    fppfemaleper = GetCellValue(data.Rows[i].ItemArray[61]?.ToString(),61),
+                                    fppsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[62]?.ToString(),62),
+                                    fppscper = GetCellValue(data.Rows[i].ItemArray[63]?.ToString(),63),
+                                    fppstper = GetCellValue(data.Rows[i].ItemArray[64]?.ToString(),64),
+                                    shmaleper = GetCellValue(data.Rows[i].ItemArray[65]?.ToString(),65),
+                                    shfemaleper = GetCellValue(data.Rows[i].ItemArray[66]?.ToString(),66),
+                                    shnooffpplessthan30per = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67),
+                                    shsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[68]?.ToString(),68),
+                                    shnooffpplessthan80per = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69),
+                                    shscper = GetCellValue(data.Rows[i].ItemArray[70]?.ToString(),70),
+                                    shnooffpplessthan7per = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71),
+                                    shstper = GetCellValue(data.Rows[i].ItemArray[72]?.ToString(),72),
+                                    shnooffpplessthan6per = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73),
+                                    bodfppmaleper = GetCellValue(data.Rows[i].ItemArray[74]?.ToString(),74),
+                                    bodfppfemaleper = GetCellValue(data.Rows[i].ItemArray[75]?.ToString(),75),
+                                    bodfppscper = GetCellValue(data.Rows[i].ItemArray[76].ToString(),76),
+                                    bodfppstper = GetCellValue(data.Rows[i].ItemArray[77]?.ToString(),77),
+                                    bodfppnoofwomenper = GetCellValue(data.Rows[i].ItemArray[78]?.ToString(),78),
+                                    bodmaleper = GetCellValue(data.Rows[i].ItemArray[79]?.ToString(),79),
+                                    bodfemaleper = GetCellValue(data.Rows[i].ItemArray[80]?.ToString(),80),
+                                    bodnooffpplessthan20per = GetCellValue(data.Rows[i].ItemArray[81]?.ToString(),81),
+                                    bodscper = GetCellValue(data.Rows[i].ItemArray[82]?.ToString(),82),
+                                    bodstper = GetCellValue(data.Rows[i].ItemArray[83]?.ToString(),83),
+                                    bodnoofwomenper = GetCellValue(data.Rows[i].ItemArray[84]?.ToString(),84),
+                                    fpplandentitlementper = GetCellValue(data.Rows[i].ItemArray[85]?.ToString(),85),
+                                    landentitlementper = GetCellValue(data.Rows[i].ItemArray[86]?.ToString(),86),
+                                    sheetname = data.TableName
+                            };
+                                socialInclusionList.Add(socialInclusionObj);
+                           // }
+                        }
+                        catch (Exception ex)
+                        {
+                            _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+                            
+                            //resultList.Message = ex.Message;
+                            //resultList.IsSuccess = false;
+                            //return resultList;
+                            validationErrors.Add(new ValidationError {
+                                SheetName = data.TableName,
+                                RowNo = (i + 1),
+                                //ColumnNo = (i - 1),
+                                //Value = value?.ToString(),                                
+                                ErrorMessage = ex.Message });
+                        }
+                        
+                    }
+
+                
+                    //if (errors.Length == 0)
+                    //{
+                   
+                }
+            
+                    //else
+                    //{
+                    //    resultList.Message = errors.ToString();
+                    //    resultList.IsSuccess = false;
+                    //    return resultList;
+                    //}
+                //}
+                else
+                {
+                    resultList.Message = "No data found to upload";
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+               
+            }
+            if (validationErrors.Any())
+            {
+                resultList.IsSuccess = false;
+                resultList.Message = JsonConvert.SerializeObject(validationErrors);
+                return resultList;
+            }
+            var param = new List<NpgsqlParameter>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+                param.Add(_baseRepository.PrepareCommand("@datajson_socialinclusiondetail", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(socialInclusionList)));
+
+                if (attachmentDetails.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetsocialinclusiondata", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+
+            if (resultList.IsSuccess)
+            {
+                resultList.Message = "Docuement Uploaded Successfully";
+            }
+            else
+            {
+                resultList.Message = "Something went wrong !!";
+            }
+            return resultList;
+
+        }
+        private string GetCellValue(object value, int index)
+        {
+            
+            if (value == null || value == "" ||
+                value == DBNull.Value ||
+                string.IsNullOrWhiteSpace(value.ToString()) ||
+                value.ToString().Trim().Equals("#DIV/0!", StringComparison.OrdinalIgnoreCase))
+            {
+                return "";
+            }
+            
+            var percentage = (index >= 60) ? Math.Round((Convert.ToDecimal(value) * 100), 0).ToString("0") + '%' : value;
+            //var val = percentage.ToString("0.##") + "%";
+            return percentage.ToString() ; //value.ToString().Trim();
+        }
+        //private int GetIntValue(object value, int index)
+        //{
+        //    if (value == null || value == "" ||
+        //        value == DBNull.Value ||
+        //        string.IsNullOrWhiteSpace(value.ToString()) ||
+        //        value.ToString().Trim() == "#DIV/0!")
+        //    {
+        //        return 0;
+        //    }
+
+        //    return Convert.ToInt32(value);
+        //}
+        private int GetIntValue(object value, int columnIndex, int rowIndex, string sheetname, List<ValidationError> errors)
+        {
+            if (value == null ||
+                value == DBNull.Value ||
+                string.IsNullOrWhiteSpace(value.ToString()) ||
+                value.ToString().Trim().Equals("#DIV/0!", StringComparison.OrdinalIgnoreCase))
+            {
+                return 0;
+            }
+            
+            if (!int.TryParse(value.ToString().Trim(), out int result))
+            {
+                errors.Add(new ValidationError
+                {
+                    SheetName = sheetname,
+                    RowNo = rowIndex,
+                    ColumnNo = (columnIndex - 1),
+                    Value = value?.ToString(),
+                    ErrorMessage = "Please Enter Valid Input"
+                });
+                //errors.Add($"sheetname - {sheetname}, Row {rowIndex}, Column {columnIndex-1}: '{value}' is not a valid integer.");
+                return 0;
+            }
+
+            return result;
+        }
+
+        public Result<string> GetSocialInclusionData(SocialInclusionData obj)
+       {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if(!string.IsNullOrEmpty(obj.district))
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.division))
+                param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+            var resultList = _resultListDI.SelectResult("cbo.fngetsocialinclusiondata", param);
+            return resultList;
+        }
     }
 }
