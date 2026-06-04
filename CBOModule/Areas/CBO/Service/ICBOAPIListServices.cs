@@ -16861,14 +16861,14 @@ namespace CBOModule.Areas.CBO.Service
                             SocialInclusionDataModel socialInclusionObj = new SocialInclusionDataModel
                             {
                                     nooffpp = GetIntValue(data.Rows[i].ItemArray[1],1, i + 1, sheetName, validationErrors),
-                                    piu = GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
+                                    piu = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
                                     spacno = GetCellValue(data.Rows[i].ItemArray[3]?.ToString(), 3),
                                     spacdate = GetCellValue(data.Rows[i].ItemArray[4]?.ToString(),4),
-                                    division = GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
-                                    district = GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
-                                    village = GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
+                                    division = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
+                                    district = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
+                                    village = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
                                     cbocode = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(),8),
-                                    cboname = GetCellValue(data.Rows[i].ItemArray[8].ToString(),8) != ""  && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA"? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString()).cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                                    cboname = GetCellValue(data.Rows[i].ItemArray[8].ToString(),8) != ""  && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA"? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
                                     nameoffpc = GetCellValue(data.Rows[i].ItemArray[10]?.ToString(),10),
                                     fppnoofvillagecobvered = GetIntValue(data.Rows[i].ItemArray[11],11, i + 1, sheetName, validationErrors),
                                     fpptotalno = GetIntValue(data.Rows[i].ItemArray[12],12, i + 1, sheetName, validationErrors),
@@ -17081,12 +17081,16 @@ namespace CBOModule.Areas.CBO.Service
         }
 
         public Result<string> GetSocialInclusionData(SocialInclusionData obj)
-        {
+       {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             if(!string.IsNullOrEmpty(obj.district))
                 param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.division))
+                param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
             var resultList = _resultListDI.SelectResult("cbo.fngetsocialinclusiondata", param);
             return resultList;
         }

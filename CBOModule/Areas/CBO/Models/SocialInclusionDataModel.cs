@@ -9,12 +9,12 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int? id { get; set; }
         public int? nooffpp { get; set; }
-        public string piu { get; set; }
+        public int? piu { get; set; }
         public string spacno { get; set; }
         public string spacdate { get; set; }
-        public string division { get; set; }
-        public string district { get; set; }
-        public string village { get; set; }
+        public int? division { get; set; }
+        public int? district { get; set; }
+        public int? village { get; set; }
         public string cbocode { get; set; }
         public string cboname { get; set; }
         public string nameoffpc { get; set; }
@@ -108,11 +108,17 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int chk { get; set; }
         public string district { get; set; }
+        public string division { get; set; }
+        public string piu { get; set; }
     }
 
     public class CBOData
     {
         public string cbocode { get; set; }
         public string cboname { get; set; }
+        public int? piuid { get; set; }
+        public int? riuid { get; set; }
+        public int? distrcitid { get; set; }
+        public int? villageid { get; set; }
     }
 }
