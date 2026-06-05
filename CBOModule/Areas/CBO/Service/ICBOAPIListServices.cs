@@ -16854,11 +16854,9 @@ namespace CBOModule.Areas.CBO.Service
                         try
                         {
                             var isEmpty = data.Rows[i].ItemArray.All(c => c is DBNull);
-                            //if (!isEmpty)
-                            //{
-                            //var tyoe = Convert.ToDouble(data.Rows[i].ItemArray[63]);
-                           // var name = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(), 8) != "" ? cbodetails.Find(x => x.cbocode == GetCellValue(data.Rows[i].ItemArray[8]?.ToString(), 8)).cboname : null; //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
-                            SocialInclusionDataModel socialInclusionObj = new SocialInclusionDataModel
+                            if (!isEmpty)
+                            {
+                                SocialInclusionDataModel socialInclusionObj = new SocialInclusionDataModel
                             {
                                     nooffpp = GetIntValue(data.Rows[i].ItemArray[1],1, i + 1, sheetName, validationErrors),
                                     piu = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
@@ -16949,7 +16947,7 @@ namespace CBOModule.Areas.CBO.Service
                                     sheetname = data.TableName
                             };
                                 socialInclusionList.Add(socialInclusionObj);
-                           // }
+                            }
                         }
                         catch (Exception ex)
                         {
