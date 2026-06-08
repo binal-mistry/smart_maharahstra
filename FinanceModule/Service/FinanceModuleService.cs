@@ -1280,6 +1280,30 @@ namespace FinanceModule.Service
             var resultList = _resultListDI.SelectResult("masterms.tallyobjectcodewiseunitreport", param);
             return resultList;
         }
+        public Result<DataTable> GetActivityUnitWiseCurrentYearTargetReportTally(ViewActivityUnitWiseReportTally obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+                param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
+                param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.fromdate));
+                param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.todate));
+               
+                resultList = _resultListDI.InsertUpdateResult("masterms.tallyactivityunitwisecurrentyeartargetreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         #endregion
     }
 }
