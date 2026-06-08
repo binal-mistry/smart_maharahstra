@@ -553,6 +553,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SuccessStoryStausUpdate(CBOSuccessStryModel obj);
 
         Result<string> GetLandingPageSuccessStoryCBODetails();
+        Result<string> GetSocialInclusionData(SocialInclusionData obj);
 
     }
 }
