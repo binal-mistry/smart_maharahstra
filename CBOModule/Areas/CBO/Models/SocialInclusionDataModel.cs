@@ -110,6 +110,8 @@ namespace CBOModule.Areas.CBO.Models
         public string district { get; set; }
         public string division { get; set; }
         public string piu { get; set; }
+        public string reporttype { get; set; }
+        public string projecttype { get; set; }
     }
 
     public class CBOData
