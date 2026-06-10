@@ -57,5 +57,6 @@ namespace FinanceModule.Interface
         Result<DataTable> GetActivityUnitWiseCombineReportTally(ViewActivityUnitWiseReportTally obj);
         Result<string> GetTallyAccountCenterUpdatedStatusReport(TallyAccountCenterStatusData obj);
         Result<string> GetFinanceReport(FinanceReportData obj);
+        Result<DataTable> GetActivityUnitWiseCurrentYearTargetReportTally(ViewActivityUnitWiseReportTally obj);
     }
 }
