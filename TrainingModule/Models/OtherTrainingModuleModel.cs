@@ -103,7 +103,9 @@ namespace TrainingModule.Models
         public int? eventtype { get; set; }
         public string eventid { get; set; }
         public string userid { get; set; }
-
         public int? institute { get; set; }
+        public string implemetingagency { get; set; }
+        public string componentname { get; set; }
+        public string trainingname { get; set; }
     }
 }
