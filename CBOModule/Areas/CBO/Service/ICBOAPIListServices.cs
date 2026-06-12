@@ -15490,7 +15490,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.year != null)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 if (obj.riu != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riu));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
                 if (obj.cbouserid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
                 resultList = _resultListDI.SelectResult("CBO.fngetcbouserregisteredformdetailfinal", param);
