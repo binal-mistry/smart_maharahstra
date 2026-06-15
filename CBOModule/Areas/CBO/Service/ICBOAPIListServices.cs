@@ -2392,6 +2392,26 @@ namespace CBOModule.Areas.CBO.Service
         }
         #endregion
 
+        public Result<string> GetTranchesDIUReasonCRUD(TrancheDIUReasonModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Chk));
+            if(!string.IsNullOrEmpty(obj.CboUserId))
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CboUserId));
+            if(!string.IsNullOrEmpty(obj.UserId))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+            if(obj.DIUReasonId != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diureasonid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DIUReasonId));
+            if(obj.TrancheId != null)
+                param.Add(_baseRepository.PrepareCommand("@p_trancheid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TrancheId));
+
+            var resultList = _resultListDI.SelectResult("cbo.fntranchediureasoncrud", param);
+
+            return resultList;
+        }
+
         #region CBO Exit Policy
 
         public Result<string> GetTenderAndEslipDetailsOfCBO(CboExitPolicyRequest obj)
@@ -9329,8 +9349,23 @@ namespace CBOModule.Areas.CBO.Service
 
                 if (resultData == null || resultData.Count == 0)
                 {
-                    resultList.IsSuccess = false;
-                    resultList.Message = "No data available for the selected filters.";
+                    resultList.IsSuccess = true;
+                    resultList.Message = "No data available.";
+
+                    resultList.Data = new WorldBankTrackingDashboardChartsModel
+                    {
+                        TrancheDisbursementChartData = new List<TrancheDisbursementChartData>(),
+                        TrancheEligibilityChartData = new List<TrancheEligibilityChartData>(),
+                        ESlipPendingChartData = new List<ESlipPendingChartData>(),
+                        FinancialProgressChartData = new List<FinancialProgressChartData>(),
+                        TrancheReleaseStatusChartData = new List<TrancheReleaseStatusChartData>(),
+                        ProceduralFrictionChartData = new List<ProceduralFrictionChartData>(),
+                        Tranche2ESlipBlockadeChartData = new List<Tranche2ESlipBlockadeChartData>(),
+                        FundUtilisationChartData = new List<FundUtilisationChartData>(),
+                        Audit1PipelineChartData = new List<Audit1PipelineChartData>(),
+                        Audit2PipelineChartData = new List<Audit2PipelineChartData>()
+                    };
+
                     return resultList;
                 }
 
@@ -9465,6 +9500,7 @@ namespace CBOModule.Areas.CBO.Service
                     IsAuditNotCompleted = x.Count(s => s.IsAuditNotCompleted == 1),  // funnel "69"
                     TrancheEligibilityExcelData = x.Select(s => new TrancheEligibilityExcelModel()
                     {
+                        CboUserId = s.CboUserId,
                         CboCode = s.CboCode,
                         CboName = s.CboName,
                         PIU = s.Piu,
@@ -9487,7 +9523,13 @@ namespace CBOModule.Areas.CBO.Service
                         PendingAtLevel = s.PendingAtLevel,
                         AuditPendingDays = s.AuditPendingDays,
                         Audit2PendingAtLevel = s.Audit2PendingAtLevel,
-                        Audit2PendingDays = s.Audit2PendingDays
+                        Audit2PendingDays = s.Audit2PendingDays,
+                        TotalBreakupAmount = Math.Round(s.TotalBreakupAmount, 2),
+                        BothShareGrantsTotal = Math.Round(s.BothShareGrants, 2),
+                        TotalTranche = Math.Round(s.T1MTotal + s.T2MTotal + s.T3MTotal + s.T4MTotal, 2),
+                        T2DIUReasonId = s.T2DIUReasonId,
+                        T3DIUReasonId = s.T3DIUReasonId,
+                        T4DIUReasonId = s.T4DIUReasonId
                     }).ToList()
                 })
                 .ToList();

@@ -2456,6 +2456,15 @@ namespace CBOModule.Areas.CBO.Models
         public CboAnnexureIIIDeclarationByPiu CboAnnexureIIIDeclarationByPiu { get; set; }
     }
 
+    public class TrancheDIUReasonModel
+    {
+        public int Chk { get; set; }
+        public string CboUserId { get; set; }
+        public string UserId { get; set; }
+        public int? DIUReasonId { get; set; }
+        public int? TrancheId { get; set; }
+    }
+
 
     public class CboExitPolicyDetailsModel
     {
@@ -3087,6 +3096,7 @@ namespace CBOModule.Areas.CBO.Models
     public class WorldBankTrackingDashboardDataModel
     {
         public string? CboCode { get; set; }
+        public string? CboUserId { get; set; }
         public string? CboName { get; set; }
         public string? Piu { get; set; }
         public int? PiuId { get; set; }
@@ -3103,6 +3113,9 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? T2Date { get; set; }
         public DateTime? T3Date { get; set; }
         public DateTime? T4Date { get; set; }
+        public int? T2DIUReasonId { get; set; }
+        public int? T3DIUReasonId { get; set; }
+        public int? T4DIUReasonId { get; set; }
         public decimal TotalTranche { get; set; }
         public int IsTranche2Eligible { get; set; }
         public int IsTranche3Eligible { get; set; }
@@ -3221,6 +3234,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class TrancheEligibilityExcelModel
     {
+        public string? CboUserId { get; set; }
         public string CboCode { get; set; }
         public string CboName { get; set; }
         public string PIU { get; set; }
@@ -3230,6 +3244,9 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? Tranche2Amount { get; set; }
         public decimal? Tranche3Amount { get; set; }
         public decimal? Tranche4Amount { get; set; }
+        public int? T2DIUReasonId { get; set; }
+        public int? T3DIUReasonId { get; set; }
+        public int? T4DIUReasonId { get; set; }
         public DateTime? Tranche1Date { get; set; }
         public DateTime? Tranche2Date { get; set; }
         public DateTime? Tranche3Date { get; set; }
@@ -3244,6 +3261,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? AuditPendingDays { get; set; }
         public string? Audit2PendingAtLevel { get; set; }
         public int? Audit2PendingDays { get; set; }
+        public decimal? TotalBreakupAmount { get; set; }
+        public decimal? BothShareGrantsTotal { get; set; }
+        public decimal? TotalTranche { get; set; }
 
     }
 
