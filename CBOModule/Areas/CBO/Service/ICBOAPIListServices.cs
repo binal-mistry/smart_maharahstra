@@ -9349,8 +9349,23 @@ namespace CBOModule.Areas.CBO.Service
 
                 if (resultData == null || resultData.Count == 0)
                 {
-                    resultList.IsSuccess = false;
-                    resultList.Message = "No data available for the selected filters.";
+                    resultList.IsSuccess = true;
+                    resultList.Message = "No data available.";
+
+                    resultList.Data = new WorldBankTrackingDashboardChartsModel
+                    {
+                        TrancheDisbursementChartData = new List<TrancheDisbursementChartData>(),
+                        TrancheEligibilityChartData = new List<TrancheEligibilityChartData>(),
+                        ESlipPendingChartData = new List<ESlipPendingChartData>(),
+                        FinancialProgressChartData = new List<FinancialProgressChartData>(),
+                        TrancheReleaseStatusChartData = new List<TrancheReleaseStatusChartData>(),
+                        ProceduralFrictionChartData = new List<ProceduralFrictionChartData>(),
+                        Tranche2ESlipBlockadeChartData = new List<Tranche2ESlipBlockadeChartData>(),
+                        FundUtilisationChartData = new List<FundUtilisationChartData>(),
+                        Audit1PipelineChartData = new List<Audit1PipelineChartData>(),
+                        Audit2PipelineChartData = new List<Audit2PipelineChartData>()
+                    };
+
                     return resultList;
                 }
 
