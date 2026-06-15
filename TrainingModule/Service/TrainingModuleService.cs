@@ -2017,6 +2017,12 @@ namespace TrainingModule.Service
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 if (obj.institute != null && obj.institute > 0)
                     param.Add(_baseRepository.PrepareCommand("@p_institute", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.institute));
+                if (!string.IsNullOrEmpty(obj.implemetingagency))
+                    param.Add(_baseRepository.PrepareCommand("@p_implemetingagency", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implemetingagency));
+                if (!string.IsNullOrEmpty(obj.componentname))
+                    param.Add(_baseRepository.PrepareCommand("@p_componentname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.componentname));
+                if (!string.IsNullOrEmpty(obj.trainingname))
+                    param.Add(_baseRepository.PrepareCommand("@p_trainingname", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.trainingname));
 
                 resultList = _resultListDI.SelectResult("Training.fngettrainingothereventreportdata", param);
             }
