@@ -1250,6 +1250,8 @@ namespace FinanceModule.Controllers
         }
 
         [HttpPost, Route("AddComplianceDataAuditee")]
+        [DisableRequestSizeLimit]
+        [RequestFormLimits(MultipartBodyLengthLimit = 524288000)]
         public async Task<IActionResult> AddComplianceDataAuditee()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
