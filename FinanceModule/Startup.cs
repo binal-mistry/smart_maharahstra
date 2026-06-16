@@ -28,6 +28,10 @@ namespace FinanceModule
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options =>
+            {
+                options.MultipartBodyLengthLimit = 524288000;
+            });
             services.AddControllers();
 
             //Swagger with KeyCloak IDAM Wrapper API
