@@ -20,6 +20,10 @@ namespace FinanceModule
             Host.CreateDefaultBuilder(args)
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
+                    webBuilder.ConfigureKestrel(options =>
+                    {
+                        options.Limits.MaxRequestBodySize = 524288000; // 500 MB
+                    });
                     webBuilder.UseStartup<Startup>();
                 });
     }
