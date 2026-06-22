@@ -3916,6 +3916,8 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_approvedsubcomponentsid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.approvedsubcomponentsid));
                 param1.Add(_baseRepository.PrepareCommand("@p_tendername", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.tendername));
                 param1.Add(_baseRepository.PrepareCommand("@p_isretender", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.isretender));
+                param1.Add(_baseRepository.PrepareCommand("@p_retenderreason", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reTenderReason));
+                param1.Add(_baseRepository.PrepareCommand("@p_retenderno", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.reTenderNo));
 
                 resultList1 = _resultListDI.InsertUpdateResult("cbo.fnprocurementcommonmastermastercrud", param1);
                 if (Convert.ToInt32(resultList1.Data.Rows[0][0]) > 0 && obj.ProcurementStages != null)
@@ -5075,6 +5077,28 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<DataTable> GetRetenderReasonList()
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetretenderreasonlist", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
         public Result<DataTable> ProcurementSubDropDownList(ProcurementSubDropDownList obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -17136,6 +17160,23 @@ namespace CBOModule.Areas.CBO.Service
             if (!string.IsNullOrEmpty(obj.projecttype))
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             var resultList = _resultListDI.SelectResult("cbo.fngetsocialinclusiondata", param);
+            return resultList;
+        }
+
+        public Result<string> GetSocialInclusionReportData(SocialInclusionData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (!string.IsNullOrEmpty(obj.district))
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.division))
+                param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+            if (!string.IsNullOrEmpty(obj.projecttype))
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            var resultList = _resultListDI.SelectResult("cbo.fngetsocialinclusionreportdata", param);
             return resultList;
         }
     }

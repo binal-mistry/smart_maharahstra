@@ -235,6 +235,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> GetFinancialYearList();
         Result<DataTable> InsertFPPSectionThreeKeyComponentsDetails(FPPSectionThree obj);
         Result<DataTable> GetBusinessActivityLabelListDropDown();
+        Result<DataTable> GetRetenderReasonList();
         Result<DataTable> ProcurementSubDropDownList(ProcurementSubDropDownList obj);
         Result<string> GetFppsectionthreeviewverification(CommonModelforFPP obj);
         Result<string> GetProcurementSubmitVerification(CommonModelforFPP obj);
@@ -555,6 +556,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetLandingPageSuccessStoryCBODetails();
         Result<string> GetSocialInclusionData(SocialInclusionData obj);
+        Result<string> GetSocialInclusionReportData(SocialInclusionData obj);
 
     }
 }
