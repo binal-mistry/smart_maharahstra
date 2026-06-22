@@ -1433,6 +1433,7 @@ namespace FinanceModule.Controllers
                 param.Add(_baseRepository.PrepareCommand("@p_compliancedetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.compliancedetails));
                 param.Add(_baseRepository.PrepareCommand("@p_compliancedocauditor", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, fileName));
                 param.Add(_baseRepository.PrepareCommand("@p_complianceansweredby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
+                param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditdescription));
                 var resultList = _resultListDI.InsertUpdateResult("masterms.fnauditpara", param);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
