@@ -4030,6 +4030,8 @@ namespace CBOModule.Areas.CBO.Controllers
         #region Exit Policy start
 
         [HttpPost, Route("UploadExitPolicyDocument")]
+        [DisableRequestSizeLimit]
+        [RequestFormLimits(MultipartBodyLengthLimit = 524288000)]
         public IActionResult UploadExitPolicyDocument(IFormCollection data)
         {
             var jString = JsonConvert.SerializeObject(data);
