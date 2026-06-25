@@ -2119,6 +2119,7 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? RABillDate { get; set; }
         public DateTime? WorkStartDate { get; set; }
         public decimal? EslipPerRABill { get; set; }
+        public decimal? EslipPerAwardCost { get; set; }
         public decimal? FirstRABillAmount { get; set; }
         public DateTime? FirstRABillDate { get; set; }
         public decimal? SecondRABillAmount { get; set; }
@@ -2169,6 +2170,8 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? RABillDate { get; set; }
         public DateTime? WorkStartDate { get; set; }
         public decimal? EslipPerRABill { get; set; }
+
+        public decimal? EslipPerAwardCost { get; set; }
         public decimal? FirstRABillAmount { get; set; }
         public DateTime? FirstRABillDate { get; set; }
         public decimal? SecondRABillAmount { get; set; }

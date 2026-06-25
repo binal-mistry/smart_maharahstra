@@ -15700,6 +15700,7 @@ namespace CBOModule.Areas.CBO.Service
                         AwardCost = t.AwardCost,
                         AwardDate = t.AwardDate,
                         EslipPerRABill = t.EslipPerRABill,
+                        EslipPerAwardCost = t.EslipPerAwardCost,
                         EslipTotalAmount = t.EslipTotalAmount,
 
                         RABillAmount = t.RABillAmount,
