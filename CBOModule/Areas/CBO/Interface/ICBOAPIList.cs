@@ -557,6 +557,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLandingPageSuccessStoryCBODetails();
         Result<string> GetSocialInclusionData(SocialInclusionData obj);
         Result<string> GetSocialInclusionReportData(SocialInclusionData obj);
-
+        Result<string> GetDIUWsieCBOFirDetails(DIUWiseCBOFirDetailModel obj);
+        Result<DataTable> SaveDIUWiseCBOFirDetails(DIUWiseCBOFirDetailModel obj);
     }
 }

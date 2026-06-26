@@ -9857,5 +9857,50 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message });
             }
         }
+
+        [HttpPost, Route("GetDIUWsieCBOFirDetails")]
+        public IActionResult GetDIUWsieCBOFirDetails(DIUWiseCBOFirDetailModel obj)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetDIUWsieCBOFirDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
+
+        [HttpPost, Route("SaveDIUWiseCBOFirDetails")]
+        public IActionResult SaveDIUWiseCBOFirDetails(DIUWiseCBOFirDetailModel obj)
+        {
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.SaveDIUWiseCBOFirDetails(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
     }
 }
