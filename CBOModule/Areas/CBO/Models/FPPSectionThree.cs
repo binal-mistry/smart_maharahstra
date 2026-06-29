@@ -190,6 +190,9 @@ namespace CBOModule.Areas.CBO.Models
         public string tendername { get; set; }
         public List<ProcurementKeyComponentMappingMaster> ProcurementKeyComponentMappingMaster { get; set; }
         public bool isretender { get; set; }
+
+        public int? reTenderReason { get; set; }
+        public int? reTenderNo { get; set; }
     }
     public class ProcurementStages
     {
