@@ -339,6 +339,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<WorldBankTrackingDashboardChartsModel> GetWorldBankTrackingDashboardData(WorldBankTrackingDashboardParamsModel obj);
         Result<CBOAuditDashboardChartsModel> GetCBOAuditDashboardDetails(CBOAuditDashboardParamsModel obj);
         Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj);
+        Result<DataTable> GetWorldBankTrackingReport(WorldBankTrackingReportParamsModel obj);
         Result<DataTable> GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj);
         Result<DataTable> GetCBODetailsForStorageCapacityDashboard(ProcurementDashboardParamsModel obj);
         Result<string> GetCBODetailsForStorageCapacityDashboardMobile(ProcurementDashboardParamsModel obj);

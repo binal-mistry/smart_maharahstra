@@ -1428,6 +1428,23 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? totalrabillamount { get; set; }
     }
 
+    public class WorldBankTrackingReportParamsModel
+    {
+        public int chk { get; set; }
+        public string RIUList { get; set; }
+        public string DIUList { get; set; }
+        public string PIUList { get; set; }
+        public string typeofwork { get; set; }
+        public int? tenderrange { get; set; }
+        public DateTime? FromDate { get; set; }
+        public DateTime? ToDate { get; set; }
+        public string CBOUserIds { get; set; }
+        public string CBOCodes { get; set; }
+        public string projecttype { get; set; }
+        public string yearid { get; set; }
+        public bool? iscumulative { get; set; } = false;
+    }
+
     public class ProcurementDashboardParamsModel
     {
         public int chk { get; set; }
