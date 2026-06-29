@@ -9321,6 +9321,52 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<DataTable> GetWorldBankTrackingReport(WorldBankTrackingReportParamsModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+
+                if (!string.IsNullOrEmpty(obj.RIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIUList));
+                if (!string.IsNullOrEmpty(obj.DIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUList));
+                if (!string.IsNullOrEmpty(obj.PIUList))
+                    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIUList));
+                if (!string.IsNullOrEmpty(obj.typeofwork))
+                    param.Add(_baseRepository.PrepareCommand("@p_worktype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.typeofwork));
+                if (obj.tenderrange > 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_tenderrange", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.tenderrange));
+                if (obj.FromDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.FromDate));
+                if (obj.ToDate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.ToDate));
+                if (!string.IsNullOrEmpty(obj.CBOUserIds))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserids", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOUserIds));
+                if (!string.IsNullOrEmpty(obj.CBOCodes))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbocodes", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBOCodes));
+                if (!string.IsNullOrEmpty(obj.yearid))
+                    param.Add(_baseRepository.PrepareCommand("@p_yearid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.yearid));
+                if (obj.projecttype != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if (obj.iscumulative != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_iscumulative", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscumulative));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetworldbanktrackingreport", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get proposed subject electriccity power connection list");
+                resultList.Message = ex.Message;
+            }
+            return resultList;
+        }
+
+
         /// <summary>
         /// Retrieves World Bank Tracking Dashboard data with comprehensive chart information
         /// </summary>
@@ -17210,6 +17256,34 @@ namespace CBOModule.Areas.CBO.Service
                 if (!string.IsNullOrEmpty(obj.userid))
                     param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
                 param.Add(_baseRepository.PrepareCommand("@datajson_firdetails", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.CBOFirDetailModel)));
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetfirdetails", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
+        }
+
+        public Result<DataTable> UpdateFIRHoldLiveDetails(CBOFirDetailModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                param.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbocode));
+                param.Add(_baseRepository.PrepareCommand("@p_ishold", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.ishold));
+                if (!string.IsNullOrEmpty(obj.userid))
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetfirdetails", param);
             }
             catch (Exception ex)
