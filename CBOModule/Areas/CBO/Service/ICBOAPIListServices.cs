@@ -2404,6 +2404,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             if(obj.DIUReasonId != null)
                 param.Add(_baseRepository.PrepareCommand("@p_diureasonid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.DIUReasonId));
+            if(obj.DIUOtherReason != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diuotherreason", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUOtherReason));
             if(obj.TrancheId != null)
                 param.Add(_baseRepository.PrepareCommand("@p_trancheid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.TrancheId));
 
@@ -9601,7 +9603,10 @@ namespace CBOModule.Areas.CBO.Service
                         TotalTranche = Math.Round(s.T1MTotal + s.T2MTotal + s.T3MTotal + s.T4MTotal, 2),
                         T2DIUReasonId = s.T2DIUReasonId,
                         T3DIUReasonId = s.T3DIUReasonId,
-                        T4DIUReasonId = s.T4DIUReasonId
+                        T4DIUReasonId = s.T4DIUReasonId,
+                        T2DIUOtherReason = s.T2DIUOtherReason,
+                        T3DIUOtherReason = s.T3DIUOtherReason,
+                        T4DIUOtherReason = s.T4DIUOtherReason
                     }).ToList()
                 })
                 .ToList();

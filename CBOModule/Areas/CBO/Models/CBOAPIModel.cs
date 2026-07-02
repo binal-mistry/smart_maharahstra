@@ -2482,6 +2482,7 @@ namespace CBOModule.Areas.CBO.Models
         public string CboUserId { get; set; }
         public string UserId { get; set; }
         public int? DIUReasonId { get; set; }
+        public string DIUOtherReason { get; set; }
         public int? TrancheId { get; set; }
     }
 
@@ -3136,6 +3137,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? T2DIUReasonId { get; set; }
         public int? T3DIUReasonId { get; set; }
         public int? T4DIUReasonId { get; set; }
+        public string? T2DIUOtherReason { get; set; }
+        public string? T3DIUOtherReason { get; set; }
+        public string? T4DIUOtherReason { get; set; }
         public decimal TotalTranche { get; set; }
         public int IsTranche2Eligible { get; set; }
         public int IsTranche3Eligible { get; set; }
@@ -3267,6 +3271,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? T2DIUReasonId { get; set; }
         public int? T3DIUReasonId { get; set; }
         public int? T4DIUReasonId { get; set; }
+        public string? T2DIUOtherReason { get; set; }
+        public string? T3DIUOtherReason { get; set; }
+        public string? T4DIUOtherReason { get; set; }
         public DateTime? Tranche1Date { get; set; }
         public DateTime? Tranche2Date { get; set; }
         public DateTime? Tranche3Date { get; set; }
