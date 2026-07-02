@@ -7,6 +7,7 @@ namespace CBOModule.Areas.CBO.Models
 {
     public class CBOFirDetailModel
     {
+        public int? chk { get; set; }
         public int? id { get; set; }
         public string cbocode { get; set; }       
         public int piu { get; set; }
@@ -23,6 +24,8 @@ namespace CBOModule.Areas.CBO.Models
         public string recoveryrelatedaction { get; set; }
         public string userid { get; set; }
 
+        public bool ishold { get; set; }
+
     }
     public class DIUWiseCBOFirDetailModel
     {
@@ -30,6 +33,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? id { get; set; }
         public int? diu { get; set; }
         public string userid { get; set; }
+        public string usertype { get; set; }
         public CBOFirDetailModel CBOFirDetailModel { get; set; }
     }
 }
