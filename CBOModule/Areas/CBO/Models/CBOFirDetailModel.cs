@@ -33,6 +33,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? id { get; set; }
         public int? diu { get; set; }
         public string userid { get; set; }
+        public string usertype { get; set; }
         public CBOFirDetailModel CBOFirDetailModel { get; set; }
     }
 }

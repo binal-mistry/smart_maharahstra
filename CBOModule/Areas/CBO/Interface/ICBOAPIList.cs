@@ -96,16 +96,21 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetTenderAndEslipDetailsOfCBO(CboExitPolicyRequest obj);
         Result<string> GetTranchesDIUReasonCRUD(TrancheDIUReasonModel obj);
         Result<string> GetCBOExitPolicyFormForwardDetail(CBOFormActionModel obj);
+        Result<string> GetCBOFIRFormForwardDetail(CBOFormActionModel obj);
         Result<DataTable> SaveCBOExitPolicyDetails(CboExitPolicyRequest obj);
         Result<DataTable> SaveCboExitPolicyDocuments(CboExitPolicyRequest obj);
         Result<DataTable> SaveAnnexureOneProcurementRecords(CboExitPolicyRequest obj);
         Result<DataTable> SaveAnnexureTwoDeclaration(CboExitPolicyRequest obj);
         Result<DataTable> SaveAnnexureIIIDeclarationByPiu(CboExitPolicyRequest obj);
         Result<DataTable> FormwardCBOExitPolicyFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+        Result<DataTable> FormwardCBOFIRFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+
         Result<DataTable> RevertedCBOExitPolicyFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
+        Result<DataTable> RevertedCBOFIRFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<string> GetCBOAuditFormForwardDetail(CBOFormActionModel obj);
         Result<string> GetCBOAuditFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetCBOExitPolicyFormRevertDetail(CBOFormActionModel obj);
+        Result<string> GetCBOFIRFormRevertDetail(CBOFormActionModel obj);
         Result<string> GetNotifications(CBOFormActionModel obj);
         Result<DataTable> FormwardCBOFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
         Result<DataTable> FormwardCBOAuditFormDetail(CBOFormActionModel obj, string authToken, bool IsUpdateFromMobile = false);
