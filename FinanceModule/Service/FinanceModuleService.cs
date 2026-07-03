@@ -1317,6 +1317,8 @@ namespace FinanceModule.Service
                 param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
                 param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.fromdate));
                 param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.todate));
+                param.Add(_baseRepository.PrepareCommand("@p_componenttypeids", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.componenttypeids));
+                param.Add(_baseRepository.PrepareCommand("@p_usertypeids", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.usertypeids));
 
                 resultList = _resultListDI.SelectResult("masterms.fngetactivitywiseprojectcostvsachievementreporttally", param);
             }
