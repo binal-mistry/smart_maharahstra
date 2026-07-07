@@ -104,6 +104,8 @@ namespace CBOModule.Areas.CBO
         BankStatementData,
         [Description("SocialInclusionData")]
         SocialInclusionData,
+        [Description("SocialTribalInfo")]
+        SocialTribalInfo
     }
 
     public class UserDetail
