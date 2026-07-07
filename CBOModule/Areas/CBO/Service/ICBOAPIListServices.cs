@@ -11633,6 +11633,10 @@ namespace CBOModule.Areas.CBO.Service
                                 {
                                     return UploadSocialInclusionData(attachmentDetails, dsexcelRecords.Tables.Cast<DataTable>().ToList());
                                 }
+                                if (attachmentDetails.typeOfData.ToString().ToLower() == ExcelUploadType.SocialTribalInfo.ToString().ToLower())
+                                {
+                                    return UploadSocialTribalInfoData(attachmentDetails, dataTable);
+                                }
                             }
                             else
                                 resultList.Message = "Selected file is empty.";
@@ -17365,7 +17369,7 @@ namespace CBOModule.Areas.CBO.Service
                 return "";
             }
             
-            var percentage = (index >= 60) ? Math.Round((Convert.ToDecimal(value) * 100), 0).ToString("0") + '%' : value;
+            var percentage = (index >= 43 || index == 19) ? index == 19 ? Math.Round((Convert.ToDecimal(value)), 0).ToString("0") : Math.Round((Convert.ToDecimal(value)), 2).ToString("0.00") : value;
             //var val = percentage.ToString("0.##") + "%";
             return percentage.ToString() ; //value.ToString().Trim();
         }
@@ -17511,6 +17515,193 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
                 return resultList;
             }
+            return resultList;
+        }
+        public Result<DataTable> UploadSocialTribalInfoData(AttachmentDetails attachmentDetails, DataTable dtSocialTribalRecords)
+        {
+            var resultList = new Result<DataTable>();
+
+            var cboparam = new List<NpgsqlParameter>();
+
+            cboparam.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            cboparam.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            var regResultList = _resultListDI.SelectResult("cbo.fncboregistrationcrud", cboparam);
+            var cbodetails = JsonConvert.DeserializeObject<List<CBOData>>(regResultList.Data);
+
+            List<SocialTribalInfoModel> socialTribalList = new List<SocialTribalInfoModel>();
+            List<ValidationError> validationErrors = new List<ValidationError>();
+            //foreach (var data in dtShareholdersRecords)
+            //{
+                string sheetName = dtSocialTribalRecords.TableName;
+                DataRow row1 = dtSocialTribalRecords.Rows[0];
+                DataRow row2 = dtSocialTribalRecords.Rows[1];
+                DataRow row3 = dtSocialTribalRecords.Rows[2];
+                DataRow row4 = dtSocialTribalRecords.Rows[3];
+            DataRow row5 = dtSocialTribalRecords.Rows[4];
+            dtSocialTribalRecords.Rows.Remove(row1);
+                dtSocialTribalRecords.Rows.Remove(row2);
+                dtSocialTribalRecords.Rows.Remove(row3);
+                dtSocialTribalRecords.Rows.Remove(row4);
+            dtSocialTribalRecords.Rows.Remove(row5);
+            StringBuilder errors = new StringBuilder();
+                if (dtSocialTribalRecords.Rows.Count > 1)
+                {
+                    for (var i = 0; i < dtSocialTribalRecords.Rows.Count; i++)
+                    {
+                        try
+                        {
+                            var isEmpty = dtSocialTribalRecords.Rows[i].ItemArray.All(c => c is DBNull);
+                            if (!isEmpty)
+                            {
+                                SocialTribalInfoModel socialTribalInfoModelObj = new SocialTribalInfoModel
+                                {
+                                    nooffpp = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[1], 1, i + 1, sheetName, validationErrors),
+                                    piu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
+                                    spacno = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[3]?.ToString(), 3),
+                                    division = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
+                                    district = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
+                                    village = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
+                                    schedulearea = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[7].ToString(), 7),
+                                    cbocode = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8]?.ToString(), 8),
+                                    cboname = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                                    nameoffpc = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[10]?.ToString(), 10),
+                                    shnoofvillagecovered = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[11].ToString(), 11, i + 1, null , validationErrors),
+                                    shnoofpesavillage = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[12], 12, i + 1, sheetName, validationErrors),
+                                    shtotalno = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[13], 13, i + 1, sheetName, validationErrors),
+                                    shmale = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[14], 13, i + 1, sheetName, validationErrors),
+                                    shfemale = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[15], 15, i + 1, sheetName, validationErrors),
+                                    shsmallandmarginal = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[16], 16, i + 1, sheetName, validationErrors),
+                                    shsc = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[17], 17, i + 1, sheetName, validationErrors),
+                                    shst = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[18], 18, i + 1, sheetName, validationErrors),
+                                    shpercentageofst = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[19], 19),
+                                    shpvtgs = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[20], 20, i + 1, sheetName, validationErrors),
+                                    bodtotalno = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[21], 21, i + 1, sheetName, validationErrors),
+                                    bodmale = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[22], 22, i + 1, sheetName, validationErrors),
+                                    bodfemale = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[23], 23, i + 1, sheetName, validationErrors),
+                                    bodsc = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[24], 24, i + 1, sheetName, validationErrors),
+                                    bodst = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[25], 25, i + 1, sheetName, validationErrors),
+                                    bodpvtgs = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[26], 26, i + 1, sheetName, validationErrors),
+                                    noofwomenhavinglandentitle = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[27], 27, i + 1, sheetName, validationErrors),
+                                    commodity = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[28], 28),
+                                    infrastructure = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[29], 29),
+                                    weatherinfraisinpesavillage = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[30], 30),
+                                    ispesavillageproceeding = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[31], 31),
+                                    ispesavillageconsentletterofgramsabha = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[32], 32),
+                                    infrastructurelandtype = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[33], 33),
+                                    transferedonthenameofcbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[34], 34),
+                                    leasedtocbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[35], 35),
+                                    govleasedagreementcompleted = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[36], 36),
+                                    landisownedbycbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[37], 37),
+                                    landisavailedon29yearsreg = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[38], 38),
+                                    socialcategoryoflandowener = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[39], 39),
+                                    socialscreeningreportbydiu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[40], 40),
+                                    socialactionplanpreparedaccurately = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[41], 41),
+                                    landnonencroachmentcertificate = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[42], 42),
+                                    percentageofstshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[43], 43),
+                                    percentageofpvtgsshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[44], 44),
+                                    percentageofstbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[45], 45),
+                                    percentageofpvtgsbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[46], 46),
+                                    percentageofwomenshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[47], 47),
+                                    percentageofwomenbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[48], 48),
+                                   
+                                };
+                                socialTribalList.Add(socialTribalInfoModelObj);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), null, null);
+
+                            //resultList.Message = ex.Message;
+                            //resultList.IsSuccess = false;
+                            //return resultList;
+                            validationErrors.Add(new ValidationError
+                            {
+                                SheetName = dtSocialTribalRecords.TableName,
+                                RowNo = (i + 1),
+                                //ColumnNo = (i - 1),
+                                //Value = value?.ToString(),                                
+                                ErrorMessage = ex.Message
+                            });
+                        }
+
+                    }
+
+
+                    //if (errors.Length == 0)
+                    //{
+
+                }
+
+                //else
+                //{
+                //    resultList.Message = errors.ToString();
+                //    resultList.IsSuccess = false;
+                //    return resultList;
+                //}
+                //}
+                else
+                {
+                    resultList.Message = "No data found to upload";
+                    resultList.IsSuccess = false;
+                    return resultList;
+                }
+
+           // }
+            if (validationErrors.Any())
+            {
+                resultList.IsSuccess = false;
+                resultList.Message = JsonConvert.SerializeObject(validationErrors);
+                return resultList;
+            }
+            var param = new List<NpgsqlParameter>();
+
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+
+                param.Add(_baseRepository.PrepareCommand("@datajson_socialtribalinfo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(socialTribalList)));
+
+                if (attachmentDetails.UserId != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, attachmentDetails.UserId));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetsocialtribalinfodata", param);
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+
+            if (resultList.IsSuccess)
+            {
+                resultList.Message = "Docuement Uploaded Successfully";
+            }
+            else
+            {
+                resultList.Message = "Something went wrong !!";
+            }
+            return resultList;
+
+        }
+
+        public Result<string> GetSocialTribalInfoData(SocialTribalData obj)
+        {
+            var param = new List<NpgsqlParameter>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+            if (!string.IsNullOrEmpty(obj.district))
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.division))
+                param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+            if (!string.IsNullOrEmpty(obj.reporttype))
+                param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            if (!string.IsNullOrEmpty(obj.projecttype))
+                param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            var resultList = _resultListDI.SelectResult("cbo.fngetsocialtribalinfodata", param);
             return resultList;
         }
     }
