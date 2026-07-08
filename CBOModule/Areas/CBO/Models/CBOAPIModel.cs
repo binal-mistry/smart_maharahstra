@@ -1471,6 +1471,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? DIUId { get; set; }
         public int? TenderId { get; set; }
         public string TenderName { get; set; }
+        public bool? IsRetender { get; set; }
+        public int? ReTenderReason { get; set; }
+        public string ReTenderReasonName { get; set; }
+        public string CBOCode { get; set; }
         public string CBOName { get; set; }
         public DateTime? PlannedDate { get; set; }
         public decimal? ApprovedCost { get; set; }
@@ -1523,6 +1527,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<CostComplianceTenderWiseChart> CostComplianceTenderWiseChartData { get; set; }
         public List<TimeComplianceChart> TimeComplianceChartData { get; set; }
         public List<TimeComplianceTenderWiseChart> TimeComplianceTenderWiseChartData { get; set; }
+        public List<RetenderDetailsChart> RetenderDetailsChartData { get; set; }
     }
 
     public class CBOAuditDashboardParamsModel
@@ -1738,6 +1743,21 @@ namespace CBOModule.Areas.CBO.Models
         public List<TenderResponseExcelModel> TendersReceivedExcelData { get; set; }
         public List<TenderResponseExcelModel> QualifiedBiddersExcelData { get; set; }
     }
+    public class ReTenderExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public decimal? ApprovedCost { get; set; }
+        public decimal? ProposedCost { get; set; }
+        public decimal? TenderCost { get; set; }
+        public bool? IsRetender { get; set; }
+        public int? ReTenderReason { get; set; }
+        public string ReTenderReasonName { get; set; }
+    }
     public class TenderResponseExcelModel
     {
         public string CBOName { get; set; }
@@ -1887,6 +1907,21 @@ namespace CBOModule.Areas.CBO.Models
         public int PlannedTenderCount { get; set; }
         public int ActualTenderCount { get; set; }
     }
+
+    public class RetenderDetailsChart
+    {
+        public int? OrgID { get; set; }
+        public string OrgName { get; set; }
+        public string OrgType { get; set; }
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public int? TenderId { get; set; }
+        public bool? IsRetender { get; set; }
+        public int? ReTenderReason { get; set; }
+        public string ReTenderReasonName { get; set; }
+        public List<ReTenderExcelModel> ReTenderExcelData { get; set; }
+    }
+
     public class eslipdata
     {
         public long? eslipid { get; set; }

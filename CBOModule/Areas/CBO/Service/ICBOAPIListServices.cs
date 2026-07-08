@@ -8449,6 +8449,40 @@ namespace CBOModule.Areas.CBO.Service
 
                                      }).ToList();
 
+                                    resultList.Data.RetenderDetailsChartData = resultData
+                                    .GroupBy(g => g.TenderId)
+                                    .Select(x => new RetenderDetailsChart()
+                                    {
+                                        TenderId = x.Key,
+                                        OrgID = Convert.ToInt32(x.Key),   // actual org id, not tender id
+                                        OrgName = !string.IsNullOrEmpty(obj.DIUList) ? x.FirstOrDefault()?.DIU
+                                                    : !string.IsNullOrEmpty(obj.RIUList) ? x.FirstOrDefault()?.RIU
+                                                    : x.FirstOrDefault()?.RIU,
+                                        OrgType = !string.IsNullOrEmpty(obj.DIUList) ? "DIU"
+                                                    : !string.IsNullOrEmpty(obj.RIUList) ? "RIU"
+                                                    : "RIU",
+                                        CBOCode = x.FirstOrDefault()?.CBOCode,
+                                        CBOName = x.FirstOrDefault()?.CBOName,
+                                        IsRetender = x.Any(r => r.IsRetender == true),   // <-- was missing
+                                        ReTenderReason = x.FirstOrDefault(r => r.IsRetender == true)?.ReTenderReason,
+                                        ReTenderReasonName = x.FirstOrDefault(r => r.IsRetender == true)?.ReTenderReasonName,
+                                        ReTenderExcelData = x.Select(s => new ReTenderExcelModel()
+                                        {
+                                            CBOCode = s.CBOCode,
+                                            CBOName = s.CBOName,
+                                            PIU = s.PIU,
+                                            RIU = s.RIU,
+                                            DIU = s.DIU,
+                                            TenderName = s.TenderName,
+                                            TenderCost = s.TenderCost,
+                                            ApprovedCost = s.ApprovedCost,
+                                            ProposedCost = s.EstimatedCost,
+                                            IsRetender = s.IsRetender,
+                                            ReTenderReason = s.ReTenderReason,
+                                            ReTenderReasonName = s.ReTenderReasonName,
+                                        }).ToList()
+                                    }).ToList();
+
                 resultList.IsSuccess = true;
                 return resultList;
 
