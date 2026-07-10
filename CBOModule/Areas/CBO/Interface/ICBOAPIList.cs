@@ -202,6 +202,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteFarmerReachDetail(PostImplementationModel obj);
 
         Result<string> GetFarmerReachDetailNew(PostImplementationModel obj);
+        Result<string> GetCBOWiseMNEFormDetails(PostImplementationModel obj);
         Result<DataTable> SaveFarmerReachDetailNew(PostImplementationModel obj);
         Result<string> GetFarmerReachListNew(PostImplementationModel obj);
         Result<DataTable> DeleteFarmerReachDetailNew(PostImplementationModel obj);
