@@ -4744,6 +4744,22 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fnfarmerreachcrudnew", param);
             return resultList;
         }
+
+        public Result<string> GetCBOWiseMNEFormDetails(PostImplementationModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            if(!string.IsNullOrEmpty(obj.cbouserid))
+                param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.cbouserid));
+            if(!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
+
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbowisemneformdetails", param);
+            return resultList;
+        }
+
         public Result<DataTable> SaveFarmerReachDetailNew(PostImplementationModel obj)
         {
             var param = new List<NpgsqlParameter>();
@@ -17227,15 +17243,15 @@ namespace CBOModule.Areas.CBO.Service
                                 SocialInclusionDataModel socialInclusionObj = new SocialInclusionDataModel
                             {
                                     nooffpp = GetIntValue(data.Rows[i].ItemArray[1],1, i + 1, sheetName, validationErrors),
-                                    piu = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
-                                    spacno = GetCellValue(data.Rows[i].ItemArray[3]?.ToString(), 3),
-                                    spacdate = GetCellValue(data.Rows[i].ItemArray[4]?.ToString(),4),
-                                    division = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
-                                    district = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
-                                    village = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
-                                    cbocode = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(),8),
-                                    cboname = GetCellValue(data.Rows[i].ItemArray[8].ToString(),8) != ""  && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8) != "NA"? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
-                                    nameoffpc = GetCellValue(data.Rows[i].ItemArray[10]?.ToString(),10),
+                                    piu = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
+                                    spacno = GetCellValue(data.Rows[i].ItemArray[3]?.ToString(), 3, sheetName),
+                                    spacdate = GetCellValue(data.Rows[i].ItemArray[4]?.ToString(),4, sheetName),
+                                    division = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
+                                    district = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
+                                    village = GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "" && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
+                                    cbocode = GetCellValue(data.Rows[i].ItemArray[8]?.ToString(),8, sheetName),
+                                    cboname = GetCellValue(data.Rows[i].ItemArray[8].ToString(),8, sheetName) != ""  && GetCellValue(data.Rows[i].ItemArray[8].ToString(), 8, sheetName) != "NA"? cbodetails.Find(x => x.cbocode.ToString() == data.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                                    nameoffpc = GetCellValue(data.Rows[i].ItemArray[10]?.ToString(),10, sheetName),
                                     fppnoofvillagecobvered = GetIntValue(data.Rows[i].ItemArray[11],11, i + 1, sheetName, validationErrors),
                                     fpptotalno = GetIntValue(data.Rows[i].ItemArray[12],12, i + 1, sheetName, validationErrors),
                                     fppmale = GetIntValue(data.Rows[i].ItemArray[13],13, i + 1, sheetName, validationErrors),
@@ -17268,50 +17284,50 @@ namespace CBOModule.Areas.CBO.Service
                                     bodnoofwomen = GetIntValue(data.Rows[i].ItemArray[40],40, i + 1, sheetName, validationErrors),
                                     fpplandentitlement = GetIntValue(data.Rows[i].ItemArray[41],41, i + 1, sheetName, validationErrors),
                                     landentitlement = GetIntValue(data.Rows[i].ItemArray[42],42, i + 1, sheetName, validationErrors),
-                                    iswomenfpc = GetCellValue(data.Rows[i].ItemArray[43]?.ToString(),43),
-                                    fullytribalfpc = GetCellValue(data.Rows[i].ItemArray[44]?.ToString(),44),
-                                    partlytribalfpc = GetCellValue(data.Rows[i].ItemArray[45]?.ToString(),45),
-                                    commodity = GetCellValue(data.Rows[i].ItemArray[46]?.ToString(),46),
-                                    projectactivity = GetCellValue(data.Rows[i].ItemArray[47]?.ToString(),47),
-                                    infrastructurelandtype = GetCellValue(data.Rows[i].ItemArray[48]?.ToString(),48),
-                                    transferedonthenameofcbo = GetCellValue(data.Rows[i].ItemArray[49]?.ToString(),49),
-                                    leasedtocbo = GetCellValue(data.Rows[i].ItemArray[50]?.ToString(),50),
-                                    isgovleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[51]?.ToString(),51),
-                                    islandowenedbycbo = GetCellValue(data.Rows[i].ItemArray[52]?.ToString(),52),
-                                    isprivateleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[53]?.ToString(),53),
-                                    socialcategoryoflandowner = GetCellValue(data.Rows[i].ItemArray[54]?.ToString(),54),
-                                    issocialscreeningreportedbydiu = GetCellValue(data.Rows[i].ItemArray[55]?.ToString(),55),
-                                    issocialactionplanaccuratelyprepared = GetCellValue(data.Rows[i].ItemArray[56]?.ToString(),56),
-                                    islandnonencroachmentcertificateattched = GetCellValue(data.Rows[i].ItemArray[57]?.ToString(),57),
-                                    istribalpesavillagesproceeding = GetCellValue(data.Rows[i].ItemArray[58]?.ToString(),58),
-                                    istribalpesavillagesconsetlatterattached = GetCellValue(data.Rows[i].ItemArray[59]?.ToString(),59),
-                                    fppmaleper = GetCellValue(data.Rows[i].ItemArray[60]?.ToString(),60),
-                                    fppfemaleper = GetCellValue(data.Rows[i].ItemArray[61]?.ToString(),61),
-                                    fppsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[62]?.ToString(),62),
-                                    fppscper = GetCellValue(data.Rows[i].ItemArray[63]?.ToString(),63),
-                                    fppstper = GetCellValue(data.Rows[i].ItemArray[64]?.ToString(),64),
-                                    shmaleper = GetCellValue(data.Rows[i].ItemArray[65]?.ToString(),65),
-                                    shfemaleper = GetCellValue(data.Rows[i].ItemArray[66]?.ToString(),66),
-                                    shnooffpplessthan30per = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67),
-                                    shsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[68]?.ToString(),68),
-                                    shnooffpplessthan80per = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69),
-                                    shscper = GetCellValue(data.Rows[i].ItemArray[70]?.ToString(),70),
-                                    shnooffpplessthan7per = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71),
-                                    shstper = GetCellValue(data.Rows[i].ItemArray[72]?.ToString(),72),
-                                    shnooffpplessthan6per = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73),
-                                    bodfppmaleper = GetCellValue(data.Rows[i].ItemArray[74]?.ToString(),74),
-                                    bodfppfemaleper = GetCellValue(data.Rows[i].ItemArray[75]?.ToString(),75),
-                                    bodfppscper = GetCellValue(data.Rows[i].ItemArray[76].ToString(),76),
-                                    bodfppstper = GetCellValue(data.Rows[i].ItemArray[77]?.ToString(),77),
-                                    bodfppnoofwomenper = GetCellValue(data.Rows[i].ItemArray[78]?.ToString(),78),
-                                    bodmaleper = GetCellValue(data.Rows[i].ItemArray[79]?.ToString(),79),
-                                    bodfemaleper = GetCellValue(data.Rows[i].ItemArray[80]?.ToString(),80),
-                                    bodnooffpplessthan20per = GetCellValue(data.Rows[i].ItemArray[81]?.ToString(),81),
-                                    bodscper = GetCellValue(data.Rows[i].ItemArray[82]?.ToString(),82),
-                                    bodstper = GetCellValue(data.Rows[i].ItemArray[83]?.ToString(),83),
-                                    bodnoofwomenper = GetCellValue(data.Rows[i].ItemArray[84]?.ToString(),84),
-                                    fpplandentitlementper = GetCellValue(data.Rows[i].ItemArray[85]?.ToString(),85),
-                                    landentitlementper = GetCellValue(data.Rows[i].ItemArray[86]?.ToString(),86),
+                                    iswomenfpc = GetCellValue(data.Rows[i].ItemArray[43]?.ToString(),43, sheetName),
+                                    fullytribalfpc = GetCellValue(data.Rows[i].ItemArray[44]?.ToString(),44, sheetName),
+                                    partlytribalfpc = GetCellValue(data.Rows[i].ItemArray[45]?.ToString(),45, sheetName),
+                                    commodity = GetCellValue(data.Rows[i].ItemArray[46]?.ToString(),46, sheetName),
+                                    projectactivity = GetCellValue(data.Rows[i].ItemArray[47]?.ToString(),47, sheetName),
+                                    infrastructurelandtype = GetCellValue(data.Rows[i].ItemArray[48]?.ToString(),48, sheetName),
+                                    transferedonthenameofcbo = GetCellValue(data.Rows[i].ItemArray[49]?.ToString(),49, sheetName),
+                                    leasedtocbo = GetCellValue(data.Rows[i].ItemArray[50]?.ToString(),50, sheetName),
+                                    isgovleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[51]?.ToString(),51, sheetName),
+                                    islandowenedbycbo = GetCellValue(data.Rows[i].ItemArray[52]?.ToString(),52, sheetName),
+                                    isprivateleaseagreementcompleted = GetCellValue(data.Rows[i].ItemArray[53]?.ToString(),53, sheetName),
+                                    socialcategoryoflandowner = GetCellValue(data.Rows[i].ItemArray[54]?.ToString(),54, sheetName),
+                                    issocialscreeningreportedbydiu = GetCellValue(data.Rows[i].ItemArray[55]?.ToString(),55, sheetName),
+                                    issocialactionplanaccuratelyprepared = GetCellValue(data.Rows[i].ItemArray[56]?.ToString(),56, sheetName),
+                                    islandnonencroachmentcertificateattched = GetCellValue(data.Rows[i].ItemArray[57]?.ToString(),57, sheetName),
+                                    istribalpesavillagesproceeding = GetCellValue(data.Rows[i].ItemArray[58]?.ToString(),58, sheetName),
+                                    istribalpesavillagesconsetlatterattached = GetCellValue(data.Rows[i].ItemArray[59]?.ToString(),59, sheetName),
+                                    fppmaleper = GetCellValue(data.Rows[i].ItemArray[60]?.ToString(),60, sheetName),
+                                    fppfemaleper = GetCellValue(data.Rows[i].ItemArray[61]?.ToString(),61, sheetName),
+                                    fppsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[62]?.ToString(),62, sheetName),
+                                    fppscper = GetCellValue(data.Rows[i].ItemArray[63]?.ToString(),63, sheetName),
+                                    fppstper = GetCellValue(data.Rows[i].ItemArray[64]?.ToString(),64, sheetName),
+                                    shmaleper = GetCellValue(data.Rows[i].ItemArray[65]?.ToString(),65, sheetName),
+                                    shfemaleper = GetCellValue(data.Rows[i].ItemArray[66]?.ToString(),66, sheetName),
+                                    shnooffpplessthan30per = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67, sheetName),
+                                    shsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[68]?.ToString(),68, sheetName),
+                                    shnooffpplessthan80per = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69, sheetName),
+                                    shscper = GetCellValue(data.Rows[i].ItemArray[70]?.ToString(),70, sheetName),
+                                    shnooffpplessthan7per = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71, sheetName),
+                                    shstper = GetCellValue(data.Rows[i].ItemArray[72]?.ToString(),72, sheetName),
+                                    shnooffpplessthan6per = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73, sheetName),
+                                    bodfppmaleper = GetCellValue(data.Rows[i].ItemArray[74]?.ToString(),74, sheetName),
+                                    bodfppfemaleper = GetCellValue(data.Rows[i].ItemArray[75]?.ToString(),75, sheetName),
+                                    bodfppscper = GetCellValue(data.Rows[i].ItemArray[76].ToString(),76, sheetName),
+                                    bodfppstper = GetCellValue(data.Rows[i].ItemArray[77]?.ToString(),77, sheetName),
+                                    bodfppnoofwomenper = GetCellValue(data.Rows[i].ItemArray[78]?.ToString(),78, sheetName),
+                                    bodmaleper = GetCellValue(data.Rows[i].ItemArray[79]?.ToString(),79, sheetName),
+                                    bodfemaleper = GetCellValue(data.Rows[i].ItemArray[80]?.ToString(),80, sheetName),
+                                    bodnooffpplessthan20per = GetCellValue(data.Rows[i].ItemArray[81]?.ToString(),81, sheetName),
+                                    bodscper = GetCellValue(data.Rows[i].ItemArray[82]?.ToString(),82, sheetName),
+                                    bodstper = GetCellValue(data.Rows[i].ItemArray[83]?.ToString(),83, sheetName),
+                                    bodnoofwomenper = GetCellValue(data.Rows[i].ItemArray[84]?.ToString(),84, sheetName),
+                                    fpplandentitlementper = GetCellValue(data.Rows[i].ItemArray[85]?.ToString(),85, sheetName),
+                                    landentitlementper = GetCellValue(data.Rows[i].ItemArray[86]?.ToString(),86,sheetName),
                                     sheetname = data.TableName
                             };
                                 socialInclusionList.Add(socialInclusionObj);
@@ -17392,7 +17408,7 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
 
         }
-        private string GetCellValue(object value, int index)
+        private string GetCellValue(object value, int index, string form)
         {
             
             if (value == null || value == "" ||
@@ -17402,10 +17418,13 @@ namespace CBOModule.Areas.CBO.Service
             {
                 return "";
             }
-            
-            var percentage = (index >= 43 || index == 19) ? index == 19 ? Math.Round((Convert.ToDecimal(value)), 0).ToString("0") : Math.Round((Convert.ToDecimal(value)), 2).ToString("0.00") : value;
+            string percentage;
+            if (form == "Tribal")
+                percentage = (index >= 43 || index == 19) ? index == 19 ? Math.Round((Convert.ToDecimal(value)), 0).ToString("0") : Math.Round((Convert.ToDecimal(value)), 2).ToString("0.00") : value.ToString();
+            else
+                percentage = (index >= 60) ? Math.Round((Convert.ToDecimal(value) * 100), 0).ToString("0") + '%' : value.ToString();
             //var val = percentage.ToString("0.##") + "%";
-            return percentage.ToString() ; //value.ToString().Trim();
+            return percentage ; //value.ToString().Trim();
         }
         //private int GetIntValue(object value, int index)
         //{
@@ -17590,15 +17609,15 @@ namespace CBOModule.Areas.CBO.Service
                                 SocialTribalInfoModel socialTribalInfoModelObj = new SocialTribalInfoModel
                                 {
                                     nooffpp = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[1], 1, i + 1, sheetName, validationErrors),
-                                    piu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
-                                    spacno = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[3]?.ToString(), 3),
-                                    division = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
-                                    district = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
-                                    village = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
-                                    schedulearea = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[7].ToString(), 7),
-                                    cbocode = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8]?.ToString(), 8),
-                                    cboname = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8) != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
-                                    nameoffpc = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[10]?.ToString(), 10),
+                                    piu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.piuid : null,// GetCellValue(data.Rows[i].ItemArray[2]?.ToString(),2),
+                                    spacno = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[3]?.ToString(), 3, "Tribal"),
+                                    division = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.riuid : null,// GetCellValue(data.Rows[i].ItemArray[5]?.ToString(),5),
+                                    district = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.distrcitid : null, //GetCellValue(data.Rows[i].ItemArray[6]?.ToString(),6),
+                                    village = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.villageid : null, //GetCellValue(data.Rows[i].ItemArray[7]?.ToString(),7),
+                                    schedulearea = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[7].ToString(), 7, "Tribal"),
+                                    cbocode = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8]?.ToString(), 8, "Tribal"),
+                                    cboname = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "" && GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[8].ToString(), 8, "Tribal") != "NA" ? cbodetails.Find(x => x.cbocode.ToString() == dtSocialTribalRecords.Rows[i].ItemArray[8].ToString())?.cboname : null, //GetCellValue(data.Rows[i].ItemArray[9]?.ToString(),9),
+                                    nameoffpc = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[10]?.ToString(), 10, "Tribal"),
                                     shnoofvillagecovered = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[11].ToString(), 11, i + 1, null , validationErrors),
                                     shnoofpesavillage = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[12], 12, i + 1, sheetName, validationErrors),
                                     shtotalno = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[13], 13, i + 1, sheetName, validationErrors),
@@ -17607,7 +17626,7 @@ namespace CBOModule.Areas.CBO.Service
                                     shsmallandmarginal = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[16], 16, i + 1, sheetName, validationErrors),
                                     shsc = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[17], 17, i + 1, sheetName, validationErrors),
                                     shst = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[18], 18, i + 1, sheetName, validationErrors),
-                                    shpercentageofst = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[19], 19),
+                                    shpercentageofst = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[19], 19, "Tribal"),
                                     shpvtgs = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[20], 20, i + 1, sheetName, validationErrors),
                                     bodtotalno = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[21], 21, i + 1, sheetName, validationErrors),
                                     bodmale = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[22], 22, i + 1, sheetName, validationErrors),
@@ -17616,27 +17635,27 @@ namespace CBOModule.Areas.CBO.Service
                                     bodst = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[25], 25, i + 1, sheetName, validationErrors),
                                     bodpvtgs = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[26], 26, i + 1, sheetName, validationErrors),
                                     noofwomenhavinglandentitle = GetIntValue(dtSocialTribalRecords.Rows[i].ItemArray[27], 27, i + 1, sheetName, validationErrors),
-                                    commodity = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[28], 28),
-                                    infrastructure = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[29], 29),
-                                    weatherinfraisinpesavillage = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[30], 30),
-                                    ispesavillageproceeding = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[31], 31),
-                                    ispesavillageconsentletterofgramsabha = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[32], 32),
-                                    infrastructurelandtype = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[33], 33),
-                                    transferedonthenameofcbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[34], 34),
-                                    leasedtocbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[35], 35),
-                                    govleasedagreementcompleted = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[36], 36),
-                                    landisownedbycbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[37], 37),
-                                    landisavailedon29yearsreg = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[38], 38),
-                                    socialcategoryoflandowener = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[39], 39),
-                                    socialscreeningreportbydiu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[40], 40),
-                                    socialactionplanpreparedaccurately = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[41], 41),
-                                    landnonencroachmentcertificate = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[42], 42),
-                                    percentageofstshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[43], 43),
-                                    percentageofpvtgsshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[44], 44),
-                                    percentageofstbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[45], 45),
-                                    percentageofpvtgsbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[46], 46),
-                                    percentageofwomenshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[47], 47),
-                                    percentageofwomenbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[48], 48),
+                                    commodity = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[28], 28, "Tribal"),
+                                    infrastructure = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[29], 29, "Tribal"),
+                                    weatherinfraisinpesavillage = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[30], 30, "Tribal"),
+                                    ispesavillageproceeding = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[31], 31, "Tribal"),
+                                    ispesavillageconsentletterofgramsabha = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[32], 32, "Tribal"),
+                                    infrastructurelandtype = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[33], 33, "Tribal"),
+                                    transferedonthenameofcbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[34], 34, "Tribal"),
+                                    leasedtocbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[35], 35, "Tribal"),
+                                    govleasedagreementcompleted = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[36], 36, "Tribal"),
+                                    landisownedbycbo = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[37], 37, "Tribal"),
+                                    landisavailedon29yearsreg = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[38], 38, "Tribal"),
+                                    socialcategoryoflandowener = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[39], 39, "Tribal"),
+                                    socialscreeningreportbydiu = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[40], 40, "Tribal"),
+                                    socialactionplanpreparedaccurately = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[41], 41, "Tribal"),
+                                    landnonencroachmentcertificate = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[42], 42, "Tribal"),
+                                    percentageofstshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[43], 43, "Tribal"),
+                                    percentageofpvtgsshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[44], 44, "Tribal"),
+                                    percentageofstbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[45], 45, "Tribal"),
+                                    percentageofpvtgsbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[46], 46, "Tribal"),
+                                    percentageofwomenshareholder = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[47], 47, "Tribal"),
+                                    percentageofwomenbod = GetCellValue(dtSocialTribalRecords.Rows[i].ItemArray[48], 48, "Tribal"),
                                    
                                 };
                                 socialTribalList.Add(socialTribalInfoModelObj);
@@ -17731,8 +17750,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
             if (!string.IsNullOrEmpty(obj.division))
                 param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
-            if (!string.IsNullOrEmpty(obj.reporttype))
-                param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
+            if (!string.IsNullOrEmpty(obj.schedulearea))
+                param.Add(_baseRepository.PrepareCommand("@p_schedulearea", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.schedulearea));
             if (!string.IsNullOrEmpty(obj.projecttype))
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
             var resultList = _resultListDI.SelectResult("cbo.fngetsocialtribalinfodata", param);
