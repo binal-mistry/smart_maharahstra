@@ -537,6 +537,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GeCBOSanctionDetailsReport(DIUWiseCBOStatusModel obj, string authToken);
 
         Result<string> GetCBOExitPolicyReportCBOList(CBOExitPolicyReportModel obj);
+        Result<string> GetCBOExitPolicyDIUReasonCrud(CBOExitPolicyReportModel obj);
 
         Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj);
 
