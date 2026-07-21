@@ -16863,6 +16863,21 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> GetCBOExitPolicyDIUReasonCrud(CBOExitPolicyReportModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
+            if (!string.IsNullOrEmpty(obj.userid))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid)); 
+            if (obj.DIUReason != null)
+                param.Add(_baseRepository.PrepareCommand("@p_diureason", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIUReason));
+
+            var resultList = _resultListDI.SelectResult("cbo.cboexitpolicyreport", param);
+            return resultList;
+        }
+
         public Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj)
         {
             var param = new List<NpgsqlParameter>();

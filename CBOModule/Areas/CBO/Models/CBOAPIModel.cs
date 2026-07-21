@@ -3048,6 +3048,7 @@ namespace CBOModule.Areas.CBO.Models
         public int? riu { get; set; }
         public string columntype { get; set; }
         public string projecttype { get; set; }
+        public string DIUReason { get; set; }
     }
 
     public class CBOMNEFormTrackingModel
