@@ -503,6 +503,73 @@ namespace CBOModule.Areas.CBO.Models
         public string firmamountofpledgeloan { get; set; }
     }
 
+    public class StateWarehousingIntegrationModelNew
+    {
+        public int check { get; set; }
+        public string UserId { get; set; }
+
+        public int? Id { get; set; }
+        public StateWarehousingIntegrationDetails stateWarehousingIntegrationDetails { get; set; }
+        
+    }
+
+    public class StateWarehousingIntegrationDetails
+    {
+        public int? id { get; set; }
+        public string year { get; set; }
+        public string infrastructureeestablish { get; set; }
+        public string statewarehousegrid {  get; set; }
+        public string dateofintegration { get; set; }
+        public string enwrsoperational { get; set; }
+        public string a_totalfarmerwarehouse { get; set; }
+        public string b_totalfarmerreceipts { get; set; }
+        public string c_totalfarmerquantity { get; set; }
+        public string d_totalfarmercommodity { get; set; }
+        public string e_totalfarmerloan { get; set; }
+        public string f_totalfarmerreceiptsloan { get; set; }
+        public string g_totalfarmerquantityloan { get; set; }
+        public string h_totalfarmercommodity { get; set; }
+        public string i_totalfarmerpledgeloan { get; set; }
+        public string j_totalfemalewarehouse { get; set; }
+        public string k_totalfemalereceipts { get; set; }
+        public string l_totalfemalequantity { get; set; }
+        public string m_totalfemalecommodity { get; set; }
+        public string n_totalfemalewarehouselone {  get; set; }
+        public string o_femalewarehouseloan { get; set; }
+        public string p_totalfemalequantityloan { get; set; }
+        public string q_totalfemalecommodity { get; set; }
+        public string r_totalfemalepledgeloan { get; set; }
+        public string s_totalcbowarehouse { get; set; }
+        public string t_totalcboreceipts { get; set; }
+        public string u_totalquantitybycbo { get; set; }
+        public string v_totalcommoditybycbo { get; set; }
+        public string w_totalcbowarehouseloan { get; set; }
+        public string x_cboreceiptsloan { get; set; }
+        public string y_cboquantityloan { get; set; }
+        public string z_cbototalcommodity { get; set; }
+        public string aa_cbototalpledgeloan { get; set; }
+        public string remarks { get; set; }
+        public decimal totalwarehouse { get; set; }
+        public decimal totalreceipts { get; set; }
+        public decimal totalquantity { get; set; }
+        public decimal totalcommodity { get; set; }
+        public decimal totalwarehouseloan { get; set; }
+        public decimal totalreceiptsloan { get; set; }
+        public decimal totalquantityloan { get; set; }
+        public decimal totalcommodityloan { get; set; }
+        public decimal totalpledgeloan { get; set; }
+        public decimal femalewarehouse { get; set; }
+        public decimal femalereceipts { get; set; }
+        public decimal femalequantity { get; set; }
+        public decimal femalecommodity { get; set; }
+        public decimal femalewarehouseloan { get; set; }
+        public decimal femalereceiptsloan { get; set; }
+        public decimal femalequantityloan { get; set; }
+        public decimal femalecommodityloan { get; set; }
+        public decimal femalepledgeloan { get; set; }
+
+    }
+
     public class MarketRegulationsPublicationReleasedModel
     {
         public int check { get; set; }
