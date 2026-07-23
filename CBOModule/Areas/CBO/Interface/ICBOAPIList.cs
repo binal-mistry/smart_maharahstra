@@ -569,5 +569,6 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveDIUWiseCBOFirDetails(DIUWiseCBOFirDetailModel obj);
         Result<DataTable> UpdateFIRHoldLiveDetails(CBOFirDetailModel obj);
         Result<string> GetSocialTribalInfoData(SocialTribalData obj);
+        Result<string> GetCBOWiseProcurementLog(CBOLogsModel obj);
     }
 }
