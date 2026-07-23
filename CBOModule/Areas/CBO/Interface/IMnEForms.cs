@@ -166,8 +166,11 @@ namespace CBOModule.Areas.CBO.Interface
 
         #region State Warehousing Grid Integration
         Result<string> GetStateWarehousingGridIntegrationDetails(MnEFormsModel obj);
+        Result<string> GetStateWarehousingGridIntegrationDetailsNew(MnEFormsModel obj);
         Result<DataTable> AddUpdateStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
+        Result<DataTable> AddUpdateStateWarehousingGridIntegrationDetailsNew(StateWarehousingIntegrationModelNew obj);
         Result<DataTable> DeleteStateWarehousingGridIntegrationDetails(StateWarehousingIntegrationModel obj);
+        Result<DataTable> DeleteStateWarehousingGridIntegrationDetailsNew(StateWarehousingIntegrationModelNew obj);
         #endregion
 
         #region Compiling and disseminating information on market regulations measured through number of publications released
