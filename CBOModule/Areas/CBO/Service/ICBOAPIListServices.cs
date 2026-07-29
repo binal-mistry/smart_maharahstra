@@ -9618,6 +9618,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 if (obj.iscumulative != null)
                     param.Add(_baseRepository.PrepareCommand("@p_iscumulative", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscumulative));
+                if (obj.groupby != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_groupby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.groupby));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetworldbanktrackingreport", param);
             }
             catch (Exception ex)
