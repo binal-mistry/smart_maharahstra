@@ -1443,6 +1443,7 @@ namespace CBOModule.Areas.CBO.Models
         public string projecttype { get; set; }
         public string yearid { get; set; }
         public bool? iscumulative { get; set; } = false;
+        public string groupby { get; set; }
     }
 
     public class ProcurementDashboardParamsModel
