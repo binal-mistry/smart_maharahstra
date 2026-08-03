@@ -3059,6 +3059,8 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public string columntype { get; set; }
         public string projecttype { get; set; }
+
+        public string cbouserid { get; set; }
     }
 
     public class ApprovedCBOReportModel
