@@ -563,6 +563,7 @@ namespace CBOModule.Areas.CBO.Models
         public string statusid { get; set; }
         public string implementingagencyid { get; set; }
         public string projecttype { get; set; }
+        public string riuid { get; set; }
     }
     public class CBOReportFilterDetail
     {
