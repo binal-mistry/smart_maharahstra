@@ -6748,7 +6748,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
                 if (obj.riuid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
                 if (obj.projecttype != null)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
