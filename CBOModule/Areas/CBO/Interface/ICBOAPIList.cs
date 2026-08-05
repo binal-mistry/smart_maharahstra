@@ -542,6 +542,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetReleaseDaysAndMonthWiseTrancheReport(TrancheReportModel obj);
 
         Result<string> GetCBOMNEFormTrackingDetails(CBOMNEFormTrackingModel obj);
+        Result<string> GetCBOWiseMNEFormTrackingDetails(CBOMNEFormTrackingModel obj);
 
         Result<string> GetPendingDeskWiseSectionDetail(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetCBOWiseReportDetail(ApprovedCBOReportModel obj);
