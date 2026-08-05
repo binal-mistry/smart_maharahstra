@@ -563,6 +563,7 @@ namespace CBOModule.Areas.CBO.Models
         public string statusid { get; set; }
         public string implementingagencyid { get; set; }
         public string projecttype { get; set; }
+        public string riuid { get; set; }
     }
     public class CBOReportFilterDetail
     {
@@ -1512,7 +1513,17 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? WorkCompletionPlannedDate { get; set; }
         public DateTime? WorkCompletionActualDate { get; set; }
         public string Components { get; set; }
+        public int? R5R32TenderDays { get; set; }
+        public decimal? TotalBreakUpAmount { get; set; }
 
+
+    }
+    public class AgeingBucketDefinition
+    {
+        public int Id { get; set; }
+        public string Label { get; set; }
+        public int LowerBoundInclusive { get; set; }
+        public int? UpperBoundInclusive { get; set; }   // null = top / catch-all bucket
     }
 
     public class ProcurementDashboardChartsModel
@@ -1529,6 +1540,9 @@ namespace CBOModule.Areas.CBO.Models
         public List<TimeComplianceChart> TimeComplianceChartData { get; set; }
         public List<TimeComplianceTenderWiseChart> TimeComplianceTenderWiseChartData { get; set; }
         public List<RetenderDetailsChart> RetenderDetailsChartData { get; set; }
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingUpToTenLakhDetailsChartData { get; set; }
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingTenToSeventyLakhDetailsChartData { get; set; }
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingAboveSeventyLakhDetailsChartData { get; set; }
     }
 
     public class CBOAuditDashboardParamsModel
@@ -1759,6 +1773,24 @@ namespace CBOModule.Areas.CBO.Models
         public int? ReTenderReason { get; set; }
         public string ReTenderReasonName { get; set; }
     }
+    public class ProcurementAgeingExcelModel
+    {
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TenderName { get; set; }
+        public decimal? TenderCost { get; set; }
+        public string ApproveCostWithGSTR27 { get; set; }
+        public string PlanBidPublishDateR5 { get; set; }
+        public string ActualBidPublishDateR5 { get; set; }
+        public DateTime? WorkCompletionPlannedDate { get; set; } // R32
+        public DateTime? WorkCompletionActualDate { get; set; }
+        public decimal? TotalBreakUpAmount { get; set; }
+        public int? R5R32TenderDays { get; set; }
+
+    }
     public class TenderResponseExcelModel
     {
         public string CBOName { get; set; }
@@ -1921,6 +1953,19 @@ namespace CBOModule.Areas.CBO.Models
         public int? ReTenderReason { get; set; }
         public string ReTenderReasonName { get; set; }
         public List<ReTenderExcelModel> ReTenderExcelData { get; set; }
+    }
+    public class ProcurementAgeingDetailsChart
+    {
+        public int? AgeingBucketId { get; set; }
+        public string AgeingBucketName { get; set; }
+        public int? TotalTender { get; set; }
+        public string CBOCode { get; set; }
+        public string CBOName { get; set; }
+        public int? TenderId { get; set; }
+        public int? CompletedTender { get; set; }
+        public int? IncompletedTender { get; set; }
+        public int? TenderNotPublished { get; set; }
+        public List<ProcurementAgeingExcelModel> ProcurementAgeingExcelData { get; set; }
     }
 
     public class eslipdata
