@@ -178,10 +178,6 @@ namespace FinanceModule.Service
                 obj.check = 3;
                 RoleName = "DIU-Accountant";
             }
-            if (obj.roleid == "da77b70a-a661-406a-8fa6-47b83c0f2580")
-            {
-                RoleName = "PIU-Accountant";
-            }
             try
             {
                 v_AssignUsers = GetUserList(RoleName, authToken);
