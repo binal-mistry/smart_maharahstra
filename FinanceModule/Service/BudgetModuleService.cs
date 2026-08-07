@@ -586,8 +586,8 @@ namespace FinanceModule.Service
                 //    param.Add(_baseRepository.PrepareCommand("@p_loginuserroleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.LoginUserRoleId));
 
                 param.Add(_baseRepository.PrepareCommand("@p_roleid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RoleId));
-                if (!string.IsNullOrEmpty(obj.OrgId) && obj.OrgId != "undefined")
-                    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
+                //if (!string.IsNullOrEmpty(obj.OrgId) && obj.OrgId != "undefined")
+                //    param.Add(_baseRepository.PrepareCommand("@p_orgid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.OrgId));
 
                 resultList = _resultListDI.InsertUpdateResult("MasterMs.FnGetMonthlyBudgetDemandDetails", param);
             }
