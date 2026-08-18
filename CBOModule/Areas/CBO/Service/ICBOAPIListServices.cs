@@ -4321,6 +4321,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
 
             var resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             return resultList;
@@ -4378,6 +4380,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             var resultDta = JsonConvert.DeserializeObject<List<CBOUserSectionDetail>>(resultList.Data);
             var userList = new List<string>();
@@ -4462,6 +4466,9 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if(obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
+
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
 
             return resultList;
@@ -5480,7 +5487,7 @@ namespace CBOModule.Areas.CBO.Service
             if (obj.implementingagencyid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.riuid != null)
-                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
             if (obj.projecttype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
 
@@ -6792,7 +6799,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
                 if (obj.riuid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
                 if (obj.projecttype != null)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 resultList = _resultListDI.SelectResult("cbo.fngetdistrictwisecbouserformreportdata", param);
@@ -6942,7 +6949,7 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.implementingagencyid != null)
                     param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
                 if (obj.riuid != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                    param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
                 if (obj.projecttype != null)
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 if (obj.statusid != null)
@@ -7141,7 +7148,7 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.riuid)));
                 //param.Add(_baseRepository.PrepareCommand("@p_createdby", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.userid));
                 //resultList = _resultListDI.InsertUpdateResult("cbo.fngetkpireportdata", param);
                 resultList = _resultListDI.SelectResult("cbo.fngetgrantwisereportdata", param);
@@ -7167,8 +7174,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
                 if(obj.district != null)
                     param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
-                if(obj.riuid != 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if(Convert.ToInt32(obj.riuid) != 0)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, Convert.ToInt32(obj.riuid)));
                 resultList = _resultListDI.SelectResult("cbo.fngetgrantwisereportdata", param);
             }
             catch (Exception ex)
@@ -7989,6 +7996,59 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+
+        private const int Bucket34To120 = 1;
+        private const int Bucket121To180 = 2;
+        private const int Bucket181Plus = 3;
+
+        //private static readonly Dictionary<int, string> AgeingBucketLabels = new Dictionary<int, string>
+        //{
+        //    { Bucket34To120, "34-120 Days" },
+        //    { Bucket121To180, "121-180 Days" },
+        //    { Bucket181Plus,  "180 Days and Above" }
+        //};
+
+        private static readonly List<AgeingBucketDefinition> UpToTenLakhBuckets = new List<AgeingBucketDefinition>
+        {
+            new AgeingBucketDefinition { Id = 1, Label = "34 - 120 Days",       LowerBoundInclusive = 34,  UpperBoundInclusive = 120 },
+            new AgeingBucketDefinition { Id = 2, Label = "121 - 180 Days",      LowerBoundInclusive = 121, UpperBoundInclusive = 180 },
+            new AgeingBucketDefinition { Id = 3, Label = "181 Days and Above",  LowerBoundInclusive = 181, UpperBoundInclusive = null }
+        };
+
+        private static readonly List<AgeingBucketDefinition> TenToSeventyLakhBuckets = new List<AgeingBucketDefinition>
+        {
+            new AgeingBucketDefinition { Id = 1, Label = "64 - 180 Days",       LowerBoundInclusive = 64,  UpperBoundInclusive = 180 },
+            new AgeingBucketDefinition { Id = 2, Label = "181 - 365 Days",      LowerBoundInclusive = 181, UpperBoundInclusive = 365 },
+            new AgeingBucketDefinition { Id = 3, Label = "366 Days and Above",  LowerBoundInclusive = 366, UpperBoundInclusive = null }
+        };
+
+        private static readonly List<AgeingBucketDefinition> AboveSeventyLakhBuckets = new List<AgeingBucketDefinition>
+        {
+            new AgeingBucketDefinition { Id = 1, Label = "98 - 180 Days",       LowerBoundInclusive = 98,  UpperBoundInclusive = 180 },
+            new AgeingBucketDefinition { Id = 2, Label = "181 - 365 Days",      LowerBoundInclusive = 181, UpperBoundInclusive = 365 },
+            new AgeingBucketDefinition { Id = 3, Label = "366 Days and Above",  LowerBoundInclusive = 366, UpperBoundInclusive = null }
+        };
+
+        private static int GetAgeingBucket(int? tenderDays, List<AgeingBucketDefinition> buckets)
+        {
+            var days = tenderDays ?? 0;          // null / 0 / negative first bucket
+
+            foreach (var b in buckets)
+            {
+                if (b.UpperBoundInclusive == null || days <= b.UpperBoundInclusive.Value)
+                    return b.Id;
+            }
+
+            return buckets[buckets.Count - 1].Id;   // defensive, not reachable
+        }
+        //private static int GetAgeingBucket(int? tenderDays)
+        //{
+        //    if (tenderDays == null) return Bucket34To120;   // or its own bucket
+        //    if (tenderDays <= 120) return Bucket34To120;   // label: "Up to 120 Days"
+        //    if (tenderDays <= 180) return Bucket121To180;
+        //    return Bucket181Plus;
+        //}
+
         public Result<ProcurementDashboardChartsModel> GetProcurementDashboardDetails(ProcurementDashboardParamsModel obj)
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
@@ -8165,6 +8225,14 @@ namespace CBOModule.Areas.CBO.Service
                                             }).FirstOrDefault()
                                         }).ToList();
 
+                resultList.Data.ProcurementAgeingUpToTenLakhDetailsChartData =
+                    BuildAgeingChart(resultData, s => s.UpToTenLakhTenderDays, UpToTenLakhBuckets);
+
+                resultList.Data.ProcurementAgeingTenToSeventyLakhDetailsChartData =
+                    BuildAgeingChart(resultData, s => s.TenToSeventyLakhTenderDays, TenToSeventyLakhBuckets);
+
+                resultList.Data.ProcurementAgeingAboveSeventyLakhDetailsChartData =
+                    BuildAgeingChart(resultData, s => s.AboveSeventyLakhTenderDays, AboveSeventyLakhBuckets);
 
                 resultList.Data.ProcurementCycleTenderWiseChartData = resultData.GroupBy(g =>
                                             !string.IsNullOrEmpty(obj.CBOUserIds) ? g.TenderId : g.TenderId
@@ -9554,6 +9622,53 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        private static List<ProcurementAgeingDetailsChart> BuildAgeingChart(
+            IEnumerable<ProcurementDashboardDataModel> rows,
+            Func<ProcurementDashboardDataModel, int?> slabDaysSelector,
+            List<AgeingBucketDefinition> buckets)
+                {
+                    var byBucket = rows
+                        .Where(s => slabDaysSelector(s) != null)
+                        .ToLookup(s => GetAgeingBucket(s.R5R32TenderDays, buckets));
+
+                    return buckets
+                        .Select(b =>
+                        {
+                            var items = byBucket[b.Id].ToList();
+
+                            return new ProcurementAgeingDetailsChart
+                            {
+                                AgeingBucketId = b.Id,
+                                AgeingBucketName = b.Label,
+                                TotalTender = items.Count,
+
+                                CompletedTender = items.Count(s => s.WorkCompletionActualDate != null
+                                                                   && !string.IsNullOrEmpty(s.ActualBidPublishDateR5)),
+                                IncompletedTender = items.Count(s => s.WorkCompletionActualDate == null
+                                                                   && !string.IsNullOrEmpty(s.ActualBidPublishDateR5)),
+                                TenderNotPublished = items.Count(s => string.IsNullOrEmpty(s.ActualBidPublishDateR5)),
+
+                                ProcurementAgeingExcelData = items.Select(s => new ProcurementAgeingExcelModel
+                                {
+                                    CBOCode = s.CBOCode,
+                                    CBOName = s.CBOName,
+                                    PIU = s.PIU,
+                                    RIU = s.RIU,
+                                    DIU = s.DIU,
+                                    TenderName = s.TenderName,
+                                    TenderCost = s.TenderCost,
+                                    R5R32TenderDays = s.R5R32TenderDays,
+                                    ActualBidPublishDateR5 = s.ActualBidPublishDateR5,
+                                    PlanBidPublishDateR5 = s.PlanBidPublishDateR5,
+                                    ApproveCostWithGSTR27 = s.ApproveCostWithGSTR27,
+                                    WorkCompletionActualDate = s.WorkCompletionActualDate, // R32
+                                    WorkCompletionPlannedDate = s.WorkCompletionPlannedDate,
+                                    TotalBreakUpAmount = s.TotalBreakUpAmount
+                                }).ToList()
+                            };
+                        })
+                        .ToList();
+        }
 
         public Result<DataTable> GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj)
         {
@@ -9669,6 +9784,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 if (obj.iscumulative != null)
                     param.Add(_baseRepository.PrepareCommand("@p_iscumulative", NpgsqlTypes.NpgsqlDbType.Boolean, ParameterDirection.Input, obj.iscumulative));
+                if (obj.groupby != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_groupby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.groupby));
                 resultList = _resultListDI.InsertUpdateResult("cbo.fngetworldbanktrackingreport", param);
             }
             catch (Exception ex)
@@ -15381,8 +15498,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
                 param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.checkid));
                 param.Add(_baseRepository.PrepareCommand("@p_districtid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, districts));
-                if (obj.riuid > 0)
-                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.riuid));
+                if (obj.riuid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
                 if (!string.IsNullOrEmpty(obj.form))
                     param.Add(_baseRepository.PrepareCommand("@p_type", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.form));
                 if(!string.IsNullOrEmpty(obj.piuname))
@@ -17059,6 +17176,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_implementingagencyid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.implementingagencyid));
             if (obj.projecttype != null)
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (obj.riuid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riuid));
             resultList = _resultListDI.SelectResult("cbo.fngetdeskwisesectiondetail", param);
             
             return resultList;
@@ -17568,6 +17687,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_reporttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.reporttype));
             if (!string.IsNullOrEmpty(obj.projecttype))
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (!string.IsNullOrEmpty(obj.completedcbo))
+                param.Add(_baseRepository.PrepareCommand("@p_completedcbo", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.completedcbo));
             var resultList = _resultListDI.SelectResult("cbo.fngetsocialinclusiondata", param);
             return resultList;
         }
@@ -17853,14 +17974,14 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             if (!string.IsNullOrEmpty(obj.cbonumber))
                param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
-                //if (!string.IsNullOrEmpty(obj.district))
-                //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
-                //if (!string.IsNullOrEmpty(obj.piu))
-                //    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
-                //if (!string.IsNullOrEmpty(obj.division))
-                //    param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+            if (!string.IsNullOrEmpty(obj.district))
+                param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+            if (!string.IsNullOrEmpty(obj.piu))
+                param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (!string.IsNullOrEmpty(obj.division))
+                param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
 
-                var resultList = _resultListDI.SelectResult("cbo.fngetcbowiseprocurementlog", param);
+            var resultList = _resultListDI.SelectResult("cbo.fngetcbowiseprocurementlog", param);
             return resultList;
         }
     }
