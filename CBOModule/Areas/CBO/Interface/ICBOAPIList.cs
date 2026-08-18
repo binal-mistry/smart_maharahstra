@@ -235,6 +235,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOCode(CBOAPIModel obj);
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
+
+        Result<string> GetCancelComponentDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetOverallShareHolderCBODetail(CBOReportFilterDetail obj, string authToken);
         #endregion
