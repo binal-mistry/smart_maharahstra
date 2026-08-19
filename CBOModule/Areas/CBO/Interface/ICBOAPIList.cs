@@ -235,6 +235,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOCode(CBOAPIModel obj);
         #region report
         Result<string> GetCBORegisteredUserFormDetail(CBOReportFilterDetail obj, string authToken);
+
+        Result<string> GetCancelComponentDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetCBOPendingDocumentReportDetail(CBOReportFilterDetail obj, string authToken);
         Result<string> GetOverallShareHolderCBODetail(CBOReportFilterDetail obj, string authToken);
         #endregion
@@ -571,5 +573,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateFIRHoldLiveDetails(CBOFirDetailModel obj);
         Result<string> GetSocialTribalInfoData(SocialTribalData obj);
         Result<string> GetCBOWiseProcurementLog(CBOLogsModel obj);
+        Result<string> GetCBOChangesRequest(CBOChangesRequestModel obj);
+        Result<DataTable> SaveCBOChangesRequest(CBOChangesRequestModel obj);
+
     }
 }
