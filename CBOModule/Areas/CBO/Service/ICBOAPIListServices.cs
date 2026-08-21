@@ -17988,5 +17988,55 @@ namespace CBOModule.Areas.CBO.Service
             var resultList = _resultListDI.SelectResult("cbo.fngetcbowiseprocurementlog", param);
             return resultList;
         }
+
+        public Result<string> GetCBOChangesRequest(CBOChangesRequestModel obj)
+        {
+            var resultList = new Result<string>();
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (!string.IsNullOrEmpty(obj.cbocode))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbocode", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbocode));
+                //if (!string.IsNullOrEmpty(obj.district))
+                //    param.Add(_baseRepository.PrepareCommand("@p_district", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.district));
+                //if (!string.IsNullOrEmpty(obj.piu))
+                //    param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+                //if (!string.IsNullOrEmpty(obj.division))
+                //    param.Add(_baseRepository.PrepareCommand("@p_division", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.division));
+
+                resultList = _resultListDI.SelectResult("cbo.fngetcbochangesrequest", param);
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+        }
+
+        public Result<DataTable> SaveCBOChangesRequest(CBOChangesRequestModel obj)
+        {
+            var resultList = new Result<DataTable>();
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input,1));
+                param.Add(_baseRepository.PrepareCommand("@datajson_cbochangesrequest", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, JsonConvert.SerializeObject(obj.CBOChangesRequestDetail)));
+
+                if (obj.userid != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbochangesrequest", param);
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+        }
     }
 }

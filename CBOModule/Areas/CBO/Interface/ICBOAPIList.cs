@@ -573,5 +573,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> UpdateFIRHoldLiveDetails(CBOFirDetailModel obj);
         Result<string> GetSocialTribalInfoData(SocialTribalData obj);
         Result<string> GetCBOWiseProcurementLog(CBOLogsModel obj);
+        Result<string> GetCBOChangesRequest(CBOChangesRequestModel obj);
+        Result<DataTable> SaveCBOChangesRequest(CBOChangesRequestModel obj);
+
     }
 }
