@@ -5206,7 +5206,11 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 if (obj.riu != null)
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
-                
+                if (obj.fromdate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.fromdate));
+                if (obj.todate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.todate));
+
                 resultList = _resultListDI.SelectResult("masterms.fncancelcomponentdetails", param);
             }
             catch (Exception ex)
