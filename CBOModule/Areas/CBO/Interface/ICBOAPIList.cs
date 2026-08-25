@@ -575,6 +575,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetCBOWiseProcurementLog(CBOLogsModel obj);
         Result<string> GetCBOChangesRequest(CBOChangesRequestModel obj);
         Result<DataTable> SaveCBOChangesRequest(CBOChangesRequestModel obj);
+        Result<DataTable> DeleteCBOChangesRequest(CBOChangesRequestModel obj);
 
     }
 }
