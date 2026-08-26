@@ -8,6 +8,7 @@ namespace CBOModule.Areas.CBO.Models
     public class CBOChangesRequestModel
     {
         public int chk { get; set; }
+        public int? id { get; set; }
         public string cbocode { get; set; }
         public string userid {get;set;}
         public CBOChangesRequestDetail CBOChangesRequestDetail { get; set; }
