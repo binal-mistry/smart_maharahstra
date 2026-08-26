@@ -171,6 +171,10 @@ namespace CBOModule.Areas.CBO.Models
         public int? crop { get; set; }
 
         public int? check { get; set; }
+
+        public string piu { get; set; }
+        public string riu { get; set; }
+        public string diu { get; set; }
     }
     public class CSAUserDetailModel
     {
