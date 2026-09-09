@@ -203,9 +203,9 @@ namespace GrievanceMS
 
             //app.UseHttpsRedirection();
 
-            app.UseDirectoryBrowser();
+            //app.UseDirectoryBrowser();
 
-            //app.UseFileServer(true);
+            app.UseFileServer(true);
 
             app.UseRouting();
 
