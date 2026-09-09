@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Org.BouncyCastle.Utilities;
+using System.Collections.Generic;
 
 namespace CBOModule.Areas.CBO.Models
 {
@@ -46,4 +47,113 @@ namespace CBOModule.Areas.CBO.Models
         public decimal Totalworkcompletioncount { get; set; }
         public decimal WorkCompletionTotalTenderCost { get; set; }
     }
+
+    public class procurementCycleDetailsModel
+    {
+        public List<ProcurementCycleChart> ProcurementCycleChartData { get; set; }
+
+        public int upto10Lakh { get; set; }
+        public int upto70Lakh { get; set; }
+        public int above70Lakh { get; set; }
+
+    }
+
+    public class TenderPublishedChartDetailsModel
+    {
+        public List<TenderResponseChart> TenderResponseChartData { get; set; }
+
+        public int received { get; set; }
+
+        public int qualified { get; set; }
+        public decimal avgBidders { get; set; }
+    }
+
+    public class CostComplianceDetailsModel
+    {
+        public List<CostComplianceChart> costComplianceChartData { get; set; }
+
+        public decimal costCompliance { get; set; }
+    }
+
+    public class TimeComplianceDetailsModel
+    {
+        public List<TimeComplianceChart> timeComplianceChartsData { get; set; }
+        public int planned { get; set; }
+        public int actual { get; set; }
+    }
+
+    public class AgeingAnalysisDetailsModel
+    {
+        public int awardPendingCount { get; set; }
+        public string awardPendingCost { get; set; }
+        public int subProjectBalanceCount { get; set; }
+        public decimal subProjectBalanceApprovalCost { get; set; }
+        public decimal totalPendingCost { get; set; }
+
+        public int upto10LakhtotalTenders { get; set; }
+        public decimal upto10LakhtenderAmount { get; set; }
+        public decimal upto10LakhcontractTenderCost { get; set; }
+        public decimal upto10LakheslipCompleted { get; set; }
+        public decimal upto10Lakhbalanceexpenses { get; set; }
+
+        public int upto70LakhtotalTenders { get; set; }
+        public decimal upto70LakhtenderAmount { get; set; }
+        public decimal upto70LakhcontractTenderCost { get; set; }
+        public decimal upto70LakheslipCompleted { get; set; }
+        public decimal upto70Lakhbalanceexpenses { get; set; }
+
+        public int above70LakhtotalTenders { get; set; }
+        public decimal above70LakhtenderAmount { get; set; }
+        public decimal above70LakhcontractTenderCost { get; set; }
+        public decimal above70LakheslipCompleted { get; set; }
+        public decimal above70Lakhbalanceexpenses { get; set; }
+
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingUpToTenLakhDetailsChartData { get; set; }
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingTenToSeventyLakhDetailsChartData { get; set; }
+        public List<ProcurementAgeingDetailsChart> ProcurementAgeingAboveSeventyLakhDetailsChartData { get; set; }
+    }
+
+    public class ProcurementGrievanceDetailsModel
+    {
+        public int procurementGrievance { get; set; }
+        public decimal procurementGrievancePercentage { get; set; }
+        public int totalGrievance { get; set; }
+        public List<GrievanceDetails> grievanceDetails { get; set; }
+    }
+
+    public class GrievanceDetails
+    {
+       public string actiontaken { get; set; }
+       public string actiontakendate { get; set; }
+        public string assigntoofficer { get; set; }
+        public string currentdigoffcer{ get; set; }
+        public string districtid { get; set; }
+        public string districtname{ get; set; }
+        public string grievancecloseddate { get; set; }
+        public string grievancecode { get; set; }
+        public string grievancenature { get; set; }
+        public string grievanceraiseddate { get; set; }
+        public string grievancestagelevel { get; set; }
+        public int id { get; set; }
+        public string isresidencemh { get; set; }
+        public string lastaddedremarks { get; set; }
+        public int levelid { get; set; }
+        public string mode { get; set; }
+        public string name { get; set; }
+        public string naturename { get; set; }
+
+        public string processflow { get; set; }
+        public string procurementsubcategory { get; set; }
+        public int srno { get; set; }
+        public string statuscode { get; set; }
+        public int statusid { get; set; }
+        public string statusname { get; set; }
+        public string subcategoryname { get; set; }
+    }
+
+    public class ReTenderDetailsModel
+    {
+        public List<RetenderDetailsChart> RetenderDetailsChartData { get; set; }
+    }
+
 }
