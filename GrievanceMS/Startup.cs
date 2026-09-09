@@ -203,7 +203,7 @@ namespace GrievanceMS
 
             //app.UseHttpsRedirection();
 
-            app.UseDirectoryBrowser();
+            //app.UseDirectoryBrowser();
 
             app.UseFileServer(true);
 
