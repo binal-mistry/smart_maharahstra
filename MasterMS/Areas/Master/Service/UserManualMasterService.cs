@@ -34,5 +34,10 @@ namespace MasterMS.Areas.Master.Service
             var resultList = _resultListDI.SelectResult("usermanagement.fngetusermanualdocument", param);
             return resultList;
         }
+
+        public Result<string> sendChatMessage(UserManualModel obj)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
