@@ -4334,20 +4334,21 @@ namespace CBOModule.Areas.CBO.Controllers
                 var resultList = _ICBOAPIList.GetCBODetailsForProcurementDashboard(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    List<ProcurementAnalysisDashboardCBODetailsModel> procurementAnalysisDashboardCBODetails =
-               JsonConvert.DeserializeObject<List<ProcurementAnalysisDashboardCBODetailsModel>>(
-                   JsonConvert.SerializeObject(resultList.Data)
-               );
+                    List<ProcurementAnalysisDashboardCBODetailsModel> procurementAnalysisDashboardCBODetails = JsonConvert.DeserializeObject<List<ProcurementAnalysisDashboardCBODetailsModel>>(JsonConvert.SerializeObject(resultList.Data));
 
                     result.ReturnStatus = true;
                     result.ReturnMessage = "Success";
                     result.ResponseCode = (int)HttpStatusCode.OK;
                     result.data = procurementAnalysisDashboardCBODetails;
+                    return Ok(result);
                 }
-                result.ReturnStatus = false;
-                result.ReturnMessage = "Fail";
-                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
-                return BadRequest(result);
+                else
+                {
+                    result.ReturnStatus = false;
+                    result.ReturnMessage = "Fail";
+                    result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                    return BadRequest(result);
+                }
             }
             catch (Exception ex)
             {
@@ -4381,10 +4382,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     result1.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(result1);
                 }
-                result1.ReturnStatus = false;
-                result1.ReturnMessage = "Record Not Found!";
-                result1.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(result1);
+                else
+                {
+                    result1.ReturnStatus = false;
+                    result1.ReturnMessage = "Record Not Found!";
+                    result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(result1);
+                }
+                    
             }
             catch (Exception ex)
             {
@@ -4452,10 +4457,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
             }
             catch (Exception ex)
             {
@@ -4496,10 +4505,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                   
             }
             catch (Exception ex)
             {
@@ -4539,10 +4552,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
             }
             catch (Exception ex)
             {
@@ -4578,10 +4595,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+               
             }
             catch (Exception ex)
             {
@@ -4618,10 +4639,14 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
             }
             catch (Exception ex)
             {
@@ -4753,10 +4778,13 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
             }
             catch (Exception ex)
             {
@@ -4832,10 +4860,13 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
             }
             catch (Exception ex)
             {
@@ -4869,10 +4900,13 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.OK;
                     return Ok(resultList);
                 }
-                resultList.ReturnStatus = false;
-                resultList.ReturnMessage = "Record Not Found!";
-                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
-                return NotFound(resultList);
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
             }
             catch (Exception ex)
             {
