@@ -48,6 +48,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICBOAPIList _ICBOAPIList;
         private readonly ICBOFPPAPIList _ICBOFPPAPIList;
+        private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
         string page = "CBO API List";
         private IHostingEnvironment _hostingEnvironment;
@@ -58,7 +59,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IConfiguration Configuration;
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
-        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, ICBOFPPAPIList icboFPPAPIList)
+        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, ICBOFPPAPIList icboFPPAPIList, ICBOregistration icboRegistration)
         {
             var AppConfig = new AppSettings();
             Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
@@ -67,6 +68,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _hostingEnvironment = environment;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
             _ICBOFPPAPIList = icboFPPAPIList;
+            _ICBOregistration = icboRegistration;
         }
         [HttpPost, Route("GetPrimarySanctionDetails")]
         public IActionResult GetPrimarySanctionDetails(CBOAPIModel obj)
@@ -4917,6 +4919,93 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(resultList);
             }
         }
+
+        [HttpGet, Route("GetYearDetails")]
+        public IActionResult GetYearDetails()
+        {
+
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                var result1 = _ICBOregistration.GetYearDetails();
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<yearDetails> yearList = new List<yearDetails>();
+
+                    yearList =  JsonConvert.DeserializeObject<List<yearDetails>>(result1.Data);
+
+                    resultList.data = yearList;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementMonthlyPerformanceDetails")]
+        public IActionResult GetProcurementMonthlyPerformanceDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 9;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    ProcurementMonthlyPerformanceDetails procurementMonthlyPerformanceDetails = new ProcurementMonthlyPerformanceDetails();
+
+                    procurementMonthlyPerformanceDetails.bidspublisheddetails = JsonConvert.DeserializeObject<List<bidspublisheddetails>>(result1.Data.Rows[0]["bidspublisheddetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.fincancialvaluationdetails = JsonConvert.DeserializeObject<List<fincancialvaluationdetails>>(result1.Data.Rows[0]["fincancialvaluationdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.technicalevaluationdetails = JsonConvert.DeserializeObject<List<technicalevaluationdetails>>(result1.Data.Rows[0]["technicalevaluationdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.tenderdetails = JsonConvert.DeserializeObject<List<tenderdetails>>(result1.Data.Rows[0]["tenderdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.workcompletiondetails = JsonConvert.DeserializeObject<List<workcompletiondetails>>(result1.Data.Rows[0]["workcompletiondetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.workorderissuedetails = JsonConvert.DeserializeObject<List<workorderissuedetails>>(result1.Data.Rows[0]["workorderissuedetails"]?.ToString());
+
+
+                    resultList.data = procurementMonthlyPerformanceDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
         #endregion
     }
 }
