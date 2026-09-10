@@ -1,17 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.IO;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using CBOModule.Areas.CBO.Interface;
+﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
+using DocumentFormat.OpenXml.Math;
+using MasterMS.Areas.Master.Interface;
 using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -22,12 +17,19 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
-using static CBOModule.Areas.CBO.Models.EslipModel;
-using System.Dynamic;
-using System.Net;
+using System;
+using System.Collections.Generic;
 using System.Data;
-using MasterMS.Areas.Master.Interface;
-using DocumentFormat.OpenXml.Math;
+using System.Dynamic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using System.Web.Http.Results;
+using ZXing;
+using static CBOModule.Areas.CBO.Models.EslipModel;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -581,7 +583,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(result1);
             }
-        }        
+        }
         [HttpPost, Route("GetProgressReportDetailList")]
         public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
         {
@@ -4207,6 +4209,259 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ReturnMessage = "Fail";
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(result1);
+            }
+        }
+
+        #endregion
+
+        #region Procurement Analysis dashboard
+
+        [HttpGet, Route("GetWorkTypeList")]
+        public IActionResult GetWorkTypeList()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                WorkTypeListDetails result = new WorkTypeListDetails();
+
+                var worktypelist = new List<WorkTypeList>{
+
+                new WorkTypeList
+                {
+                    id = "1",
+                    name = "Good"
+                },
+                new WorkTypeList
+                {
+                    id = "2",
+                    name = "Work"
+                },
+                new WorkTypeList
+                {
+                    id = null,
+                    name = "All"
+                }
+                };
+
+                result1.data = worktypelist;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page,ex.StackTrace?.ToString(),ex.Message?.ToString(),operation,"get work type list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetTenderRangeList")]
+        public IActionResult GetTenderRangeList()
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var tenderRangeList = new List<TenderRangeList>
+        {
+            new TenderRangeList
+            {
+                id = 0,
+                name = "All"
+            },
+            new TenderRangeList
+            {
+                id = 1,
+                name = "0-10 Lakh"
+            },
+            new TenderRangeList
+            {
+                id = 2,
+                name = "10 Lakh -70 Lakh"
+            },
+            new TenderRangeList
+            {
+                id = 3,
+                name = "Above 70 Lakh"
+            }
+        };
+                result.ReturnStatus = true;
+                result.ReturnMessage = "Success";
+                result.ResponseCode = (int)HttpStatusCode.OK;
+                result.data = tenderRangeList;
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(
+                    page,
+                    ex.StackTrace?.ToString(),
+                    ex.Message?.ToString(),
+                    operation,
+                    "get tender range list"
+                );
+
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                result.data = null;
+
+                return BadRequest(result);
+            }
+        }
+
+        [HttpPost, Route("GetCBODetailsForProcurementDashboard")]
+        public IActionResult GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsForProcurementDashboard(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<ProcurementAnalysisDashboardCBODetailsModel> procurementAnalysisDashboardCBODetails =
+               JsonConvert.DeserializeObject<List<ProcurementAnalysisDashboardCBODetailsModel>>(
+                   JsonConvert.SerializeObject(resultList.Data)
+               );
+
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    result.data = procurementAnalysisDashboardCBODetails;
+                }
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get cbo list");
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
+
+        [HttpGet, Route("GetCBODetailType")]
+        public IActionResult GetCBODetailType()
+        {
+            var jString = JsonConvert.SerializeObject("obj");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            try
+            {
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 1;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (cboTypeDetails.IsSuccess && cboTypeDetails.Data != null)
+                {
+                    var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+                    result1.data = CBODetailsType;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementDashboardReportAndCounts")]
+        public IActionResult GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject("obj");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 1;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null) { 
+
+                   ProcurementDashboardReportDetails procurementDashboardReportDetails = new ProcurementDashboardReportDetails ();
+
+                   procurementDashboardReportDetails.Totaltargetcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["target"] == DBNull.Value ? 0 : row["target"]));
+
+                   procurementDashboardReportDetails.TargetTotalTenderCost = (result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["targettotaltendercost"] == DBNull.Value ? 0 : row["targettotaltendercost"]))) / 10000000;
+
+                    procurementDashboardReportDetails.TargetTotalTenderCost = Math.Round(procurementDashboardReportDetails.TargetTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalnoofcbobidpublishedcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["noofcbobidpublishedcount"] == DBNull.Value ? 0 : row["noofcbobidpublishedcount"]));
+
+                    procurementDashboardReportDetails.BidsPublishedTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["bidspublishedtotaltendercost"] == DBNull.Value ? 0 : row["bidspublishedtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.BidsPublishedTotalTenderCost = Math.Round(procurementDashboardReportDetails.BidsPublishedTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totaltechnicalevaluationcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["technicalevaluationcount"] == DBNull.Value ? 0 : row["technicalevaluationcount"]));
+
+                    procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["technicalevaluationtotaltendercost"] == DBNull.Value ? 0 : row["technicalevaluationtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost = Math.Round(procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalfincancialvaluationcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["fincancialvaluationcount"] == DBNull.Value ? 0 : row["fincancialvaluationcount"]));
+
+                    procurementDashboardReportDetails.FincancialevaluationTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["fincancialvaluationtotaltendercost"] == DBNull.Value ? 0 : row["fincancialvaluationtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.FincancialevaluationTotalTenderCost = Math.Round(procurementDashboardReportDetails.FincancialevaluationTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalworkorderissuecount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workorderissuecount"] == DBNull.Value ? 0 : row["workorderissuecount"]));
+
+                    procurementDashboardReportDetails.WorkorderIssueTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workorderissuetotaltendercost"] == DBNull.Value ? 0 : row["workorderissuetotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.WorkorderIssueTotalTenderCost = Math.Round(procurementDashboardReportDetails.WorkorderIssueTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalworkcompletioncount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workcompletioncount"] == DBNull.Value ? 0 : row["workcompletioncount"]));
+
+                    procurementDashboardReportDetails.WorkCompletionTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workcompletiontotaltendercost"] == DBNull.Value ? 0 : row["workcompletiontotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.WorkCompletionTotalTenderCost = Math.Round(procurementDashboardReportDetails.WorkCompletionTotalTenderCost, 2);
+
+                    resultList.data = procurementDashboardReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Record Not Found!";
+                resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                return NotFound(resultList);
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
             }
         }
 
