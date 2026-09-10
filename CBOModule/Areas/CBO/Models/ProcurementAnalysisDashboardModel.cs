@@ -156,4 +156,72 @@ namespace CBOModule.Areas.CBO.Models
         public List<RetenderDetailsChart> RetenderDetailsChartData { get; set; }
     }
 
+    public class yearDetails
+    {
+        public int id { get; set; }
+        public string name { get; set; }
+    }
+
+    public class bidspublisheddetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int procurementstageid { get; set; }
+        public int noofcbobidpublishedcount { get; set; }
+        public int bidspublishedtotaltendercost { get; set; }
+    }
+    public class fincancialvaluationdetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int procurementstageid { get; set; }
+        public int fincancialvaluationcount { get; set; }
+        public int fincancialvaluationtotaltendercost { get; set; }
+    }
+    public class technicalevaluationdetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int procurementstageid { get; set; }
+        public int technicalevaluationcount { get; set; }
+        public int technicalevaluationtotaltendercost { get; set; }
+    }
+    public class tenderdetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int targettotaltendercost { get; set; }
+    }
+    public class workcompletiondetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int workcompletioncount { get; set; }
+        public int workcompletiontotaltendercost { get; set; }
+    }
+    public class workorderissuedetails
+    {
+        public string monthname { get; set; }
+        public int monthnumber { get; set; }
+        public int monthsequence { get; set; }
+        public int procurementstageid { get; set; }
+        public int workorderissuecount { get; set; }
+        public int workorderissuetotaltendercost { get; set; }
+    }
+
+    public class ProcurementMonthlyPerformanceDetails
+    {
+        public List<bidspublisheddetails> bidspublisheddetails { get; set; }
+        public List<fincancialvaluationdetails> fincancialvaluationdetails { get; set; }
+        public List<technicalevaluationdetails> technicalevaluationdetails { get; set; }
+        public List<tenderdetails> tenderdetails { get; set; }
+        public List<workcompletiondetails> workcompletiondetails { get; set; }
+        public List<workorderissuedetails> workorderissuedetails { get; set; }
+    }
+
 }
