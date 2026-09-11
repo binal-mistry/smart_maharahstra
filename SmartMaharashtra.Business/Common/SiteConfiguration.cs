@@ -46,5 +46,6 @@
         public string IS_Connection { get; set; }
         public string SoilTestLabAPIUrl { get; set; }
         public string PMFBYAPIUrl { get; set; }
+        public string GenerateTTSURL { get; set; }
     }
 }
