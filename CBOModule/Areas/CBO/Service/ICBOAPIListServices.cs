@@ -5864,6 +5864,11 @@ namespace CBOModule.Areas.CBO.Service
             marketinkageObj2.Value = (int)MarketLinkageType.Exporter;
             marketLinkagelst.Add(marketinkageObj2);
 
+            MarketinkageType marketinkageObj3 = new MarketinkageType();
+            marketinkageObj3.Text = MarketLinkageType.NA.ToString();
+            marketinkageObj3.Value = (int)MarketLinkageType.NA;
+            marketLinkagelst.Add(marketinkageObj3);
+
             var resultList = JsonConvert.SerializeObject(marketLinkagelst);
             return resultList;
         }

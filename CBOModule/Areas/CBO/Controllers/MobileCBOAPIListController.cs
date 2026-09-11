@@ -5006,6 +5006,348 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("GetBidPublishedAnalysisDetails")]
+        public IActionResult GetBidPublishedAnalysisDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    BidPublishedAnalysisDetails bidPublishedAnalysisDetails = new BidPublishedAnalysisDetails();
+
+                    bidPublishedAnalysisDetails.TenderPublishedChartData = result1.Data.TenderPublishedChartData;
+                    bidPublishedAnalysisDetails.TenderPublishedGoodsChartData = result1.Data.TenderPublishedGoodsChartData;
+                    bidPublishedAnalysisDetails.TenderPublishedWorksChartData = result1.Data.TenderPublishedWorksChartData;
+
+                    resultList.data = bidPublishedAnalysisDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetDelayAnalysisDetails")]
+        public IActionResult GetDelayAnalysisDetails(ProcurementReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 4;
+                var result1 = _ICBOAPIList.GetProcurementReportData(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<procurementPendencyList> procurementPendencyList = new List<procurementPendencyList>();
+
+                    procurementPendencyList = JsonConvert.DeserializeObject<List<procurementPendencyList>>(result1.Data);
+
+                    // Calculate Overall Total
+                    decimal totaltender = 0;
+                    decimal pendingtenderday7 = 0;
+                    decimal pendingtenderday15 = 0;
+                    decimal pendingtenderday30 = 0;
+                    decimal pendingtendermorethan30day = 0;
+                    decimal goods = 0;
+                    decimal works = 0;
+                    decimal totalapprovedtender = 0;
+                    decimal totalpendingtender = 0;
+                    string piu = null;
+
+                    foreach (var x in procurementPendencyList)
+                    {
+                        if (x.totaltender > 0)
+                            totaltender += x.totaltender ?? 0m;
+
+                        if (x.day7_pending > 0)
+                            pendingtenderday7 += x.day7_pending ?? 0m;
+
+                        if (x.day15_pending > 0)
+                            pendingtenderday15 += x.day15_pending ?? 0m;
+
+                        if (x.day30_pending > 0)
+                            pendingtenderday30 += x.day30_pending ?? 0m;
+
+                        if (x.more_than_30days > 0)
+                            pendingtendermorethan30day += x.more_than_30days ?? 0m;
+
+                        if (x.goods > 0)
+                            goods += x.goods ?? 0m;
+
+                        if (x.works > 0)
+                            works += x.works ?? 0m;
+
+                        if (x.noofapprovedtender > 0)
+                            totalapprovedtender += x.noofapprovedtender ?? 0m;
+
+                        if (x.noofsubmittedtender > 0)
+                            totalpendingtender += x.noofsubmittedtender ?? 0m;
+
+                        piu = x.piu;
+                    }
+
+
+                    // Overall Total object
+                    var overAllTotal = new
+                    {
+                        organizationstructurename = "overAllTotal",
+                        totaltender = totaltender,
+                        pendingtenderday7 = pendingtenderday7,
+                        pendingtenderday15 = pendingtenderday15,
+                        pendingtenderday30 = pendingtenderday30,
+                        pendingtendermorethan30day = pendingtendermorethan30day,
+                        goods = goods,
+                        works = works,
+                        piu = piu,
+                        approvedtender = totalapprovedtender,
+                        totalpendingtender = totalpendingtender
+                    };
+
+
+                    // Add Overall Total at first position
+                    // Use object list because your final array contains different object structures.
+                    var finalArr = new List<object>();
+
+                    finalArr.Add(overAllTotal);
+
+
+                    // Group/process data
+                    var nameArr = new HashSet<string>();
+
+                    foreach (var data in procurementPendencyList)
+                    {
+                        // ---------------------------------------------
+                        // DISTRICT-WISE DATA
+                        // ---------------------------------------------
+                        if (!string.IsNullOrEmpty(data.name) && !nameArr.Contains(data.name))
+                        {
+                            nameArr.Add(data.name);
+
+                            var districtWiseData = procurementPendencyList
+                                .Where(x => x.name == data.name)
+                                .ToList();
+
+                            if (districtWiseData.Any())
+                            {
+                                decimal districtWiseTotalTender = 0;
+                                decimal districtWisePendingTenderDay7 = 0;
+                                decimal districtWisePendingTenderDay15 = 0;
+                                decimal districtWisePendingTenderDay30 = 0;
+                                decimal districtWiseMoreThan30DayPendingTender = 0;
+                                decimal districtWisegoods = 0;
+                                decimal districtWiseworks = 0;
+                                decimal districtWiseApprovedTender = 0;
+                                decimal districtWisePendingTender = 0;
+
+                                string districtWisepiu = null;
+
+                                foreach (var element in districtWiseData)
+                                {
+                                    if (element.totaltender > 0)
+                                        districtWiseTotalTender += element.totaltender ?? 0m;
+
+                                    if (element.day7_pending > 0)
+                                        districtWisePendingTenderDay7 += element.day7_pending ?? 0m;
+
+                                    if (element.day15_pending > 0)
+                                        districtWisePendingTenderDay15 += element.day15_pending ?? 0m;
+
+                                    if (element.day30_pending > 0)
+                                        districtWisePendingTenderDay30 += element.day30_pending ?? 0m;
+
+                                    if (element.more_than_30days > 0)
+                                        districtWiseMoreThan30DayPendingTender += element.more_than_30days ?? 0m;
+
+                                    if (element.goods > 0)
+                                        districtWisegoods += element.goods ?? 0m;
+
+                                    if (element.works > 0)
+                                        districtWiseworks += element.works ?? 0m;
+
+                                    districtWisepiu = element.piu;
+
+                                    if (element.noofapprovedtender > 0)
+                                        districtWiseApprovedTender += element.noofapprovedtender ?? 0m;
+
+                                    if (element.noofsubmittedtender > 0)
+                                        districtWisePendingTender += element.noofsubmittedtender ?? 0m;
+                                }
+
+                                var obj1 = new
+                                {
+                                    organizationstructurename = data.name,
+                                    totaltender = districtWiseTotalTender,
+                                    pendingtenderday7 = districtWisePendingTenderDay7,
+                                    pendingtenderday15 = districtWisePendingTenderDay15,
+                                    pendingtenderday30 = districtWisePendingTenderDay30,
+                                    pendingtendermorethan30day = districtWiseMoreThan30DayPendingTender,
+                                    goods = districtWisegoods,
+                                    works = districtWiseworks,
+
+                                    // Same as Angular: 'piu': piu
+                                    piu = piu,
+
+                                    approvedtender = districtWiseApprovedTender,
+                                    pendingtender = districtWisePendingTender
+                                };
+
+                                // Angular:
+                                // finalArr = finalArr.concat({ "total": Obj });
+
+                                finalArr.Add(obj1);
+                            }
+                        }
+                        // ---------------------------------------------
+                        // WORK TYPE WISE DATA
+                        // ---------------------------------------------
+                        else if (!string.IsNullOrEmpty(data.organizationstructurename))
+                        {
+                            // Check if already added
+                            bool alreadyExists = finalArr.Any(x =>
+                            {
+                                var property = x.GetType().GetProperty("organizationstructurename");
+
+                                return property != null &&
+                                       property.GetValue(x)?.ToString() == data.organizationstructurename;
+                            });
+
+                            if (!alreadyExists)
+                            {
+                                var worktypewiseData = procurementPendencyList
+                                    .Where(x => x.organizationstructurename == data.organizationstructurename)
+                                    .ToList();
+
+                                if (worktypewiseData.Any())
+                                {
+                                    decimal workTypeWiseTotalTender = 0;
+                                    decimal workTypeWisePendingTenderDay7 = 0;
+                                    decimal workTypeWisePendingTenderDay15 = 0;
+                                    decimal workTypeWisePendingTenderDay30 = 0;
+                                    decimal workTypeWiseMoreThan30DayPendingTender = 0;
+                                    decimal worktypegood = 0;
+                                    decimal worktypework = 0;
+                                    decimal workTypeWiseApprovedTender = 0;
+                                    decimal workTypeWisePendingTender = 0;
+
+                                    string cbonumber = null;
+                                    string workTypePiu = null;
+
+                                    foreach (var ele in worktypewiseData)
+                                    {
+                                        if (ele.totaltender > 0)
+                                            workTypeWiseTotalTender += ele.totaltender ?? 0m;
+
+                                        if (ele.day7_pending > 0)
+                                            workTypeWisePendingTenderDay7 += ele.day7_pending ?? 0m;
+
+                                        if (ele.day15_pending > 0)
+                                            workTypeWisePendingTenderDay15 += ele.day15_pending ?? 0m;
+
+                                        if (ele.day30_pending > 0)
+                                            workTypeWisePendingTenderDay30 += ele.day30_pending ?? 0m;
+
+                                        if (ele.more_than_30days > 0)
+                                            workTypeWiseMoreThan30DayPendingTender += ele.more_than_30days ?? 0m;
+
+                                        if (ele.goods > 0)
+                                            worktypegood += ele.goods ?? 0m;
+
+                                        if (ele.works > 0)
+                                            worktypework += ele.works ?? 0m;
+
+                                        workTypePiu = ele.piu;
+
+                                        if (ele.noofapprovedtender > 0)
+                                            workTypeWiseApprovedTender += ele.noofapprovedtender ?? 0m;
+
+                                        if (ele.noofsubmittedtender > 0)
+                                            workTypeWisePendingTender += ele.noofsubmittedtender ?? 0m;
+
+                                        if (!string.IsNullOrEmpty(ele.cbocode))
+                                        {
+                                            cbonumber = string.IsNullOrEmpty(cbonumber)
+                                                ? ele.cbocode
+                                                : cbonumber + "," + ele.cbocode;
+                                        }
+                                    }
+
+                                    var objData = new
+                                    {
+                                        organizationstructurename = data.organizationstructurename,
+                                        totaltender = workTypeWiseTotalTender,
+                                        day7_pending = workTypeWisePendingTenderDay7,
+                                        day15_pending = workTypeWisePendingTenderDay15,
+                                        day30_pending = workTypeWisePendingTenderDay30,
+                                        more_than_30days = workTypeWiseMoreThan30DayPendingTender,
+                                        worktypegood = worktypegood,
+                                        worktypework = worktypework,
+                                        piu = workTypePiu,
+                                        approvedtender = workTypeWiseApprovedTender,
+                                        pendingtender = workTypeWisePendingTender,
+                                        cbonumber = cbonumber?.TrimStart(',')
+                                    };
+
+                                    finalArr.Add(objData);
+                                }
+                                else
+                                {
+                                    finalArr.Add(data);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            finalArr.Add(data);
+                        }
+                    }
+
+                    resultList.data = finalArr;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
         #endregion
     }
 }
