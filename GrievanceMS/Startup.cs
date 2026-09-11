@@ -205,7 +205,7 @@ namespace GrievanceMS
 
             //app.UseDirectoryBrowser();
 
-            app.UseFileServer(true);
+            //app.UseFileServer(true);
 
             app.UseRouting();
 

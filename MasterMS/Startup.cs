@@ -1,4 +1,5 @@
 using KibanaLog;
+using MasterMS.Areas.Master.Service;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.StaticFiles;
@@ -27,7 +28,10 @@ namespace MasterMS
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddControllers();
-
+            services.AddMemoryCache();
+            services.AddHttpClient<GeminiService>();
+            services.AddHttpClient<LlamaService>();
+          
             //Swagger with KeyCloak IDAM Wrapper API
             services.AddSwaggerGen(c =>
             {
@@ -81,8 +85,8 @@ namespace MasterMS
                                 new List<string>()
                             }
                         });
-            });
-
+            });            
+            
             //services.AddCors(options =>
             //{
             //    options.AddPolicy("EnableCORS", builder =>
@@ -136,6 +140,7 @@ namespace MasterMS
             Constant.siteConfiguration.ConnectionMasterMs = Configuration["SiteConfiguration:ConnectionMasterMs"];
             Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["SiteConfiguration:UsermanagementAPIUrl"];
             Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
+            Constant.siteConfiguration.GenerateTTSURL = Configuration["SiteConfiguration:GenerateTTSURL"];
 
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
