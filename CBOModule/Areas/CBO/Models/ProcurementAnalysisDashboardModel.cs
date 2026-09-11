@@ -1,4 +1,5 @@
-﻿using Org.BouncyCastle.Utilities;
+﻿using DocumentFormat.OpenXml.VariantTypes;
+using Org.BouncyCastle.Utilities;
 using System.Collections.Generic;
 
 namespace CBOModule.Areas.CBO.Models
@@ -202,7 +203,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthnumber { get; set; }
         public int monthsequence { get; set; }
         public int workcompletioncount { get; set; }
-        public int workcompletiontotaltendercost { get; set; }
+        public decimal workcompletiontotaltendercost { get; set; }
     }
     public class workorderissuedetails
     {
@@ -222,6 +223,34 @@ namespace CBOModule.Areas.CBO.Models
         public List<tenderdetails> tenderdetails { get; set; }
         public List<workcompletiondetails> workcompletiondetails { get; set; }
         public List<workorderissuedetails> workorderissuedetails { get; set; }
+    }
+
+    public class BidPublishedAnalysisDetails
+    {
+        public List<TenderPublishedChart> TenderPublishedChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedGoodsChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedWorksChartData { get; set; }
+    }
+
+    public class procurementPendencyList
+    {
+        public string name { get; set; }
+        public string organizationstructurename { get; set; }
+        public int? organizationstructureid { get; set; }
+        public string piu { get; set; }
+        public decimal? totaltender { get; set; }
+        public int? id { get; set; }
+        public string tendername { get; set; }
+        public string cbocode { get; set; }
+        public string cboname { get; set; }
+        public decimal? noofapprovedtender { get; set; }
+        public decimal? noofsubmittedtender { get; set; }
+        public decimal? goods { get; set; }
+        public decimal? works { get; set; }
+        public decimal? day7_pending { get; set; }
+        public decimal? day15_pending { get; set; }
+        public decimal? day30_pending { get; set; }
+        public decimal? more_than_30days { get; set; }
     }
 
 }
