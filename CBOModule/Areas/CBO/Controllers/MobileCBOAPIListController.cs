@@ -3,6 +3,7 @@ using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
 using DocumentFormat.OpenXml.Math;
 using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
 using MasterMS.Areas.Master.Interface;
 using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
@@ -4391,7 +4392,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     result1.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(result1);
                 }
-                    
+
             }
             catch (Exception ex)
             {
@@ -4413,13 +4414,14 @@ namespace CBOModule.Areas.CBO.Controllers
             {
                 obj.chk = 1;
                 var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
-                if (result1.IsSuccess && result1.Data != null) { 
+                if (result1.IsSuccess && result1.Data != null)
+                {
 
-                   ProcurementDashboardReportDetails procurementDashboardReportDetails = new ProcurementDashboardReportDetails ();
+                    ProcurementDashboardReportDetails procurementDashboardReportDetails = new ProcurementDashboardReportDetails();
 
-                   procurementDashboardReportDetails.Totaltargetcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["target"] == DBNull.Value ? 0 : row["target"]));
+                    procurementDashboardReportDetails.Totaltargetcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["target"] == DBNull.Value ? 0 : row["target"]));
 
-                   procurementDashboardReportDetails.TargetTotalTenderCost = (result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["targettotaltendercost"] == DBNull.Value ? 0 : row["targettotaltendercost"]))) / 10000000;
+                    procurementDashboardReportDetails.TargetTotalTenderCost = (result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["targettotaltendercost"] == DBNull.Value ? 0 : row["targettotaltendercost"]))) / 10000000;
 
                     procurementDashboardReportDetails.TargetTotalTenderCost = Math.Round(procurementDashboardReportDetails.TargetTotalTenderCost, 2);
 
@@ -4466,7 +4468,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(resultList);
                 }
-                    
+
             }
             catch (Exception ex)
             {
@@ -4514,7 +4516,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(resultList);
                 }
-                   
+
             }
             catch (Exception ex)
             {
@@ -4561,7 +4563,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(resultList);
                 }
-                    
+
             }
             catch (Exception ex)
             {
@@ -4604,7 +4606,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(resultList);
                 }
-               
+
             }
             catch (Exception ex)
             {
@@ -4648,7 +4650,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     resultList.ResponseCode = (int)HttpStatusCode.NotFound;
                     return NotFound(resultList);
                 }
-                    
+
             }
             catch (Exception ex)
             {
@@ -4679,7 +4681,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     ageingAnalysisDetails.ProcurementAgeingAboveSeventyLakhDetailsChartData = result1.Data.ProcurementAgeingAboveSeventyLakhDetailsChartData;
 
                     ageingAnalysisDetails.upto10LakhtotalTenders = ageingAnalysisDetails.ProcurementAgeingUpToTenLakhDetailsChartData.Sum(b => b.TotalTender ?? 0);
-                    
+
                     var allItems = ageingAnalysisDetails.ProcurementAgeingUpToTenLakhDetailsChartData.SelectMany(b => b.ProcurementAgeingExcelData ?? new List<ProcurementAgeingExcelModel>()).ToList();
 
                     ageingAnalysisDetails.upto10LakhcontractTenderCost = allItems.Sum(i => decimal.TryParse(i.ApproveCostWithGSTR27?.ToString(), out decimal value)? value: 0m);
@@ -4755,7 +4757,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         ageingAnalysisDetails.awardPendingCost = row?["balancecost"]?.ToString();
 
                         ageingAnalysisDetails.awardPendingCost = Math.Round(Convert.ToDecimal(row["balancecost"]) / 10000000m, 2).ToString();
-      
+
                     }
 
                     obj.chk = 21;
@@ -4851,7 +4853,7 @@ namespace CBOModule.Areas.CBO.Controllers
                     procurementGrievanceDetails.grievanceDetails = JsonConvert.DeserializeObject<List<GrievanceDetails>>(JsonConvert.SerializeObject(result1.Data));
 
                     procurementGrievanceDetails.procurementGrievance = procurementGrievanceDetails.grievanceDetails.Where(r => r.grievancenature == "1").Count();
-                   
+
                     procurementGrievanceDetails.totalGrievance = procurementGrievanceDetails.grievanceDetails.Count();
 
                     procurementGrievanceDetails.procurementGrievancePercentage =  procurementGrievanceDetails.totalGrievance != 0 ? (int)Math.Round(((decimal)procurementGrievanceDetails.procurementGrievance / procurementGrievanceDetails.totalGrievance) * 100m, MidpointRounding.AwayFromZero) : 0;
@@ -5348,6 +5350,213 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(resultList);
             }
         }
+
+        [HttpPost, Route("GetYearWiseReportDetails")]
+        public IActionResult GetYearWiseReportDetails(WorldBankTrackingReportParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 1;
+                var result1 = _ICBOAPIList.GetWorldBankTrackingReport(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<YearWiseReportDetails> yearWiseReportDetails = new List<YearWiseReportDetails>();
+
+                    yearWiseReportDetails = JsonConvert.DeserializeObject<List<YearWiseReportDetails>>(JsonConvert.SerializeObject(result1.Data));
+
+                    resultList.data = yearWiseReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetYearWiseReportDiuDetails")]
+        public IActionResult GetYearWiseReportDiuDetails(WorldBankTrackingReportParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 2;
+                obj.groupby = "diu";
+                var result1 = _ICBOAPIList.GetWorldBankTrackingReport(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<YearWiseReportDetails> yearWiseReportDetails = new List<YearWiseReportDetails>();
+
+                    yearWiseReportDetails = JsonConvert.DeserializeObject<List<YearWiseReportDetails>>(JsonConvert.SerializeObject(result1.Data));
+
+                    resultList.data = yearWiseReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetYearWiseReportRiuDetails")]
+        public IActionResult GetYearWiseReportRiuDetails(WorldBankTrackingReportParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 2;
+                obj.groupby = "riu";
+                var result1 = _ICBOAPIList.GetWorldBankTrackingReport(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<YearWiseReportDetails> yearWiseReportDetails = new List<YearWiseReportDetails>();
+
+                    yearWiseReportDetails = JsonConvert.DeserializeObject<List<YearWiseReportDetails>>(JsonConvert.SerializeObject(result1.Data));
+
+                    resultList.data = yearWiseReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetYearWiseReportPiuDetails")]
+        public IActionResult GetYearWiseReportPiuDetails(WorldBankTrackingReportParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 2;
+                obj.groupby = "piu";
+                var result1 = _ICBOAPIList.GetWorldBankTrackingReport(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<YearWiseReportDetails> yearWiseReportDetails = new List<YearWiseReportDetails>();
+
+                    yearWiseReportDetails = JsonConvert.DeserializeObject<List<YearWiseReportDetails>>(JsonConvert.SerializeObject(result1.Data));
+
+                    resultList.data = yearWiseReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementReportDetails")]
+        public IActionResult GetProcurementReportDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 1;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+
+                    List<ProcurementReportDetailsModel> procurementReportDetails = new List<ProcurementReportDetailsModel>();
+
+                    procurementReportDetails = JsonConvert.DeserializeObject<List<ProcurementReportDetailsModel>>(JsonConvert.SerializeObject(result1.Data));
+
+                    resultList.data = procurementReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+
         #endregion
     }
 }
