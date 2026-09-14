@@ -1319,10 +1319,15 @@ namespace CBOModule.Areas.CBO.Models
         public string TenderName { get; set; }
         public decimal? CBOCost { get; set; }
         public string BOQSanction { get; set; }
+        public DateTime? BOQSanctionDate { get; set; }
         public string AdvertiseStage { get; set; }
+        public DateTime? AdvertiseStageDate { get; set; }
         public string TechnicalBidStage { get; set; }
+        public DateTime? TechnicalBidStageDate { get; set; }
         public string FianincialBidStage { get; set; }
+        public DateTime? FianincialBidStageDate { get; set; }
         public string WorkOrderStage { get; set; }
+        public DateTime? WorkOrderStageDate { get; set; }
         public decimal? TenderCost { get; set; }
         public decimal? AwardCost { get; set; }
         public string NameOfAgencyOrContractor { get; set; }
@@ -1394,10 +1399,15 @@ namespace CBOModule.Areas.CBO.Models
         public string TenderName { get; set; }
         public decimal? CBOCost { get; set; }
         public string BOQSanction { get; set; }
+        public DateTime? BOQSanctionDate { get; set; }
         public string AdvertiseStage { get; set; }
+        public DateTime? AdvertiseStageDate { get; set; }
         public string TechnicalBidStage { get; set; }
+        public DateTime? TechnicalBidStageDate { get; set; }
         public string FianincialBidStage { get; set; }
+        public DateTime? FianincialBidStageDate { get; set; }
         public string WorkOrderStage { get; set; }
+        public DateTime? WorkOrderStageDate { get; set; }
         public decimal? TenderCost { get; set; }
         public decimal? AwardCost { get; set; }
         public string NameOfAgencyOrContractor { get; set; }
