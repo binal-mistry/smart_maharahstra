@@ -10,5 +10,7 @@ namespace MasterMS.Areas.Master.Interface
     public interface IUserManualMaster
     {
         Result<string> GetModuleWiseUserManualDocument(UserManualModel obj); 
+        Result<string> sendChatMessage(UserManualModel obj); 
+
     }
 }

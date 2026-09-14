@@ -1,17 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.IO;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using CBOModule.Areas.CBO.Interface;
+﻿using CBOModule.Areas.CBO.Interface;
 using CBOModule.Areas.CBO.Models;
 using CBOModule.Areas.Shared.Models;
+using DocumentFormat.OpenXml.Math;
+using DocumentFormat.OpenXml.Spreadsheet;
+using MasterMS.Areas.Master.Interface;
 using MasterMS.Areas.Master.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -22,12 +18,20 @@ using SmartMaharashtra.Business.Logger.ELK;
 using SmartMaharashtra.Business.Services.Repository;
 using SmartMaharashtra.Database.Domain;
 using SmartMaharashtra.Database.Domain.Common;
-using static CBOModule.Areas.CBO.Models.EslipModel;
-using System.Dynamic;
-using System.Net;
+using System;
+using System.Collections.Generic;
 using System.Data;
-using MasterMS.Areas.Master.Interface;
-using DocumentFormat.OpenXml.Math;
+using System.Dynamic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using System.Web.Http.Results;
+using TheArtOfDev.HtmlRenderer.Core;
+using ZXing;
+using static CBOModule.Areas.CBO.Models.EslipModel;
 //using Telerik.Web.Spreadsheet;
 //using Telerik.Web;
 
@@ -44,6 +48,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IBaseRepository baseRepository = new BaseRepository();
         private readonly ICBOAPIList _ICBOAPIList;
         private readonly ICBOFPPAPIList _ICBOFPPAPIList;
+        private readonly ICBOregistration _ICBOregistration;
         ICustomLogger _customLogger;
         string page = "CBO API List";
         private IHostingEnvironment _hostingEnvironment;
@@ -54,7 +59,7 @@ namespace CBOModule.Areas.CBO.Controllers
         private readonly IConfiguration Configuration;
         public HttpClient _httpClient;
         public readonly IHttpClientFactory _httpClientFactory;
-        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, ICBOFPPAPIList icboFPPAPIList)
+        public MobileCBOAPIListController(ICustomLogger customLogger, ICBOAPIList icboapiList, IHostingEnvironment environment, IConfiguration Configuration, ICBOFPPAPIList icboFPPAPIList, ICBOregistration icboRegistration)
         {
             var AppConfig = new AppSettings();
             Configuration.GetSection(AppSettings.Setting).Bind(AppConfig);
@@ -63,6 +68,7 @@ namespace CBOModule.Areas.CBO.Controllers
             _hostingEnvironment = environment;
             UserManagementUrl = AppConfig.UserManagementAPIUrl;
             _ICBOFPPAPIList = icboFPPAPIList;
+            _ICBOregistration = icboRegistration;
         }
         [HttpPost, Route("GetPrimarySanctionDetails")]
         public IActionResult GetPrimarySanctionDetails(CBOAPIModel obj)
@@ -581,7 +587,7 @@ namespace CBOModule.Areas.CBO.Controllers
                 result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
                 return BadRequest(result1);
             }
-        }        
+        }
         [HttpPost, Route("GetProgressReportDetailList")]
         public IActionResult GetProgressReportDetailList(ProgressReportModel obj)
         {
@@ -4210,6 +4216,1138 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        #endregion
+
+        #region Procurement Analysis dashboard
+
+        [HttpGet, Route("GetWorkTypeList")]
+        public IActionResult GetWorkTypeList()
+        {
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                WorkTypeListDetails result = new WorkTypeListDetails();
+
+                var worktypelist = new List<WorkTypeList>{
+
+                new WorkTypeList
+                {
+                    id = "1",
+                    name = "Good"
+                },
+                new WorkTypeList
+                {
+                    id = "2",
+                    name = "Work"
+                },
+                new WorkTypeList
+                {
+                    id = null,
+                    name = "All"
+                }
+                };
+
+                result1.data = worktypelist;
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Success";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+
+                return Ok(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page,ex.StackTrace?.ToString(),ex.Message?.ToString(),operation,"get work type list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpGet, Route("GetTenderRangeList")]
+        public IActionResult GetTenderRangeList()
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var tenderRangeList = new List<TenderRangeList>
+        {
+            new TenderRangeList
+            {
+                id = 0,
+                name = "All"
+            },
+            new TenderRangeList
+            {
+                id = 1,
+                name = "0-10 Lakh"
+            },
+            new TenderRangeList
+            {
+                id = 2,
+                name = "10 Lakh -70 Lakh"
+            },
+            new TenderRangeList
+            {
+                id = 3,
+                name = "Above 70 Lakh"
+            }
+        };
+                result.ReturnStatus = true;
+                result.ReturnMessage = "Success";
+                result.ResponseCode = (int)HttpStatusCode.OK;
+                result.data = tenderRangeList;
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(
+                    page,
+                    ex.StackTrace?.ToString(),
+                    ex.Message?.ToString(),
+                    operation,
+                    "get tender range list"
+                );
+
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                result.data = null;
+
+                return BadRequest(result);
+            }
+        }
+
+        [HttpPost, Route("GetCBODetailsForProcurementDashboard")]
+        public IActionResult GetCBODetailsForProcurementDashboard(ProcurementDashboardParamsModel obj)
+        {
+            TransactionStatusforalldata result = new TransactionStatusforalldata();
+
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            try
+            {
+                var resultList = _ICBOAPIList.GetCBODetailsForProcurementDashboard(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    List<ProcurementAnalysisDashboardCBODetailsModel> procurementAnalysisDashboardCBODetails = JsonConvert.DeserializeObject<List<ProcurementAnalysisDashboardCBODetailsModel>>(JsonConvert.SerializeObject(resultList.Data));
+
+                    result.ReturnStatus = true;
+                    result.ReturnMessage = "Success";
+                    result.ResponseCode = (int)HttpStatusCode.OK;
+                    result.data = procurementAnalysisDashboardCBODetails;
+                    return Ok(result);
+                }
+                else
+                {
+                    result.ReturnStatus = false;
+                    result.ReturnMessage = "Fail";
+                    result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                    return BadRequest(result);
+                }
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get cbo list");
+                result.ReturnStatus = false;
+                result.ReturnMessage = "Fail";
+                result.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result);
+            }
+        }
+
+        [HttpGet, Route("GetCBODetailType")]
+        public IActionResult GetCBODetailType()
+        {
+            var jString = JsonConvert.SerializeObject("obj");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+
+            try
+            {
+                DropdownModel dropdownModel = new DropdownModel();
+                dropdownModel.check = 1;
+                var cboTypeDetails = _ICBOAPIList.GetCBODetailType(dropdownModel);
+
+                if (cboTypeDetails.IsSuccess && cboTypeDetails.Data != null)
+                {
+                    var CBODetailsType = JsonConvert.DeserializeObject<List<cboTypeDetailsModel>>(cboTypeDetails.Data);
+                    result1.data = CBODetailsType;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                else
+                {
+                    result1.ReturnStatus = false;
+                    result1.ReturnMessage = "Record Not Found!";
+                    result1.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(result1);
+                }
+                    
+            }
+            catch (Exception ex)
+            {
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(result1);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementDashboardReportAndCounts")]
+        public IActionResult GetProcurementDashboardReportAndCounts(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 1;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null) { 
+
+                   ProcurementDashboardReportDetails procurementDashboardReportDetails = new ProcurementDashboardReportDetails ();
+
+                   procurementDashboardReportDetails.Totaltargetcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["target"] == DBNull.Value ? 0 : row["target"]));
+
+                   procurementDashboardReportDetails.TargetTotalTenderCost = (result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["targettotaltendercost"] == DBNull.Value ? 0 : row["targettotaltendercost"]))) / 10000000;
+
+                    procurementDashboardReportDetails.TargetTotalTenderCost = Math.Round(procurementDashboardReportDetails.TargetTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalnoofcbobidpublishedcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["noofcbobidpublishedcount"] == DBNull.Value ? 0 : row["noofcbobidpublishedcount"]));
+
+                    procurementDashboardReportDetails.BidsPublishedTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["bidspublishedtotaltendercost"] == DBNull.Value ? 0 : row["bidspublishedtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.BidsPublishedTotalTenderCost = Math.Round(procurementDashboardReportDetails.BidsPublishedTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totaltechnicalevaluationcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["technicalevaluationcount"] == DBNull.Value ? 0 : row["technicalevaluationcount"]));
+
+                    procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["technicalevaluationtotaltendercost"] == DBNull.Value ? 0 : row["technicalevaluationtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost = Math.Round(procurementDashboardReportDetails.TechnicalEvaluationTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalfincancialvaluationcount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["fincancialvaluationcount"] == DBNull.Value ? 0 : row["fincancialvaluationcount"]));
+
+                    procurementDashboardReportDetails.FincancialevaluationTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["fincancialvaluationtotaltendercost"] == DBNull.Value ? 0 : row["fincancialvaluationtotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.FincancialevaluationTotalTenderCost = Math.Round(procurementDashboardReportDetails.FincancialevaluationTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalworkorderissuecount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workorderissuecount"] == DBNull.Value ? 0 : row["workorderissuecount"]));
+
+                    procurementDashboardReportDetails.WorkorderIssueTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workorderissuetotaltendercost"] == DBNull.Value ? 0 : row["workorderissuetotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.WorkorderIssueTotalTenderCost = Math.Round(procurementDashboardReportDetails.WorkorderIssueTotalTenderCost, 2);
+
+                    procurementDashboardReportDetails.Totalworkcompletioncount = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workcompletioncount"] == DBNull.Value ? 0 : row["workcompletioncount"]));
+
+                    procurementDashboardReportDetails.WorkCompletionTotalTenderCost = result1.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["workcompletiontotaltendercost"] == DBNull.Value ? 0 : row["workcompletiontotaltendercost"])) / 10000000;
+
+                    procurementDashboardReportDetails.WorkCompletionTotalTenderCost = Math.Round(procurementDashboardReportDetails.WorkCompletionTotalTenderCost, 2);
+
+                    resultList.data = procurementDashboardReportDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementcycleDetails")]
+        public IActionResult GetProcurementcycleDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    procurementCycleDetailsModel procurementCycleDetails = new procurementCycleDetailsModel();
+
+                    procurementCycleDetails.ProcurementCycleChartData = result1.Data.ProcurementCycleChartData;
+
+                    procurementCycleDetails.upto10Lakh = (int)Math.Round(procurementCycleDetails.ProcurementCycleChartData.Where(x => x.UpToTenLakhTenderDays != null).Select(x => Convert.ToDecimal(x.UpToTenLakhTenderDays)).DefaultIfEmpty(0).Average());
+
+                    procurementCycleDetails.upto70Lakh = (int)Math.Round(procurementCycleDetails.ProcurementCycleChartData.Where(x => x.TenToSeventyLakhTenderDays != null).Select(x => Convert.ToDecimal(x.TenToSeventyLakhTenderDays)).DefaultIfEmpty(0).Average());
+
+                    procurementCycleDetails.above70Lakh = (int)Math.Round(procurementCycleDetails.ProcurementCycleChartData.Where(x => x.AboveSeventyLakhTenderDays != null).Select(x => Convert.ToDecimal(x.AboveSeventyLakhTenderDays)).DefaultIfEmpty(0).Average());
+
+
+                    resultList.data = procurementCycleDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                   
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetTenderPublishedDetails")]
+        public IActionResult GetTenderPublishedDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    TenderPublishedChartDetailsModel tenderpublishedChartDetails = new TenderPublishedChartDetailsModel();
+
+                    tenderpublishedChartDetails.TenderResponseChartData = result1.Data.TenderResponseChartData;
+
+                    tenderpublishedChartDetails.received = (int)Math.Round(tenderpublishedChartDetails.TenderResponseChartData.Where(x => x.TendersReceivedTenderCounts != null).Select(x => Convert.ToDecimal(x.TendersReceivedTenderCounts)).DefaultIfEmpty(0).Sum());
+
+                    tenderpublishedChartDetails.qualified = (int)Math.Round(tenderpublishedChartDetails.TenderResponseChartData.Where(x => x.QualifiedBidders != null).Select(x => Convert.ToDecimal(x.QualifiedBidders)).DefaultIfEmpty(0).Sum());
+
+                    tenderpublishedChartDetails.avgBidders = tenderpublishedChartDetails.received != 0 ? Math.Round((decimal)tenderpublishedChartDetails.qualified / tenderpublishedChartDetails.received, 2) : 0;
+
+                    resultList.data = tenderpublishedChartDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetCostComplianceChartDetails")]
+        public IActionResult GetCostComplianceChartDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    CostComplianceDetailsModel costComplianceDetails = new CostComplianceDetailsModel();
+
+                    costComplianceDetails.costComplianceChartData = result1.Data.CostComplianceChartData;
+
+                    var avgCost = costComplianceDetails.costComplianceChartData.Any()? Math.Round(costComplianceDetails.costComplianceChartData.Sum(x => (x.CostCompliancePercentage ?? 0) > 0 ? (x.CostCompliancePercentage ?? 0) : 0) / costComplianceDetails.costComplianceChartData.Count, 2) : 0m;
+                    costComplianceDetails.costCompliance = avgCost;
+                    resultList.data = costComplianceDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+               
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetTimeComplianceChartDetails")]
+        public IActionResult GetTimeComplianceChartDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    TimeComplianceDetailsModel timeComplianceChartDetails = new TimeComplianceDetailsModel();
+
+                    timeComplianceChartDetails.timeComplianceChartsData = result1.Data.TimeComplianceChartData;
+
+                    timeComplianceChartDetails.planned = timeComplianceChartDetails.timeComplianceChartsData.Sum(x => x.WorkCompletionPlannedDateCount ?? 0);
+                    timeComplianceChartDetails.actual = timeComplianceChartDetails.timeComplianceChartsData.Sum(x => x.WorkCompletionActualDateCount ?? 0);
+
+                    resultList.data = timeComplianceChartDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+                    
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetAgeingAnalysisDetails")]
+        public IActionResult GetAgeingAnalysisDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    AgeingAnalysisDetailsModel ageingAnalysisDetails = new AgeingAnalysisDetailsModel();
+
+                    ageingAnalysisDetails.ProcurementAgeingUpToTenLakhDetailsChartData = result1.Data.ProcurementAgeingUpToTenLakhDetailsChartData;
+                    ageingAnalysisDetails.ProcurementAgeingTenToSeventyLakhDetailsChartData = result1.Data.ProcurementAgeingTenToSeventyLakhDetailsChartData;
+                    ageingAnalysisDetails.ProcurementAgeingAboveSeventyLakhDetailsChartData = result1.Data.ProcurementAgeingAboveSeventyLakhDetailsChartData;
+
+                    ageingAnalysisDetails.upto10LakhtotalTenders = ageingAnalysisDetails.ProcurementAgeingUpToTenLakhDetailsChartData.Sum(b => b.TotalTender ?? 0);
+                    
+                    var allItems = ageingAnalysisDetails.ProcurementAgeingUpToTenLakhDetailsChartData.SelectMany(b => b.ProcurementAgeingExcelData ?? new List<ProcurementAgeingExcelModel>()).ToList();
+
+                    ageingAnalysisDetails.upto10LakhcontractTenderCost = allItems.Sum(i => decimal.TryParse(i.ApproveCostWithGSTR27?.ToString(), out decimal value)? value: 0m);
+
+                    ageingAnalysisDetails.upto10LakhcontractTenderCost = Math.Round(ageingAnalysisDetails.upto10LakhcontractTenderCost / 10000000m, 2);
+
+                    ageingAnalysisDetails.upto10LakhtenderAmount = allItems.Sum(i => i.TenderCost ?? 0);
+
+                    ageingAnalysisDetails.upto10LakhtenderAmount = Math.Round(ageingAnalysisDetails.upto10LakhtenderAmount / 10000000m, 2);
+
+                    var completedItems = allItems.Where(i => IsEslipExpenditureCompleted(i, false)).ToList();
+
+                    ageingAnalysisDetails.upto10LakheslipCompleted = completedItems.Sum(i => i.TotalBreakUpAmount ?? 0);
+
+                    ageingAnalysisDetails.upto10LakheslipCompleted = Math.Round(ageingAnalysisDetails.upto10LakheslipCompleted / 10000000m, 2);
+
+                    ageingAnalysisDetails.upto10Lakhbalanceexpenses = ageingAnalysisDetails.upto10LakhcontractTenderCost - ageingAnalysisDetails.upto10LakheslipCompleted;
+
+                    ageingAnalysisDetails.upto70LakhtotalTenders = ageingAnalysisDetails.ProcurementAgeingTenToSeventyLakhDetailsChartData.Sum(b => b.TotalTender ?? 0);
+
+                    var allItems70 = ageingAnalysisDetails.ProcurementAgeingTenToSeventyLakhDetailsChartData.SelectMany(b => b.ProcurementAgeingExcelData ?? new List<ProcurementAgeingExcelModel>()).ToList();
+
+                    ageingAnalysisDetails.upto70LakhcontractTenderCost = allItems70.Sum(i => decimal.TryParse(i.ApproveCostWithGSTR27?.ToString(), out decimal value) ? value : 0m);
+
+                    ageingAnalysisDetails.upto70LakhcontractTenderCost = Math.Round(ageingAnalysisDetails.upto70LakhcontractTenderCost / 10000000m, 2);
+
+                    ageingAnalysisDetails.upto70LakhtenderAmount = allItems70.Sum(i => i.TenderCost ?? 0);
+
+                    ageingAnalysisDetails.upto70LakhtenderAmount = Math.Round(ageingAnalysisDetails.upto70LakhtenderAmount / 10000000m, 2);
+
+                    var completedItems70 = allItems70.Where(i => IsEslipExpenditureCompleted(i, false)).ToList();
+
+                    ageingAnalysisDetails.upto70LakheslipCompleted = completedItems70.Sum(i => i.TotalBreakUpAmount ?? 0);
+
+                    ageingAnalysisDetails.upto70LakheslipCompleted = Math.Round(ageingAnalysisDetails.upto70LakheslipCompleted / 10000000m, 2);
+
+                    ageingAnalysisDetails.upto70Lakhbalanceexpenses = ageingAnalysisDetails.upto70LakhcontractTenderCost - ageingAnalysisDetails.upto70LakheslipCompleted;
+
+                    ageingAnalysisDetails.above70LakhtotalTenders = ageingAnalysisDetails.ProcurementAgeingAboveSeventyLakhDetailsChartData.Sum(b => b.TotalTender ?? 0);
+
+                    var allItemsabove70 = ageingAnalysisDetails.ProcurementAgeingAboveSeventyLakhDetailsChartData.SelectMany(b => b.ProcurementAgeingExcelData ?? new List<ProcurementAgeingExcelModel>()).ToList();
+
+                    ageingAnalysisDetails.above70LakhcontractTenderCost = allItemsabove70.Sum(i => decimal.TryParse(i.ApproveCostWithGSTR27?.ToString(), out decimal value) ? value : 0m);
+
+                    ageingAnalysisDetails.above70LakhcontractTenderCost = Math.Round(ageingAnalysisDetails.above70LakhcontractTenderCost / 10000000m, 2);
+
+                    ageingAnalysisDetails.above70LakhtenderAmount = allItemsabove70.Sum(i => i.TenderCost ?? 0);
+
+                    ageingAnalysisDetails.above70LakhtenderAmount = Math.Round(ageingAnalysisDetails.above70LakhtenderAmount / 10000000m, 2);
+
+                    var completedItemsabove70 = allItemsabove70.Where(i => IsEslipExpenditureCompleted(i, false)).ToList();
+
+                    ageingAnalysisDetails.above70LakheslipCompleted = completedItemsabove70.Sum(i => i.TotalBreakUpAmount ?? 0);
+
+                    ageingAnalysisDetails.above70LakheslipCompleted = Math.Round(ageingAnalysisDetails.above70LakheslipCompleted / 10000000m, 2);
+
+                    ageingAnalysisDetails.above70Lakhbalanceexpenses = ageingAnalysisDetails.above70LakhcontractTenderCost - ageingAnalysisDetails.above70LakheslipCompleted;
+
+                    obj.chk = 19;
+                    var result2 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                    if (result2.IsSuccess && result2.Data != null)
+                    {
+                        ageingAnalysisDetails.awardPendingCount = result2.Data.Rows.Count;
+                    }
+
+                    obj.chk = 20;
+                    var result3 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                    if (result3.IsSuccess && result3.Data != null)
+                    {
+
+                        var row = result3?.Data?.Rows.Count > 0 ? result3.Data.Rows[0] : null;
+
+                        ageingAnalysisDetails.awardPendingCost = row?["balancecost"]?.ToString();
+
+                        ageingAnalysisDetails.awardPendingCost = Math.Round(Convert.ToDecimal(row["balancecost"]) / 10000000m, 2).ToString();
+      
+                    }
+
+                    obj.chk = 21;
+
+                    var result4 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                    if (result4.IsSuccess && result4.Data != null)
+                    {
+
+                        ageingAnalysisDetails.subProjectBalanceCount = result4.Data.Rows.Count;
+
+                        ageingAnalysisDetails.subProjectBalanceApprovalCost = result4.Data.AsEnumerable().Sum(row => Convert.ToDecimal(row["ApprovalCost"] == DBNull.Value ? 0 : row["ApprovalCost"]));
+
+                        ageingAnalysisDetails.subProjectBalanceApprovalCost = Math.Round(ageingAnalysisDetails.subProjectBalanceApprovalCost / 10000000m, 2);
+
+                    }
+                    ageingAnalysisDetails.totalPendingCost = (Convert.ToDecimal(ageingAnalysisDetails.awardPendingCost) + (ageingAnalysisDetails.subProjectBalanceApprovalCost));
+
+
+                    resultList.data = ageingAnalysisDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        private bool IsEslipExpenditureCompleted(ProcurementAgeingExcelModel item,bool isPendingCal)
+        {
+            decimal approveCost = ParseAmount(item?.ApproveCostWithGSTR27);
+
+            if (approveCost <= 0)
+                return false;
+
+            decimal breakUpAmount = item?.TotalBreakUpAmount ?? 0;
+
+            decimal lowerBound = approveCost * 0.98m;
+            decimal upperBound = approveCost * 1.02m;
+
+            if (isPendingCal)
+            {
+                return breakUpAmount >= lowerBound &&
+                       breakUpAmount <= upperBound;
+            }
+            else
+            {
+                // Temp: consider all eSlip amounts as completed
+                return true;
+            }
+        }
+
+        private decimal ParseAmount(object value)
+        {
+            if (value == null || value == DBNull.Value)
+                return 0m;
+
+            return decimal.TryParse(
+                value.ToString(),
+                out decimal amount)
+                    ? amount
+                    : 0m;
+        }
+
+        [HttpPost, Route("GetProcurementGrievanceDetails")]
+        public IActionResult GetProcurementGrievanceDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 18;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    ProcurementGrievanceDetailsModel procurementGrievanceDetails = new ProcurementGrievanceDetailsModel();
+
+                    procurementGrievanceDetails.grievanceDetails = JsonConvert.DeserializeObject<List<GrievanceDetails>>(JsonConvert.SerializeObject(result1.Data));
+
+                    procurementGrievanceDetails.procurementGrievance = procurementGrievanceDetails.grievanceDetails.Where(r => r.grievancenature == "1").Count();
+                   
+                    procurementGrievanceDetails.totalGrievance = procurementGrievanceDetails.grievanceDetails.Count();
+
+                    procurementGrievanceDetails.procurementGrievancePercentage =  procurementGrievanceDetails.totalGrievance != 0 ? (int)Math.Round(((decimal)procurementGrievanceDetails.procurementGrievance / procurementGrievanceDetails.totalGrievance) * 100m, MidpointRounding.AwayFromZero) : 0;
+
+                    resultList.data = procurementGrievanceDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetReTenderDetails")]
+        public IActionResult GetReTenderDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    ReTenderDetailsModel reTenderDetails = new ReTenderDetailsModel();
+
+                    reTenderDetails.RetenderDetailsChartData = result1.Data.RetenderDetailsChartData;
+
+                    resultList.data = reTenderDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpGet, Route("GetYearDetails")]
+        public IActionResult GetYearDetails()
+        {
+
+            var jString = JsonConvert.SerializeObject("");
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                var result1 = _ICBOregistration.GetYearDetails();
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<yearDetails> yearList = new List<yearDetails>();
+
+                    yearList =  JsonConvert.DeserializeObject<List<yearDetails>>(result1.Data);
+
+                    resultList.data = yearList;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetProcurementMonthlyPerformanceDetails")]
+        public IActionResult GetProcurementMonthlyPerformanceDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 9;
+                var result1 = _ICBOAPIList.GetProcurementDashboardReportAndCounts(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    ProcurementMonthlyPerformanceDetails procurementMonthlyPerformanceDetails = new ProcurementMonthlyPerformanceDetails();
+
+                    procurementMonthlyPerformanceDetails.bidspublisheddetails = JsonConvert.DeserializeObject<List<bidspublisheddetails>>(result1.Data.Rows[0]["bidspublisheddetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.fincancialvaluationdetails = JsonConvert.DeserializeObject<List<fincancialvaluationdetails>>(result1.Data.Rows[0]["fincancialvaluationdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.technicalevaluationdetails = JsonConvert.DeserializeObject<List<technicalevaluationdetails>>(result1.Data.Rows[0]["technicalevaluationdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.tenderdetails = JsonConvert.DeserializeObject<List<tenderdetails>>(result1.Data.Rows[0]["tenderdetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.workcompletiondetails = JsonConvert.DeserializeObject<List<workcompletiondetails>>(result1.Data.Rows[0]["workcompletiondetails"]?.ToString());
+                    procurementMonthlyPerformanceDetails.workorderissuedetails = JsonConvert.DeserializeObject<List<workorderissuedetails>>(result1.Data.Rows[0]["workorderissuedetails"]?.ToString());
+
+
+                    resultList.data = procurementMonthlyPerformanceDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetBidPublishedAnalysisDetails")]
+        public IActionResult GetBidPublishedAnalysisDetails(ProcurementDashboardParamsModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var result1 = _ICBOAPIList.GetProcurementDashboardDetails(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    BidPublishedAnalysisDetails bidPublishedAnalysisDetails = new BidPublishedAnalysisDetails();
+
+                    bidPublishedAnalysisDetails.TenderPublishedChartData = result1.Data.TenderPublishedChartData;
+                    bidPublishedAnalysisDetails.TenderPublishedGoodsChartData = result1.Data.TenderPublishedGoodsChartData;
+                    bidPublishedAnalysisDetails.TenderPublishedWorksChartData = result1.Data.TenderPublishedWorksChartData;
+
+                    resultList.data = bidPublishedAnalysisDetails;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
+
+        [HttpPost, Route("GetDelayAnalysisDetails")]
+        public IActionResult GetDelayAnalysisDetails(ProcurementReportModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            TransactionStatusforalldata resultList = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 4;
+                var result1 = _ICBOAPIList.GetProcurementReportData(obj);
+                if (result1.IsSuccess && result1.Data != null)
+                {
+                    List<procurementPendencyList> procurementPendencyList = new List<procurementPendencyList>();
+
+                    procurementPendencyList = JsonConvert.DeserializeObject<List<procurementPendencyList>>(result1.Data);
+
+                    // Calculate Overall Total
+                    decimal totaltender = 0;
+                    decimal pendingtenderday7 = 0;
+                    decimal pendingtenderday15 = 0;
+                    decimal pendingtenderday30 = 0;
+                    decimal pendingtendermorethan30day = 0;
+                    decimal goods = 0;
+                    decimal works = 0;
+                    decimal totalapprovedtender = 0;
+                    decimal totalpendingtender = 0;
+                    string piu = null;
+
+                    foreach (var x in procurementPendencyList)
+                    {
+                        if (x.totaltender > 0)
+                            totaltender += x.totaltender ?? 0m;
+
+                        if (x.day7_pending > 0)
+                            pendingtenderday7 += x.day7_pending ?? 0m;
+
+                        if (x.day15_pending > 0)
+                            pendingtenderday15 += x.day15_pending ?? 0m;
+
+                        if (x.day30_pending > 0)
+                            pendingtenderday30 += x.day30_pending ?? 0m;
+
+                        if (x.more_than_30days > 0)
+                            pendingtendermorethan30day += x.more_than_30days ?? 0m;
+
+                        if (x.goods > 0)
+                            goods += x.goods ?? 0m;
+
+                        if (x.works > 0)
+                            works += x.works ?? 0m;
+
+                        if (x.noofapprovedtender > 0)
+                            totalapprovedtender += x.noofapprovedtender ?? 0m;
+
+                        if (x.noofsubmittedtender > 0)
+                            totalpendingtender += x.noofsubmittedtender ?? 0m;
+
+                        piu = x.piu;
+                    }
+
+
+                    // Overall Total object
+                    var overAllTotal = new
+                    {
+                        organizationstructurename = "overAllTotal",
+                        totaltender = totaltender,
+                        pendingtenderday7 = pendingtenderday7,
+                        pendingtenderday15 = pendingtenderday15,
+                        pendingtenderday30 = pendingtenderday30,
+                        pendingtendermorethan30day = pendingtendermorethan30day,
+                        goods = goods,
+                        works = works,
+                        piu = piu,
+                        approvedtender = totalapprovedtender,
+                        totalpendingtender = totalpendingtender
+                    };
+
+
+                    // Add Overall Total at first position
+                    // Use object list because your final array contains different object structures.
+                    var finalArr = new List<object>();
+
+                    finalArr.Add(overAllTotal);
+
+
+                    // Group/process data
+                    var nameArr = new HashSet<string>();
+
+                    foreach (var data in procurementPendencyList)
+                    {
+                        // ---------------------------------------------
+                        // DISTRICT-WISE DATA
+                        // ---------------------------------------------
+                        if (!string.IsNullOrEmpty(data.name) && !nameArr.Contains(data.name))
+                        {
+                            nameArr.Add(data.name);
+
+                            var districtWiseData = procurementPendencyList
+                                .Where(x => x.name == data.name)
+                                .ToList();
+
+                            if (districtWiseData.Any())
+                            {
+                                decimal districtWiseTotalTender = 0;
+                                decimal districtWisePendingTenderDay7 = 0;
+                                decimal districtWisePendingTenderDay15 = 0;
+                                decimal districtWisePendingTenderDay30 = 0;
+                                decimal districtWiseMoreThan30DayPendingTender = 0;
+                                decimal districtWisegoods = 0;
+                                decimal districtWiseworks = 0;
+                                decimal districtWiseApprovedTender = 0;
+                                decimal districtWisePendingTender = 0;
+
+                                string districtWisepiu = null;
+
+                                foreach (var element in districtWiseData)
+                                {
+                                    if (element.totaltender > 0)
+                                        districtWiseTotalTender += element.totaltender ?? 0m;
+
+                                    if (element.day7_pending > 0)
+                                        districtWisePendingTenderDay7 += element.day7_pending ?? 0m;
+
+                                    if (element.day15_pending > 0)
+                                        districtWisePendingTenderDay15 += element.day15_pending ?? 0m;
+
+                                    if (element.day30_pending > 0)
+                                        districtWisePendingTenderDay30 += element.day30_pending ?? 0m;
+
+                                    if (element.more_than_30days > 0)
+                                        districtWiseMoreThan30DayPendingTender += element.more_than_30days ?? 0m;
+
+                                    if (element.goods > 0)
+                                        districtWisegoods += element.goods ?? 0m;
+
+                                    if (element.works > 0)
+                                        districtWiseworks += element.works ?? 0m;
+
+                                    districtWisepiu = element.piu;
+
+                                    if (element.noofapprovedtender > 0)
+                                        districtWiseApprovedTender += element.noofapprovedtender ?? 0m;
+
+                                    if (element.noofsubmittedtender > 0)
+                                        districtWisePendingTender += element.noofsubmittedtender ?? 0m;
+                                }
+
+                                var obj1 = new
+                                {
+                                    organizationstructurename = data.name,
+                                    totaltender = districtWiseTotalTender,
+                                    pendingtenderday7 = districtWisePendingTenderDay7,
+                                    pendingtenderday15 = districtWisePendingTenderDay15,
+                                    pendingtenderday30 = districtWisePendingTenderDay30,
+                                    pendingtendermorethan30day = districtWiseMoreThan30DayPendingTender,
+                                    goods = districtWisegoods,
+                                    works = districtWiseworks,
+
+                                    // Same as Angular: 'piu': piu
+                                    piu = piu,
+
+                                    approvedtender = districtWiseApprovedTender,
+                                    pendingtender = districtWisePendingTender
+                                };
+
+                                // Angular:
+                                // finalArr = finalArr.concat({ "total": Obj });
+
+                                finalArr.Add(obj1);
+                            }
+                        }
+                        // ---------------------------------------------
+                        // WORK TYPE WISE DATA
+                        // ---------------------------------------------
+                        else if (!string.IsNullOrEmpty(data.organizationstructurename))
+                        {
+                            // Check if already added
+                            bool alreadyExists = finalArr.Any(x =>
+                            {
+                                var property = x.GetType().GetProperty("organizationstructurename");
+
+                                return property != null &&
+                                       property.GetValue(x)?.ToString() == data.organizationstructurename;
+                            });
+
+                            if (!alreadyExists)
+                            {
+                                var worktypewiseData = procurementPendencyList
+                                    .Where(x => x.organizationstructurename == data.organizationstructurename)
+                                    .ToList();
+
+                                if (worktypewiseData.Any())
+                                {
+                                    decimal workTypeWiseTotalTender = 0;
+                                    decimal workTypeWisePendingTenderDay7 = 0;
+                                    decimal workTypeWisePendingTenderDay15 = 0;
+                                    decimal workTypeWisePendingTenderDay30 = 0;
+                                    decimal workTypeWiseMoreThan30DayPendingTender = 0;
+                                    decimal worktypegood = 0;
+                                    decimal worktypework = 0;
+                                    decimal workTypeWiseApprovedTender = 0;
+                                    decimal workTypeWisePendingTender = 0;
+
+                                    string cbonumber = null;
+                                    string workTypePiu = null;
+
+                                    foreach (var ele in worktypewiseData)
+                                    {
+                                        if (ele.totaltender > 0)
+                                            workTypeWiseTotalTender += ele.totaltender ?? 0m;
+
+                                        if (ele.day7_pending > 0)
+                                            workTypeWisePendingTenderDay7 += ele.day7_pending ?? 0m;
+
+                                        if (ele.day15_pending > 0)
+                                            workTypeWisePendingTenderDay15 += ele.day15_pending ?? 0m;
+
+                                        if (ele.day30_pending > 0)
+                                            workTypeWisePendingTenderDay30 += ele.day30_pending ?? 0m;
+
+                                        if (ele.more_than_30days > 0)
+                                            workTypeWiseMoreThan30DayPendingTender += ele.more_than_30days ?? 0m;
+
+                                        if (ele.goods > 0)
+                                            worktypegood += ele.goods ?? 0m;
+
+                                        if (ele.works > 0)
+                                            worktypework += ele.works ?? 0m;
+
+                                        workTypePiu = ele.piu;
+
+                                        if (ele.noofapprovedtender > 0)
+                                            workTypeWiseApprovedTender += ele.noofapprovedtender ?? 0m;
+
+                                        if (ele.noofsubmittedtender > 0)
+                                            workTypeWisePendingTender += ele.noofsubmittedtender ?? 0m;
+
+                                        if (!string.IsNullOrEmpty(ele.cbocode))
+                                        {
+                                            cbonumber = string.IsNullOrEmpty(cbonumber)
+                                                ? ele.cbocode
+                                                : cbonumber + "," + ele.cbocode;
+                                        }
+                                    }
+
+                                    var objData = new
+                                    {
+                                        organizationstructurename = data.organizationstructurename,
+                                        totaltender = workTypeWiseTotalTender,
+                                        day7_pending = workTypeWisePendingTenderDay7,
+                                        day15_pending = workTypeWisePendingTenderDay15,
+                                        day30_pending = workTypeWisePendingTenderDay30,
+                                        more_than_30days = workTypeWiseMoreThan30DayPendingTender,
+                                        worktypegood = worktypegood,
+                                        worktypework = worktypework,
+                                        piu = workTypePiu,
+                                        approvedtender = workTypeWiseApprovedTender,
+                                        pendingtender = workTypeWisePendingTender,
+                                        cbonumber = cbonumber?.TrimStart(',')
+                                    };
+
+                                    finalArr.Add(objData);
+                                }
+                                else
+                                {
+                                    finalArr.Add(data);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            finalArr.Add(data);
+                        }
+                    }
+
+                    resultList.data = finalArr;
+                    resultList.ReturnStatus = true;
+                    resultList.ReturnMessage = "Success";
+                    resultList.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(resultList);
+                }
+                else
+                {
+                    resultList.ReturnStatus = false;
+                    resultList.ReturnMessage = "Record Not Found!";
+                    resultList.ResponseCode = (int)HttpStatusCode.NotFound;
+                    return NotFound(resultList);
+                }
+
+            }
+            catch (Exception ex)
+            {
+                resultList.ReturnStatus = false;
+                resultList.ReturnMessage = "Fail";
+                resultList.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                return BadRequest(resultList);
+            }
+        }
         #endregion
     }
 }

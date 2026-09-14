@@ -574,6 +574,10 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public string cbouserid { get; set; }
         public string projecttype { get; set; }
+
+        public DateTime? fromdate { get; set; }
+
+        public DateTime? todate { get; set; }
     }
     public class CBOGEOTaggingModel
     {

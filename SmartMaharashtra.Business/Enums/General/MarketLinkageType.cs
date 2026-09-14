@@ -8,6 +8,7 @@ namespace SmartMaharashtra.Business.Enums.General
     {
             Buyer = 1,
             market = 2,
-            Exporter = 3
+            Exporter = 3,
+            NA = 4
     }
 }

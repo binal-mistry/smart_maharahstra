@@ -5206,7 +5206,11 @@ namespace CBOModule.Areas.CBO.Service
                 }
                 if (obj.riu != null)
                     param.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
-                
+                if (obj.fromdate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_fromdate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.fromdate));
+                if (obj.todate != null)
+                    param.Add(_baseRepository.PrepareCommand("@p_todate", NpgsqlTypes.NpgsqlDbType.Date, ParameterDirection.Input, obj.todate));
+
                 resultList = _resultListDI.SelectResult("masterms.fncancelcomponentdetails", param);
             }
             catch (Exception ex)
@@ -5859,6 +5863,11 @@ namespace CBOModule.Areas.CBO.Service
             marketinkageObj2.Text = MarketLinkageType.Exporter.ToString();
             marketinkageObj2.Value = (int)MarketLinkageType.Exporter;
             marketLinkagelst.Add(marketinkageObj2);
+
+            MarketinkageType marketinkageObj3 = new MarketinkageType();
+            marketinkageObj3.Text = MarketLinkageType.NA.ToString();
+            marketinkageObj3.Value = (int)MarketLinkageType.NA;
+            marketLinkagelst.Add(marketinkageObj3);
 
             var resultList = JsonConvert.SerializeObject(marketLinkagelst);
             return resultList;
@@ -6613,6 +6622,13 @@ namespace CBOModule.Areas.CBO.Service
                 param1.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
             if (obj.crop != 0 && obj.crop != null)
                 param1.Add(_baseRepository.PrepareCommand("@p_crop", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.crop));
+            if (obj.piu != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
+            if (obj.riu != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_riu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.riu));
+            if (obj.diu != null)
+                param1.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.diu));
+
 
             var resultList = _resultListDI.SelectResult("cbo.fngetnewmarketlinkageppmapreportdata", param1);
 
@@ -16477,7 +16493,8 @@ namespace CBOModule.Areas.CBO.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
-            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+            if(obj.userid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
 
             var resultList = ResultList.SelectResult("CBO.FnGetAllDropdownList", param);
 
@@ -18038,6 +18055,31 @@ namespace CBOModule.Areas.CBO.Service
                 resultList.Message = ex.Message;
                 return resultList;
             }
+        }
+
+        public Result<DataTable> DeleteCBOChangesRequest(CBOChangesRequestModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<DataTable>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 4));
+                param.Add(_baseRepository.PrepareCommand("@p_id", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.id));
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userid));
+
+                resultList = _resultListDI.InsertUpdateResult("cbo.fngetcbochangesrequest", param);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, jString.ToString());
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+            return resultList;
         }
     }
 }
