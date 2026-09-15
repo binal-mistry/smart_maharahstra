@@ -170,7 +170,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthsequence { get; set; }
         public int procurementstageid { get; set; }
         public int noofcbobidpublishedcount { get; set; }
-        public int bidspublishedtotaltendercost { get; set; }
+        public decimal? bidspublishedtotaltendercost { get; set; }
     }
     public class fincancialvaluationdetails
     {
@@ -179,7 +179,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthsequence { get; set; }
         public int procurementstageid { get; set; }
         public int fincancialvaluationcount { get; set; }
-        public int fincancialvaluationtotaltendercost { get; set; }
+        public decimal? fincancialvaluationtotaltendercost { get; set; }
     }
     public class technicalevaluationdetails
     {
@@ -188,14 +188,14 @@ namespace CBOModule.Areas.CBO.Models
         public int monthsequence { get; set; }
         public int procurementstageid { get; set; }
         public int technicalevaluationcount { get; set; }
-        public int technicalevaluationtotaltendercost { get; set; }
+        public decimal? technicalevaluationtotaltendercost { get; set; }
     }
     public class tenderdetails
     {
         public string monthname { get; set; }
         public int monthnumber { get; set; }
         public int monthsequence { get; set; }
-        public int targettotaltendercost { get; set; }
+        public decimal? targettotaltendercost { get; set; }
     }
     public class workcompletiondetails
     {
@@ -203,7 +203,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthnumber { get; set; }
         public int monthsequence { get; set; }
         public int workcompletioncount { get; set; }
-        public decimal workcompletiontotaltendercost { get; set; }
+        public decimal? workcompletiontotaltendercost { get; set; }
     }
     public class workorderissuedetails
     {
@@ -212,7 +212,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthsequence { get; set; }
         public int procurementstageid { get; set; }
         public int workorderissuecount { get; set; }
-        public int workorderissuetotaltendercost { get; set; }
+        public decimal? workorderissuetotaltendercost { get; set; }
     }
 
     public class ProcurementMonthlyPerformanceDetails
