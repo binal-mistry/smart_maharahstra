@@ -1,4 +1,5 @@
-﻿using Org.BouncyCastle.Utilities;
+﻿using DocumentFormat.OpenXml.VariantTypes;
+using Org.BouncyCastle.Utilities;
 using System.Collections.Generic;
 
 namespace CBOModule.Areas.CBO.Models
@@ -202,7 +203,7 @@ namespace CBOModule.Areas.CBO.Models
         public int monthnumber { get; set; }
         public int monthsequence { get; set; }
         public int workcompletioncount { get; set; }
-        public int workcompletiontotaltendercost { get; set; }
+        public decimal workcompletiontotaltendercost { get; set; }
     }
     public class workorderissuedetails
     {
@@ -222,6 +223,117 @@ namespace CBOModule.Areas.CBO.Models
         public List<tenderdetails> tenderdetails { get; set; }
         public List<workcompletiondetails> workcompletiondetails { get; set; }
         public List<workorderissuedetails> workorderissuedetails { get; set; }
+    }
+
+    public class BidPublishedAnalysisDetails
+    {
+        public List<TenderPublishedChart> TenderPublishedChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedGoodsChartData { get; set; }
+        public List<TenderPublishedChart> TenderPublishedWorksChartData { get; set; }
+    }
+
+    public class procurementPendencyList
+    {
+        public string name { get; set; }
+        public string organizationstructurename { get; set; }
+        public int? organizationstructureid { get; set; }
+        public string piu { get; set; }
+        public decimal? totaltender { get; set; }
+        public int? id { get; set; }
+        public string tendername { get; set; }
+        public string cbocode { get; set; }
+        public string cboname { get; set; }
+        public decimal? noofapprovedtender { get; set; }
+        public decimal? noofsubmittedtender { get; set; }
+        public decimal? goods { get; set; }
+        public decimal? works { get; set; }
+        public decimal? day7_pending { get; set; }
+        public decimal? day15_pending { get; set; }
+        public decimal? day30_pending { get; set; }
+        public decimal? more_than_30days { get; set; }
+    }
+
+    public class YearWiseReportDetails
+    {
+        public decimal? bidspublishedappliedcost { get; set; }
+        public decimal? bidspublishedextraamount { get; set; }
+        public decimal? bidspublishedtotaltendercost { get; set; }
+        public decimal? contractcompletionrate { get; set; }
+        public decimal? endtoenddeliveryrate { get; set; }
+        public string financialyear { get; set; }
+        public decimal? fincancialvaluationappliedcost { get; set; }
+        public decimal? fincancialvaluationcount { get; set; }
+        public decimal? fincancialvaluationextraamount { get; set; }
+        public decimal? fincancialvaluationtotaltendercost { get; set; }
+        public int fy { get; set; }
+        public decimal? noofcbobidpublishedcount { get; set; }
+        public decimal? procurementinitiationrate { get; set; }
+        public decimal? retendercount { get; set; }
+        public decimal? target { get; set; }
+        public decimal? targettotaltendercost { get; set; }
+        public decimal? technicalevaluationappliedcost { get; set; }
+        public decimal? technicalevaluationcount { get; set; }
+        public decimal? technicalevaluationextraamount { get; set; }
+        public decimal? technicalevaluationtotaltendercost { get; set; }
+        public decimal? tenderawardconversionrate { get; set; }
+        public decimal? workcompletedappliedcost { get; set; }
+        public decimal? workcompletedcount { get; set; }
+        public decimal? workcompletedextraamount { get; set; }
+        public decimal? workcompletedtotaltendercost { get; set; }
+        public decimal? workorderissuedappliedcost { get; set; }
+        public decimal? workorderissuedcount { get; set; }
+        public decimal? workorderissuedextraamount { get; set; }
+        public decimal? workorderissuedtotaltendercost { get; set; }
+
+        public int? groupid { get; set; }
+        public string groupname { get; set; }
+        public string grouptype { get; set; }
+        public int? sequence { get; set; }
+        public int? sortorder { get; set; }
+    }
+
+    public class ProcurementReportDetailsModel
+    {
+        public int approvedsubcomponent { get; set; }
+        public decimal awardcost { get; set; }
+        public int balancedsubporoject { get; set; }
+        public decimal bidspublishedappliedcost { get; set; }
+        public decimal bidspublishedextraamount { get; set; }
+        public decimal bidspublishedtotaltendercost { get; set; }
+        public string district { get; set; }
+        public decimal fincancialvaluationappliedcost { get; set; }
+        public int fincancialvaluationcount { get; set; }
+        public decimal fincancialvaluationextraamount { get; set; }
+        public decimal fincancialvaluationtotaltendercost { get; set; }
+        public int noofapprovedcbos { get; set; }
+        public int noofcbobidpublishedcount { get; set; }
+        public int noofcbos { get; set; }
+        public decimal nooftenderworksinprogressrabillcost { get; set; }
+        public int nooftenderworksinprogressrpt { get; set; }
+        public int nooftenderworksnotstarted { get; set; }
+        public decimal nooftenderworksnotstartedawardcost { get; set; }
+        public int organizationstructureid { get; set; }
+        public int plannedsubproject { get; set; }
+        public int progressreportworkstartedcount { get; set; }
+        public decimal rabillcost { get; set; }
+        public int spacapprovalacount { get; set; }
+        public decimal target { get; set; }
+        public decimal targetappliedtendercost { get; set; }
+        public decimal targetextraamount { get; set; }
+        public decimal targettotaltendercost { get; set; }
+        public decimal technicalevaluationappliedcost { get; set; }
+        public int technicalevaluationcount { get; set; }
+        public decimal technicalevaluationextraamount { get; set; }
+        public decimal technicalevaluationtotaltendercost { get; set; }
+        public decimal workcompletionappliedcost { get; set; }
+        public int workcompletioncount { get; set; }
+        public decimal workcompletionextraamount { get; set; }
+        public decimal workcompletiontotaltendercost { get; set; }
+        public decimal workorderissueappliedcost { get; set; }
+        public int workorderissuecount { get; set; }
+        public decimal workorderissueextraamount { get; set; }
+
+        public decimal workorderissuetotaltendercost { get; set; }
     }
 
 }
