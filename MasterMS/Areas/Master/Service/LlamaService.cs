@@ -91,7 +91,8 @@ Rules for your output:
             };
 
             // Call HuggingFace Router API Endpoint
-            var requestUrl = "https://router.huggingface.co/hf-inference/v1/chat/completions";
+           // var requestUrl = "https://router.huggingface.co/hf-inference/v1/chat/completions";
+            var requestUrl = "https://router.huggingface.co/v1/chat/completions";
 
             var request = new HttpRequestMessage(HttpMethod.Post, requestUrl);
             if (!string.IsNullOrEmpty(token))
