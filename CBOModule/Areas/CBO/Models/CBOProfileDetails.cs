@@ -103,6 +103,22 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? estimatedcost { get; set; }
         public decimal? awardcost { get; set; }
         public string remarks { get; set; }
+        public DateTime? stage6_boq { get; set; }
+        public DateTime? stage7_advertise { get; set; }
+        public DateTime? stage16_technical { get; set; }
+        public DateTime? stage24_financial { get; set; }
+        public decimal? tendercost { get; set; }
+        public decimal? stage28_award { get; set; }
+        public string stage23_agency { get; set; }
+        public DateTime? stage29_workorder { get; set; }
+        public int? timelimit { get; set; }
+        public string percentageworkcomplete { get; set; }
+        public string mbrecord { get; set; }
+        public decimal? totalrabillamount { get; set; }
+        public decimal? totalsharebcloan { get; set; }
+        public decimal? totalsharegrants { get; set; }
+        public decimal? totalcbocontributionextraamount { get; set; }
+        public decimal? totalbreakupamount { get; set; }
     }
     public class ProgressReportDetails
     {
