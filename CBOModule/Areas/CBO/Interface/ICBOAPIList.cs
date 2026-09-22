@@ -577,5 +577,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> SaveCBOChangesRequest(CBOChangesRequestModel obj);
         Result<DataTable> DeleteCBOChangesRequest(CBOChangesRequestModel obj);
 
+        Result<string> GetCBOCurrentStatusDetails(CBOCurrentStatusModel obj);
+
     }
 }
