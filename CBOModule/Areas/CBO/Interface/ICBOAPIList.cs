@@ -179,6 +179,8 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetLevelByDesk(DeskWiseSectionDetail obj, string authToken);
         Result<string> GetWarehouseGodownApprovedList(ProjectImplementationReportModel obj);
 
+        Result<string> GetSolarApprovedList(ProjectImplementationReportModel obj);
+
         #endregion
 
         #region Post Implementation Api
