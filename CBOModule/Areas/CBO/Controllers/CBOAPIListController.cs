@@ -7828,6 +7828,7 @@ namespace CBOModule.Areas.CBO.Controllers
                         tranche3date = output[0].tranche3date,
                         tranche4amount = output[0].tranche4amount,
                         tranche4date = output[0].tranche4date,
+                        daysdifference = output[0].daysdifference,
                         approvedsubcomponentdetails = output[0].approvedsubcomponentdetails != null ? JsonConvert.DeserializeObject<List<ApprovedSubComponentDetails>>(output[0].approvedsubcomponentdetails.ToString()) : null,
                         productgallerydetails = output[0].productgallerydetails != null ? JsonConvert.DeserializeObject<List<ProductGalleryDetails>>(output[0].productgallerydetails.ToString()) : null,
                         tenderdetails = output[0].tenderdetails != null ? JsonConvert.DeserializeObject<List<TenderDetails>>(output[0].tenderdetails.ToString()) : null,
