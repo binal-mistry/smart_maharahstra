@@ -4487,6 +4487,20 @@ namespace CBOModule.Areas.CBO.Service
 
             return resultList;
         }
+
+        public Result<string> GetSolarApprovedList(ProjectImplementationReportModel obj)
+        {
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+
+            resultList = _resultListDI.SelectResult("cbo.fngetwarehousegodownapprovedlist", param);
+
+            return resultList;
+        }
         #endregion
 
         #region post implementation 
