@@ -55,6 +55,8 @@ namespace CBOModule.Areas.CBO.Models
         public DateTime? tranche3date { get; set; }
         public string tranche4amount { get; set; }
         public DateTime? tranche4date { get; set; }
+
+        public int? daysdifference { get; set; }
         public List<ApprovedSubComponentDetails> approvedsubcomponentdetails { get; set; }
         public List<ProductGalleryDetails> productgallerydetails { get; set; }
         public List<TenderDetails> tenderdetails { get; set; }
@@ -80,6 +82,7 @@ namespace CBOModule.Areas.CBO.Models
         public decimal? proposedcost { get; set; }
         public decimal? approvedcost { get; set; }
         public string scheme { get; set; }
+        public string category { get; set; }
     }
     public class ProductGalleryDetails
     {
