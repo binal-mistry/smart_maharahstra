@@ -2588,6 +2588,7 @@ namespace CBOModule.Areas.CBO.Models
 
         public string CboUserId { get; set; }
         public string JustificationComponents { get; set; }
+        public string JustificationComponentId { get; set; }
 
         public string CivilWorkDetails { get; set; }
         public DateTime? CivilWorkHandoverDate { get; set; }
@@ -2619,8 +2620,8 @@ namespace CBOModule.Areas.CBO.Models
         public string LabourHealthSafetyId { get; set; }
         public string CsaTechnologiesAdoptedId { get; set; }
 
-        public int? infrastructureShareholder { get; set; }
-        public int? machineryShareholder { get; set; }
+        //public int? infrastructureShareholder { get; set; }
+        //public int? machineryShareholder { get; set; }
 
         public int? capacityBuildingTrainings { get; set; }
 
@@ -2642,8 +2643,8 @@ namespace CBOModule.Areas.CBO.Models
         public string ModifiedBy { get; set; }
         public DateTime? ModifiedOn { get; set; }
 
-        public List<CboInfrastructureDetails> CboInfrastructureDetails { get; set; }
-        public List<CboEquipmentDetails> CboEquipmentDetails { get; set; }
+        //public List<CboInfrastructureDetails> CboInfrastructureDetails { get; set; }
+        //public List<CboEquipmentDetails> CboEquipmentDetails { get; set; }
     }
 
     public class CboInfrastructureDetails
@@ -2698,22 +2699,22 @@ namespace CBOModule.Areas.CBO.Models
 
         public string CboUserId { get; set; }
         public string CivilMeasurementBook { get; set; }
-        public string CivilRecordPlan { get; set; }
-        public string CivilRaBillWithAllAnnexture { get; set; }
-        public string CivilStabilityCertificate { get; set; }
-        public string CivilCompletionCertificate { get; set; }
-        public string CivilWorkingDrawings { get; set; }
-        public string CivilMaintenanceBook { get; set; }
+        //public string CivilRecordPlan { get; set; }
+        //public string CivilRaBillWithAllAnnexture { get; set; }
+        //public string CivilStabilityCertificate { get; set; }
+        //public string CivilCompletionCertificate { get; set; }
+        //public string CivilWorkingDrawings { get; set; }
+        //public string CivilMaintenanceBook { get; set; }
         public string MachineryTestingReport { get; set; }
-        public string MachineryOperationManual { get; set; }
-        public string MachineryLogBook { get; set; }
+        //public string MachineryOperationManual { get; set; }
+        //public string MachineryLogBook { get; set; }
         public string CiiMouDocument { get; set; }
         public string CiiApprovalDocumentFromPcmu { get; set; }
         public string CaCertifiedShareholdersBodsList { get; set; }
         public string EshsImplementationReportOfContractor { get; set; }
         public string MsebSolarInstallationReport { get; set; }
         public string VendorCompletionReport { get; set; }
-        public string LegalRocWebsiteDocuments { get; set; }
+        public bool? LegalRocWebsiteDocuments { get; set; }
         public string LegalRegisterMaintenance { get; set; }
         public string LegalAnnualGeneralMeetingProceedings { get; set; }
         public string LegalAnnualComplianceRecords { get; set; }
@@ -2759,25 +2760,25 @@ namespace CBOModule.Areas.CBO.Models
 
         public bool? CivilMeasurementBookAvailable { get; set; }
         public string CivilMeasurementBookRemark { get; set; }
-        public bool? CivilRecordPlanAvailable { get; set; }
-        public string CivilRecordPlanRemark { get; set; }
-        public bool? CivilRABillWithAllAnnextureAvailable { get; set; }
-        public string CivilRABillWithAllAnnextureRemark { get; set; }
-        public bool? CivilStabilityCertificateAvailable { get; set; }
-        public string CivilStabilityCertificateRemark { get; set; }
-        public bool? CivilCompletionCertificateAvailable { get; set; }
-        public string CivilCompletionCertificateRemark { get; set; }
-        public bool? CivilWorkingDrawingsAvailable { get; set; }
-        public string CivilWorkingDrawingsRemark { get; set; }
-        public bool? CivilMaintenanceBookAvailable { get; set; }
-        public string CivilMaintenanceBookRemark { get; set; }
+        //public bool? CivilRecordPlanAvailable { get; set; }
+        //public string CivilRecordPlanRemark { get; set; }
+        //public bool? CivilRABillWithAllAnnextureAvailable { get; set; }
+        //public string CivilRABillWithAllAnnextureRemark { get; set; }
+        //public bool? CivilStabilityCertificateAvailable { get; set; }
+        //public string CivilStabilityCertificateRemark { get; set; }
+        //public bool? CivilCompletionCertificateAvailable { get; set; }
+        //public string CivilCompletionCertificateRemark { get; set; }
+        //public bool? CivilWorkingDrawingsAvailable { get; set; }
+        //public string CivilWorkingDrawingsRemark { get; set; }
+        //public bool? CivilMaintenanceBookAvailable { get; set; }
+        //public string CivilMaintenanceBookRemark { get; set; }
 
         public bool? MachineryTestingReportAvailable { get; set; }
         public string MachineryTestingReportRemark { get; set; }
-        public bool? MachineryOperationManualAvailable { get; set; }
-        public string MachineryOperationManualRemark { get; set; }
-        public bool? MachineryLogBookAvailable { get; set; }
-        public string MachineryLogBookRemark { get; set; }
+        //public bool? MachineryOperationManualAvailable { get; set; }
+        //public string MachineryOperationManualRemark { get; set; }
+        //public bool? MachineryLogBookAvailable { get; set; }
+        //public string MachineryLogBookRemark { get; set; }
     }
 
     public class ProcurementPlanningDocumentStatus

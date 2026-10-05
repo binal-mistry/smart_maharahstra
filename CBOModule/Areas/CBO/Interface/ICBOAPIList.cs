@@ -402,6 +402,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetComplianceReasonList();
         Result<string> GetLabourHealthSafetyPracticeList();
         Result<string> GetCSATechnologiesAdoptedList();
+        Result<string> GetJustificationComponentsList();
         Result<string> GetComponentcategoryWiseReport(CBOAPIModel obj);
         Result<string> GetComponentcategoryWiseReportCBOList(ComponentwiseCBOListModel obj);
         Result<string> GetCBOProfileDetails(cbodetails obj);

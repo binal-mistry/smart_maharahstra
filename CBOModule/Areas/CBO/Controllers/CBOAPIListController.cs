@@ -7725,6 +7725,27 @@ namespace CBOModule.Areas.CBO.Controllers
                 return BadRequest(new { message = ex.Message, isException = true });
             }
         }
+        
+        [HttpGet, Route("GetJustificationComponentsList")]
+        public IActionResult GetJustificationComponentsList()
+        {
+            //var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                var resultList = _ICBOAPIList.GetJustificationComponentsList();
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(JsonConvert.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "GetCSATechnologiesAdoptedList();");
+                return BadRequest(new { message = ex.Message, isException = true });
+            }
+        }
         [HttpPost, Route("GetComponentcategoryWiseReport")]
         public IActionResult GetComponentcategoryWiseReport(CBOAPIModel obj)
         {
