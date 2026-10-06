@@ -2720,25 +2720,25 @@ namespace CBOModule.Areas.CBO.Models
         public string LegalAnnualComplianceRecords { get; set; }
         public string ProjectClosureReportWithUc { get; set; }
         public string FinalTrancheAuditReport { get; set; }
-        public string SignedVendorContracts { get; set; }
-        public string PerformanceGuaranteesWarranties { get; set; }
-        public string ContractAmendments { get; set; }
-        public string DeliveryCertificates { get; set; }
-        public string VendorPaymentRecords { get; set; }
-        public string DisputeResolutionRecords { get; set; }
-        public string AuditReportsAndComplianceResponses { get; set; }
-        public string DocumentsRelatedToContractManagement { get; set; }
-        public string BankStatements { get; set; }
-        public string TripartiteAgreement { get; set; }
-        public string BooksOfAccounts { get; set; }
-        public string Vouchers { get; set; }
-        public string BankReconciliationStatement { get; set; }
-        public string BillRegister { get; set; }
-        public string ChequeIssueRegister { get; set; }
+        //public string SignedVendorContracts { get; set; }
+        //public string PerformanceGuaranteesWarranties { get; set; }
+        //public string ContractAmendments { get; set; }
+        //public string DeliveryCertificates { get; set; }
+        //public string VendorPaymentRecords { get; set; }
+        //public string DisputeResolutionRecords { get; set; }
+        //public string AuditReportsAndComplianceResponses { get; set; }
+        //public string DocumentsRelatedToContractManagement { get; set; }
+        //public string BankStatements { get; set; }
+        //public string TripartiteAgreement { get; set; }
+        //public string BooksOfAccounts { get; set; }
+        //public string Vouchers { get; set; }
+        //public string BankReconciliationStatement { get; set; }
+        //public string BillRegister { get; set; }
+        //public string ChequeIssueRegister { get; set; }
         public string FixedAssetsRegister { get; set; }
         public string SecurityDepositRegister { get; set; }
-        public string AdvanceRegister { get; set; }
-        public string ConsumableStockRegister { get; set; }
+        //public string AdvanceRegister { get; set; }
+        //public string ConsumableStockRegister { get; set; }
         public string AssetRegister { get; set; }
         public string ProcuredGoods { get; set; }
         public string InventoryUtilizationRecords { get; set; }
@@ -2924,7 +2924,7 @@ namespace CBOModule.Areas.CBO.Models
         public string OfficeAddress { get; set; } = string.Empty;
         public string CinNumber { get; set; } = string.Empty;
 
-        public bool IsDeclarationChecked { get; set; }
+        //public bool IsDeclarationChecked { get; set; }
 
         public string CboDirectorName { get; set; } = string.Empty;
         public string CboDirectorDesignation { get; set; } = string.Empty;
