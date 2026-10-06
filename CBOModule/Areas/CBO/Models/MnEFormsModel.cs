@@ -1019,7 +1019,7 @@ namespace CBOModule.Areas.CBO.Models
     public class MneDashboardModelCompd
     {
         public int month { get; set; }
-        public string year { get; set; }
+        public int year { get; set; }
         public string userid { get; set; }
     }
 
