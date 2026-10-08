@@ -2739,9 +2739,9 @@ namespace CBOModule.Areas.CBO.Models
         public string SecurityDepositRegister { get; set; }
         //public string AdvanceRegister { get; set; }
         //public string ConsumableStockRegister { get; set; }
-        public string AssetRegister { get; set; }
-        public string ProcuredGoods { get; set; }
-        public string InventoryUtilizationRecords { get; set; }
+        //public string AssetRegister { get; set; }
+        //public string ProcuredGoods { get; set; }
+        //public string InventoryUtilizationRecords { get; set; }
         public string AssetTransferRecord { get; set; }
         public string ProcurementPlanningRelatedDocuments { get; set; }
         public string GeoPhotoOne { get; set; }
@@ -2924,7 +2924,7 @@ namespace CBOModule.Areas.CBO.Models
         public string OfficeAddress { get; set; } = string.Empty;
         public string CinNumber { get; set; } = string.Empty;
 
-        //public bool IsDeclarationChecked { get; set; }
+        public bool IsDeclarationChecked { get; set; }
 
         public string CboDirectorName { get; set; } = string.Empty;
         public string CboDirectorDesignation { get; set; } = string.Empty;
