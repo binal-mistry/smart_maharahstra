@@ -4487,6 +4487,20 @@ namespace CBOModule.Areas.CBO.Service
 
             return resultList;
         }
+
+        public Result<string> GetSolarApprovedList(ProjectImplementationReportModel obj)
+        {
+
+            var param = new List<NpgsqlParameter>();
+            var resultList = new Result<string>();
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbonumber));
+
+            resultList = _resultListDI.SelectResult("cbo.fngetwarehousegodownapprovedlist", param);
+
+            return resultList;
+        }
         #endregion
 
         #region post implementation 
@@ -18089,5 +18103,30 @@ namespace CBOModule.Areas.CBO.Service
             }
             return resultList;
         }
+
+        public Result<string> GetCBOCurrentStatusDetails(CBOCurrentStatusModel obj)
+        {
+            var resultList = new Result<string>();
+            var param = new List<NpgsqlParameter>();
+            try
+            {
+                param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
+                if (!string.IsNullOrEmpty(obj.cbocode))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbocode));
+                if (!string.IsNullOrEmpty(obj.cbouserid))
+                    param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
+                
+
+                resultList = _resultListDI.SelectResult("cbo.fngetcbocurrentstatusdetails", param);
+                return resultList;
+            }
+            catch (Exception ex)
+            {
+                resultList.Message = ex.Message;
+                return resultList;
+            }
+        }
+
     }
 }

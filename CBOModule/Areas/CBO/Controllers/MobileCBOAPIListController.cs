@@ -5558,5 +5558,60 @@ namespace CBOModule.Areas.CBO.Controllers
 
 
         #endregion
+
+        #region cbo current status
+
+        [HttpPost, Route("GetCBOCurrentStatusDetails")]
+        public IActionResult GetCBOCurrentStatusDetails(CBOCurrentStatusModel obj)
+        {
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+
+            List<CBOCurrentStatusDetails> cBOCurrentStatusDetails = new List<CBOCurrentStatusDetails>();
+
+            TransactionStatusforalldata result1 = new TransactionStatusforalldata();
+            try
+            {
+                obj.chk = 0;
+                var resultList = _ICBOAPIList.GetCBOCurrentStatusDetails(obj);
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+
+                    cBOCurrentStatusDetails = JsonConvert.DeserializeObject<List<CBOCurrentStatusDetails>>(resultList.Data);
+
+                    foreach (var item in cBOCurrentStatusDetails)
+                    {
+
+                        item.pendingGoodsTenderList = JsonConvert.DeserializeObject<List<TenderNameList>>(item.pendingGoodsTenderDetails);
+
+                        item.pendingWorksTenderList = JsonConvert.DeserializeObject<List<TenderNameList>>(item.pendingWorksTenderDetails);
+
+                        item.tenderEslipPendingList = JsonConvert.DeserializeObject<List<TenderNameList>>(item.tenderEslipPendingDetails);
+
+                        item.pendingComponentNameList = JsonConvert.DeserializeObject<List<ComponentNameList>>(item.pendingComponentDetails);
+
+                    }
+
+                    result1.data = cBOCurrentStatusDetails;
+                    result1.ReturnStatus = true;
+                    result1.ReturnMessage = "Success";
+                    result1.ResponseCode = (int)HttpStatusCode.OK;
+                    return Ok(result1);
+                }
+                result1.ReturnStatus = true;
+                result1.ReturnMessage = "Record Not Found!";
+                result1.ResponseCode = (int)HttpStatusCode.OK;
+                return NotFound(result1);
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, "get org structure list");
+                result1.ReturnStatus = false;
+                result1.ReturnMessage = "Fail";
+                result1.ResponseCode = (int)HttpStatusCode.InternalServerError;
+                return BadRequest(result1);
+            }
+        }
+
+        #endregion
     }
 }
