@@ -1270,7 +1270,7 @@ namespace FinanceModule.Service
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
-            if (obj.accountcenterid != null && obj.accountcenterid > 0)
+            if (obj.accountcenterid != null && obj.accountcenterid > 0 || (obj.accountcenterid == -1 || obj.accountcenterid == -3))
                 param.Add(_baseRepository.PrepareCommand("@p_accountcenterid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.accountcenterid));
             if (obj.usertypeid != null && obj.usertypeid > 0)
                 param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.usertypeid));
