@@ -4,6 +4,7 @@ using Microsoft.Extensions.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Threading.Tasks;
 using static Org.BouncyCastle.Asn1.Cmp.Challenge;
 
@@ -3641,6 +3642,14 @@ public class ProceduralFrictionChartData
         public string? Audit2PendingAtLevel { get; set; }
         public int? Audit2PendingDays { get; set; }
         public string CurrentStage { get; set; }
+    }
+
+    public class Audit2DocumentDetails
+    {
+        public string userid { get; set; }
+        public string cbouserid { get; set; }
+        public string ucfilename { get; set; }
+        public string pcrfilename { get; set; }
     }
 
 
