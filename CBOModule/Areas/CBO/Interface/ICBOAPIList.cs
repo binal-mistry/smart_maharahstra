@@ -582,5 +582,7 @@ namespace CBOModule.Areas.CBO.Interface
 
         Result<string> GetCBOCurrentStatusDetails(CBOCurrentStatusModel obj);
 
+        Result<string> SaveAudit2DocumentDetailFromDIUExitPolicyReport(Audit2DocumentDetails obj);
+
     }
 }
