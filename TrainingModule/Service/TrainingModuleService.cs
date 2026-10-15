@@ -1587,7 +1587,7 @@ namespace TrainingModule.Service
                 for (int i = 0; i < cboList.Count; i++)
                 {
                     if (string.IsNullOrEmpty(cboList[i].piu) ||( cboList[i].piu.ToLower() != "agri" && cboList[i].piu.ToLower() != "msrlm" && cboList[i].piu.ToLower() != "ahd"
-                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf"))
+                        && cboList[i].piu.ToLower() != "mavim" && cboList[i].piu.ToLower() != "mcdc" && cboList[i].piu.ToLower() != "vstf" && cboList[i].piu.ToLower() != "other"))
                     {
                         errors.Append("Please enter valid PIU at line No. " + (i + 3) + "<br/>");
                     }
@@ -1615,7 +1615,7 @@ namespace TrainingModule.Service
                     {
                         errors.Append("Please enter valid CBO Name at line No. " + (i + 3) + "<br/>");
                     }
-                    if (string.IsNullOrEmpty(cboList[i].designation) || ( cboList[i].designation.ToLower() != "bod" && cboList[i].designation.ToLower() != "shareholder"))
+                    if (string.IsNullOrEmpty(cboList[i].designation) || ( cboList[i].designation.ToLower() != "bod" && cboList[i].designation.ToLower() != "shareholder" && cboList[i].designation.ToLower() != "staff" && cboList[i].designation.ToLower() != "farmer"))
                     {
                         errors.Append("Please enter valid Designation at line No. " + (i + 3) + "<br/>");
                     }
