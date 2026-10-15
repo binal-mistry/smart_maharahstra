@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Npgsql;
+using SmartMaharashtra.Business.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,8 +14,8 @@ namespace MasterMS.Areas.Master.Service
 
         public AIReportQueryService(IConfiguration configuration)
         {
-            _connectionString =
-                configuration.GetConnectionString("ReportingDatabase");
+            _connectionString = Constant.siteConfiguration.ConnectionMaster;
+              
 
             if (string.IsNullOrWhiteSpace(_connectionString))
             {
@@ -32,7 +33,7 @@ namespace MasterMS.Areas.Master.Service
                 SELECT
                     COALESCE(district::text, 'Unknown') AS district,
                     COUNT(DISTINCT cbocode)::int AS registeredcount
-                FROM cbo.cboregistrationusermaster
+                FROM cbo.cboregistrationuserdetails
                 WHERE (
                     @district = ''
                     OR district::text = @district

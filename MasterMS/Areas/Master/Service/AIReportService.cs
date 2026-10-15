@@ -1,5 +1,7 @@
-﻿using MasterMS.Areas.Master.Models;
+﻿using MasterMS.Areas.Master.Interface;
+using MasterMS.Areas.Master.Models;
 using Microsoft.Extensions.Configuration;
+using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace MasterMS.Areas.Master.Service
 {
-    public class AIReportService
+    public class AIReportService //: IGenerateAIReport
     {
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IConfiguration _configuration;
@@ -72,7 +74,7 @@ namespace MasterMS.Areas.Master.Service
             var rows =
                 await _queryService.GetCboRegistrationSummaryAsync(
                     district);
-
+            
             return new AIReportResponseModel
             {
                 Success = true,
@@ -94,9 +96,12 @@ namespace MasterMS.Areas.Master.Service
                         Title = "Registered CBOs"
                     }
                 },
-                Rows = rows
+                Rows = rows ?? new List<Dictionary<string, object>>()
+
             };
+
         }
+
 
         private async Task<AIReportDefinition> InterpretQuestionAsync(
             string question)

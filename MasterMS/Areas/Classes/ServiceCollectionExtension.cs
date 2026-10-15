@@ -47,10 +47,8 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<IUserManualMaster, UserManualMasterService>();
             services.AddTransient<IUserManualMaster, UserManualMasterService>();
 
-            services.AddScoped<AIReportService>();
-            services.AddScoped<AIDatabaseSchemaService>();
-            services.AddScoped<AISqlValidationService>();
-            services.AddScoped<AIReportQueryService>();
+          //  services.AddTransient<IGenerateAIReport, AIReportService>();
+           
 
 
             return services;

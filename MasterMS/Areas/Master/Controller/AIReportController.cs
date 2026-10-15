@@ -15,16 +15,16 @@ namespace MasterMS.Areas.Master.Controller
     public class AIReportController : ControllerBase
     {
         private readonly AIReportService _reportService;
-        private readonly IGenerateAIReport _IGenerateAIReport;
+        //private readonly IGenerateAIReport _IGenerateAIReport;
         private readonly ILogger<AIReportController> _logger;
 
         public AIReportController(
             AIReportService reportService,
-            ILogger<AIReportController> logger, IGenerateAIReport iGenerateAIReport)
+            ILogger<AIReportController> logger)
         {
             _reportService = reportService;
             _logger = logger;
-            _IGenerateAIReport = iGenerateAIReport;
+            //_IGenerateAIReport = iGenerateAIReport;
         }
 
         [HttpPost("generate")]
@@ -32,7 +32,7 @@ namespace MasterMS.Areas.Master.Controller
         {
             try
             {
-                var result = _IGenerateAIReport.GenerateAsync(request);
+                var result = _reportService.GenerateAsync(request);
                 
                 return Ok(result);
             }

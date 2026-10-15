@@ -9,6 +9,6 @@ namespace MasterMS.Areas.Master.Interface
 {
     public interface IGenerateAIReport
     {
-        Result<AIReportResponseModel>  GenerateAsync(AIReportRequestModel obj);
+        //public static async Task<AIReportResponseModel>  GenerateAsync(AIReportRequestModel obj);
     }
 }
