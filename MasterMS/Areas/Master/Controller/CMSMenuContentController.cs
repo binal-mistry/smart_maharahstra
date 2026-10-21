@@ -458,10 +458,10 @@ namespace MasterMS.Areas.Master.Controller
 
 
         #region General Publication
-        [HttpGet, Route("GetGeneralPublicationDetails")]
-        public IActionResult GetGeneralPublicationDetails()
+        [HttpPost, Route("GetGeneralPublicationDetails")]
+        public IActionResult GetGeneralPublicationDetails(GeneralPublicationMasterModel obj)
         {
-            var resultList = _ICMSMenuContent.GetGeneralPublicationDetails();
+            var resultList = _ICMSMenuContent.GetGeneralPublicationDetails(obj);
             if (resultList.IsSuccess && resultList.Data != null)
             {
                 return Ok(UtilityHelper.SerializeObject(resultList));

@@ -253,11 +253,13 @@ namespace MasterMS.Areas.Master.Service
             return resultList;
         }
 
-        public Result<string> GetGeneralPublicationDetails()
+        public Result<string> GetGeneralPublicationDetails(GeneralPublicationMasterModel obj)
         {
             var param = new List<NpgsqlParameter>();
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 0));
+            if(!string.IsNullOrEmpty(obj.userId))
+                param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.userId));
 
             var resultList = _resultListDI.SelectResult("masterms.fngetgeneralpublicationdetails", param);
             return resultList;
