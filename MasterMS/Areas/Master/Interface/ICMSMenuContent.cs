@@ -36,7 +36,7 @@ namespace MasterMS.Areas.Master.Interface
         #endregion
 
         #region General Publication
-        Result<string> GetGeneralPublicationDetails();
+        Result<string> GetGeneralPublicationDetails(GeneralPublicationMasterModel obj);
         Result<DataTable> AddGeneralPublicationDetails(GeneralPublicationMasterModel obj);
         Result<DataTable> UpdateGeneralPublicationDetails(GeneralPublicationMasterModel obj);
         Result<DataTable> DeleteGeneralPublicationDetails(GeneralPublicationMasterModel obj);

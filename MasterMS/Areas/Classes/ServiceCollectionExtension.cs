@@ -45,6 +45,12 @@ namespace Microsoft.Extensions.DependencyInjection
             services.AddTransient<ICMSMenuContent, CMSMenuContentService>();
 
             services.AddTransient<IUserManualMaster, UserManualMasterService>();
+            services.AddTransient<IUserManualMaster, UserManualMasterService>();
+
+          //  services.AddTransient<IGenerateAIReport, AIReportService>();
+           
+
+
             return services;
         }
     }
