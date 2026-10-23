@@ -142,6 +142,10 @@ namespace MasterMS
             Constant.siteConfiguration.MasterAPIUrl = Configuration["SiteConfiguration:MasterAPIUrl"];
             Constant.siteConfiguration.GenerateTTSURL = Configuration["SiteConfiguration:GenerateTTSURL"];
 
+            services.AddScoped<AIReportService>();
+            services.AddScoped<AIDatabaseSchemaService>();
+            services.AddScoped<AISqlValidationService>();
+            services.AddScoped<AIReportQueryService>();
             //#region Set Logging Configurations
             //Constant.logConfiguration.module = Configuration["CustomLoggingConfig:module"];
             //Constant.logConfiguration.ErrorLoggingAPIUrl = Configuration["CustomLoggingConfig:BaseUrl"] + Configuration["CustomLoggingConfig:ErrorLoggingAPIUrl"];

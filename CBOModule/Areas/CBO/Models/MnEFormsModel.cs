@@ -1073,12 +1073,12 @@ namespace CBOModule.Areas.CBO.Models
         public string year { get; set; }
         public int quater { get; set; }
         public string ghgemissionreduceper { get; set; }
-        public int? cotton { get; set; }
-        public int? turmeric { get; set; }
-        public int? soybean { get; set; }
-        public int? okra { get; set; }
-        public int? banana { get; set; }
-        public int? goat { get; set; }
+        public decimal? cotton { get; set; }
+        public decimal? turmeric { get; set; }
+        public decimal? soybean { get; set; }
+        public decimal? okra { get; set; }
+        public decimal? banana { get; set; }
+        public decimal? goat { get; set; }
     }
 
     public class MarketLedCropDemosTrainingsNewModel

@@ -120,6 +120,7 @@ namespace CBOModule.Areas.CBO.Models
         public string riu { get; set; }
         public string loancase { get; set; }
         public string ordercopy { get; set; }
+        public string typename { get; set; }
     }
     public class CBOUserModel
     {

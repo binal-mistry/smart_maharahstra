@@ -5610,17 +5610,17 @@ namespace CBOModule.Areas.CBO.Service
                 if (obj.ghgemissionreduceper != null)
                     param.Add(_baseRepository.PrepareCommand("@p_ghgemissionreduceper", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.ghgemissionreduceper));
                 if (obj.cotton != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_cotton", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cotton));
+                    param.Add(_baseRepository.PrepareCommand("@p_cotton", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.cotton));
                 if (obj.turmeric != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_turmeric", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.turmeric));
+                    param.Add(_baseRepository.PrepareCommand("@p_turmeric", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.turmeric));
                 if (obj.soybean != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_soybean", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.soybean));
+                    param.Add(_baseRepository.PrepareCommand("@p_soybean", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.soybean));
                 if (obj.okra != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_okra", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.okra));
+                    param.Add(_baseRepository.PrepareCommand("@p_okra", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.okra));
                 if (obj.banana != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_banana", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.banana));
+                    param.Add(_baseRepository.PrepareCommand("@p_banana", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.banana));
                 if (obj.goat != null)
-                    param.Add(_baseRepository.PrepareCommand("@p_goat", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.goat));
+                    param.Add(_baseRepository.PrepareCommand("@p_goat", NpgsqlTypes.NpgsqlDbType.Numeric, ParameterDirection.Input, obj.goat));
 
                 resultList = _resultListDI.InsertUpdateResult("MnE.fnghgemissioncrud", param);
             }
@@ -5941,7 +5941,7 @@ namespace CBOModule.Areas.CBO.Service
             try
             {
                 param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+                param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.check));
                 if (obj.year != null && obj.year != 0)
                     param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.year));
                 resultList = _resultListDI.SelectResult("MnE.getfinancecbodashboarddata", param);
