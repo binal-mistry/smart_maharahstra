@@ -11486,6 +11486,22 @@ namespace CBOModule.Areas.CBO.Service
                                                 CategoryCount = cr.Count()
 
                                             }).ToList();
+
+                resultList.Data.CategoryDetailsList = categoryResultData
+                                    .Select(cr => new CBOTenderCategoryDetailsModel()
+                                    {
+                                        Cbonumber = cr.Cbonumber,
+                                        Cboname = cr.Cboname,
+                                        PIU = cr.PIU,
+                                        RIU = cr.RIU,
+                                        DIU = cr.DIU,
+                                        ComponentCategoryName = cr.ComponentCategoryName,
+                                        Capacity = cr.Capacity,
+                                        Unit = cr.Unit,
+                                        ApprovalCost = cr.ApprovalCost
+                                    }).ToList();    
+                                           
+
                 resultList.Data.CBOPerformanceData = resultData
                                                        .GroupBy(x => x.UniqueCBO) // group by DIUId
                                                         .Select(g => new CBOPerformanceData()

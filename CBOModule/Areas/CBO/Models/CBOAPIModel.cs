@@ -1070,6 +1070,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? Tenderid { get; set; }
         public int? Categoryid { get; set; }
         public string ComponentCategoryName { get; set; }
+        public string Capacity { get; set; }
+        public string Unit { get; set; }
+        public string ApprovalCost { get; set; }
         public string Icon { get; set; }
         public string VillageLatitude { get; set; }
         public string VillageLongitude { get; set; }
@@ -1115,6 +1118,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<ProposedAndApprovedCostChartModel> ProposedAndApprovedCostChart { get; set; }
         public List<ApprovalOfCBOvsTrancheReleasedModel> ApprovalOfCBOvsTrancheReleased { get; set; }
         public List<CategoryDetailsChartModel> CategoryDetailsChart { get; set; }
+        public List<CBOTenderCategoryDetailsModel> CategoryDetailsList { get; set; }
         public List<CBODashboardMapDetailsModel> CBODashboardMapDetails { get; set; }
         public List<TendorCBODetails> CBOTenderCategoryMapDetails { get; set; }
         public List<CategoryCounts> CategoryCountsColorDetails { get; set; }
