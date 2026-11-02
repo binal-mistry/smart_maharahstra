@@ -32,7 +32,7 @@ namespace MasterMS.Areas.Master.Controller
         {
             try
             {
-                var result = _reportService.GenerateAsync(request);
+                var result = await _reportService.GenerateAsync(request);
                 
                 return Ok(result);
             }
