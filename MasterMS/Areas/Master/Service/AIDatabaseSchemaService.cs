@@ -55,11 +55,11 @@ namespace MasterMS.Areas.Master.Service
             const string columnsSql = @"
                  SELECT table_schema, table_name, column_name, data_type
                     FROM information_schema.columns
-                    WHERE table_schema IN ('cbo', 'usermanagement', 'training')
+                    WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training')
                       AND table_name IN (
                           SELECT table_name
                           FROM information_schema.tables
-                          WHERE table_schema IN ('cbo', 'usermanagement', 'training')
+                          WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training')
                             AND table_type = 'BASE TABLE'
                       )
                     ORDER BY table_schema, table_name, ordinal_position;";
@@ -482,6 +482,8 @@ namespace MasterMS.Areas.Master.Service
             string registrationTable = "cbo.cboregistrationuserdetails";
 
             string organizationTable = "usermanagement.organizationstructuremaster";
+            string talukaMasterTable = "masterms.talukamaster";
+            string villageMasterTable = "masterms.villagemaster";
 
             if (!tables.TryGetValue(registrationTable, out var registrationColumns))
                 return;
@@ -534,8 +536,7 @@ namespace MasterMS.Areas.Master.Service
             }
 
             // 2. Connect CBO registration directly to organization master.
-            if (!tables.TryGetValue(
-                organizationTable, out var organizationColumns))
+            if (!tables.TryGetValue(organizationTable, out var organizationColumns))
                 return;
 
             if (registrationColumns.Contains("districtid") &&
@@ -554,6 +555,30 @@ namespace MasterMS.Areas.Master.Service
                     registrationTable, "district",
                     organizationTable, "organizationstructureid");
             }
+            // 2. Connect CBO registration directly to taluka master.
+            if (!tables.TryGetValue(talukaMasterTable, out var talukaMasterTableColumns))
+                return;
+
+            if (talukaMasterTableColumns.Contains("talukaid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    registrationTable, "taluka",
+                    talukaMasterTable, "talukaid");
+            }
+
+            // 2. Connect CBO registration directly to taluka master.
+            if (!tables.TryGetValue(villageMasterTable, out var villageMasterTableColumns))
+                return;
+
+            if (villageMasterTableColumns.Contains("villageid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    registrationTable, "village",
+                    villageMasterTable, "villageid");
+            }
+
 
             if (!tables.TryGetValue(InstituteMasterTable, out var InstituteMasterColumns))
                 return;
