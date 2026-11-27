@@ -1,7 +1,5 @@
-﻿using MasterMS.Areas.Master.Interface;
-using MasterMS.Areas.Master.Models;
+﻿using MasterMS.Areas.Master.Models;
 using Microsoft.Extensions.Configuration;
-using SmartMaharashtra.Database.Domain.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace MasterMS.Areas.Master.Service
 {
-    public class AIReportService //: IGenerateAIReport
+    public class AIReportService
     {
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IConfiguration _configuration;
@@ -44,67 +42,155 @@ namespace MasterMS.Areas.Master.Service
                     "Please enter a report question.");
             }
 
-            var definition = await InterpretQuestionAsync(
-                request.Question);
+            if (request.Question.Length > 2000)
+                throw new InvalidOperationException(
+                    "The report question is too long.");
 
-            // An explicitly supplied district filter takes priority.
+            AIReportDefinition definition =
+                await InterpretQuestionAsync(request.Question, request.District);
+
+            if (definition == null ||
+                !string.Equals(
+                    definition.ReportType, "dynamic",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    "The requested report cannot be generated from " +
+                    "the currently approved database schema.");
+            }
+
+            // Explicit district from the request takes priority.
             if (!string.IsNullOrWhiteSpace(request.District))
             {
                 if (definition.Filters == null)
+                    definition.Filters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+                //definition.Filters[
+                //    "cbo.cboregistrationuserdetails.district"] =
+                //    request.District.Trim();
+
+                // Find the district column selected by Gemini.
+                const string districtNameColumn = "usermanagement.organizationstructuremaster" + ".organizationstructurename";
+
+                bool districtMasterIncluded =
+                    definition.Tables != null &&
+                    definition.Tables.Any(t =>
+                        string.Equals(
+                            t,
+                            "usermanagement.organizationstructuremaster",
+                            StringComparison.OrdinalIgnoreCase));
+
+                if (!districtMasterIncluded)
                 {
-                    definition.Filters =
-                        new System.Collections.Generic.Dictionary
-                            <string, string>(
-                                StringComparer.OrdinalIgnoreCase);
+                    throw new InvalidOperationException("District filtering requires the approved district master table.");
                 }
 
-                definition.Filters["district"] =
+                bool districtJoinIncluded =
+                    definition.Joins != null &&
+                    definition.Joins.Any(j =>
+                        (
+                            string.Equals(
+                                j.LeftTable,
+                                "cbo.cboregistrationuserdetails",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.LeftColumn,
+                                "district",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.RightTable,
+                                "usermanagement.organizationstructuremaster",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.RightColumn,
+                                "organizationstructureid",
+                                StringComparison.OrdinalIgnoreCase)
+                        )
+                        ||
+                        (
+                            string.Equals(
+                                j.RightTable,
+                                "cbo.cboregistrationuserdetails",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.RightColumn,
+                                "district",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.LeftTable,
+                                "usermanagement.organizationstructuremaster",
+                                StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                j.LeftColumn,
+                                "organizationstructureid",
+                                StringComparison.OrdinalIgnoreCase)
+                        ));
+
+                if (!districtJoinIncluded)
+                {
+                    throw new InvalidOperationException(
+                        "The report definition is missing the approved district join.");
+                }
+
+                definition.Filters[districtNameColumn] =
                     request.District.Trim();
             }
 
             definition = _validationService.Validate(definition);
 
-            string district = string.Empty;
+            Console.WriteLine("AI tables: " +
+                string.Join(", ", definition.Tables ?? new List<string>()));
 
-            if (definition.Filters.ContainsKey("district"))
+            Console.WriteLine("AI joins: " +
+                System.Text.Json.JsonSerializer.Serialize(definition.Joins));
+
+            Console.WriteLine("AI columns: " +
+                System.Text.Json.JsonSerializer.Serialize(definition.Columns));
+
+            Console.WriteLine("AI group by: " +
+                System.Text.Json.JsonSerializer.Serialize(definition.GroupBy));
+
+            var rows = await _queryService.ExecuteDynamicQueryAsync(definition);
+
+            var columns = new List<AIReportColumn>();
+
+            foreach (var column in definition.Columns)
             {
-                district = definition.Filters["district"] ?? "";
+                string field = column.Split('.').Last();
+                columns.Add(new AIReportColumn
+                {
+                    Field = field,
+                    Title = ToTitle(field)
+                });
             }
 
-            var rows =
-                await _queryService.GetCboRegistrationSummaryAsync(
-                    district);
-            
+            foreach (var aggregate in definition.Aggregates)
+            {
+                columns.Add(new AIReportColumn
+                {
+                    Field = aggregate.Alias,
+                    Title = ToTitle(aggregate.Alias)
+                });
+            }
+
+            string title = request.Question.Trim();
+
+            string summary = rows.Count == 0
+                ? "The report query completed successfully but returned no rows."
+                : "Report generated successfully. Rows returned: "
+                    + rows.Count + ".";
+
             return new AIReportResponseModel
             {
                 Success = true,
-                Title = "District-wise CBO Registration",
-                Summary = string.IsNullOrEmpty(district)
-                    ? "Registered CBO count grouped by district."
-                    : "Registered CBO count for the selected district.",
-                Columns = new System.Collections.Generic.List
-                    <AIReportColumn>
-                {
-                    new AIReportColumn
-                    {
-                        Field = "district",
-                        Title = "District"
-                    },
-                    new AIReportColumn
-                    {
-                        Field = "registeredCount",
-                        Title = "Registered CBOs"
-                    }
-                },
-                Rows = rows ?? new List<Dictionary<string, object>>()
-
+                Title = title,
+                Summary = summary,
+                Columns = columns,
+                Rows = rows
             };
-
         }
 
-
-        private async Task<AIReportDefinition> InterpretQuestionAsync(
-            string question)
+        private async Task<AIReportDefinition> InterpretQuestionAsync(string question, string district)
         {
             string apiKey =
                 _configuration["Gemini:DefaultApiKey"];
@@ -113,39 +199,95 @@ namespace MasterMS.Areas.Master.Service
                 _configuration["Gemini:DefaultModel"];
 
             if (string.IsNullOrWhiteSpace(model))
-            {
                 model = "gemini-2.5-flash";
-            }
 
             if (string.IsNullOrWhiteSpace(apiKey))
-            {
                 throw new InvalidOperationException(
                     "Gemini API key is not configured.");
+
+            string districtInstruction = string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(district))
+            {
+                districtInstruction =
+                    "\nAPPLICATION DISTRICT FILTER:\n" +
+                    "The application supplied district: " +
+                    JsonSerializer.Serialize(district.Trim()) + "\n" +
+                    "Use usermanagement.organizationstructuremaster as " +
+                    "the source of the district name.\n" +
+                    "Include the district master in tables.\n" +
+                    "Use organizationstructurename as the filter key.\n" +
+                    "Include the verified relationship connecting the district " +
+                    "master to the selected business table.\n" +
+                    "Do not filter an unrelated district column or integer ID " +
+                    "using a district name.\n";
             }
 
             string prompt = @"
-You convert user questions into approved report definitions.
+                You are a dynamic database report-definition generator.
 
-Available schema:
-" + _schemaService.GetAllowedSchema() + @"
+                APPROVED DATABASE SCHEMA AND RULES:
+                " + _schemaService.GetAllowedSchema() + @"
 
-User question:
-" + question + @"
+                USER QUESTION:
+                " + question + districtInstruction + @"
 
-Return one JSON object only, using this format:
-{
-  ""reportType"": ""cbo_registration_summary"",
-  ""filters"": {
-    ""district"": """"
-  }
-}
+                Analyze the question and generate a report definition based
+                only on the approved database schema and relationships.
 
-Rules:
-- Use cbo_registration_summary only if the question asks for CBO registration counts.
-- Put a district value in filters only if the user explicitly specifies one.
-- If the user requests another kind of report, return:
-  { ""reportType"": ""unsupported"", ""filters"": {} }
-- Do not return SQL or Markdown.";
+                Determine dynamically:
+                - The business entities and tables needed.
+                - The columns to display.
+                - The requested metrics and aggregate functions.
+                - The filters specified in the question.
+                - The grouping required by the question.
+                - The requested sorting.
+                - The approved joins required to connect the selected tables.
+
+                Return exactly one JSON object using this structure:
+                {
+                  ""reportType"": ""dynamic"",
+                  ""tables"": [],
+                  ""columns"": [],
+                  ""aggregates"": [],
+                  ""filters"": {},
+                  ""groupBy"": [],
+                  ""orderBy"": [],
+                  ""joins"": []
+                }
+
+                RULES:
+                DISTRICT REPORT RULES:
+
+                1. DISTRICT-WISE means grouping results by district.
+                   Include the district name in columns and groupBy.
+
+                2. FOR A SPECIFIC DISTRICT means filtering results.
+                   Apply the district name filter using:
+                   usermanagement.organizationstructuremaster.organizationstructurename
+
+                3. For district reports, use the verified relationship between
+                   the selected business table and the district master.
+                   Do not assume every business table has the same district key.
+
+                4. When the application supplies a district filter, preserve
+                   that exact district filter in the generated definition.
+
+                5. For district-wise counts, count the correct business entity.
+                   Use COUNT DISTINCT where required to avoid duplicate counts
+                   introduced by joins.
+
+                6. For reports grouped by CBO and district, include both
+                   the verified CBO identifier and district name as grouping
+                   fields when requested.
+
+                7. Do not return unsupported merely because a business table
+                   lacks a direct district-name column. Check whether a verified
+                   relationship connects it to the district master.
+
+                8. If no valid relationship path exists, return unsupported.
+
+                ";
 
             var payload = new
             {
@@ -153,6 +295,7 @@ Rules:
                 {
                     new
                     {
+                        role = "user",
                         parts = new[]
                         {
                             new { text = prompt }
@@ -168,77 +311,140 @@ Rules:
 
             string url =
                 "https://generativelanguage.googleapis.com/v1beta/models/"
-                + model + ":generateContent?key=" + apiKey;
+                + Uri.EscapeDataString(model)
+                + ":generateContent";
 
             var client = _httpClientFactory.CreateClient();
 
-            using (var content = new StringContent(
-                JsonSerializer.Serialize(payload),
-                Encoding.UTF8,
-                "application/json"))
-            using (var response = await client.PostAsync(url, content))
+            using (var requestMessage =
+                new HttpRequestMessage(HttpMethod.Post, url))
             {
-                string responseText =
-                    await response.Content.ReadAsStringAsync();
+                requestMessage.Headers.Add(
+                    "x-goog-api-key", apiKey);
 
-                if (!response.IsSuccessStatusCode)
+                requestMessage.Content = new StringContent(
+                    JsonSerializer.Serialize(payload),
+                    Encoding.UTF8,
+                    "application/json");
+
+                using (var response =
+                    await client.SendAsync(requestMessage))
                 {
-                    throw new InvalidOperationException(
-                        "Gemini request failed with HTTP status "
-                        + (int)response.StatusCode
-                        + ". Check the server-side Gemini quota, API key, "
-                        + "and provider response.");
-                }
+                    string responseText =
+                        await response.Content.ReadAsStringAsync();
 
-                using (var document =
-                    JsonDocument.Parse(responseText))
-                {
-                    var text = document.RootElement
-                        .GetProperty("candidates")[0]
-                        .GetProperty("content")
-                        .GetProperty("parts")[0]
-                        .GetProperty("text")
-                        .GetString();
-
-                    if (string.IsNullOrWhiteSpace(text))
+                    if (!response.IsSuccessStatusCode)
                     {
+                        // Do not return the provider response or API key
+                        // directly to the client.
                         throw new InvalidOperationException(
-                            "Gemini returned an empty report definition.");
+                            "Gemini report generation failed with HTTP status "
+                            + (int)response.StatusCode + ".");
                     }
 
-                    // Tolerate JSON wrapped in Markdown fences.
-                    int start = text.IndexOf('{');
-                    int end = text.LastIndexOf('}');
-
-                    if (start < 0 || end < start)
+                    using (var document =
+                        JsonDocument.Parse(responseText))
                     {
-                        throw new InvalidOperationException(
-                            "Gemini did not return valid JSON.");
+                        var root = document.RootElement;
+
+                        if (!root.TryGetProperty(
+                            "candidates", out var candidates) ||
+                            candidates.GetArrayLength() == 0)
+                        {
+                            throw new InvalidOperationException(
+                                "Gemini returned no report definition.");
+                        }
+
+                        var candidate = candidates[0];
+
+                        if (candidate.TryGetProperty(
+                            "finishReason", out var finishReason) &&
+                            string.Equals(
+                                finishReason.GetString(), "SAFETY",
+                                StringComparison.OrdinalIgnoreCase))
+                        {
+                            throw new InvalidOperationException(
+                                "Gemini could not generate this report.");
+                        }
+
+                        if (!candidate.TryGetProperty(
+                            "content", out var content) ||
+                            !content.TryGetProperty(
+                                "parts", out var parts))
+                        {
+                            throw new InvalidOperationException(
+                                "Gemini response has no report content.");
+                        }
+
+                        var resultText = new StringBuilder();
+
+                        foreach (var part in parts.EnumerateArray())
+                        {
+                            if (part.TryGetProperty(
+                                "text", out var textElement))
+                            {
+                                resultText.Append(
+                                    textElement.GetString());
+                            }
+                        }
+
+                        string json = resultText.ToString().Trim();
+
+                        if (string.IsNullOrWhiteSpace(json))
+                            throw new InvalidOperationException(
+                                "Gemini returned an empty definition.");
+
+                        int start = json.IndexOf('{');
+                        int end = json.LastIndexOf('}');
+
+                        if (start < 0 || end < start)
+                            throw new InvalidOperationException(
+                                "Gemini did not return valid JSON.");
+
+                        json = json.Substring(
+                            start, end - start + 1);
+
+                        var options = new JsonSerializerOptions
+                        {
+                            PropertyNameCaseInsensitive = true
+                        };
+
+                        var definition =
+                            JsonSerializer.Deserialize<AIReportDefinition>(
+                                json, options);
+
+                        if (definition == null)
+                            throw new InvalidOperationException(
+                                "Could not parse the report definition.");
+
+                        return definition;
                     }
-
-                    string json = text.Substring(
-                        start, end - start + 1);
-
-                    var options = new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    };
-
-                    var definition =
-                        JsonSerializer.Deserialize<AIReportDefinition>(
-                            json, options);
-
-                    if (definition == null)
-                    {
-                        throw new InvalidOperationException(
-                            "Could not parse the report definition.");
-                    }
-
-                    return definition;
                 }
             }
         }
+
+        private static string ToTitle(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return value;
+
+            var result = new StringBuilder();
+
+            for (int i = 0; i < value.Length; i++)
+            {
+                if (i > 0 &&
+                    char.IsUpper(value[i]) &&
+                    char.IsLower(value[i - 1]))
+                {
+                    result.Append(' ');
+                }
+
+                result.Append(value[i]);
+            }
+
+            return char.ToUpperInvariant(result[0])
+                + result.ToString().Substring(1);
+        }
     }
+
 }
-
-
