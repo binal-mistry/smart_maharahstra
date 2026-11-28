@@ -28,6 +28,9 @@ namespace CBOModule.Areas.CBO.Models
     public class SubComponentUpdateModel
     {
         public int Check { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
         public string UserId { get; set; }
         public string CBONumber { get; set; }
         public List<SubComponenetsDetailsModel> SubComponenetsDetails { get; set; }
