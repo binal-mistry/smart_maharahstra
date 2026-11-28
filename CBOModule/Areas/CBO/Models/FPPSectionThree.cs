@@ -24,6 +24,45 @@ namespace CBOModule.Areas.CBO.Models
         public KeyComponentMasterApprovalDetails KeyComponentMasterApprovalDetails { get; set; }
         public string loginUserId { get; set; }
     }
+
+    public class SubComponentUpdateModel
+    {
+        public int Check { get; set; }
+        public string UserId { get; set; }
+        public string CBONumber { get; set; }
+        public List<SubComponenetsDetailsModel> SubComponenetsDetails { get; set; }
+    }
+
+    public class SubComponenetsDetailsModel
+    {
+        public int Id { get; set; }
+        public string CBONumber { get; set; }
+        public int? Subbusinessactivityid { get; set; }
+        public string Capacity { get; set; }
+        public decimal? Rate { get; set; }
+        public decimal? Unit { get; set; }
+        public decimal? TotalUnit { get; set; }
+        public decimal? TotalAmount { get; set; }
+        public string attachmentdetails { get; set; }
+        public int? approval { get; set; }
+        public string approvalname { get; set; }
+        public Double? approvalcost { get; set; }
+        public int? worktype { get; set; }
+        public string worktypename { get; set; }
+        public int? businessactivityid { get; set; }
+        public bool? isactive { get; set; }
+        public string equipment { get; set; }
+        public string capacityname { get; set; }
+        public int? capacityid { get; set; }
+        public string scheme { get; set; }
+        public string loginUserId { get; set; }
+        public int? componentcategoryid { get; set; }
+        public string componentcategoryname { get; set; }
+        public string piudocument { get; set; }
+        public string reason { get; set; }
+
+
+    }
     public class InfrastructureDetails
     {
         public int Id { get; set; }
