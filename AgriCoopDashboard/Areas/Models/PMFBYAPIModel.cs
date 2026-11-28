@@ -89,4 +89,9 @@ namespace AgriCoopDashboard.Areas.Models
         public DateTime from_date { get; set; }
         public DateTime to_date { get; set; }
     }
+
+    public class PMFBYModel
+    {
+        public int? check { get; set; }
+    }
 }

@@ -3814,6 +3814,19 @@ namespace CBOModule.Areas.CBO.Service
             return resultList;
         }
 
+        public Result<string> SubComponentDetailsCRUD(SubComponentUpdateModel obj)
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.Check));
+            param.Add(_baseRepository.PrepareCommand("@p_cbonumber", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.CBONumber));
+            param.Add(_baseRepository.PrepareCommand("@p_userid", NpgsqlTypes.NpgsqlDbType.Varchar, ParameterDirection.Input, obj.UserId));
+            param.Add(_baseRepository.PrepareCommand("@datajson_subcomponenetsdetails", NpgsqlTypes.NpgsqlDbType.Json, ParameterDirection.Input, JsonConvert.SerializeObject(obj.SubComponenetsDetails)));
+            var resultList = _resultListDI.SelectResult("cbo.fnsubcomponentdetailscrud", param);
+            return resultList;
+        }
+
         public Result<DataTable> GetBuyerOrganizationTypeList()
         {
             string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;

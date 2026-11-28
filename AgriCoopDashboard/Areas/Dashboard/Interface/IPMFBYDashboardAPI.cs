@@ -18,5 +18,6 @@ namespace AgriCoopDashboard.Areas.Dashboard.Interface
         List<StateData> GePMFBYVillageData(PMFBYAPIModel obj);
 
         Result<string> GeVanamatiData(VanamatiModel obj);
+        Result<string> GetPMFBYDashboardDetails(PMFBYModel obj);
     }
 }

@@ -139,6 +139,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> getFPPSectionThreeInfraStrtuctureDetails(FPPSectionThree obj);
         Result<string> getFPPSectionThreeBuyerDetails(FPPSectionThree obj);
         Result<string> getFPPSectionThreeKeyComponenetsDetails(FPPSectionThree obj);
+        Result<string> SubComponentDetailsCRUD(SubComponentUpdateModel obj);
         Result<DataTable> GetBuyerOrganizationTypeList();
         Result<string> getFPPSectionThreeAgriProduceAggregationsDetails(FPPSectionThree obj);
         #endregion
