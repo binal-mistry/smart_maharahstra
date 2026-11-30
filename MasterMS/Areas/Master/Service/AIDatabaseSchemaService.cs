@@ -55,11 +55,11 @@ namespace MasterMS.Areas.Master.Service
             const string columnsSql = @"
                  SELECT table_schema, table_name, column_name, data_type
                     FROM information_schema.columns
-                    WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training')
+                    WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training', 'grievance')
                       AND table_name IN (
                           SELECT table_name
                           FROM information_schema.tables
-                          WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training')
+                          WHERE table_schema IN ('masterms', 'cbo', 'usermanagement', 'training', 'grievance')
                             AND table_type = 'BASE TABLE'
                       )
                     ORDER BY table_schema, table_name, ordinal_position;";
@@ -484,6 +484,8 @@ namespace MasterMS.Areas.Master.Service
             string organizationTable = "usermanagement.organizationstructuremaster";
             string talukaMasterTable = "masterms.talukamaster";
             string villageMasterTable = "masterms.villagemaster";
+            string grievancemasterTable = "grievance.grievancemaster";
+            string statusmasterTable = "grievance.statusmaster";
 
             if (!tables.TryGetValue(registrationTable, out var registrationColumns))
                 return;
@@ -612,6 +614,39 @@ namespace MasterMS.Areas.Master.Service
                     PlanEventMasterTable, "participantdesignationids",
                     designationMasterTable, "designationmasterid");
             }
+
+            if (!tables.TryGetValue(grievancemasterTable, out var grievanceMasterColumns))
+                return;
+
+            if (grievanceMasterColumns.Contains("districtid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    grievancemasterTable, "districtid",
+                    organizationTable, "organizationstructureid");
+            }
+            if (grievanceMasterColumns.Contains("talukaid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    grievancemasterTable, "talukaid",
+                    talukaMasterTable, "talukaid");
+            }
+            if (grievanceMasterColumns.Contains("villageid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    grievancemasterTable, "villageid",
+                    villageMasterTable, "villageid");
+            }
+            if (grievanceMasterColumns.Contains("villageid"))
+            {
+                AddRelationshipIfExists(
+                    tables, relationships,
+                    grievancemasterTable, "statusid",
+                    statusmasterTable, "statusid");
+            }
+            
         }
 
         private void AddRelationshipIfExists(
