@@ -45,6 +45,7 @@ namespace AgriCoopDashboard.Areas.Classes
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
+            services.AddTransient<IHapisDashboardAPI, HapisDashboardAPIService>();
 
             return services;
         }
