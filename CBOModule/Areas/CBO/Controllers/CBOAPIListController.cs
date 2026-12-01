@@ -2533,6 +2533,29 @@ namespace CBOModule.Areas.CBO.Controllers
             }
         }
 
+        [HttpPost, Route("SubComponentDetailsCRUD")]
+        public IActionResult SubComponentDetailsCRUD(SubComponentUpdateModel obj)
+        {
+            var jString = JsonConvert.SerializeObject(obj);
+            string operation = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            try
+            {
+                FPPSectionThree obj1 = new FPPSectionThree();
+                var resultList = _ICBOAPIList.SubComponentDetailsCRUD(obj);
+
+                if (resultList.IsSuccess && resultList.Data != null)
+                {
+                    return Ok(UtilityHelper.SerializeObject(resultList));
+                }
+                return BadRequest(JsonConvert.SerializeObject(resultList));
+            }
+            catch (Exception ex)
+            {
+                _customLogger.Errorlog(page, ex.StackTrace.ToString(), ex.Message.ToString(), operation, null);
+                return BadRequest(new { message = ex.Message });
+            }
+        }
+
         [HttpGet, Route("GetBuyerOrganizationTypeList")]
         public IActionResult GetBuyerOrganizationTypeList()
         {

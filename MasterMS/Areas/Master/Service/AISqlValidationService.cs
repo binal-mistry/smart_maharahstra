@@ -28,11 +28,11 @@ namespace MasterMS.Areas.Master.Service
                 throw new InvalidOperationException(
                     "Unsupported report type: " + definition.ReportType);
 
-            if (definition.Tables == null ||
-                definition.Tables.Count == 0 ||
-                definition.Tables.Count > 5)
-                throw new InvalidOperationException(
-                    "Select between 1 and 5 approved tables.");
+            //if (definition.Tables == null ||
+            //    definition.Tables.Count == 0 ||
+            //    definition.Tables.Count > 5)
+            //    throw new InvalidOperationException(
+            //        "Select between 1 and 5 approved tables.");
 
             if (definition.Tables.Any(string.IsNullOrWhiteSpace))
                 throw new InvalidOperationException(
