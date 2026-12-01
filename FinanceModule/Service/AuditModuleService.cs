@@ -1194,5 +1194,15 @@ namespace FinanceModule.Service
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
             return resultList;
         }
+
+        public Result<string> GetAuditorUserDetail()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 1));
+            var resultList = _resultListDI.SelectResult("public.fngetauditoruser", param);
+            return resultList;
+        }
     }
 }
