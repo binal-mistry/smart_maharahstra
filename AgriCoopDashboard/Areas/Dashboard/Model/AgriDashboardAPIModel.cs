@@ -257,5 +257,12 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
     {
         public string token { get; set; }
     }
+    public class MaharainModel
+    {
+        public int chk { get; set; }
+        public string district { get; set; }
+        public string date { get; set; }
+        public string month_year { get; set; }
+    }
 
 }
