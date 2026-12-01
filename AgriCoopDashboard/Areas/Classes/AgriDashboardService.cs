@@ -28,6 +28,7 @@ namespace AgriCoopDashboard.Areas.Classes
             services.AddTransient<IGrowerCertificateAPI, GrowerCertificateService>();
             services.AddTransient<ITallyDashboardAPI, TallyDashboardAPIService>();
             services.AddTransient<IERMSDashboardAPI, ERMSDashboardAPIService>();
+            services.AddTransient<IMaharainAPI, MaharainAPIService>();
             //services.AddTransient<ICBOregistration, CBOregistrationService>();
             //services.AddTransient<ICBOFPPAPIList, CBOFPPAPIListService>();
             //services.AddTransient<IMnEForms, MnEFormsService>();
@@ -45,6 +46,7 @@ namespace AgriCoopDashboard.Areas.Classes
             services.AddTransient<INpgDBHelper, NpgDBHelper>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
             services.AddTransient<INpgRepository, MasterNgpRepository>();
+            services.AddTransient<IHapisDashboardAPI, HapisDashboardAPIService>();
 
             return services;
         }

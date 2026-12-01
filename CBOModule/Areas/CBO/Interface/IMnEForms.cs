@@ -392,6 +392,23 @@ namespace CBOModule.Areas.CBO.Interface
         Result<DataTable> DeleteOutReachActivityPPMapDetails(OUTreachActivityPPMAPDetail obj);
         #endregion
 
+        #region Commodity Stewardship Council 
+        Result<string> GetCommodityStewardshipCouncilDropdownData(MnEFormsModel obj);
+        Result<string> GetCommodityStewardshipCouncilDetails(MnEFormsModel obj);
+        Result<DataTable> AddUpdateCommodityStewardshipCouncilDetails(CommodityStewardshipCouncilDetail obj);
+        Result<DataTable> DeleteCommodityStewardshipCouncilDetails(CommodityStewardshipCouncilDetail obj);
+
+        Result<DataTable> DeleteCSCMemberDetails(CommodityStewardshipCouncilDetail obj);
+
+        Result<DataTable> DeleteCSCContributionDetails(CommodityStewardshipCouncilDetail obj);
+
+        Result<DataTable> DeleteImmediateIDPDetails(CommodityStewardshipCouncilDetail obj);
+
+        Result<DataTable> DeleteOutreachActivityDetails(CommodityStewardshipCouncilDetail obj);
+
+        Result<DataTable> DeleteCSCPublicationDetails(CommodityStewardshipCouncilDetail obj);
+        #endregion
+
         Result<string> GetFinanceCboDashboardData(frddashboardModel obj);
     }
 }
