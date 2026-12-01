@@ -63,6 +63,6 @@ namespace FinanceModule.Interface
         Result<string> DeleteAuditPara(AuditPara obj);
         Result<string> GetAuditQuaterList(AuditPara obj);
         Result<string> TrashAuditPara(AuditPara obj);
-
+        Result<string> GetAuditorUserDetail();
     }
 }
