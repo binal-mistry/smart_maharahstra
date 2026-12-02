@@ -29,7 +29,6 @@ namespace FinanceModule.Service
         public HttpClient _httpClient;
 
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
-        private readonly string _KeycloakConnectionString = Constant.siteConfiguration.KeycloakConnectionString;
 
         string token = string.Empty;
         string refresh_token = string.Empty;
@@ -1202,9 +1201,7 @@ namespace FinanceModule.Service
             var param = new List<NpgsqlParameter>();
 
             param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
-            var resultList = _resultListDI.SelectResultCustom("public.fngetauditoruser", param, _KeycloakConnectionString);
-
-           // _resultListDI.SelectResult("public.fngetauditoruser", param);
+            var resultList = _resultListDI.SelectResult("masterms.fngetauditoruser", param);
             return resultList;
         }
     }
