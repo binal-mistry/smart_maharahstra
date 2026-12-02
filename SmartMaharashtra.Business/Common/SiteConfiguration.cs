@@ -27,7 +27,6 @@
         public string TPMSAPIUrl { get; set; }
 
         public string UsermanagementAPIUrl { get; set; }
-        public string KeycloakConnectionString { get; set; }
 
         public string FMSAPIUrl { get; set; }
         public string CUAPIUrl { get; set; }

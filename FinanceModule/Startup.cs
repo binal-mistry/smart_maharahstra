@@ -141,7 +141,6 @@ namespace FinanceModule
             Constant.siteConfiguration.AumInfoAPIURL = Configuration["SiteConfiguration:AumInfoAPIURL"];
             Constant.siteConfiguration.TPMSAPIUrl = Configuration["SiteConfiguration:TPMSAPIServiceUrl"];
             Constant.siteConfiguration.UsermanagementAPIUrl = Configuration["AppSettings:UserManagementAPIUrl"];
-            Constant.siteConfiguration.KeycloakConnectionString = Configuration["AppSettings:KeycloakConnectionString"];
             
             ///IDAMConfiguration
 
