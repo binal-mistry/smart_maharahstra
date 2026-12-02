@@ -1161,11 +1161,11 @@ namespace CBOModule.Areas.CBO.Models
     {
         public int id { get; set; }
         public string year { get; set; }
-        public string quaterly { get; set; }
+        public int? quaterly { get; set; }
         public string focuscrop { get; set; }
-        public string nameofthecsc { get; set; }
+        public int? nameofthecsc { get; set; }
         public string rocattachment { get; set; }
-        public string roadmapcommodity { get; set; }
+        public int? roadmapcommodity { get; set; }
         public string roadmapattachment { get; set; }
         public string institutionalamount { get; set; }
         public string institutionalattachment { get; set; }
@@ -1229,8 +1229,8 @@ namespace CBOModule.Areas.CBO.Models
     public class cscmemberdetails
     {
         public string nameofmember { get; set; }
-        public string typeofmember { get; set; }
-        public string typeofmembership { get; set; }
+        public int? typeofmember { get; set; }
+        public int? typeofmembership { get; set; }
         public string companyname { get; set; }
         public string companyaddress { get; set; }
         public string companyno { get; set; }
