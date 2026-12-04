@@ -1235,12 +1235,20 @@ namespace CBOModule.Areas.CBO.Models
         public string companyaddress { get; set; }
         public string companyno { get; set; }
         public string companyamount { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
     }
 
     public class owncontributiondetails
     {
         public string amount { get; set; }
         public string date { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
     }
 
     public class immediateidpdetails
@@ -1250,6 +1258,11 @@ namespace CBOModule.Areas.CBO.Models
         public string projectgrant { get; set; }
         public string owncontribution { get; set; }
         public string attachment { get; set; }
+
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
     }
 
     public class outreachactivitydetails
@@ -1259,6 +1272,10 @@ namespace CBOModule.Areas.CBO.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public string reportname { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
     }
 
     public class cscpublicationdetails
@@ -1268,5 +1285,10 @@ namespace CBOModule.Areas.CBO.Models
         public string fromdate { get; set; }
         public string todate { get; set; }
         public string filename { get; set; }
+
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
     }
 }
