@@ -25,7 +25,7 @@ namespace AgriCoopDashboard.Areas.Dashboard.Service
         public Result<string> GetMaharainData(MaharainModel obj)
         {
             var param = new List<NpgsqlParameter>();
-            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
+           // param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.Input, "ref1"));
            // param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.chk));
             if (obj.month_year != null)
                 param.Add(_baseRepository.PrepareCommand("@month_year_param", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.month_year));
