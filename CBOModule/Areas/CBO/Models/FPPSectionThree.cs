@@ -63,7 +63,7 @@ namespace CBOModule.Areas.CBO.Models
         public string componentcategoryname { get; set; }
         public string piudocument { get; set; }
         public string reason { get; set; }
-
+        public Double? expentitureamount { get; set; }
 
     }
     public class InfrastructureDetails
