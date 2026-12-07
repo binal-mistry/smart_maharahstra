@@ -1139,4 +1139,156 @@ namespace CBOModule.Areas.CBO.Models
         public string uploadfile { get; set; }
         public string uploadphoto { get; set; }
     }
+
+    public class CommodityStewardshipCouncilDetail
+    {
+        public cscformdetails cscformdetails { get; set; }
+
+        public List<cscmemberdetails> cscmemberdetails { get; set; }
+
+        public List<owncontributiondetails> owncontributiondetails { get; set; }
+        public List<immediateidpdetails> immediateidpdetails { get; set; }
+        public List<outreachactivitydetails> outreachactivitydetails { get; set; }
+        public List<cscpublicationdetails> cscpublicationdetails { get; set; }
+
+        public string userid { get; set; }
+        public int check {  get; set; }
+
+        public int? id { get; set; }
+    }
+
+    public class cscformdetails
+    {
+        public int id { get; set; }
+        public string year { get; set; }
+        public int? quaterly { get; set; }
+        public string focuscrop { get; set; }
+        public int? nameofthecsc { get; set; }
+        public string rocattachment { get; set; }
+        public int? roadmapcommodity { get; set; }
+        public string roadmapattachment { get; set; }
+        public string institutionalamount { get; set; }
+        public string institutionalattachment { get; set; }
+        public string projectgrant { get; set; }
+        public string tranche1amount { get; set; }
+        public string tranche2amount { get; set; }
+        public string tranche3amount { get; set; }
+        public string tranche4amount { get; set; }
+        public string tranche1date { get; set; }
+        public string tranche2date { get; set; }
+        public string tranche3date { get; set; }
+        public string tranche4date { get; set; }
+        public string pdgattachment { get; set; }
+        public string registrationattachment { get; set; }
+        public string cvpattachment { get; set; }
+        public string idpattachment { get; set; }
+        public string submissionapprovalreport1 { get; set; }
+        public string submissionapprovalreport2 { get; set; }
+        public string submissionapprovalreport3 { get; set; }
+        public string submissionapprovalreport4 { get; set; }
+        public string submissionapprovalreportother { get; set; }
+        public string exposurevisitname { get; set; }
+        public string studytoursname { get; set; }
+        public string exposurevisitperiodfromdate { get; set; }
+        public string exposurevisitperiodtodate { get; set; }
+        public string studytoursperiodfromdate { get; set; }
+        public string studytoursperiodtodate { get; set; }
+        public string exposurevisitinstitutes { get; set; }
+        public string studytoursinstitutes { get; set; }
+        public string exposurevisitparticipants { get; set; }
+        public string studytoursparticipants { get; set; }
+        public string exposurevisitreport { get; set; }
+        public string studytoursreport { get; set; }
+        public string exposurevisitphoto { get; set; }
+        public string studytoursphoto { get; set; }
+        public string internationalvisitname { get; set; }
+        public string internationaltoursname { get; set; }
+        public string internationalvisitperiodfromdate { get; set; }
+        public string internationalvisitperiodtodate { get; set; }
+        public string internationaltoursperiodfromdate { get; set; }
+        public string internationaltoursperiodtodate { get; set; }
+        public string internationalvisitinstitutes { get; set; }
+        public string internationaltoursinstitutes { get; set; }
+        public string internationalvisitparticipants { get; set; }
+        public string internationaltoursparticipants { get; set; }
+        public string internationalvisitreport { get; set; }
+        public string internationaltoursreport { get; set; }
+        public string internationalvisitphoto { get; set; }
+        public string internationaltoursphoto { get; set; }
+        public string titleoftor { get; set; }
+        public string approvedbywb { get; set; }
+        public string consultancyname { get; set; }
+        public string consultancyappointed { get; set; }
+        public string studyperiodfromdate { get; set; }
+        public string studyperiodtodate { get; set; }
+        public string studyamount { get; set; }
+        public string paymentagainstdeliverables { get; set; }
+
+    }
+
+    public class cscmemberdetails
+    {
+        public string nameofmember { get; set; }
+        public int? typeofmember { get; set; }
+        public int? typeofmembership { get; set; }
+        public string companyname { get; set; }
+        public string companyaddress { get; set; }
+        public string companyno { get; set; }
+        public string companyamount { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
+    }
+
+    public class owncontributiondetails
+    {
+        public string amount { get; set; }
+        public string date { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
+    }
+
+    public class immediateidpdetails
+    {
+        public string activityname { get; set; }
+        public string totalamount { get; set; }
+        public string projectgrant { get; set; }
+        public string owncontribution { get; set; }
+        public string attachment { get; set; }
+
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
+    }
+
+    public class outreachactivitydetails
+    {
+        public string activityname { get; set; }
+        public string eventname { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public string reportname { get; set; }
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
+    }
+
+    public class cscpublicationdetails
+    {
+        public string reportname { get; set; }
+        public string nameofreport { get; set; }
+        public string fromdate { get; set; }
+        public string todate { get; set; }
+        public string filename { get; set; }
+
+        public string userid { get; set; }
+
+        public int? masterid { get; set; }
+        public int? check { get; set; }
+    }
 }

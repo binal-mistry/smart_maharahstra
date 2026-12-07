@@ -29,6 +29,7 @@ namespace FinanceModule.Service
         public HttpClient _httpClient;
 
         private readonly string _baseUrl = Constant.IDAMConfigurationConfig.IDAMWebAPIUrl;
+
         string token = string.Empty;
         string refresh_token = string.Empty;
 
@@ -695,7 +696,7 @@ namespace FinanceModule.Service
                     districtList.Add(r.ItemArray[0].ToString());
                 }
                 districts = string.Join(",", districtList);
-                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35 || userDistrictList.Count() == 0) && obj.chk == 4) //PCMU
+                if ((userDistrictList.Count() == 34 || userDistrictList.Count() == 35 || userDistrictList.Count() == 46 || userDistrictList.Count() == 0) && obj.chk == 4) //PCMU
                 {
                     districts = "4";
                 }
@@ -726,6 +727,8 @@ namespace FinanceModule.Service
                 if(!string.IsNullOrEmpty(obj.AuditYear))
                     param.Add(_baseRepository.PrepareCommand("@p_audityear", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.AuditYear));
                 param.Add(_baseRepository.PrepareCommand("@p_audittypeid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.AuditTypeId));
+                if(!string.IsNullOrEmpty(obj.auditoruserid))
+                   param.Add(_baseRepository.PrepareCommand("@p_auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoruserid));
                 resultList = _resultListDI.SelectResult("masterms.fnauditreportcompliancewise", param);
             }
             catch (Exception ex)
@@ -779,6 +782,8 @@ namespace FinanceModule.Service
                 {
                     param.Add(_baseRepository.PrepareCommand("@p_parapendingat", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.ParaPendingAt));
                 }
+                if (!string.IsNullOrEmpty(obj.auditoruserid))
+                    param.Add(_baseRepository.PrepareCommand("@p_auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoruserid));
                 resultList = _resultListDI.SelectResult("masterms.fnauditreportcompliancewise", param);
             }
             catch (Exception ex)
@@ -1192,6 +1197,15 @@ namespace FinanceModule.Service
             param.Add(_baseRepository.PrepareCommand("@p_auditdescription", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.paradescription));
             param.Add(_baseRepository.PrepareCommand("@p_modifiedby", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.UserId));
             var resultList = _resultListDI.SelectResult("masterms.fnauditpara", param);
+            return resultList;
+        }
+
+        public Result<string> GetAuditorUserDetail()
+        {
+            var param = new List<NpgsqlParameter>();
+
+            param.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+            var resultList = _resultListDI.SelectResult("masterms.fngetauditoruser", param);
             return resultList;
         }
     }
