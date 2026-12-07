@@ -270,6 +270,7 @@ namespace FinanceModule.Models
         public string AuditDescription { get; set; }
         public string AuditStatus { get; set; }
         public int? ParaPendingAt { get; set; }
+        public string auditoruserid { get; set; }
     }
 
     public class AuditCommonDashboard
