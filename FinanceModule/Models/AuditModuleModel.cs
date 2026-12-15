@@ -286,4 +286,21 @@ namespace FinanceModule.Models
         public int AuditTypeId { get; set; }
         public string AuditQuarterId { get; set; }
     }
+    public class AuditParaDetails
+    {
+        public List<AuditParaCountDetail> AuditParaCountDetail { get; set; }
+    }
+    public class TransactionStatusforalldata
+    {
+        public bool ReturnStatus { get; set; }
+        public string ReturnMessage { get; set; }
+        public int ResponseCode { get; set; }
+        public object data { get; set; }
+    }
+    public class AuditParaCountDetail
+    {
+        public string name { get; set; }
+        public int value { get; set; }
+        public int value1 { get; set; }
+    }
 }
