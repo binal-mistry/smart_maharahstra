@@ -62,8 +62,19 @@ namespace FinanceModule.Controllers
                     resultList = _IAuditModule.GetDistrictWiseAuditParaCount(obj);
                 if (resultList.IsSuccess && resultList.Data != null)
                 {
-                    var output = JsonConvert.DeserializeObject<List<AuditParaCountDetail>>(resultList.Data);
-                    AuditParaCountObj.AuditParaCountDetail = output;
+                    //var output = null;// new List<string>();
+                     //output = JsonConvert.DeserializeObject<List<AuditParaCountDetail>>(resultList.Data);
+                    if (obj.chk != 5)
+                    {
+                        var output = JsonConvert.DeserializeObject<List<AuditParaCountDetail>>(resultList.Data);
+                        AuditParaCountObj.AuditParaCountDetail = output;
+                    }
+                    else
+                    {
+                        var output = JsonConvert.DeserializeObject<List<AuditAmountDetail>>(resultList.Data);
+                        AuditParaCountObj.AuditAmountDetail = output;
+                    }
+                        
 
                     result1.data = AuditParaCountObj;
                     result1.ReturnStatus = true;
