@@ -289,6 +289,7 @@ namespace FinanceModule.Models
     public class AuditParaDetails
     {
         public List<AuditParaCountDetail> AuditParaCountDetail { get; set; }
+        public List<AuditAmountDetail> AuditAmountDetail { get; set; }
     }
     public class TransactionStatusforalldata
     {
@@ -302,5 +303,11 @@ namespace FinanceModule.Models
         public string name { get; set; }
         public int value { get; set; }
         public int value1 { get; set; }
+        
+    }
+    public class AuditAmountDetail
+    {
+        public decimal value { get; set; }
+        public decimal value1 { get; set; }
     }
 }
