@@ -3348,6 +3348,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? Tranche2EligibleCBOCount { get; set; }
         public int? Tranche3EligibleCBOCount { get; set; }
         public int? Tranche4EligibleCBOCount { get; set; }
+        public int? Tranche2ExitedCBOCount { get; set; }
+        public int? Tranche3ExitedCBOCount { get; set; }
+        public int? Tranche4ExitedCBOCount { get; set; }
         public decimal? Tranche2EligibleAmount { get; set; }
         public decimal? Tranche3EligibleAmount { get; set; }
         public decimal? Tranche4EligibleAmount { get; set; }
@@ -3385,6 +3388,9 @@ namespace CBOModule.Areas.CBO.Models
         public int? IsTranche2Eligible { get; set; }
         public int? IsTranche3Eligible { get; set; }
         public int? IsTranche4Eligible { get; set; }
+        public int? Tranche2ExitedCBOCount { get; set; }
+        public int? Tranche3ExitedCBOCount { get; set; }
+        public int? Tranche4ExitedCBOCount { get; set; }
         public int? IsExitPolicyApproved { get; set; }
         public int? IsAuditPrepNotCompleted { get; set; }
         public int? IsAuditNotCompleted { get; set; }
