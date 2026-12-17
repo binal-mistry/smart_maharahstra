@@ -14951,6 +14951,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
                 if (!string.IsNullOrEmpty(obj.projecttype))
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if(!string.IsNullOrEmpty(obj.year))
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 resultList = _resultListDI.SelectResult("cbo.fngeteslipreportdata", param);
             }
             catch (Exception ex)
