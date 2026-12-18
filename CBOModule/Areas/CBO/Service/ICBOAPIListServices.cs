@@ -16634,6 +16634,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
             if (!string.IsNullOrEmpty(obj.projecttype))
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (obj.cbostatusid != null && obj.cbostatusid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_cbostatusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbostatusid));
             var resultList = ResultList.SelectResult("cbo.fnloanprocesstrackingdetailcrud", param);
             
             return resultList;
