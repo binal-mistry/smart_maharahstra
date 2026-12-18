@@ -2450,6 +2450,7 @@ namespace CBOModule.Areas.CBO.Models
         public string loancase { get; set; }
         public string projecttype { get; set; }
         public string remark { get; set; }
+        public int? cbostatusid { get; set; }
     }
 
     public class BidderReportModel
