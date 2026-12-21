@@ -651,6 +651,21 @@ namespace CBOModule.Areas.CBO.Models
         public string Financial_Month_Names { get; set; }
     }
 
+    public class ExpenditureAnalysisRowModel
+    {
+        public int ExpenditureTypeId { get; set; }      // 1 Approval, 2 Award, 3 Tranche, 4 E-slip Total, 5 Grant
+        public string ExpenditureType { get; set; }
+        public string Reference { get; set; }
+        public string CboCode { get; set; }
+        public string CboName { get; set; }
+        public string PIU { get; set; }
+        public string RIU { get; set; }
+        public string DIU { get; set; }
+        public string TransactionDate { get; set; }     // kept as text; the UI parses it
+        public decimal? Amount { get; set; }            // Rupees
+    }
+
+
     public class ExpenditureAnalysisChartDataModel
     {
         public string PIU { get; set; }
@@ -1131,6 +1146,7 @@ namespace CBOModule.Areas.CBO.Models
         public List<TrancheReleaseAfter30DaysModel> TrancheReleaseAfter90Days { get; set; }
         public List<TrancheNotReleaseAfter60DaysModel> TrancheNotReleaseAfter60Days { get; set; }
         public List<ExpenditureSixMonthIntervalData> ExpenditureAnalysisChartData { get; set; }
+        public List<ExpenditureAnalysisRowModel> ExpenditureAnalysisRowData { get; set; }
         public List<CBOPerformanceData> CBOPerformanceData { get; set; }
     }
 
