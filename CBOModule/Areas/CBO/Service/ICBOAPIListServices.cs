@@ -11090,6 +11090,24 @@ namespace CBOModule.Areas.CBO.Service
                     param1.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
                 var expenditureResultList = _resultListDI.SelectResult("cbo.fngetexpenditureanalysischartdetails", param1);
 
+                var expenditureRowParams = new List<NpgsqlParameter>();
+                expenditureRowParams.Add(_baseRepository.PrepareCommand("@ref1", NpgsqlTypes.NpgsqlDbType.Refcursor, ParameterDirection.InputOutput, "ref1"));
+                expenditureRowParams.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, 2));
+                if (!string.IsNullOrEmpty(obj.DIU))
+                    expenditureRowParams.Add(_baseRepository.PrepareCommand("@p_diuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.DIU));
+                if (!string.IsNullOrEmpty(obj.RIU))
+                    expenditureRowParams.Add(_baseRepository.PrepareCommand("@p_riuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.RIU));
+                if (!string.IsNullOrEmpty(obj.PIU))
+                    expenditureRowParams.Add(_baseRepository.PrepareCommand("@p_piuid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.PIU));
+                if (obj.projecttype != null)
+                    expenditureRowParams.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+
+                var expenditureRowResult = _resultListDI.SelectResult("cbo.fngetexpenditureanalysischartdetails", expenditureRowParams);
+                resultList.Data.ExpenditureAnalysisRowData = string.IsNullOrEmpty(expenditureRowResult.Data)
+                    ? new List<ExpenditureAnalysisRowModel>()
+                    : JsonConvert.DeserializeObject<List<ExpenditureAnalysisRowModel>>(expenditureRowResult.Data);
+
+
                 var expenditureResultData = JsonConvert.DeserializeObject<List<ExpenditureAnalysisChartDataModel>>(expenditureResultList.Data);
 
                 resultList.Data.ExpenditureAnalysisChartData = GetExpenditureAnalysisData(expenditureResultData);
