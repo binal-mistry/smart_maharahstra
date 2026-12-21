@@ -2038,6 +2038,7 @@ namespace CBOModule.Areas.CBO.Models
         public string worktype { get; set; }
         public int tenderrange { get; set; }
         public string projecttype { get; set; }
+        public string year { get; set; }
     }
 
     public class DashboardURLModel
@@ -2464,6 +2465,8 @@ namespace CBOModule.Areas.CBO.Models
         public string contactnumber { get; set; }
         public string loancase { get; set; }
         public string projecttype { get; set; }
+        public string remark { get; set; }
+        public int? cbostatusid { get; set; }
     }
 
     public class BidderReportModel

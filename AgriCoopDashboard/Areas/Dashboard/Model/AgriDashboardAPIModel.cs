@@ -264,5 +264,13 @@ namespace AgriCoopDashboard.Areas.Dashboard.Model
         public string date { get; set; }
         public string month_year { get; set; }
     }
-
+    public class NHMModel
+    {
+        public int chk { get; set; }
+        public string scheme { get; set; }
+        public string component { get; set; }
+        public string subcomponent { get; set; }
+        public string type { get; set; }
+        public string caste { get; set; }
+    }
 }

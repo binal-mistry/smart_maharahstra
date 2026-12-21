@@ -1159,7 +1159,7 @@ namespace CBOModule.Areas.CBO.Models
 
     public class cscformdetails
     {
-        public int id { get; set; }
+        public int? id { get; set; }
         public string year { get; set; }
         public int? quaterly { get; set; }
         public string focuscrop { get; set; }

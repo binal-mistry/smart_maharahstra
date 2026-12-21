@@ -14969,6 +14969,8 @@ namespace CBOModule.Areas.CBO.Service
                     param.Add(_baseRepository.PrepareCommand("@p_piu", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.piu));
                 if (!string.IsNullOrEmpty(obj.projecttype))
                     param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+                if(!string.IsNullOrEmpty(obj.year))
+                    param.Add(_baseRepository.PrepareCommand("@p_year", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.year));
                 resultList = _resultListDI.SelectResult("cbo.fngeteslipreportdata", param);
             }
             catch (Exception ex)
@@ -16650,6 +16652,8 @@ namespace CBOModule.Areas.CBO.Service
                 param.Add(_baseRepository.PrepareCommand("@p_diu", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.diu));
             if (!string.IsNullOrEmpty(obj.projecttype))
                 param.Add(_baseRepository.PrepareCommand("@p_projecttype", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.projecttype));
+            if (obj.cbostatusid != null && obj.cbostatusid > 0)
+                param.Add(_baseRepository.PrepareCommand("@p_cbostatusid", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.cbostatusid));
             var resultList = ResultList.SelectResult("cbo.fnloanprocesstrackingdetailcrud", param);
             
             return resultList;
@@ -17620,26 +17624,26 @@ namespace CBOModule.Areas.CBO.Service
                                     fppstper = GetCellValue(data.Rows[i].ItemArray[64]?.ToString(),64, sheetName),
                                     shmaleper = GetCellValue(data.Rows[i].ItemArray[65]?.ToString(),65, sheetName),
                                     shfemaleper = GetCellValue(data.Rows[i].ItemArray[66]?.ToString(),66, sheetName),
-                                    shnooffpplessthan30per = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67, sheetName),
-                                    shsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[68]?.ToString(),68, sheetName),
-                                    shnooffpplessthan80per = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69, sheetName),
-                                    shscper = GetCellValue(data.Rows[i].ItemArray[70]?.ToString(),70, sheetName),
-                                    shnooffpplessthan7per = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71, sheetName),
-                                    shstper = GetCellValue(data.Rows[i].ItemArray[72]?.ToString(),72, sheetName),
-                                    shnooffpplessthan6per = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73, sheetName),
-                                    bodfppmaleper = GetCellValue(data.Rows[i].ItemArray[74]?.ToString(),74, sheetName),
-                                    bodfppfemaleper = GetCellValue(data.Rows[i].ItemArray[75]?.ToString(),75, sheetName),
-                                    bodfppscper = GetCellValue(data.Rows[i].ItemArray[76].ToString(),76, sheetName),
-                                    bodfppstper = GetCellValue(data.Rows[i].ItemArray[77]?.ToString(),77, sheetName),
-                                    bodfppnoofwomenper = GetCellValue(data.Rows[i].ItemArray[78]?.ToString(),78, sheetName),
-                                    bodmaleper = GetCellValue(data.Rows[i].ItemArray[79]?.ToString(),79, sheetName),
-                                    bodfemaleper = GetCellValue(data.Rows[i].ItemArray[80]?.ToString(),80, sheetName),
-                                    bodnooffpplessthan20per = GetCellValue(data.Rows[i].ItemArray[81]?.ToString(),81, sheetName),
-                                    bodscper = GetCellValue(data.Rows[i].ItemArray[82]?.ToString(),82, sheetName),
-                                    bodstper = GetCellValue(data.Rows[i].ItemArray[83]?.ToString(),83, sheetName),
-                                    bodnoofwomenper = GetCellValue(data.Rows[i].ItemArray[84]?.ToString(),84, sheetName),
-                                    fpplandentitlementper = GetCellValue(data.Rows[i].ItemArray[85]?.ToString(),85, sheetName),
-                                    landentitlementper = GetCellValue(data.Rows[i].ItemArray[86]?.ToString(),86,sheetName),
+                                    //shnooffpplessthan30per = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67, sheetName),
+                                    shsmallandmarginalper = GetCellValue(data.Rows[i].ItemArray[67]?.ToString(),67, sheetName),
+                                    //shnooffpplessthan80per = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69, sheetName),
+                                    shscper = GetCellValue(data.Rows[i].ItemArray[68]?.ToString(),68, sheetName),
+                                    //shnooffpplessthan7per = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71, sheetName),
+                                    shstper = GetCellValue(data.Rows[i].ItemArray[69]?.ToString(),69, sheetName),
+                                    //shnooffpplessthan6per = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73, sheetName),
+                                    bodfppmaleper = GetCellValue(data.Rows[i].ItemArray[70]?.ToString(),70, sheetName),
+                                    bodfppfemaleper = GetCellValue(data.Rows[i].ItemArray[71]?.ToString(),71, sheetName),
+                                    bodfppscper = GetCellValue(data.Rows[i].ItemArray[72].ToString(),72, sheetName),
+                                    bodfppstper = GetCellValue(data.Rows[i].ItemArray[73]?.ToString(),73, sheetName),
+                                    bodfppnoofwomenper = GetCellValue(data.Rows[i].ItemArray[74]?.ToString(),74, sheetName),
+                                    bodmaleper = GetCellValue(data.Rows[i].ItemArray[75]?.ToString(),75, sheetName),
+                                    bodfemaleper = GetCellValue(data.Rows[i].ItemArray[76]?.ToString(),76, sheetName),
+                                    //bodnooffpplessthan20per = GetCellValue(data.Rows[i].ItemArray[81]?.ToString(),81, sheetName),
+                                    bodscper = GetCellValue(data.Rows[i].ItemArray[77]?.ToString(),77, sheetName),
+                                    bodstper = GetCellValue(data.Rows[i].ItemArray[78]?.ToString(),78, sheetName),
+                                    bodnoofwomenper = GetCellValue(data.Rows[i].ItemArray[79]?.ToString(),79, sheetName),
+                                    fpplandentitlementper = GetCellValue(data.Rows[i].ItemArray[80]?.ToString(),80, sheetName),
+                                    landentitlementper = GetCellValue(data.Rows[i].ItemArray[82]?.ToString(),82,sheetName),
                                     sheetname = data.TableName
                             };
                                 socialInclusionList.Add(socialInclusionObj);
