@@ -64,5 +64,6 @@ namespace FinanceModule.Interface
         Result<string> GetAuditQuaterList(AuditPara obj);
         Result<string> TrashAuditPara(AuditPara obj);
         Result<string> GetAuditorUserDetail();
+        Result<string> GetDistrictWiseAuditParaCount(AuditCommonDashboard obj);
     }
 }
