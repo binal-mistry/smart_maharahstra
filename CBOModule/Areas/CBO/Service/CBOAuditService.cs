@@ -386,8 +386,10 @@ namespace CBOModule.Areas.CBO.Service
             param.Add(_baseRepository.PrepareCommand("@p_chk", NpgsqlTypes.NpgsqlDbType.Integer, ParameterDirection.Input, obj.pcheck));
             if (obj.cbouserid != null )
                 param.Add(_baseRepository.PrepareCommand("@p_cbouserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.cbouserid));
-            if (obj.auditoruserid != null)
-                param.Add(_baseRepository.PrepareCommand("@p_auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.auditoruserid));
+            if (obj.audit1auditoruserid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_audit1auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audit1auditoruserid));
+            if (obj.audit2auditoruserid != null)
+                param.Add(_baseRepository.PrepareCommand("@p_audit2auditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.audit2auditoruserid));
             if (obj.oldauditoruserid != null)
                 param.Add(_baseRepository.PrepareCommand("@p_oldauditoruserid", NpgsqlTypes.NpgsqlDbType.Text, ParameterDirection.Input, obj.oldauditoruserid));
             if (obj.loginuserid != null )
