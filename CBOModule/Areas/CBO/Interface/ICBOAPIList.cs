@@ -418,6 +418,7 @@ namespace CBOModule.Areas.CBO.Interface
         Result<string> GetProcurementReportData(ProcurementReportModel obj);
         Result<string> GetCBOListForSuperUser(CBOListFilter obj, string authToken);
         Result<string> GetLoginUserDetails(UserDetails obj);
+        Result<string> GetCBOExitDetails(UserDetails obj);
         Result<string> GetEslipReportData(EslipReportModel obj);
         Result<string> GetDashboardURL(string dashboardName);
         Result<DataTable> GetCBODetails(CbodashboarddataMobileModel obj,string authToken);
